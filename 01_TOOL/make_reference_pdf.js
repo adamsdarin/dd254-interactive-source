@@ -7,10 +7,15 @@
    Version 2. What the guide does, and where each part comes from:
 
      - Block 10 and 11 boxes that can be ticked and that obey the tool's
-       cross-check rules. A change that would break a rule is refused and put
-       back, and the guide names the rule. The rules are ported by hand
+       cross-check rules. A change that would break a rule is blocked before
+       it can be made - the box is read-only, the dropdown does not offer the
+       choice - and the guide says why. The rules are ported by hand
        (ddH / ddQ in RUNTIME below) and proved against the tool's buildPanel()
        on every build.
+     - The same for what the tool's advisors call a POTENTIAL CONTRADICTION:
+       the tool only reports those, the guide blocks them (the owner's
+       choice, 2026-11-16). The guide therefore never holds a selection that
+       breaks a rule or that an advisor contradicts.
      - The tool's Access Eligibility Advisor and Item 11 Performance Advisor.
        These are NOT rewritten: the bodies of buildAccessAdvisor() and
        buildItem11Advisor() are lifted out of the tool and run inside the PDF
@@ -152,7 +157,7 @@ if(!Array.prototype.indexOf){Array.prototype.indexOf=function(x){var i;for(i=0;i
 if(!Array.from){Array.from=function(a){var r=[],i;for(i=0;i<a.length;i++){r.push(a[i]);}return r;};}
 if(!String.prototype.trim){String.prototype.trim=function(){return this.replace(/^\s+|\s+$/g,'');};}
 
-var ddBusy=false, ddLast=null, ddErrs=0, ddVisNow={}, ddGreyNow={}, ddSrc={}, ddLines={}, ddPart={}, ddConf={}, ddNudge=false;
+var ddBusy=false, ddLast=null, ddErrs=0, ddVisNow={}, ddGreyNow={}, ddItemsNow={}, ddSrc={}, ddLines={}, ddPart={}, ddNudge=false;
 
 function ddLvl(x){return x==='C'?1:(x==='S'?2:(x==='TS'?3:0));}
 function ddIsLvl(x){return x==='C'||x==='S'||x==='TS';}
@@ -315,6 +320,31 @@ function ddAdvise(st){
   }
   return {acc:acc,i11:i11,show:show};
 }
+/* What the advisors call a potential contradiction in a state, each as
+   "Advisor - <title>\n<what is required> Authority: <source>". which names
+   the one advisor a change can touch ('acc' or 'i11'); without it both run. */
+function ddConfl(st,which){
+  var dom=ddDom(st),S={i15:st.v.i15},a=[],out=[],seen={},i,m;
+  if(which!=='i11'){a=a.concat(ddAccess(dom,S));}
+  if(which!=='acc'){a=a.concat(ddItem11(dom,S));}
+  for(i=0;i<a.length;i++){
+    if(a[i].kind==='conflict'){
+      m='Advisor - '+a[i].title+'\n'+a[i].text+' Authority: '+a[i].source;
+      if(!seen[m]){seen[m]=1;out.push(m);}
+    }
+  }
+  return out;
+}
+/* Why a state may not stand: the cross-check rules it breaks or, when it
+   breaks none, what the advisors call a potential contradiction in it.
+   Empty when it may stand. The guide never holds a state that may not. */
+function ddWhy(st,which){var r=ddHard(st);return r.length?r:ddConfl(st,which);}
+function ddShort(m){var i=m.indexOf('\n');return i<0?m:m.substring(0,i);}
+function ddFull(m){return m.replace('\n',': ');}
+function ddLine(m){return (m.indexOf('Advisor - ')===0?'  ':'  Rule: ')+ddFull(m);}
+function ddJoin(list){var r=[],i;for(i=0;i<list.length;i++){r.push(ddFull(list[i]));}return r.join(' / ');}
+function ddName(id){return DD.L[id]||DD.Q[id]||id;}
+function ddFaces(id){var o=DD.O[id],r=[],i;for(i=0;i<o.length;i++){r.push(o[i][1]);}return r;}
 
 /* ---- text ---------------------------------------------------------------- */
 function ddCw(ch){var n=ch.charCodeAt(0);if(n>=32&&n<=126){return DD.W.a[n-32];}return DD.W.x[n]||600;}
@@ -381,7 +411,7 @@ function ddFindText(head,list,full){
   for(i=0;i<list.length;i++){n[list[i].kind]=(n[list[i].kind]||0)+1;}
   for(i=0;i<ddChip.length;i++){if(n[ddChip[i][0]]){chips.push(ddChip[i][1]+': '+n[ddChip[i][0]]);}}
   t.push(head+' — '+list.length+' finding'+(list.length===1?'':'s')+(chips.length?'   ['+chips.join(' | ')+']':''));
-  t.push('Advisory only — never blocks');
+  t.push('Advisory only in the tool, where it never blocks. This guide blocks a potential contradiction before it can be selected.');
   for(i=0;i<list.length;i++){
     f=list[i];
     if(full){t.push('');t.push(ddKind[f.kind]||'ADVISORY');t.push(f.title);t.push(f.text);t.push('Authority: '+f.source);}
@@ -390,46 +420,85 @@ function ddFindText(head,list,full){
   return t.join('\n');
 }
 function ddWhat(t){return t.charAt(0)==='c'?(DD.N[t.substring(1)]+' ticked'):(DD.L[t]+' set to Yes');}
-/* Which unticked boxes would be refused now, and which settings the rules are
-   holding in place. */
-function ddScan(st){
-  var grey={},held=[],i,k,r,bad,ids=['i14','i15'];
+/* What cannot be changed now, found by trying each change: unticked boxes
+   that cannot be ticked (grey), ticked ones that cannot be unticked (lock),
+   and dropdown choices that cannot be made (off). A question the advisor is
+   not showing is left alone: nobody can change it. */
+function ddScan(st,show){
+  var s={grey:{},lock:{},off:{}},i,j,k,r,bad,id,o;
   for(i=0;i<DD.B.length;i++){
     k=DD.B[i];
-    if(st.c[k]){r=ddCopy(st);r.c[k]=false;bad=ddHard(r);if(bad.length){held.push([DD.N[k]+' cannot be unticked',bad]);}}
-    else{bad=ddHard(ddTick(st,k));if(bad.length){grey[k]=bad;}}
+    if(st.c[k]){r=ddCopy(st);r.c[k]=false;bad=ddWhy(r);if(bad.length){s.lock[k]=bad;}}
+    else{bad=ddWhy(ddTick(st,k));if(bad.length){s.grey[k]=bad;}}
   }
-  for(i=0;i<ids.length;i++){
-    if(st.v[ids[i]]==='yes'){r=ddCopy(st);r.v[ids[i]]='no';bad=ddHard(r);if(bad.length){held.push([DD.L[ids[i]]+' cannot go back to No',bad]);}}
+  for(i=0;i<DD.F.length;i++){
+    id=DD.F[i];o=DD.O[id];
+    if(!o||show[id]===false){continue;}
+    for(j=0;j<o.length;j++){
+      if(o[j][0]!==st.v[id]){
+        r=ddCopy(st);r.v[id]=o[j][0];bad=ddWhy(r,DD.A[id]);
+        if(bad.length){if(!s.off[id]){s.off[id]={};}s.off[id][o[j][0]]=bad;}
+      }
+    }
   }
-  return {grey:grey,held:held};
+  return s;
 }
+/* The choices the dropdowns are not offering now, and why. which is 'acc' or
+   'i11' for an advisor's questions, '' for Items 1a, 1b, 14 and 15. */
+function ddOffText(scan,which,full){
+  var t=[],i,j,k,id,o,b,why;
+  for(i=0;i<DD.F.length;i++){
+    id=DD.F[i];o=DD.O[id];b=scan.off[id];
+    if(!o||!b||(DD.A[id]||'')!==which){continue;}
+    for(j=0;j<o.length;j++){
+      why=b[o[j][0]];
+      if(why){for(k=0;k<why.length;k++){t.push('  '+ddName(id)+' "'+o[j][1]+'": '+(full?ddFull(why[k]):ddShort(why[k])));}}
+    }
+  }
+  return t;
+}
+function ddOffBlock(lines){return lines.length?('\n\nNOT OFFERED NOW (the advisor would call it a potential contradiction)\n'+lines.join('\n')):'';}
 function ddCrossText(st,scan){
-  var t=[],q=ddStated(st),i,j,k,any=false;
+  var t=[],q=ddStated(st),i,j,k,b,any=false,off=ddOffText(scan,'',false);
   if(ddLast){
     t.push('JUST NOW');t.push(ddLast.what);
-    if(ddLast.rules){for(i=0;i<ddLast.rules.length;i++){t.push('  Rule: '+ddLast.rules[i]);}}
+    if(ddLast.rules){for(i=0;i<ddLast.rules.length;i++){t.push(ddLine(ddLast.rules[i]));}}
     if(ddLast.more){for(i=0;i<ddLast.more.length;i++){t.push(ddLast.more[i]);}}
   }else{
-    t.push('Tick a box, or change Item 1a, 1b, 14 or 15. A box that conflicts with the selection is blocked: it turns grey and cannot be ticked, and its rule is named here and in its tool tip. Any other change that breaks a cross-check rule is refused and put back. Press ? beside a box to read its guidance without ticking it.');
+    t.push('Start with Items 1a and 1b, then tick what the contract requires. A box, or a choice in a dropdown, that would break a cross-check rule or that the advisors would call a potential contradiction is blocked: the box turns grey and cannot be changed, the choice is not offered, and the reason is given here and in the box\'s tool tip. Press ? beside a box to read its guidance and, if it is blocked, why.');
   }
   t.push('');t.push('WHAT THIS SELECTION REQUIRES');
   for(i=0;i<q.length;i++){if(q[i][0]==='must'){t.push('  MUST  '+q[i][1]);any=true;}}
   for(i=0;i<q.length;i++){if(q[i][0]!=='must'){t.push('  NOTE  '+q[i][1]);any=true;}}
   if(!any){t.push('  Nothing.');}
-  if(scan.held.length){
-    t.push('');t.push('HELD IN PLACE BY THE RULES');
-    for(i=0;i<scan.held.length;i++){for(j=0;j<scan.held[i][1].length;j++){t.push('  '+scan.held[i][0]+': '+scan.held[i][1][j]);}}
+  any=false;
+  for(i=0;i<DD.B.length;i++){
+    k=DD.B[i];
+    if(scan.lock[k]){
+      if(!any){t.push('');t.push('LOCKED NOW (ticked, cannot be unticked)');any=true;}
+      for(j=0;j<scan.lock[k].length;j++){t.push('  '+DD.D[k]+': '+ddShort(scan.lock[k][j]));}
+    }
   }
   any=false;
   for(i=0;i<DD.B.length;i++){
     k=DD.B[i];
     if(scan.grey[k]){
       if(!any){t.push('');t.push('BLOCKED NOW (grey, cannot be ticked)');any=true;}
-      for(j=0;j<scan.grey[k].length;j++){t.push('  '+DD.D[k]+': '+scan.grey[k][j]);}
+      for(j=0;j<scan.grey[k].length;j++){t.push('  '+DD.D[k]+': '+ddShort(scan.grey[k][j]));}
     }
   }
-  if(ddLast&&ddLast.box){t.push('');t.push('ABOUT '+DD.D[ddLast.box]);t.push(DD.E[ddLast.box]);}
+  if(off.length){
+    t.push('');t.push('NOT OFFERED NOW');
+    for(i=0;i<off.length;i++){t.push(off[i]);}
+  }
+  if(ddLast&&ddLast.box){
+    k=ddLast.box;b=scan.grey[k]||scan.lock[k];
+    if(b){
+      t.push('');t.push('WHY '+DD.D[k]+' IS '+(scan.grey[k]?'BLOCKED':'LOCKED')+' NOW');
+      for(j=0;j<b.length;j++){t.push(ddLine(b[j]));}
+    }
+    t.push('');t.push('ABOUT '+DD.D[k]);t.push(DD.E[k]);
+  }
   return t.join('\n');
 }
 function ddSetVis(doc,n,on){var f=doc.getField(n);if(f){f.display=on?display.visible:display.hidden;}}
@@ -451,54 +520,52 @@ function ddSay(m){
     if(typeof app!=='undefined'&&app&&app.alert){app.alert({cMsg:m,cTitle:'DD Form 254 Reference Guide',nIcon:1,nType:0});}
   }catch(e){}
 }
-function ddAlert(what,rules){ddSay(what+'\n\n'+rules.join('\n'));}
-/* Announces contradictions an advisor has just started reporting. */
-function ddTell(news){
-  var m='The advisor now reports '+(news.length===1?'a potential contradiction':(news.length+' potential contradictions'))+':',i,rest=[];
-  for(i=0;i<news.length;i++){
-    if(i<3){m+='\n\n'+news[i].title+'\n'+news[i].text+'\nAuthority: '+news[i].source;}
-    else{rest.push(news[i].title);}
-  }
-  if(rest.length){m+='\n\nAlso: '+rest.join('; ');}
-  ddSay(m+'\n\nAdvisory only: the tool reports this and does not block it. Every finding is on the advisor pages.');
-}
-/* tell is true when a person has just changed something: only then is a new
-   contradiction announced. */
-function ddRefresh(doc,st,tell){
-  var adv=ddAdvise(st),scan=ddScan(st),n,i,k,g,f,all,now={},news=[],lvl=false;
+function ddAlert(what,rules){var r=[],i;for(i=0;i<rules.length;i++){r.push(ddFull(rules[i]));}ddSay(what+'\n\n'+r.join('\n\n'));}
+/* Brings every page into line with a state. tell is true when a person has
+   just changed something. skip names a dropdown that is in the middle of its
+   own change: its list is not touched then, and need not be, because what a
+   dropdown offers does not depend on its own value. */
+function ddRefresh(doc,st,tell,skip){
+  var adv=ddAdvise(st),scan=ddScan(st,adv.show),n,i,j,k,g,f,id,o,off,list,key,lvl=false;
   for(n in adv.show){
     if(adv.show.hasOwnProperty(n)&&ddVisNow[n]!==adv.show[n]){
       ddVisNow[n]=adv.show[n];ddSetVis(doc,n,adv.show[n]);ddSetVis(doc,'lbl_'+n,adv.show[n]);
     }
   }
-  /* A box that cannot be ticked now is blocked: grey, read-only, and its
-     tool tip says which rule blocks it. */
+  /* A box that cannot be changed now is blocked: grey, read-only, and its
+     tool tip says why. */
   for(i=0;i<DD.B.length;i++){
-    k=DD.B[i];g=scan.grey[k]?scan.grey[k].join(' / '):'';
+    k=DD.B[i];
+    g=scan.grey[k]?('Blocked. '+ddJoin(scan.grey[k])):(scan.lock[k]?('Locked: it cannot be unticked now. '+ddJoin(scan.lock[k])):'');
     if(ddGreyNow[k]!==g){
       ddGreyNow[k]=g;f=doc.getField('c'+k);
       if(f){
         try{f.fillColor=g?color.ltGray:color.white;}catch(e){}
         try{f.readonly=(g!=='');}catch(e2){}
-        try{f.userName=g?('Blocked. '+g):DD.T[k];}catch(e3){}
+        try{f.userName=g?g:DD.T[k];}catch(e3){}
       }
     }
   }
-  ddPut(doc,'p_cross',ddCrossText(st,scan));
-  ddPut(doc,'p_accsum',ddCtx(st,'acc')+'\n'+ddFindText('Advisory summary',adv.acc,false)+'\nEach finding in full, with its authority: next page.');
-  ddPut(doc,'p_accfull',ddCtx(st,'acc')+'\n\n'+ddFindText('Advisory summary',adv.acc,true));
-  ddPut(doc,'p_i11',ddCtx(st,'i11')+'\n\n'+ddFindText('Item 11 advisory',adv.i11,true));
-  all=adv.acc.concat(adv.i11);
-  for(i=0;i<all.length;i++){
-    if(all[i].kind==='conflict'&&!now[all[i].title]){
-      now[all[i].title]=1;
-      if(tell&&!ddConf[all[i].title]){news.push(all[i]);}
+  /* A dropdown offers only the choices that may be made now. Setting its
+     list can move its selection, so its value is put back. Where a viewer
+     will not change a list, the choice is still refused when it is made. */
+  for(i=0;i<DD.F.length;i++){
+    id=DD.F[i];o=DD.O[id];
+    if(!o||adv.show[id]===false||id===skip){continue;}
+    off=scan.off[id]||{};list=[];
+    for(j=0;j<o.length;j++){if(!off[o[j][0]]){list.push(o[j][1]);}}
+    key=list.join('\n');
+    if(ddItemsNow[id]!==key){
+      f=doc.getField(id);
+      if(f){try{f.setItems(list);f.value=ddFace(id,st.v[id]);ddItemsNow[id]=key;}catch(e4){}}
     }
   }
-  ddConf=now;
+  ddPut(doc,'p_cross',ddCrossText(st,scan));
+  ddPut(doc,'p_accsum',ddCtx(st,'acc')+'\n'+ddFindText('Advisory summary',adv.acc,false)+'\nEach finding in full, with its authority: next page.'+ddOffBlock(ddOffText(scan,'acc',false)));
+  ddPut(doc,'p_accfull',ddCtx(st,'acc')+'\n\n'+ddFindText('Advisory summary',adv.acc,true)+ddOffBlock(ddOffText(scan,'acc',true)));
+  ddPut(doc,'p_i11',ddCtx(st,'i11')+'\n\n'+ddFindText('Item 11 advisory',adv.i11,true)+ddOffBlock(ddOffText(scan,'i11',true)));
   for(i=0;i<DD.LV.length;i++){if(st.v[DD.LV[i]]!==''){lvl=true;}}
   if(st.v.fcl1a!==''){ddNudge=false;}
-  if(news.length){ddTell(news);}
   if(tell&&lvl&&st.v.fcl1a===''&&!ddNudge){
     ddNudge=true;
     ddSay('Item 1a (page 2) is not set, so the advisor cannot compare a category level with the clearance the contract requires. It will not report a level that is too high until Item 1a is set.\n\nItem 1a: FCL level is required');
@@ -515,9 +582,11 @@ function ddFail(doc,e){
    is validated; a refused change is rejected with event.rc. Setting a field
    from here can start that field's own action, so everything is guarded.
 
-   A box that cannot be ticked is blocked before it can be clicked (see
-   ddRefresh), so ddClick refuses a tick only as a backstop; what it refuses
-   in use is an untick the rules forbid. */
+   A change that may not be made is blocked before it can be (see ddRefresh:
+   the box is read-only, the choice is not in the list), so these handlers
+   refuse only as a backstop - for a viewer that lets a blocked box be
+   clicked or will not shorten a list - and for text, which cannot be
+   blocked ahead of time. */
 function ddClick(doc,k){
   var st,on,cand,before,done,bad,more,i,names;
   if(ddBusy){return;}
@@ -525,12 +594,12 @@ function ddClick(doc,k){
   try{
     st=ddRead(doc);on=st.c[k];cand=ddCopy(st);before=[];done=[];
     if(on){before=ddHard(cand);done=ddImply(cand,k);}
-    bad=ddHard(cand);
+    bad=ddWhy(cand);
     if(bad.length){
       ddSetBox(doc,'c'+k,!on);st.c[k]=!on;
-      ddLast={box:k,refused:true,what:'REFUSED: '+DD.N[k]+' was not '+(on?'ticked':'unticked')+'. It would break:',rules:bad,more:['Change what the rule names first, then try again.']};
+      ddLast={box:k,refused:true,what:'REFUSED: '+DD.N[k]+' was not '+(on?'ticked':'unticked')+'. Why:',rules:bad,more:['Change what it names first, then try again.']};
       ddRefresh(doc,st);
-      ddAlert(DD.N[k]+' was not '+(on?'ticked':'unticked')+'. It would break:',bad);
+      ddAlert(DD.N[k]+' was not '+(on?'ticked':'unticked')+'.',bad);
     }else{
       more=[];
       if(done.length){
@@ -554,33 +623,53 @@ function ddPick(doc,ev,id){
   if(ddBusy){return;}
   ddBusy=true;
   try{
-    cur=ddRead(doc);cand=ddRead(doc,id,ev.value);bad=ddHard(cand);
+    cur=ddRead(doc);cand=ddRead(doc,id,ev.value);bad=ddWhy(cand);
     if(bad.length){
       ev.rc=false;
-      ddLast={refused:true,what:'REFUSED: '+DD.L[id]+' stays "'+ddFace(id,cur.v[id])+'" and was not changed to "'+ddFace(id,cand.v[id])+'". It would break:',rules:bad,more:['Change what the rule names first, then try again.']};
-      ddRefresh(doc,cur);
-      ddAlert(DD.L[id]+' was not changed to "'+ddFace(id,cand.v[id])+'". It would break:',bad);
+      ddLast={refused:true,what:'REFUSED: '+ddName(id)+' stays "'+ddFace(id,cur.v[id])+'" and was not changed to "'+ddFace(id,cand.v[id])+'". Why:',rules:bad,more:['Change what it names first, then try again.']};
+      ddRefresh(doc,cur,false,id);
+      ddAlert(ddName(id)+' was not changed to "'+ddFace(id,cand.v[id])+'".',bad);
     }else{
       if(DD.L[id]){ddLast={refused:false,what:DD.L[id]+' set to "'+ddFace(id,cand.v[id])+'".'};}
-      ddRefresh(doc,cand,true);
+      ddRefresh(doc,cand,true,id);
     }
   }catch(e){ddFail(doc,e);}
   ddBusy=false;
 }
 function ddType(doc,ev,id){
+  var cand,bad;
   if(ddBusy){return;}
   ddBusy=true;
   try{
-    if(DD.L[id]){ddLast={refused:false,what:DD.L[id]+' changed.'};}
-    ddRefresh(doc,ddRead(doc,id,ev.value),true);
+    cand=ddRead(doc,id,ev.value);bad=ddWhy(cand);
+    if(bad.length){
+      ev.rc=false;
+      ddLast={refused:true,what:'REFUSED: '+ddName(id)+' was not changed. Why:',rules:bad,more:['Change what it names first, then try again.']};
+      ddRefresh(doc,ddRead(doc));
+      ddAlert(ddName(id)+' was not changed.',bad);
+    }else{
+      if(DD.L[id]){ddLast={refused:false,what:DD.L[id]+' changed.'};}
+      ddRefresh(doc,cand,true);
+    }
   }catch(e){ddFail(doc,e);}
   ddBusy=false;
 }
 function ddDist(doc){
-  var st;
+  var st,bad;
   if(ddBusy){return;}
   ddBusy=true;
-  try{st=ddRead(doc);ddLast={refused:false,what:(st.d18?'Ticked':'Unticked')+' Item 18d.'};ddRefresh(doc,st,true);}catch(e){ddFail(doc,e);}
+  try{
+    st=ddRead(doc);bad=ddWhy(st);
+    if(bad.length){
+      ddSetBox(doc,'dist18d',!st.d18);st.d18=!st.d18;
+      ddLast={refused:true,what:'REFUSED: Item 18d was not '+(st.d18?'unticked':'ticked')+'. Why:',rules:bad,more:['Change what it names first, then try again.']};
+      ddRefresh(doc,st);
+      ddAlert('Item 18d was not '+(st.d18?'unticked':'ticked')+'.',bad);
+    }else{
+      ddLast={refused:false,what:(st.d18?'Ticked':'Unticked')+' Item 18d.'};
+      ddRefresh(doc,st,true);
+    }
+  }catch(e){ddFail(doc,e);}
   ddBusy=false;
 }
 function ddAbout(doc,k){
@@ -595,22 +684,30 @@ function ddReset(doc){
   try{
     for(i=0;i<DD.B.length;i++){ddSetBox(doc,'c'+DD.B[i],false);}
     ddSetBox(doc,'dist18d',false);
-    for(i=0;i<DD.F.length;i++){id=DD.F[i];f=doc.getField(id);if(f){f.value=DD.O[id]?DD.O[id][0][1]:'';}}
-    ddNudge=false;
+    for(i=0;i<DD.F.length;i++){
+      id=DD.F[i];f=doc.getField(id);
+      if(f){
+        if(DD.O[id]){try{f.setItems(ddFaces(id));}catch(e2){}f.value=DD.O[id][0][1];}
+        else{f.value='';}
+      }
+    }
+    ddItemsNow={};ddNudge=false;
     ddLast={refused:false,what:'Started again: every box cleared and every answer reset.'};
     ddRefresh(doc,ddRead(doc));
   }catch(e){ddFail(doc,e);}
   ddBusy=false;
 }
 /* On opening. A copy saved in a viewer that does not run scripts could hold a
-   selection the rules forbid; that is cleared rather than left to confuse. */
+   selection that may not stand; that is cleared rather than left to confuse.
+   What each dropdown offers is set afresh: a saved copy keeps its lists as
+   they were when it was saved. */
 function ddInit(doc){
   var st,broken=false;
   ddBusy=true;
   try{
-    ddVisNow={};ddGreyNow={};ddSrc={};ddLast=null;ddConf={};ddNudge=false;
+    ddVisNow={};ddGreyNow={};ddItemsNow={};ddSrc={};ddLast=null;ddNudge=false;
     st=ddRead(doc);
-    if(ddHard(st).length){broken=true;}else{ddRefresh(doc,st);}
+    if(ddWhy(st).length){broken=true;}else{ddRefresh(doc,st);}
   }catch(e){ddFail(doc,e);}
   ddBusy=false;
   if(broken){ddReset(doc);}
@@ -745,8 +842,10 @@ function makeScript(T,extra){
     T:T.TIP,LV:T.LV,
     V:{},L:{fcl1a:'Item 1a',sfg1b:'Item 1b',i14:'Item 14',i15:'Item 15',i10k:'The 10k specify field',i11m:'The 11m specify field',
             cuiCtrlBy:'CUI Controlled By',cuiCat:'CUI Category',cuiPoc:'CUI point of contact'},
-    E:{},P:{},W:{a:[],x:{}}},extra||{});
+    A:{},Q:{},E:{},P:{},W:{a:[],x:{}}},extra||{});
   KEYS.forEach(function(k){ DD.D[k]=disp(k); });
+  /* each advisor question: which advisor reads it, and what it asks */
+  T.ADV.forEach(function(a){ if(a.select){ DD.A[a.name]=a.which; DD.Q[a.name]=a.label; } });
   T.HIDE.forEach(function(a){ DD.V[a.name]=a.ctrl; });
   const body=RUNTIME.toString();
   const script='var DD='+JSON.stringify(DD)+';\n'
@@ -770,6 +869,14 @@ async function build(){
   const allOn={}; KEYS.forEach(function(k){ allOn[k]=true; });
   const RULES_HARD=Array.from(pre.ddH).map(function(r){ return r[1](allOn); });
   const RULES_STATED=Array.from(pre.ddQ).map(function(r){ return [r[0],r[2]]; });
+  /* What the advisors call a potential contradiction, by title, for the
+     printed part. One title is put together from the category's name; if the
+     tool words another that way, say so rather than print a short list. */
+  const advSrc=w.buildAccessAdvisor.toString()+w.buildItem11Advisor.toString();
+  const CONFLICTS=[]; advSrc.replace(/\badd\('conflict','((?:[^'\\]|\\.)*)',/g,function(_,t){ const s=t.replace(/\\'/g,"'"); if(CONFLICTS.indexOf(s)<0) CONFLICTS.push(s); });
+  const computed=(advSrc.match(/\badd\('conflict',(?!')/g)||[]).length;
+  if(computed!==1||advSrc.indexOf("add('conflict',req.name+' exceeds Item 1a'")<0) throw new Error('the advisors word '+computed+' potential contradiction(s) without a fixed title, where Part 4 expects only "<category> exceeds Item 1a"');
+  CONFLICTS.unshift('<category> exceeds Item 1a - a ticked category\'s level, or its fixed minimum, is above Item 1a');
   const RULES_SET=Object.keys(IMPLY).map(function(k){
     const st=T.blank(); st.c[k]=true;
     return {k:k,sets:IMPLY[k].map(function(t){ return t[0]==='c'?('ticks '+NAME[t.slice(1)]):('sets Item '+t.slice(1)+' to Yes'); }),why:clone(pre.ddHard(st)),ext:!!IMPLY_EXT[k]};
@@ -884,9 +991,13 @@ async function build(){
   newPage(); partPage[4]=doc.getPageCount();
   head('Part 4 - The cross-check rules',16);
   para('The rules page 2 enforces, in the words DD254 Interactive uses when it reports them. Each build of this guide compares these, state by state, with what that build of the tool reports.',{color:MUTE});
-  head('A box is blocked, or a change refused, when it would leave one of these true',12,100); rule();
+  head('A change is blocked when it would leave one of these true',12,100); rule();
   RULES_HARD.forEach(function(m){ bullet('',m); });
-  para('A box that cannot be ticked is blocked: it turns grey and does not respond, and its tool tip names the rule. The prohibited combinations are blocked in either order: with 11a ticked, 11b is blocked, and with 11b ticked, so is 11a. Unticking a box another depends on, or changing Item 1a, 1b, 14 or 15 against a rule, is refused and put back.',{color:MUTE,gap:6});
+  para('A box that cannot be changed is blocked: it turns grey and does not respond, and its tool tip says why. That covers a box that cannot be ticked and a ticked box another depends on, which cannot be unticked. The prohibited combinations are blocked in either order: with 11a ticked, 11b is blocked, and with 11b ticked, so is 11a. Items 1a, 1b, 14 and 15 offer only the choices that break no rule; the panel lists the ones not offered and why.',{color:MUTE,gap:6});
+  head('A change is also blocked when the advisors would call it a potential contradiction',12,100); rule();
+  para('In the tool the two advisors report a potential contradiction and never block. In this guide a box, a dropdown choice or an advisor answer that would bring one is blocked in the same way, and the reason carries the advisor\'s own wording and authority. By title:',{color:MUTE,gap:3});
+  CONFLICTS.forEach(function(t){ bullet('',t); });
+  para('So some boxes wait for something else: 11b, 11c, 11d and 11h for a safeguarding level in Item 1b, 11l for 10j and one of 11a to 11d, 11m for its specify field. Set what the reason names, and the box is released.',{color:MUTE,gap:6});
   head('Ticking a box also sets',12,100); rule();
   RULES_SET.forEach(function(r){ bullet(disp(r.k),'Ticking '+NAME[r.k]+' '+r.sets.join(' and ')+'. '+r.why.join(' ')+(r.ext?' (The tool reports this as an error to correct; the guide sets it for you.)':'')); });
   head('Stated as a requirement of the selection, not refused',12,100); rule();
@@ -894,12 +1005,12 @@ async function build(){
   bullet('NOTE','Every ticked box: Item 13 needs a "Ref." paragraph for it, for example "Ref. 10a:".');
   para('MUST is a finding the tool holds a DD-254 at Draft for. NOTE is one it reports without holding anything.',{color:MUTE,gap:6});
   head('Where this guide differs from the tool',12,110); rule();
-  para('The tool lets a prohibited pair be ticked in some orders and then reports the error; this guide blocks the box. The tool reports 11h without 10a, and 10e(1) with Item 15 at No, as errors to correct; this guide ticks 10a and sets Item 15 to Yes. The guide does not hold Item 8 or Item 13, so it treats both as filled in and states what each must carry rather than checking it. The advisors never block, here or in the tool; this guide adds a warning when one starts to report a potential contradiction, and says so when a category level is recorded while Item 1a is still blank, because neither advisor compares a level with a blank Item 1a.');
+  para('The tool lets a prohibited pair be ticked in some orders and then reports the error; this guide blocks the box. The tool reports 11h without 10a, and 10e(1) with Item 15 at No, as errors to correct; this guide ticks 10a and sets Item 15 to Yes. The guide does not hold Item 8 or Item 13, so it treats both as filled in and states what each must carry rather than checking it. The advisors never block in the tool; this guide blocks what they would call a potential contradiction, and leaves their other findings - holds, evidence, information - as advice. It says so when a category level is recorded while Item 1a is still blank, because neither advisor compares a level with a blank Item 1a.');
 
   /* ---- Part 5 ----------------------------------------------------------- */
   newPage(); partPage[5]=doc.getPageCount();
   head('Part 5 - What the advisors ask for, box by box',16);
-  para('What DD254 Interactive\'s Access Eligibility Advisor and Item 11 Performance Advisor report when one box is ticked and none of their questions has been answered. Pages 3 to 5 run the same advisors against what you tick and answer. Their findings are advisory: in the tool they never block.',{color:MUTE});
+  para('What DD254 Interactive\'s Access Eligibility Advisor and Item 11 Performance Advisor report when one box is ticked and none of their questions has been answered. Pages 3 to 5 run the same advisors against what you tick and answer. Their findings are advisory: in the tool they never block. In this guide the ones headed POTENTIAL CONTRADICTION are blocked before they can be selected (Part 4), so they are listed here for the printed record and do not come up on pages 3 to 5.',{color:MUTE});
   const fkey=function(f){ return JSON.stringify(f); };
   const baseAcc=T.BASE.acc.map(fkey), baseI11=T.BASE.i11.map(fkey);
   const k10=KEYS.filter(function(k){ return /^10/.test(k); }), k11=KEYS.filter(function(k){ return /^11/.test(k); });
@@ -1005,7 +1116,7 @@ async function build(){
   const boxTip=T.TIP;
 
   /* page 2: the boxes */
-  let by=title(pBlocks,'Blocks 10 and 11 - tick and cross-check','Tick what the contract requires. A box that conflicts with what is already selected is blocked: it turns grey and cannot be ticked, and the panel and its tool tip name the rule. Rest the pointer on a box for a reminder; press ? to read its guidance. '+NEEDS+' The rules are printed in Part 4, page '+partPage[4]+'.');
+  let by=title(pBlocks,'Blocks 10 and 11 - tick and cross-check','Set Items 1a and 1b, then tick what the contract requires. A box or a choice that would break a cross-check rule, or that the advisors would call a potential contradiction, is blocked: the box turns grey, the choice is not offered, and the panel and the tool tip say why. Press ? to read a box\'s guidance. '+NEEDS+' The rules are printed in Part 4, page '+partPage[4]+'.');
   let tx=LEFT;
   [['fcl1a','Item 1a - FCL required',128,'Item 1a: the facility clearance level the contract requires.'],
    ['sfg1b','Item 1b - safeguarding required',136,'Item 1b: the level of safeguarding required at the contractor facility. It cannot exceed Item 1a.'],
@@ -1037,7 +1148,7 @@ async function build(){
 
   /* page 3: the Access Eligibility Advisor */
   const hideName=function(a){ const o=disp(a.owner); return (a.label.indexOf(o)===0||a.label.indexOf(a.owner)===0)?a.label:(o+' - '+a.label); };
-  let ay=title(pAcc,'Access Eligibility Advisor','The tool\'s own advisor. It compares Items 1a and 1b and the boxes ticked on page 2 with a verification snapshot, and states what is required. Advisory only: its findings never block, but a new contradiction raises a warning. A question appears when its box is ticked. '+NEEDS+' Printed in Part 5, page '+partPage[5]+'.');
+  let ay=title(pAcc,'Access Eligibility Advisor','The tool\'s own advisor. It compares Items 1a and 1b and the boxes ticked on page 2 with a verification snapshot, and states what is required. An answer it would call a potential contradiction is not offered, and the panel says why; its other findings are advice. A question appears when its box is ticked. '+NEEDS+' Printed in Part 5, page '+partPage[5]+'.');
   ay=section(pAcc,'Verification snapshot',ay);
   const grid=function(pg,list,yTop,cols,each){
     const gap=9, cw=(WIDTH-gap*(cols-1))/cols;
@@ -1079,7 +1190,7 @@ async function build(){
   panel('p_accfull',pAccFull,LEFT,80,WIDTH,fy-18-80,'This page works in Adobe Acrobat or Adobe Reader on a computer, with JavaScript allowed. What the advisor reports for each box is printed in Part 5.');
 
   /* page 5: the Item 11 Performance Advisor */
-  let iy=title(pI11,'Item 11 Performance Advisor','The tool\'s own advisor. It checks every Block 11 box ticked on page 2 against Items 1b, 10, 14 and 18d and the evidence questions below, and states what is required. Advisory only: in the tool its findings never block. A question appears when its box is ticked. '+NEEDS+' Printed in Part 5, page '+partPage[5]+'.');
+  let iy=title(pI11,'Item 11 Performance Advisor','The tool\'s own advisor. It checks every Block 11 box ticked on page 2 against Items 1b, 10, 14 and 18d and the evidence questions below, and states what is required. An answer it would call a potential contradiction is not offered, and the panel says why; its other findings are advice. A question appears when its box is ticked. '+NEEDS+' Printed in Part 5, page '+partPage[5]+'.');
   iy=section(pI11,'Evidence snapshot for the ticked Item 11 blocks',iy);
   iy=rows(pI11,T.ADV.filter(function(a){ return a.group==='q11'; }),iy);
   iy-=12;
@@ -1094,8 +1205,8 @@ async function build(){
   cv('Blocks 10 to 15: what the boxes mean, which may be ticked together, what the form must say, and who may check.',{size:12,color:MUTE,gap:18});
   cv('This is a guide. It is not the DD Form 254, it is not a substitute for it, and nothing ticked or typed in it is stored or sent anywhere.',{font:F.b});
   cv('Interactive pages',{font:F.b,size:12,color:NAVY,gap:3});
-  cv('Page 2 - Blocks 10 and 11. Tick boxes; a box that conflicts with the selection is blocked, and the rule is named.',{gap:2});
-  cv('Pages 3 and 4 - Access Eligibility Advisor. The tool\'s advisor: its questions, what is required, and a warning when a selection contradicts itself.',{gap:2});
+  cv('Page 2 - Blocks 10 and 11. Tick boxes; a box or a choice that conflicts with the selection is blocked, and the reason is given.',{gap:2});
+  cv('Pages 3 and 4 - Access Eligibility Advisor. The tool\'s advisor: its questions and what is required. An answer that contradicts the selection is not offered.',{gap:2});
   cv('Page 5 - Item 11 Performance Advisor. The tool\'s advisor for the Block 11 boxes.',{gap:10});
   cv('These pages need Adobe Acrobat or Adobe Reader on a computer, with JavaScript allowed. In a web browser, on a phone or in another PDF viewer the boxes can be ticked but nothing checks them - which is why the rules and the advisors\' findings are also printed below.',{size:9.5,color:MUTE});
   cv('Printed in full',{font:F.b,size:12,color:NAVY,gap:3});
@@ -1151,10 +1262,13 @@ async function build(){
    would, against the tool, before anything is written. Returns the number of
    failures.
 
-   What this cannot prove, because Adobe cannot be run here: that a box
-   visibly unticks when refused, that a refused dropdown snaps back, that a
-   hidden question disappears, the hover tool tips, and how the panels page.
-   Those need the file opened in Acrobat or Reader. */
+   What this cannot prove, because Adobe cannot be run here: that a blocked
+   box looks and behaves blocked, that a dropdown's list really shortens
+   (setItems) and keeps its value, that a refused choice snaps back, that a
+   hidden question disappears, the hover tool tips, how the panels page, and
+   how long a click takes. Those need the file opened in Acrobat or Reader.
+   The owner confirmed on 2026-11-16 that the previous build's blocked boxes
+   and alerts work there; the shortened lists are new since. */
 async function check(L,bytes,T,F,built){
   const N=L.PDFName, R=mulberry(20261116);
   let nbad=0; const seen={};
@@ -1205,15 +1319,27 @@ async function check(L,bytes,T,F,built){
   T.HIDE.forEach(function(a){ if(a.select){ want('lbl_'+a.name,'text'); } else want(a.name,'text'); });
 
   /* -- a stand-in for Acrobat, over the file's real fields ------------------ */
-  const acrobat=function(old){
+  /* noset stands for a viewer that will not change a dropdown's list: there
+     the script's own refusal, when the choice is made, is all there is. */
+  const acrobat=function(old,noset){
     const fields={}, alerts=[], oops=[];
     Object.keys(defs).forEach(function(n){
       const D=defs[n]; let val=D.def;
-      const f={name:n,type:D.type,display:0,fillColor:null,readonly:!!D.ro,userName:D.tu,
+      const f={name:n,type:D.type,display:0,fillColor:null,readonly:!!D.ro,userName:D.tu,items:D.opts?D.opts.slice():null,
         isBoxChecked:function(){ if(D.type!=='check') throw new Error(n+' is not a checkbox'); return val!=='Off'; },
-        checkThisBox:function(i,b){ if(D.type!=='check') throw new Error(n+' is not a checkbox'); val=b?'Yes':'Off'; }};
+        checkThisBox:function(i,b){ if(D.type!=='check') throw new Error(n+' is not a checkbox'); val=b?'Yes':'Off'; },
+        /* what Acrobat does: the list is replaced and the selection moves to its first entry */
+        setItems:function(a){
+          if(D.type!=='combo') throw new Error(n+' is not a dropdown');
+          if(noset) throw new Error('this viewer does not change a list');
+          if(f.busy) oops.push(n+' had its list changed in the middle of its own change');
+          const list=Array.prototype.slice.call(a).map(String);
+          if(!list.length) oops.push(n+' was given an empty list');
+          list.forEach(function(x){ if(D.opts.indexOf(x)<0) oops.push(n+' was offered "'+x+'", which is not one of its options'); });
+          f.items=list; val=list.length?list[0]:''; }};
       Object.defineProperty(f,'value',{get:function(){ return val; },set:function(x){ x=String(x);
-        if(D.type==='combo'&&D.opts.indexOf(x)<0) oops.push(n+' was set to "'+x+'", which is not one of its options');
+        if(D.type==='combo'&&f.items.indexOf(x)<0) oops.push(n+' was set to "'+x+'", which its list does not hold');
+        if(f.busy) oops.push(n+' was set in the middle of its own change');
         if(D.type==='check'&&x!=='Yes'&&x!=='Off') oops.push(n+' was set to "'+x+'"');
         val=x; }});
       fields[n]=f;
@@ -1225,10 +1351,13 @@ async function check(L,bytes,T,F,built){
     /* an engine without the newer built-ins, to prove the script's own stand-ins for them */
     if(old) vm.runInContext('delete Array.from;delete String.prototype.trim;delete Array.prototype.forEach;delete Array.prototype.filter;delete Array.prototype.some;delete Array.prototype.indexOf;delete Array.prototype.map;delete Array.prototype.find;delete Array.prototype.includes;delete String.prototype.includes;',sb);
     vm.runInContext(script,sb);
-    return {sb:sb,fields:fields,alerts:alerts,oops:oops,old:!!old};
+    return {sb:sb,fields:fields,alerts:alerts,oops:oops,old:!!old,noset:!!noset};
   };
   const faceOf=function(id,code){ return T.OPT[id].filter(function(o){ return o[0]===code; })[0][1]; };
+  /* sets the fields as a file would hold them: every list whole again */
   const put=function(X,st){
+    Object.keys(defs).forEach(function(n){ if(defs[n].type==='combo') X.fields[n].items=defs[n].opts.slice(); });
+    vm.runInContext('ddItemsNow={};',X.sb);
     KEYS.forEach(function(k){ X.fields['c'+k].checkThisBox(0,st.c[k]); });
     X.fields.dist18d.checkThisBox(0,st.d18);
     T.FIELDS.forEach(function(id){ X.fields[id].value=T.OPT[id]?faceOf(id,st.v[id]):st.v[id]; });
@@ -1240,10 +1369,11 @@ async function check(L,bytes,T,F,built){
     T.FIELDS.forEach(function(id){ st.v[id]=T.OPT[id]?pick(T.OPT[id])[0]:pick(['','','   ','text']); });
     return st;
   };
-  const A=acrobat(false), OLD=acrobat(true);
-  if(A.sb.ddErrs||OLD.sb.ddErrs) bad('the script stopped on an error while opening');
+  const A=acrobat(false,false), OLD=acrobat(true,false), NOSET=acrobat(false,true);
+  if(A.sb.ddErrs||OLD.sb.ddErrs||NOSET.sb.ddErrs) bad('the script stopped on an error while opening');
   if(!same(read(A),T.blank())) bad('the guide does not open on an empty selection');
-  if(A.fields.p_cross.value.indexOf('Tick a box')!==0) bad('the cross-check panel does not open on its instructions');
+  if(A.sb.ddWhy(T.blank()).length) bad('an empty selection is one the guide would refuse: '+JSON.stringify(clone(A.sb.ddWhy(T.blank()))));
+  if(A.fields.p_cross.value.indexOf('Start with Items 1a and 1b')!==0) bad('the cross-check panel does not open on its instructions');
 
   const guideMsgs=function(sb,st){
     const q=clone(sb.ddStated(st));
@@ -1266,6 +1396,7 @@ async function check(L,bytes,T,F,built){
 
   /* -- 1, 2, 4: box rules, advisor findings and visible questions ----------- */
   const hitH=Array.from(A.sb.ddH).map(function(){ return 0; }), hitQ=Array.from(A.sb.ddQ).map(function(){ return 0; }), titles={};
+  let nconf=0;
   const lineFits=function(p,line){ const g=A.sb.DD.P[p]; return F.r.widthOfTextAtSize(line,g.s)<=g.w+.6||line.replace(/^ +/,'').indexOf(' ')<0; };
   for(let i=0;i<N_STATES;i++){
     const st=random(pick([.08,.2,.35,.6])), X=(i%5===4)?OLD:A;
@@ -1282,6 +1413,13 @@ async function check(L,bytes,T,F,built){
     if(!same(ga.acc,ta.acc)) bad('Access Eligibility Advisor disagrees with the tool for '+JSON.stringify(st)+'\n       guide: '+JSON.stringify(ga.acc.map(function(f){ return f.title; }))+'\n       tool:  '+JSON.stringify(ta.acc.map(function(f){ return f.title; })));
     if(!same(ga.i11,ta.i11)) bad('Item 11 Performance Advisor disagrees with the tool for '+JSON.stringify(st)+'\n       guide: '+JSON.stringify(ga.i11.map(function(f){ return f.title; }))+'\n       tool:  '+JSON.stringify(ta.i11.map(function(f){ return f.title; })));
     ta.acc.concat(ta.i11).forEach(function(f){ titles[f.title]=1; });
+    /* what the guide blocks for: the tool's potential contradictions, each
+       with its text and authority, and the same whichever way they are asked for */
+    const tc=[]; ta.acc.concat(ta.i11).forEach(function(f){ if(f.kind==='conflict'){ const m='Advisor - '+f.title+'\n'+f.text+' Authority: '+f.source; if(tc.indexOf(m)<0) tc.push(m); } });
+    const gc=clone(X.sb.ddConfl(back)), gc2=clone(X.sb.ddConfl(back,'acc')).concat(clone(X.sb.ddConfl(back,'i11')));
+    if(!same(gc,tc)) bad('the contradictions the guide blocks for are not the tool\'s for '+JSON.stringify(st));
+    if(!same(sorted(gc),sorted(gc2.filter(function(m,j){ return gc2.indexOf(m)===j; })))) bad('one advisor at a time does not give the contradictions that both give together');
+    if(tc.length) nconf++;
     X.sb.ddRefresh(X.sb,back);
     T.HIDE.forEach(function(a){
       const on=ta.show[a.name];
@@ -1335,128 +1473,231 @@ async function check(L,bytes,T,F,built){
   if(!finds({'11a':true},'i11',T8)) bad('with 11a ticked and its question unanswered the advisor does not ask for the Item 8 locations');
   if(finds({'11a':true,adv11aLocation:'yes'},'i11',T8)) bad('answering the 11a question does not clear its finding - Item 8 is not being treated as present');
 
-  /* -- 3: enforcement, through the handlers the fields call ----------------- */
+  /* -- 3: enforcement, through the handlers the fields call -----------------
+     The guide never holds a selection that breaks a rule or that an advisor
+     calls a potential contradiction. Whatever would bring one is blocked
+     before it can be done, and refused if it is done all the same. */
   const implied=function(st,k){ const r=clone(st); (IMPLY[k]||[]).forEach(function(t){ if(t[0]==='c') r.c[t.slice(1)]=true; else r.v[t]='yes'; }); return r; };
-  /* a box is blocked - grey, read-only, its tool tip naming the rule - exactly
-     when ticking it would be refused, and carries its own tool tip otherwise */
-  const greyOk=function(X,st,where){
+  const short=function(m){ return m.split('\n')[0]; }, full=function(m){ return m.replace('\n',': '); };
+  /* the tool's own verdict on a state: its blocking cross-check errors or,
+     with none, what its advisors call a potential contradiction - worded as
+     the guide words a reason */
+  const toolWhy=function(st){
+    const h=toolHard(st); if(h.length) return h;
+    const a=T.advise(st), out=[];
+    a.acc.concat(a.i11).forEach(function(f){ if(f.kind==='conflict'){ const m='Advisor - '+f.title+'\n'+f.text+' Authority: '+f.source; if(out.indexOf(m)<0) out.push(m); } });
+    return out;
+  };
+  const guideWhy=function(X){ return function(st){ return clone(X.sb.ddWhy(st)); }; };
+  const ruleIds=['fcl1a','sfg1b','i14','i15'], advIds=T.FIELDS.filter(function(id){ return ruleIds.indexOf(id)<0&&T.TEXT.indexOf(id)<0; });
+  const advWhich={}; T.ADV.forEach(function(a){ if(a.select) advWhich[a.name]=a.which; });
+  const isShown=function(X,id){ return X.fields[id].display===0; };
+  /* where a dropdown's page says what it is not offering: briefly on page 2, in full on the advisors' pages */
+  const pageOf=function(id){ return ruleIds.indexOf(id)>=0?'p_cross':(advWhich[id]==='acc'?'p_accfull':'p_i11'); };
+  const saysWhy=function(X,id,shown,m){ return X.sb.ddSrc[pageOf(id)].indexOf('"'+shown+'": '+(pageOf(id)==='p_cross'?short(m):full(m)))>=0; };
+  const offered={}, ticked={};
+  /* What the pages show is what may be changed. A box is blocked - grey,
+     read-only, its tool tip saying why - exactly when changing it may not be
+     done. A dropdown that is showing offers exactly the choices that may be
+     made, still shows its value, and its page says why each of the others is
+     not offered. why is the script's own test or, for a sample, the tool's. */
+  const lookOk=function(X,st,where,why){
     KEYS.forEach(function(k){
-      const c2=clone(st); c2.c[k]=true;
-      const rules=st.c[k]?[]:clone(X.sb.ddHard(implied(c2,k))), want=rules.length>0, f=X.fields['c'+k];
-      if(want!==same(f.fillColor,X.sb.color.ltGray)) bad(where+': box '+k+' is '+(want?'not ':'')+'grey but ticking it would '+(want?'':'not ')+'break a rule');
-      if(f.readonly!==want) bad(where+': box '+k+' is '+(want?'not ':'')+'blocked but ticking it would '+(want?'':'not ')+'break a rule');
-      if(want) rules.forEach(function(m){ if(String(f.userName).indexOf(m)<0) bad(where+': blocked box '+k+' does not name its rule in its tool tip'); });
-      else if(f.userName!==defs['c'+k].tu) bad(where+': box '+k+' is not blocked but does not carry its own tool tip');
+      const c2=clone(st); c2.c[k]=!st.c[k];
+      const rules=why(st.c[k]?c2:implied(c2,k)), want=rules.length>0, f=X.fields['c'+k];
+      if(want!==same(f.fillColor,X.sb.color.ltGray)) bad(where+': box '+k+' is '+(want?'not ':'')+'grey but changing it would '+(want?'':'not ')+'be refused');
+      if(f.readonly!==want) bad(where+': box '+k+' is '+(want?'not ':'')+'blocked but changing it would '+(want?'':'not ')+'be refused');
+      if(want){
+        if(String(f.userName).indexOf(st.c[k]?'Locked: ':'Blocked. ')!==0) bad(where+': box '+k+' does not say in its tool tip that it is '+(st.c[k]?'locked':'blocked'));
+        rules.forEach(function(m){
+          if(String(f.userName).indexOf(full(m))<0) bad(where+': blocked box '+k+' does not give its reason in its tool tip');
+          if(X.sb.ddSrc.p_cross.indexOf('  '+disp(k)+': '+short(m))<0) bad(where+': the panel does not list blocked box '+k+' with its reason');
+        });
+      } else if(f.userName!==defs['c'+k].tu) bad(where+': box '+k+' is not blocked but does not carry its own tool tip');
+    });
+    T.FIELDS.forEach(function(id){
+      if(!T.OPT[id]||!isShown(X,id)) return;
+      const may=[];
+      T.OPT[id].forEach(function(o){
+        let rules=[];
+        if(o[0]!==st.v[id]){ const c2=clone(st); c2.v[id]=o[0]; rules=why(c2); }
+        if(!rules.length){ may.push(o[1]); offered[id+'/'+o[0]]=1; }
+        else rules.forEach(function(m){ if(!saysWhy(X,id,o[1],m)) bad(where+': '+id+' may not be set to "'+o[1]+'" and its page does not say why'); });
+      });
+      if(!same(X.fields[id].items,X.noset?defs[id].opts:may)) bad(where+': '+id+' offers '+JSON.stringify(X.fields[id].items)+' where '+JSON.stringify(may)+' may be chosen');
+      if(X.fields[id].value!==faceOf(id,st.v[id])) bad(where+': '+id+' no longer shows its value');
     });
   };
   const click=function(X,k){   /* what Acrobat does: a read-only box ignores the click; otherwise the box changes, then its action runs */
     const pre=read(X), f=X.fields['c'+k], n=X.alerts.length, cand=clone(pre); cand.c[k]=!pre.c[k];
-    const full=cand.c[k]?implied(cand,k):cand;
-    if(f.readonly) return {pre:pre,post:read(X),cand:full,msgs:[],refused:true,blocked:true,tip:String(f.userName),rules:[]};
+    const whole=cand.c[k]?implied(cand,k):cand;
+    if(f.readonly) return {pre:pre,post:read(X),cand:whole,msgs:[],refused:true,blocked:true,tip:String(f.userName),rules:[]};
     f.checkThisBox(0,!f.isBoxChecked(0));
     X.sb.ddClick(X.sb,k);
-    return {pre:pre,post:read(X),cand:full,msgs:X.alerts.slice(n),refused:!!(X.sb.ddLast&&X.sb.ddLast.refused),blocked:false,rules:X.sb.ddLast&&X.sb.ddLast.rules?clone(X.sb.ddLast.rules):[]};
+    const post=read(X); KEYS.forEach(function(b){ if(post.c[b]) ticked[b]=1; });
+    return {pre:pre,post:post,cand:whole,msgs:X.alerts.slice(n),refused:!!(X.sb.ddLast&&X.sb.ddLast.refused),blocked:false,rules:X.sb.ddLast&&X.sb.ddLast.rules?clone(X.sb.ddLast.rules):[]};
   };
-  const choose=function(X,id,code){   /* a dropdown or text field is validated before it changes */
-    const pre=read(X), shown=T.OPT[id]?faceOf(id,code):code, ev={value:shown,rc:true}, n=X.alerts.length;
+  const choose=function(X,id,code){   /* a choice the list does not hold cannot be made; otherwise the field is validated before it changes */
+    const pre=read(X), shown=T.OPT[id]?faceOf(id,code):code, ev={value:shown,rc:true}, n=X.alerts.length, cand=clone(pre); cand.v[id]=code;
+    if(T.OPT[id]&&X.fields[id].items.indexOf(shown)<0) return {pre:pre,post:read(X),cand:cand,msgs:[],refused:true,blocked:true,off:id,face:shown,rules:[]};
+    /* while a field is being validated it must be left alone: Acrobat is in the middle of changing it */
+    X.fields[id].busy=true;
     if(T.OPT[id]) X.sb.ddPick(X.sb,ev,id); else X.sb.ddType(X.sb,ev,id);
+    X.fields[id].busy=false;
     if(ev.rc!==false) X.fields[id].value=shown;
-    const cand=clone(pre); cand.v[id]=code;
     return {pre:pre,post:read(X),cand:cand,msgs:X.alerts.slice(n),refused:ev.rc===false,blocked:false,rules:(ev.rc===false&&X.sb.ddLast&&X.sb.ddLast.rules)?clone(X.sb.ddLast.rules):[]};
   };
-  const conflicts=function(X,st){ const a=clone(X.sb.ddAdvise(st)), out=[];
-    a.acc.concat(a.i11).forEach(function(f){ if(f.kind==='conflict'&&out.indexOf(f.title)<0) out.push(f.title); }); return out; };
-  /* X.nudged follows, independently, whether the guide has already said that
-     Item 1a is blank while a category level is recorded */
+  const dist=function(X){
+    const pre=read(X), f=X.fields.dist18d, n=X.alerts.length, cand=clone(pre); cand.d18=!pre.d18;
+    f.checkThisBox(0,!f.isBoxChecked(0)); X.sb.ddDist(X.sb);
+    const ref=!!(X.sb.ddLast&&X.sb.ddLast.refused);
+    return {pre:pre,post:read(X),cand:cand,msgs:X.alerts.slice(n),refused:ref,blocked:false,rules:ref?clone(X.sb.ddLast.rules):[]};
+  };
+  /* Every step is judged by the tool: what it would report for the state the
+     step asks for decides whether the step must go through. X.nudged
+     follows, independently, whether the guide has already said that Item 1a
+     is blank while a category level is recorded. */
   const judge=function(X,r,what){
-    const hard=toolHard(r.cand), said=r.msgs.join('\n');
-    if(hard.length){
-      if(!r.refused||!same(r.post,r.pre)) bad(what+' should have been blocked or refused: the tool reports '+JSON.stringify(hard));
-      else if(r.blocked) hard.forEach(function(m){
-        if(r.tip.indexOf(m)<0) bad(what+' is blocked but its tool tip does not name the rule');
-        if(X.sb.ddSrc.p_cross.indexOf(m)<0) bad(what+' is blocked but the panel does not name the rule'); });
-      else if(!same(sorted(r.rules),sorted(hard))) bad(what+' was refused for '+JSON.stringify(r.rules)+' but the tool reports '+JSON.stringify(hard));
+    const why=toolWhy(r.cand), said=r.msgs.join('\n');
+    if(why.length){
+      if(!r.refused||!same(r.post,r.pre)) bad(what+' should have been blocked or refused: the tool reports '+JSON.stringify(why.map(short)));
+      else if(r.off) why.forEach(function(m){ if(!saysWhy(X,r.off,r.face,m)) bad(what+' is not offered but its page does not say why'); });
+      else if(r.blocked) why.forEach(function(m){
+        if(r.tip.indexOf(full(m))<0) bad(what+' is blocked but its tool tip does not give the reason');
+        if(X.sb.ddSrc.p_cross.indexOf(short(m))<0) bad(what+' is blocked but the panel does not give the reason'); });
+      else if(!same(sorted(r.rules),sorted(why))) bad(what+' was refused for '+JSON.stringify(r.rules.map(short))+' but the tool reports '+JSON.stringify(why.map(short)));
       else { if(r.msgs.length!==1) bad(what+' was refused with '+r.msgs.length+' alerts, not one');
-        r.rules.forEach(function(m){ if(X.sb.ddSrc.p_cross.indexOf(m)<0||said.indexOf(m)<0) bad(what+' was refused but the rule is not named'); }); }
+        r.rules.forEach(function(m){ if(X.sb.ddSrc.p_cross.indexOf(full(m))<0||said.indexOf(full(m))<0) bad(what+' was refused but the reason is not given'); }); }
     } else if(r.blocked) bad(what+' is blocked but the tool would allow it');
     else if(r.refused||!same(r.post,r.cand)) bad(what+' should have gone through but the guide '+(r.refused?'refused it':'ended somewhere else'));
     else {
-      const was=conflicts(X,r.pre), news=conflicts(X,r.post).filter(function(t){ return was.indexOf(t)<0; });
-      news.forEach(function(t){ if(said.indexOf(t)<0) bad(what+' brought a contradiction the guide did not announce: '+t); });
       const nudge=r.post.v.fcl1a===''&&!X.nudged&&T.LV.some(function(id){ return r.post.v[id]!==''; });
       if(nudge){ X.nudged=true; if(said.indexOf('Item 1a (page 2) is not set')<0) bad(what+' recorded a level with Item 1a blank and the guide did not say so'); }
-      if(news.length&&said.indexOf('does not block')<0) bad(what+': the contradiction warning does not say it is advisory');
-      if(r.msgs.length!==(news.length?1:0)+(nudge?1:0)) bad(what+' raised '+r.msgs.length+' alert(s) where '+((news.length?1:0)+(nudge?1:0))+' were due');
+      if(r.msgs.length!==(nudge?1:0)) bad(what+' raised '+r.msgs.length+' alert(s) where '+(nudge?1:0)+' were due');
     }
     if(r.post.v.fcl1a!=='') X.nudged=false;
-    if(X.sb.ddHard(r.post).length) bad(what+' left the guide in a state that breaks a rule');
+    if(X.sb.ddWhy(r.post).length) bad(what+' left the guide in a state that may not stand');
     const blank1a=r.post.v.fcl1a===''&&KEYS.some(function(k){ return /^10/.test(k)&&r.post.c[k]; });
     ['p_accsum','p_accfull'].forEach(function(p){ if(blank1a!==(X.sb.ddSrc[p].indexOf('Item 1a is not set')>=0)) bad(what+': '+p+' is wrong about whether Item 1a is set'); });
-    greyOk(X,r.post,what);
+    lookOk(X,r.post,what,guideWhy(X));
   };
-  const ruleIds=['fcl1a','sfg1b','i14','i15'], advIds=T.FIELDS.filter(function(id){ return ruleIds.indexOf(id)<0&&T.TEXT.indexOf(id)<0; });
-  let refusals=0, blocks=0, warned=0, steps=0;
+  let refusals=0, blocks=0, nudges=0, steps=0;
   for(let s=0;s<N_SEQ;s++){
-    const X=(s%4===3)?OLD:A; X.sb.ddReset(X.sb); X.nudged=false;
+    const X=(s%4===3)?OLD:((s%4===2)?NOSET:A); X.sb.ddReset(X.sb); X.nudged=false;
     if(!same(read(X),T.blank())) bad('Start again did not clear the guide');
+    lookOk(X,read(X),'after Start again',guideWhy(X));
+    const deep=Math.floor(R()*N_STEPS);
     for(let i=0;i<N_STEPS;i++){
       const u=R(); let r, what; steps++;
-      if(u<.62){ const k=pick(KEYS); r=click(X,k); what='clicking '+k+' from '+JSON.stringify(r.pre.c); }
-      else if(u<.86){ const id=pick(ruleIds), code=pick(T.OPT[id])[0]; r=choose(X,id,code); what='setting '+id+' to "'+code+'"'; }
-      else if(u<.92){ const id=pick(T.TEXT); r=choose(X,id,pick(['','text','  '])); what='typing in '+id; }
-      else if(u<.96){ const id=pick(advIds); r=choose(X,id,pick(T.OPT[id])[0]); what='answering '+id; }
-      else { const pre=read(X), f=X.fields.dist18d, n=X.alerts.length; f.checkThisBox(0,!f.isBoxChecked(0)); X.sb.ddDist(X.sb);
-        const cand=clone(pre); cand.d18=!pre.d18; r={pre:pre,post:read(X),cand:cand,msgs:X.alerts.slice(n),refused:false,blocked:false,rules:[]}; what='clicking 18d'; }
-      if(r.blocked) blocks++; else if(r.refused) refusals++;
-      warned+=r.refused?0:r.msgs.length;
+      /* half the sequences begin as a preparer would, with Items 1a and 1b */
+      if(s%2===0&&i<2){ const id=i?'sfg1b':'fcl1a', code=pick(['C','S','TS']); r=choose(X,id,code); what='setting '+id+' to "'+code+'"'; }
+      else if(u<.52){ const k=pick(KEYS); r=click(X,k); what='clicking '+k+' from '+JSON.stringify(r.pre.c); }
+      else if(u<.70){ const id=pick(ruleIds), code=pick(T.OPT[id])[0]; r=choose(X,id,code); what='setting '+id+' to "'+code+'"'; }
+      else if(u<.76){ const id=pick(T.TEXT); r=choose(X,id,pick(['','text','  '])); what='typing in '+id; }
+      else if(u<.96){ const id=pick(advIds.filter(function(a){ return isShown(X,a); })), code=pick(T.OPT[id])[0]; r=choose(X,id,code); what='answering '+id+' with "'+code+'"'; }
+      else { r=dist(X); what='clicking 18d'; }
+      if(r.blocked) blocks++; else if(r.refused) refusals++; else nudges+=r.msgs.length;
       judge(X,r,what);
+      /* once in each sequence, everything the pages block is judged by the tool itself */
+      if(i===deep) lookOk(X,r.post,what+' (judged by the tool)',toolWhy);
     }
+    /* no dead end: whatever was reached, every box can be unticked again, in some order */
+    for(let again=true;again;){
+      again=false;
+      KEYS.forEach(function(k){
+        if(read(X).c[k]&&!X.fields['c'+k].readonly){ const r=click(X,k); steps++; judge(X,r,'clearing '+k); if(!r.post.c[k]) again=true; }
+      });
+    }
+    const left=KEYS.filter(function(k){ return read(X).c[k]; });
+    if(left.length) bad('a dead end: '+left.join(', ')+' cannot be unticked, whatever the order');
   }
+
   /* named cases, each from an empty guide */
-  const fresh=function(){ A.sb.ddReset(A.sb); A.nudged=false; return A; };
+  const fresh=function(X){ X=X||A; X.sb.ddReset(X.sb); X.nudged=false; return X; };
   const expect=function(what,ok){ if(!ok) bad('named case: '+what); };
+  const lists=function(id,code){ return A.fields[id].items.indexOf(faceOf(id,code))>=0; };
+  const level=function(a,b){ fresh(); choose(A,'fcl1a',a); choose(A,'sfg1b',b); };
   let r;
-  fresh(); click(A,'11a'); r=click(A,'11b'); expect('11b is blocked once 11a is ticked, and its tool tip says why',r.blocked&&!r.post.c['11b']&&A.fields.c11b.readonly===true&&r.tip.indexOf('Blocked. ')===0&&r.tip.indexOf('Item 11a: PROHIBITED combination with 11b')>=0);
-  expect('the panel lists the blocked boxes',A.sb.ddSrc.p_cross.indexOf('BLOCKED NOW')>=0&&A.sb.ddSrc.p_cross.indexOf('  11b: Item 11a: PROHIBITED combination with 11b')>=0);
+  /* the cross-check rules */
+  fresh(); click(A,'11a'); r=click(A,'11k'); expect('11k is blocked once 11a is ticked, and its tool tip says why',r.blocked&&!r.post.c['11k']&&A.fields.c11k.readonly===true&&r.tip.indexOf('Blocked. ')===0&&r.tip.indexOf('Item 11a: PROHIBITED combination with 11k')>=0);
+  expect('the panel lists the blocked boxes',A.sb.ddSrc.p_cross.indexOf('BLOCKED NOW')>=0&&A.sb.ddSrc.p_cross.indexOf('  11k: Item 11a: PROHIBITED combination with 11k')>=0);
   /* the backstop: were a blocked box clicked all the same, its action still refuses */
-  A.fields.c11b.checkThisBox(0,true); A.sb.ddClick(A.sb,'11b'); expect('a blocked box that is clicked anyway is put back',!read(A).c['11b']&&A.sb.ddLast.refused);
-  click(A,'11a'); expect('unticking 11a unblocks 11b and gives it its tool tip back',A.fields.c11b.readonly===false&&A.fields.c11b.userName===defs.c11b.tu&&same(A.fields.c11b.fillColor,A.sb.color.white));
-  fresh(); click(A,'11b'); r=click(A,'11a'); expect('11a is blocked once 11b is ticked (the other order)',r.blocked&&!r.post.c['11a']);
-  fresh(); click(A,'11c'); r=click(A,'11a'); expect('11a is blocked once 11c is ticked',r.blocked&&r.tip.indexOf('Item 11c: PROHIBITED combination with 11a/11b')>=0);
-  /* the advisors: a new contradiction is announced, once, and a blank Item 1a is said */
-  fresh(); choose(A,'fcl1a','C'); click(A,'10a'); r=choose(A,'advLvl10a','S');
-  expect('a level above Item 1a raises a warning naming the contradiction',r.msgs.length===1&&r.msgs[0].indexOf('10a COMSEC exceeds Item 1a')>=0&&r.msgs[0].indexOf('does not block')>=0&&!r.refused&&r.post.v.advLvl10a==='S');
-  r=choose(A,'advActualFcl','C'); expect('a contradiction already reported is not announced again',r.msgs.length===0);
-  r=choose(A,'advLvl10a','C'); expect('clearing the contradiction raises nothing',r.msgs.length===0);
-  fresh(); click(A,'10c'); r=choose(A,'advLvl10b','S');
-  expect('recording a level with Item 1a blank is said, on the page and in a warning',r.msgs.length===1&&r.msgs[0].indexOf('Item 1a (page 2) is not set')>=0&&A.sb.ddSrc.p_accsum.indexOf('Item 1a is not set')>=0&&A.sb.ddSrc.p_accsum.indexOf('Item 1a: not set')>=0);
-  r=choose(A,'advLvl10b','TS'); expect('and is not said a second time',r.msgs.length===0);
-  r=choose(A,'fcl1a','S'); expect('setting Item 1a below a recorded level raises the contradiction',r.msgs.length===1&&r.msgs[0].indexOf('10b Restricted Data exceeds Item 1a')>=0&&A.sb.ddSrc.p_accsum.indexOf('Item 1a: Secret')>=0&&A.sb.ddSrc.p_accsum.indexOf('Item 1a is not set')<0);
+  A.fields.c11k.checkThisBox(0,true); A.sb.ddClick(A.sb,'11k'); expect('a blocked box that is clicked anyway is put back',!read(A).c['11k']&&A.sb.ddLast.refused);
+  click(A,'11a'); expect('unticking 11a unblocks 11k and gives it its tool tip back',A.fields.c11k.readonly===false&&A.fields.c11k.userName===defs.c11k.tu&&same(A.fields.c11k.fillColor,A.sb.color.white));
+  level('S','S'); click(A,'11b'); r=click(A,'11a'); expect('11a is blocked once 11b is ticked (the other order)',r.blocked&&!r.post.c['11a']&&r.tip.indexOf('Item 11b: PROHIBITED combination with 11a')>=0);
+  level('S','S'); click(A,'11c'); r=click(A,'11a'); expect('11a is blocked once 11c is ticked',r.blocked&&r.tip.indexOf('Item 11c: PROHIBITED combination with 11a/11b')>=0);
   fresh(); r=click(A,'10c'); expect('ticking 10c ticks 10b',!r.refused&&r.post.c['10c']&&r.post.c['10b']);
-  r=click(A,'10b'); expect('10b cannot be unticked under 10c',r.refused&&r.post.c['10b']&&r.rules[0]==='Item 10: 10c (CNWDI) requires 10b (Restricted Data)');
+  r=click(A,'10b'); expect('10b is locked under 10c, and its tool tip says why',r.blocked&&r.post.c['10b']&&r.tip.indexOf('Locked: ')===0&&r.tip.indexOf('Item 10: 10c (CNWDI) requires 10b (Restricted Data)')>=0&&A.sb.ddSrc.p_cross.indexOf('LOCKED NOW')>=0);
+  A.fields.c10b.checkThisBox(0,false); A.sb.ddClick(A.sb,'10b'); expect('a locked box that is unticked anyway is put back',read(A).c['10b']&&A.sb.ddLast.refused);
   click(A,'10c'); r=click(A,'10b'); expect('10b can be unticked once 10c is',!r.refused&&!r.post.c['10b']);
   fresh(); r=click(A,'10f'); expect('ticking 10f sets Items 14 and 15 to Yes',r.post.c['10f']&&r.post.v.i14==='yes'&&r.post.v.i15==='yes'&&A.fields.i14.value==='Yes');
-  r=choose(A,'i14','no'); expect('Item 14 cannot go back to No under 10f',r.refused&&r.post.v.i14==='yes');
-  r=choose(A,'i15','no'); expect('Item 15 cannot go back to No under 10f',r.refused&&r.post.v.i15==='yes');
+  r=choose(A,'i14','no'); expect('Item 14 does not offer No under 10f, and the panel says why',r.blocked&&r.post.v.i14==='yes'&&same(A.fields.i14.items,['Yes'])&&A.sb.ddSrc.p_cross.indexOf('  Item 14 "No": Item 14: Must be YES because 10f (SAP) is checked')>=0);
+  r=choose(A,'i15','no'); expect('Item 15 does not offer No under 10f',r.blocked&&r.post.v.i15==='yes');
+  click(A,'10f'); expect('and both offer No again once 10f is unticked',lists('i14','no')&&lists('i15','no'));
   fresh(); r=click(A,'10e1'); expect('ticking 10e(1) sets Item 15 to Yes',r.post.c['10e1']&&r.post.v.i15==='yes'&&r.post.v.i14==='no');
   fresh(); r=click(A,'11i'); expect('ticking 11i sets Item 14 to Yes',r.post.v.i14==='yes');
   fresh(); r=click(A,'11j'); expect('ticking 11j sets Item 14 to Yes',r.post.v.i14==='yes');
-  fresh(); r=click(A,'11h'); expect('ticking 11h ticks 10a',r.post.c['11h']&&r.post.c['10a']);
-  r=click(A,'10a'); expect('10a cannot be unticked under 11h',r.refused&&r.post.c['10a']);
-  fresh(); r=choose(A,'sfg1b','S'); expect('Item 1b cannot be set above a blank Item 1a',r.refused&&r.post.v.sfg1b==='');
-  choose(A,'fcl1a','S'); r=choose(A,'sfg1b','TS'); expect('Item 1b cannot exceed Item 1a',r.refused);
+  level('S','S'); r=click(A,'11h'); expect('ticking 11h ticks 10a',r.post.c['11h']&&r.post.c['10a']);
+  r=click(A,'10a'); expect('10a is locked under 11h',r.blocked&&r.post.c['10a']&&r.tip.indexOf('Item 10a: Must be checked when 11h (COMSEC Account) is checked')>=0);
+  fresh(); r=choose(A,'sfg1b','S'); expect('Item 1b does not offer a level above a blank Item 1a',r.blocked&&r.post.v.sfg1b===''&&!lists('sfg1b','C'));
+  choose(A,'fcl1a','S'); r=choose(A,'sfg1b','TS'); expect('Item 1b does not offer more than Item 1a',r.blocked&&lists('sfg1b','S'));
   r=choose(A,'sfg1b','S'); expect('Item 1b may equal Item 1a',!r.refused&&r.post.v.sfg1b==='S');
-  r=choose(A,'fcl1a','C'); expect('Item 1a cannot drop below Item 1b',r.refused&&r.post.v.fcl1a==='S');
+  r=choose(A,'fcl1a','C'); expect('Item 1a does not offer less than Item 1b, and the panel says why',r.blocked&&r.post.v.fcl1a==='S'&&A.sb.ddSrc.p_cross.indexOf('NOT OFFERED NOW')>=0);
   r=click(A,'11a'); expect('11a is blocked while Item 1b is a level',r.blocked&&r.tip.indexOf('Item 1b: Must be None/N/A when 11a is checked')>=0);
   choose(A,'sfg1b','NONE'); r=click(A,'11a'); expect('11a goes through once Item 1b is None',!r.refused&&r.post.c['11a']);
-  r=choose(A,'sfg1b','S'); expect('Item 1b cannot become a level under 11a',r.refused&&r.post.v.sfg1b==='NONE');
+  r=choose(A,'sfg1b','S'); expect('Item 1b does not offer a level under 11a',r.blocked&&r.post.v.sfg1b==='NONE');
   fresh(); choose(A,'sfg1b','NA'); r=click(A,'11c'); expect('11c is blocked while Item 1b is N/A',r.blocked);
+
+  /* what the advisors call a potential contradiction is blocked the same way */
+  fresh(); choose(A,'fcl1a','C'); r=click(A,'10c');
+  expect('CNWDI is blocked under a Confidential Item 1a, with the advisor\'s finding and its authority (the owner\'s case)',r.blocked&&!r.post.c['10c']&&r.tip.indexOf('Blocked. Advisor - ')===0&&/CNWDI.* exceeds Item 1a: /.test(r.tip)&&r.tip.indexOf(' Authority: ')>0);
+  click(A,'10a'); r=choose(A,'advLvl10a','S');
+  expect('a category level above Item 1a is not offered, and the advisor\'s page says why',r.blocked&&r.post.v.advLvl10a===''&&!lists('advLvl10a','S')&&lists('advLvl10a','C')&&A.sb.ddSrc.p_accfull.indexOf('NOT OFFERED NOW')>=0&&A.sb.ddSrc.p_accfull.indexOf('Advisor - 10a COMSEC exceeds Item 1a: ')>=0&&A.sb.ddSrc.p_accsum.indexOf('Advisor - 10a COMSEC exceeds Item 1a')>=0);
+  choose(A,'fcl1a','S'); r=choose(A,'advLvl10a','S'); expect('and is offered once Item 1a allows it',!r.refused&&r.post.v.advLvl10a==='S');
+  r=choose(A,'fcl1a','C'); expect('Item 1a then does not offer less than the recorded level',r.blocked&&r.post.v.fcl1a==='S'&&A.sb.ddSrc.p_cross.indexOf('  Item 1a "'+faceOf('fcl1a','C')+'": Advisor - 10a COMSEC exceeds Item 1a')>=0);
+  /* a viewer that will not shorten a list: the choice is refused when it is made */
+  fresh(NOSET); choose(NOSET,'fcl1a','C'); click(NOSET,'10a'); r=choose(NOSET,'advLvl10a','S');
+  expect('where a list cannot be shortened the choice is refused, with one alert giving the finding and its authority',!r.blocked&&r.refused&&r.post.v.advLvl10a===''&&r.msgs.length===1&&r.msgs[0].indexOf('Advisor - 10a COMSEC exceeds Item 1a: ')>=0&&r.msgs[0].indexOf(' Authority: ')>0&&same(NOSET.fields.advLvl10a.items,defs.advLvl10a.opts));
+  /* a blank Item 1a is said, once */
+  fresh(); click(A,'10c'); r=choose(A,'advLvl10b','S');
+  expect('recording a level with Item 1a blank is said, on the page and in an alert',r.msgs.length===1&&r.msgs[0].indexOf('Item 1a (page 2) is not set')>=0&&A.sb.ddSrc.p_accsum.indexOf('Item 1a is not set')>=0&&A.sb.ddSrc.p_accsum.indexOf('Item 1a: not set')>=0);
+  r=choose(A,'advLvl10b','TS'); expect('and is not said a second time',!r.refused&&r.msgs.length===0);
+  r=choose(A,'fcl1a','S'); expect('Item 1a then offers nothing below the recorded level',r.blocked&&!lists('fcl1a','C')&&!lists('fcl1a','S')&&lists('fcl1a','TS'));
+  r=choose(A,'fcl1a','TS'); expect('and takes a level that covers it',!r.refused&&A.sb.ddSrc.p_accsum.indexOf('Item 1a: '+faceOf('fcl1a','TS'))>=0&&A.sb.ddSrc.p_accsum.indexOf('Item 1a is not set')<0);
+  /* the boxes Part 4 says wait for something else */
+  fresh(); ['11b','11c','11d','11h'].forEach(function(k){ const b=click(A,k); expect(k+' is blocked until Item 1b holds a level',b.blocked&&b.tip.indexOf('Blocked. Advisor - ')===0&&b.tip.indexOf('Item 1b')>0); });
+  level('S','S'); ['11b','11c','11d','11h'].forEach(function(k){ expect(k+' is released once Item 1b holds a level',A.fields['c'+k].readonly===false); });
+  click(A,'11b'); r=choose(A,'sfg1b',''); expect('Item 1b cannot go back to blank under 11b',r.blocked&&r.post.v.sfg1b==='S');
+  fresh(); r=click(A,'11l'); expect('11l is blocked until 10j and one of 11a to 11d are ticked',r.blocked&&r.tip.indexOf('10j')>0);
+  click(A,'10j'); expect('10j alone does not release 11l',A.fields.c11l.readonly===true);
+  click(A,'11a'); r=click(A,'11l'); expect('11l goes through with 10j and 11a',!r.refused&&r.post.c['11l']);
+  r=click(A,'10j'); expect('10j is then locked under 11l',r.blocked&&r.post.c['10j']&&r.tip.indexOf('Locked: ')===0);
+  r=click(A,'11a'); expect('and so is the one of 11a to 11d it rests on',r.blocked&&r.post.c['11a']);
+  click(A,'11l'); r=click(A,'10j'); expect('both are released when 11l is unticked',!r.refused&&!r.post.c['10j']);
+  fresh(); r=click(A,'11m'); expect('11m is blocked until its specify field is filled in',r.blocked&&r.tip.indexOf('specify')>0);
+  choose(A,'i11m','a requirement'); r=click(A,'11m'); expect('11m goes through once it is',!r.refused&&r.post.c['11m']);
+  r=choose(A,'i11m',''); expect('the specify field cannot then be emptied: refused, with one alert giving the finding',r.refused&&!r.blocked&&r.post.v.i11m==='a requirement'&&r.msgs.length===1&&r.msgs[0].indexOf('Advisor - ')>0);
+
+  fresh(); A.sb.ddAbout(A.sb,'11b'); expect('? on a blocked box says why it is blocked, with the authority',A.sb.ddSrc.p_cross.indexOf('WHY 11b IS BLOCKED NOW')>=0&&A.sb.ddSrc.p_cross.indexOf(' Authority: ')>0&&A.sb.ddSrc.p_cross.indexOf('ABOUT 11b')>=0);
   fresh(); A.sb.ddAbout(A.sb,'10f'); expect('? shows a box\'s guidance without ticking it',!read(A).c['10f']&&A.sb.ddSrc.p_cross.indexOf('ABOUT 10f')>=0&&A.sb.ddSrc.p_cross.indexOf('Full entry: Part 1, page ')>=0);
   A.sb.ddPage(A.sb,'p_cross',1); expect('a long panel pages forward',/^part 2 of \d+$/.test(A.fields.pg_p_cross.value)&&A.fields.p_cross.value.length>0);
   A.sb.ddPage(A.sb,'p_cross',-1); A.sb.ddPage(A.sb,'p_cross',-1); expect('and stops at its first part',/^part 1 of /.test(A.fields.pg_p_cross.value));
-  /* a copy saved with a forbidden selection in a viewer without scripts */
+  /* a copy saved in a viewer without scripts, holding what may not stand */
   fresh(); A.fields.c11a.checkThisBox(0,true); A.fields.c11b.checkThisBox(0,true); A.sb.ddInit(A.sb);
-  expect('opening on a forbidden selection clears it',same(read(A),T.blank()));
+  expect('opening on a selection that breaks a rule clears it',same(read(A),T.blank()));
+  fresh(); A.fields.c11l.checkThisBox(0,true); A.sb.ddInit(A.sb);
+  expect('opening on a selection the advisor contradicts clears it',same(read(A),T.blank()));
+  /* a saved copy keeps its lists as they were when it was saved; opening sets them afresh */
+  level('S','S'); click(A,'10a'); const keep=read(A);
+  A.fields.fcl1a.items=[faceOf('fcl1a','S')]; A.fields.advLvl10a.items=[faceOf('advLvl10a','')]; A.sb.ddInit(A.sb);
+  expect('opening a saved copy keeps its selection',same(read(A),keep));
+  lookOk(A,keep,'a saved copy, reopened',toolWhy);
+  /* a dropdown is never altered in the middle of its own change - not even
+     when the script does not know what its list holds, the one time it
+     would otherwise set it */
+  level('S','S'); vm.runInContext('ddItemsNow={};',A.sb); r=choose(A,'fcl1a','TS');
+  expect('a dropdown is left alone during its own change',!r.refused&&r.post.v.fcl1a==='TS');
+  lookOk(A,read(A),'after a change made with the lists unknown',guideWhy(A));
 
   /* what the tool does at the moment of ticking, through its own handlers and
      run() - last, because run() writes sections into the tool's Item 13 */
@@ -1475,10 +1716,15 @@ async function check(L,bytes,T,F,built){
     start(); w.tglCb('10e1'); w.run(); expect('the tool does not set Item 15 with 10e(1) (that is the guide\'s extension)',on('c10e1')&&!on('i15yes'));
   }catch(e){ bad('the tool\'s own tick handlers could not be run: '+(e&&e.stack||e)); }
 
-  [A,OLD].forEach(function(X){
-    if(X.sb.ddErrs) bad('the script stopped on an error '+X.sb.ddErrs+' time(s)'+(X.old?' (older engine)':''));
+  [A,OLD,NOSET].forEach(function(X){
+    if(X.sb.ddErrs) bad('the script stopped on an error '+X.sb.ddErrs+' time(s)'+(X.old?' (older engine)':'')+(X.noset?' (a viewer that will not change a list)':''));
     X.oops.slice(0,5).forEach(function(m){ bad(m); });
   });
+  /* nothing is blocked for good by accident: every box was ticked at some
+     point, and the choices no reachable selection was ever offered are named */
+  const never=KEYS.filter(function(k){ return !ticked[k]; });
+  if(!QUICK) never.forEach(function(k){ bad('box '+k+' was never ticked in '+steps+' steps: it may be blocked whatever is selected'); });
+  const closed=[]; T.FIELDS.forEach(function(id){ if(T.OPT[id]) T.OPT[id].forEach(function(o){ if(!offered[id+'/'+o[0]]) closed.push(id+' "'+o[1]+'"'); }); });
 
   /* For a person to look at, never part of the proof: a copy of the guide as
      it should stand in Acrobat part-way through a session, with the script's
@@ -1494,7 +1740,7 @@ async function check(L,bytes,T,F,built){
         if(f.readonly) try{ form.getCheckBox(n).acroField.getWidgets()[0].getOrCreateAppearanceCharacteristics().setBackgroundColor(w.Array.of(.75,.75,.75)); }catch(e){}
         if(f.value!=='Off') form.getCheckBox(n).check(); else { form.getCheckBox(n).check(); form.getCheckBox(n).uncheck(); }
       }
-      else if(D.type==='combo') form.getDropdown(n).select(f.value);
+      else if(D.type==='combo'){ form.getDropdown(n).setOptions(w.Array.from(f.items)); form.getDropdown(n).select(f.value); }
       else if(D.type==='text') form.getTextField(n).setText(String(f.value).replace(/\r/g,'\n'));
       if(f.display===1) form.getField(n).acroField.getWidgets()[0].dict.set(N.of('F'),L.PDFNumber.of(6));
     });
@@ -1503,7 +1749,10 @@ async function check(L,bytes,T,F,built){
     console.log('in-use copy for a person to look at: '+at);
   }
   console.log('CHECK  '+N_STATES+' random states: box rules, both advisors and the visible questions against the tool'
-    +'\n       '+steps+' clicks and changes: '+blocks+' on a blocked box, '+refusals+' refused, '+warned+' advisor warnings, each judged by the tool'
+    +'\n       '+nconf+' of those states held a potential contradiction, and the guide named the same ones as the tool'
+    +'\n       '+steps+' clicks and changes: '+blocks+' on something blocked, '+refusals+' refused when made, '+nudges+' blank-Item-1a notices, each judged by the tool'
+    +'\n       '+N_SEQ+' full pages of blocking judged by the tool itself; no dead end; every box ticked at some point: '+(never.length?'NO':'yes')
+    +'\n       choices never offered in any selection reached: '+(closed.length?closed.join(', '):'none')
     +'\n       '+fixed.length+' fixed advisor findings, '+(fixed.length-unseen.length)+' seen; '+Object.keys(titles).length+' distinct findings in all'
     +'\n       '+Object.keys(defs).length+' fields; '+hitH.length+' refusing rules, '+hitQ.length+' stated requirements'
     +'\n       '+(nbad?('FAIL ('+nbad+')'):'PASS'));
