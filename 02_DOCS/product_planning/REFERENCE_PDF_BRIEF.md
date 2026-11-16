@@ -353,6 +353,51 @@ the owner's uncommitted v2.21.0 (Tool 2.171) working copy passed.
 section 6. The first thing to do with the owner's Acrobat verdict is to fix
 whatever Adobe does differently from the stand-in in `check()`.
 
+### 4.8 After the owner's first look (2026-11-16)
+
+Requests 7 and 8 in section 1. What was built:
+
+- **Blocking.** A box that cannot be ticked now is grey, **read-only**, and
+  its tool tip (`userName`) reads `Blocked. <rule>`; when it is unblocked it
+  gets its own tool tip back. The panel lists them under "BLOCKED NOW". So a
+  conflicting tick can no longer be made and then refused; `ddClick` still
+  refuses one as a backstop. What is still refused after the fact: unticking a
+  box another depends on (10b under 10c, 10a under 11h), and a change to Item
+  1a, 1b, 14 or 15 against a rule - a dropdown's options are not blocked off
+  one by one. Offered to the owner, not built: narrowing those dropdowns to
+  the options the rules allow (`setItems`), which cannot be tried without
+  Acrobat.
+- **Request 8, as reproduced.** CNWDI (and the other categories) ticked, every
+  level Secret: with Item 1a blank the advisor reports no contradiction, here
+  or in the tool, because it compares a level with Item 1a only when Item 1a
+  is set; the only signal was "Item 1a: FCL level is required" on page 2. With
+  Item 1a at Confidential it reports eight contradictions, which the first
+  build showed only in the findings panel. Which of these the owner had is not
+  known.
+- **Warnings.** When a change makes either advisor start reporting a POTENTIAL
+  CONTRADICTION, the guide raises an alert naming it (title, text, authority;
+  the first three in full, the rest by title) and saying it is advisory and
+  the tool does not block it. A contradiction already being reported is not
+  announced again. This is the guide's addition: the tool has no pop-up.
+- **Item 1a said out loud.** The advisor panels begin with the values they
+  read from page 2. With a Block 10 box ticked and Item 1a blank they say that
+  no level can be compared with it, and the first time a category level is
+  recorded in that state an alert says so (once, until Item 1a is set).
+- **Paging.** A block now moves to the next part only if it fits in a part of
+  its own; a longer one carries on. The check also fails a part left short
+  when the next block would have fitted.
+
+The stand-in for Acrobat honours read-only boxes (a click on one does
+nothing), and every handler step now also checks the alerts: none without
+cause, one per refusal, a warning for each new contradiction. Eight more
+deliberate breakages were caught (no blocking, no tool tip, no warning, no
+Item 1a nudge, repeated warnings, no Item 1a line, plus two repeats from 4.7).
+
+If the owner expected a warning that the tool's own advisor does not give
+(for instance, a level recorded with Item 1a blank counted as a contradiction),
+that is advisor logic, and it belongs in the tool on `main` - the guide lifts
+the advisors, it does not extend them.
+
 ## 5. Traps already hit
 
 - pdf-lib lives in the page's realm: arrays handed to it must be

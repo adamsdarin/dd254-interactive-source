@@ -33,8 +33,8 @@ questions are shown; 4400 clicks and changes through the field handlers, each
 refusal judged by the tool; named cases; and the tool's own tick handlers. Eight
 deliberate breakages of the generator were each caught. The script also parses
 as strict ES5 (checked once with a parser borrowed from another checkout; not
-part of the build). The build is reproducible: two runs gave the same SHA-256,
-04b8af28...de3a64. The four Python gates pass with these files present. A
+part of the build). The build is reproducible: two runs of the first build
+gave the same SHA-256. The four Python gates pass with these files present. A
 reduced run against the owner's uncommitted v2.21.0 (Tool 2.171) working copy
 also passed, so nothing in flight on `main` breaks it yet.
 
@@ -43,7 +43,27 @@ when refused, a refused dropdown snapping back, hidden questions disappearing,
 hover tool tips, the refusal alert, and how the paged panels look. The owner
 has to open the file in Acrobat or Reader and say.
 
-Next: the owner's Acrobat verdict; then rebase onto `main` and rebuild when
+Owner feedback on the first build, 2026-11-16, and what was done (brief,
+section 4.8). (1) "it would be cool though if the 10 and 11 tick and cross
+check would like block off conflicting checks": a box that cannot be ticked
+is now grey AND read-only, its tool tip naming the rule; ticking is no longer
+refused after the fact except as a backstop. (2) In the Access Eligibility
+Advisor, with CNWDI ticked and every level set to Secret, "There's like no
+error popping up, or there's no warning being like, hey, you can't do that":
+reproduced - with Item 1a blank neither the guide nor the tool reports any
+contradiction, because the advisor compares a level with Item 1a only once it
+is set; with Item 1a at Confidential eight contradictions were listed in the
+panel with no pop-up. Now a contradiction an advisor starts to report raises
+an alert (advisory, says the tool does not block it), the advisor pages show
+the Item 1a/1b values they read, and a level recorded with Item 1a blank is
+said once in an alert and on the page. Whether the owner's Item 1a was blank
+is NOT known - asked. If they expected a warning the tool's advisor does not
+give, that is a change to the tool on `main`, not to this guide. Current
+build SHA-256 5c3e65a2...c12a65; full checks pass (4400 handler steps: 272 on
+a blocked box, 379 refused, 387 advisor warnings); sixteen deliberate
+breakages caught in all.
+
+Next: the owner's Acrobat verdict on this build and which Item 1a they had; then rebase onto `main` and rebuild when
 `main` moves (`01_TOOL/dd254.htm` is untracked - copy the newest official
 build there first).
 
