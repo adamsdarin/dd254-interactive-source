@@ -1,0 +1,314 @@
+# DD Form 254 Reference Guide (separate PDF) - working brief
+
+Branch: `feature/reference-pdf`. Written 2026-11-16 as a handover from the
+session that built the first version, so that the PDF can be worked on its own
+branch while the owner goes back to the tool on `main`.
+
+**Status: version 1 was rejected by the owner. Version 2 is designed below and
+not yet built.** Nothing here is released, pushed, or wired into the release
+workflow.
+
+## 1. What the owner asked for, in their words
+
+1. "would there be a way to make a spin off of this tool, where all it does is
+   provide tool tips regarding the various blocks 10-11, text required in block
+   13/14/15, areas that highlight DCSA's authority to inspect and enforce, and
+   the advisory piece?"
+2. "Would there be a way to make this a dynamic PDF?"
+3. "build the separate reference PDF"
+4. After seeing version 1: "good first attempt, but you missed the mark, there
+   is no cross checking, the advistory quesionnnaire isn't the the same thing as
+   the performance advisor and the access eligiblity advisor,"
+5. Clarifying: "if a box is checked, it should follow the cross check rules, so
+   you can't check conflicting boxes by the rules, and the advisor should state
+   what is required like it does in the tool."
+6. "Spawn a separate agent, a separate branch to manage the PDF. Take all the
+   context from the PDF, put it in that branch, because I need to go back to
+   working on the tool."
+
+So the guide must have:
+
+- **Tickable Block 10 and Block 11 boxes that obey the tool's cross-check
+  rules.** A box that conflicts with what is already selected cannot be ticked,
+  and the guide says which rule stopped it.
+- **The tool's two advisors** - the *Access Eligibility Advisor* and the
+  *Item 11 Performance Advisor* - asking their questions and stating what is
+  required, with the same findings and authorities the tool gives.
+- Tool tips for each Block 10/11 box, the text Items 13, 14 and 15 must carry,
+  and DCSA's authority to inspect and enforce (these three were in version 1
+  and drew no complaint).
+
+"The advisory piece" is **not** the acquisition caveat questionnaire
+(`cavEvaluate`). Version 1 embedded that; it is what missed the mark. Version 2
+drops it unless the owner asks for it back.
+
+## 2. What is on this branch
+
+| File | What it is |
+| --- | --- |
+| `01_TOOL/make_reference_pdf.js` | Version 1 generator. Run from `01_TOOL`: `node make_reference_pdf.js [--check]` |
+| `02_DOCS/reference_authority.json` | Part "DCSA's authority": ten points quoted verbatim from library release `doha-new-20261103`, each with its 32 CFR 117 paragraph and library page. Keep. |
+| `02_DOCS/DD254_Reference_Guide.pdf` | Version 1 output, 14 pages. The file the owner reviewed. |
+| `HANDOFF.md` | Entry for this work (on this branch only; `main` has no pointer to it). |
+
+`node_modules` is not tracked. From a worktree, point Node at the main
+checkout's copy:
+`NODE_PATH="C:/Users/darin/src/dd254-interactive-source/node_modules" node make_reference_pdf.js --check`.
+jsdom there is 29.1.1; there is **no** acorn or other parser installed.
+
+Version 1 structure worth keeping: jsdom loads `dd254.htm` and uses the pdf-lib
+embedded in the page (`w.PDFLib`); per-box guidance comes from
+`02_DOCS/make_rule_catalog.py` (`boxes(src)` -> id, label, desc, claims of kind
+REQUIREMENT or NOTE); the document-level script is stored as a flate stream
+under the catalog's `/Names /JavaScript`; `--check` reads the script back out of
+the saved PDF and drives it in `vm`; everything interactive is also printed in
+full so the guide is complete where scripts do not run.
+
+## 3. The tool's rules, as read from `01_TOOL/dd254.htm` (v2.20.1, Tool 2.170)
+
+Line numbers are for build `062dfcf9`; the owner is changing the tool on
+`main`, so re-find by name.
+
+### 3.1 Cross-check rules between boxes
+
+What the tool **does at the moment of ticking**:
+
+- `check10c()` (~1806): ticking 10c also ticks 10b.
+- `check10f()` (~1819): ticking 10f sets Item 14 Yes and Item 15 Yes.
+- `tgl11(key)` (~1836): ticking 11i or 11j sets Item 14 Yes.
+- `run()` (~2185): with 11a ticked, boxes 11b, 11c, 11d, 11h, 11i, 11k get the
+  class `dis` (cannot be ticked) unless already ticked; same for 11b against
+  11a, 11c, 11d, 11h, 11i, 11k. Lists: `excl11a`, `excl11b` (~1834).
+
+What `buildPanel()` (~2762) **reports as blocking errors** (the hard rules):
+
+| Condition | Message |
+| --- | --- |
+| 1b above 1a (`order={C:1,S:2,TS:3}`; fires even when 1a is blank) | `Item 1b: Safeguarding exceeds FCL level — prohibited` |
+| 11a and 1b is a level | `Item 1b: Must be None/N/A when 11a is checked` |
+| 11b/11c/11d and 1b is None or N/A | `Item 1b: Must be set to classification level (not None/N/A) when 11b/c/d is checked` |
+| 10c without 10b | `Item 10: 10c (CNWDI) requires 10b (Restricted Data)` |
+| 10f and Item 14 No | `Item 14: Must be YES because 10f (SAP) is checked` |
+| 10f and Item 15 No | `Item 15: Must be completed because 10f (SAP) is checked` |
+| 10e1 and Item 15 No | `Item 15: Must identify Senior Intelligence Officer because 10e1 (SCI) is checked` |
+| 11i and Item 14 No | `Item 14: Must be YES because 11i (TEMPEST) is checked` |
+| 11j and Item 14 No | `Item 14: Must be YES because 11j (OPSEC) is checked` |
+| 11h without 10a | `Item 10a: Must be checked when 11h (COMSEC Account) is checked` |
+| 11a with any of `excl11a` | `Item 11a: PROHIBITED combination with <list>` |
+| 11b with any of `excl11b` | `Item 11b: PROHIBITED combination with <list>` |
+| 11c with 11a or 11b | `Item 11c: PROHIBITED combination with 11a/11b` |
+| 11d with 11a or 11b | `Item 11d: PROHIBITED combination with 11a/11b` |
+
+What it **reports without blocking, or as a requirement of the selection**:
+
+- 11a: `Item 11a: Ensure Item 8a identifies where contractor will access classified info`
+- every ticked box in `I13_ITEMS` (~2636, all 25 boxes) with no matching Item 13
+  narrative: `Item <k>: <name> is checked but Item 13 has no matching narrative — add a "Ref. <k>:" paragraph`
+- 10k / 11m ticked with a blank specify field (`i10k`, `i11m`): errors
+  `Item 10k: "Other" is checked — the specify field must identify the type of information`
+  and the 11m equivalent
+- `11e + 11c:` / `11e + 11d:` recommend 11m; `11e + 11b:` not recommended
+- `Item 11l: Should only be checked when Item 10j is also checked`
+- 10j or 11l (or a CUI designation): `This contract involves CUI ... Item 13 must carry the GCA’s CUI protection guidance ...`
+- 11f: `Item 11f: Ensure Item 13 identifies U.S. activity, city, and country of overseas performance`; and without 18d: `Item 18d: Should be checked for overseas access (11f)`
+- 10g: `10g NATO: Item 13 must note NATO access briefing/debriefing is required`
+- 10a without 11h and without 11a: `10a COMSEC: If accountable COMSEC at contractor facility, also check 11h. ...`
+- Item 14 Yes with no text: `Item 14: marked YES — the additional security requirements must be described.`; Item 15 likewise (~3058)
+
+Items 14 and 15 default to **No** in the tool.
+
+### 3.2 The two advisors
+
+Both are nonblocking, separate from `buildPanel()`, and end by storing their
+findings: `window.DD254_ACCESS_ADVISORIES` and `window.DD254_ITEM11_ADVISORIES`,
+each an array of `{kind, title, text, source}`. Kinds and their labels:
+`conflict` POTENTIAL CONTRADICTION, `hold` ACCESS / WORK-START HOLD,
+`evidence` EVIDENCE OR CLARIFICATION, `info` INFORMATION. The tool renders each
+as label, title, text, then `Authority: <source>`, under a head line
+("Advisory summary — N findings" / "Item 11 advisory — N findings") with a
+count per kind and "Advisory only — never blocks".
+
+`buildAccessAdvisor()` (~2219) reads: boxes `c10a`..`c10k`, `c11a`-`c11d`,
+`c11h`, `c11l`; `fcl1a` (""/C/S/TS); `sfg1b` (""/NONE/NA/C/S/TS); `S.i15`;
+`item13` (one regex, for 11c with 11d); `cuiCtrlBy`, `cuiCat`, `cuiPoc`; and
+these selects (HTML ~1113-1158):
+
+- snapshot, always shown: `advEntityType` (""/us/foreign/nato), `advActualFcl`
+  (""/C/S/TS), `advFclStatus` (""/interim/final), `advActualSfg`
+  (""/NONE/C/S/TS), `advOnsiteLevel` (""/NONE/C/S/TS)
+- level per ticked category, row shown when its box is ticked
+  (`.adv-cat-row[data-adv-for]`): `advLvl10a`, `advLvl10b`, `advLvl10d`,
+  `advLvl10e2`, `advLvl10f` (S/TS), `advLvl10g` (NR/C/S/TS), `advLvl10h`,
+  `advLvl10i`, `advLvl10k`; 10e1 and 10c show fixed text rows
+- question groups, shown when the box is ticked: `advSciOptions` (10e1:
+  `advSciScif`, `advSciAccredited`), `advSapOptions` (10f: `advSapfLevel`
+  ""/NONE/S/TS, `advSapPso`), `advNatoOptions` (10g: `advNatoBasis`
+  ""/gca/nato, `advNatoFscc`), `advComsecOptions` (10a: `advComsecAccount`),
+  `advCuiOptions` (10j: `advCuiSource`), `advAccmOptions` (10i: `advAccmPlan`)
+
+`buildItem11Advisor()` (~2375) reads: boxes `c11a`..`c11m`, `c10a`, `c10f`,
+`c10j`; `sfg1b`; `item13` (non-empty, for 11m); `i11m`; `dist18d`; the checked
+`i14` radio; whether any Item 8 block (`#perfBlocks > div[id^="perf-"]`) has
+text; and one yes/no select per box, shown when the box is ticked
+(`.adv11-q[data-adv11-for]`): `adv11aLocation`, `adv11bStorageOnly`,
+`adv11cScg`, `adv11dStorage`, `adv11eRationale`, `adv11fDetails`, `adv11gDtic`,
+`adv11hAccount`, `adv11iWritten`, `adv11jPlan`, `adv11kApproval`,
+`adv11lCuiSource`, `adv11mAuthority`.
+
+Both functions are plain: no arrow functions, no template literals, no
+`includes`/`find`/`for-of`. They use `const`/`let`, `Array.from`, `.some`,
+`.filter`, `.forEach`, `.trim`, and non-ASCII characters in strings (en and em
+dashes, curly quotes). Their DOM surface is small: `document.getElementById`,
+`document.querySelectorAll` (three selectors), `document.querySelector` (one),
+`.value`, `.checked`, `.style.display`, `getAttribute`; plus the global `S`
+(only `S.i15`).
+
+## 4. Version 2 design
+
+### 4.1 Principle
+
+Do not rewrite the advisors. **Embed the tool's own function bodies in the
+PDF's script and run them against a small stand-in for `document`** that reads
+the PDF's fields. Cut each function at its `window.DD254_..._ADVISORIES=` line
+(fail the build loudly if the marker is gone), append `return findings;`, turn
+`const`/`let` into `var` outside string literals, escape every non-ASCII
+character as `\uXXXX`, and wrap as `function ddAccess(document,S){...}` and
+`function ddItem11(document,S){...}`. Polyfill `Array.from` and
+`String.prototype.trim` if missing. Screen the result for `=>`, backticks,
+`?.`, `...` (no parser is installed).
+
+The box rules in 3.1 are short enough to port by hand as `ddHard(state)` and
+`ddStated(state)`, **proved against the tool on every build** (4.4).
+
+### 4.2 Stand-in rules for things the PDF does not have
+
+- Item 13 text: treated as present but unread - a fixed placeholder that does
+  not match the 11c/11d regex. So "Explain the combined 11c / 11d selection in
+  Item 13" always shows for that pair (it states the requirement), and 11m
+  depends on its question rather than always firing.
+- Item 8 locations: treated as present, so 11a depends on its question
+  (`adv11aLocation` asks exactly that).
+- Item 13 narrative per box: reworded from the tool's warning to a requirement,
+  `Item <k>: <name> is checked — Item 13 needs a "Ref. <k>:" paragraph`.
+- Include real fields for `i10k`, `i11m`, `cuiCtrlBy`, `cuiCat`, `cuiPoc`,
+  `dist18d`, Item 14, Item 15, `fcl1a`, `sfg1b`.
+
+The check must set the tool up the same way (placeholder in `item13`, one
+filled Item 8 block) so the two are compared like for like.
+
+### 4.3 Enforcement ("you can't check conflicting boxes")
+
+On every change, build the candidate state, apply what the selection implies,
+run `ddHard`; if anything is violated, **put the control back** and show the
+rule.
+
+- Implied on ticking: 10c -> 10b ticked; 11h -> 10a ticked; 10f -> Items 14 and
+  15 Yes; 10e1 -> Item 15 Yes; 11i / 11j -> Item 14 Yes. Say what was set and
+  why. (11h -> 10a and 10e1 -> 15 are extensions: the tool reports those two as
+  errors rather than setting them.)
+- Refused: any tick, untick or dropdown change that leaves a hard rule broken -
+  11a with 11b/c/d/h/i/k in either order, unticking 10b under 10c, Item 14 back
+  to No under 10f, 1b to a level under 11a, 1b above 1a, and so on.
+- After each change, grey the boxes that could not be ticked now (the tool's
+  `dis`), but leave them clickable so the refusal message explains.
+
+This is stricter than the tool in one direction: the tool greys 11b... only
+after 11a/11b is ticked and otherwise lets the pair happen and reports
+"PROHIBITED combination"; the guide refuses both orders. That is what the owner
+asked for; say so in the guide's notes.
+
+### 4.4 Checks to build in (run on every build, write the PDF only if they pass)
+
+Read the script back out of the saved bytes and run it in `vm` with a fake
+Acrobat (`getField` over the PDF's real field names and defaults, `display`,
+`color`).
+
+1. **Box rules**: a few thousand random states. Tool side: set the DOM and `S`
+   (`w.eval('S')`), call `w.buildPanel()` directly - **not** `run()`, which
+   calls `b13SelectionSync()` and writes sections into Item 13 - then filter
+   `DD254_ERRORS` / `DD254_WARNS` to the rule families in 3.1. Must equal
+   `ddHard` / `ddStated`.
+2. **Advisors**: random states including every advisor input. Tool side:
+   `w.buildAccessAdvisor()` / `w.buildItem11Advisor()` then the two
+   `DD254_*_ADVISORIES` arrays. Must deep-equal the PDF script's findings.
+3. **Enforcement**: long random click sequences through the PDF's handlers;
+   after every step the tool must report no hard-rule error for the resulting
+   state. Plus named cases (11a then 11b refused; 10c ticks 10b; unticking 10b
+   refused; 10f forces 14/15; and so on).
+4. **Visibility**: for each box, the advisor inputs the tool shows when it is
+   ticked equal the fields the PDF shows.
+5. Structure: every checkbox has its action, every dropdown its validate
+   action, every panel exists.
+
+### 4.5 Acrobat mechanics
+
+- Checkboxes: mouse-up action on the widget (`/A`), e.g. `ddClick(this,'11a')`.
+  The value has already toggled when it runs; refuse by setting it back.
+- Dropdowns: combo boxes with commit-on-selection (flag bit 27) and a field
+  validate action (`/AA /V`), e.g. `ddPick(this,event,'sfg1b')`. The new value
+  is `event.value`, the field still holds the old one; refuse with
+  `event.rc=false`. Make export value and display text the same string and map
+  display -> code in the script, so it does not matter which one Acrobat hands
+  over. Avoid radio groups (pdf-lib names their states by index) - use a
+  No/Yes dropdown for Items 14 and 15.
+- Setting a field from script can fire its own validate; guard handlers with a
+  busy flag.
+- Hide an advisor question whose box is not ticked with
+  `field.display=display.hidden`.
+- Read-only multi-line panels do not scroll. Wrap text in the script with a
+  Helvetica width table generated from the embedded font, and page it with
+  Previous / Next buttons and a "part 1 of 3" field. Be conservative on line
+  height (assume 1.25 x size).
+- ES5 at most in the embedded script.
+
+### 4.6 Proposed pages
+
+1. Cover.
+2. Blocks 10 and 11: Item 1a, 1b, 14, 15 dropdowns; 12 + 13 checkboxes with
+   labels and hover tool tips; 10k/11m specify; 18d; one large "Cross-check and
+   guidance" panel (what just happened, what the selection requires, which
+   boxes cannot be ticked now, and the full entry for the box just clicked).
+3. Access Eligibility Advisor: snapshot, level per ticked category, category
+   questions, CUI fields; a panel of finding titles.
+4. Access Eligibility Advisor findings in full (label, title, text, authority).
+5. Item 11 Performance Advisor: thirteen questions and findings in full.
+6. Printed parts: boxes one by one; what Items 13, 14 and 15 must say; the
+   cross-check rules; DCSA's authority (from `reference_authority.json`, with
+   its AI-generated notice); what each advisor asks for, box by box (run the
+   tool's advisors with one box ticked and nothing answered, and list the
+   findings common to every Block 10 box once).
+
+## 5. Traps already hit
+
+- pdf-lib lives in the page's realm: arrays handed to it must be
+  `w.Array.of(...)` / `w.Array.from(...)`; `drawLine` start/end objects fail
+  the same check, so rules are hairline rectangles; bytes must be a page-realm
+  `Uint8Array`.
+- Standard fonts are Windows-1252 only: `ansi()` in the generator maps arrows
+  and the like.
+- Bash heredocs collapse backslashes. Write scripts with the Write tool.
+- `item13` is a `contenteditable` div, not a textarea.
+- The repository has GateGuard hooks: the first shell command of a session
+  wants the request stated in a sentence plus what the command produces; the
+  first write of a new file wants its callers, that no existing file does the
+  job, any data shape, and the instruction quoted.
+
+## 6. Boundaries
+
+- The owner is changing `01_TOOL/dd254.htm` on `main` at the same time. **Do
+  not edit the tool, the regression suite, or release files on this branch.**
+  The generator only reads the tool; rebase onto `main` and rebuild to pick up
+  tool changes.
+- Do not push, merge to `main`, tag, or publish without the owner saying so.
+  The repository is public once pushed.
+- Not yet decided, ask the owner when there is a version to show: whether the
+  guide ships with releases (it would need adding to the release workflow, the
+  manifest and the gates); who the audience is (assumed: their own preparers);
+  whether the caveat questionnaire should come back alongside the advisors.
+- Anything taken from the approved DCSA library keeps its AI-generated notice
+  and its release id.
+- No personal information, case detail, credentials or classified information
+  in the repository or in `HANDOFF.md`.
+- What cannot be proved without Adobe: button presses, hover tool tips, a
+  refused dropdown snapping back, hidden fields. The owner has to open the file
+  in Acrobat or Reader; send it to them and ask.
