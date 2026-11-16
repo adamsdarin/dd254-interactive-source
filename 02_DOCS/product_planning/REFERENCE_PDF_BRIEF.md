@@ -4,9 +4,11 @@ Branch: `feature/reference-pdf`. Written 2026-11-16 as a handover from the
 session that built the first version, so that the PDF can be worked on its own
 branch while the owner goes back to the tool on `main`.
 
-**Status: version 1 was rejected by the owner. Version 2 is designed below and
-not yet built.** Nothing here is released, pushed, or wired into the release
-workflow.
+**Status (2026-11-16): version 1 was rejected by the owner. Version 2 is built
+to the design below and passes every check the generator can run; section 4.7
+says what was built. It has not been opened in Adobe Acrobat or Reader, and the
+owner has not answered on it.** Nothing here is released, pushed, or wired into
+the release workflow.
 
 ## 1. What the owner asked for, in their words
 
@@ -46,15 +48,24 @@ drops it unless the owner asks for it back.
 
 | File | What it is |
 | --- | --- |
-| `01_TOOL/make_reference_pdf.js` | Version 1 generator. Run from `01_TOOL`: `node make_reference_pdf.js [--check]` |
+| `01_TOOL/make_reference_pdf.js` | Version 2 generator. Run from `01_TOOL`: `node make_reference_pdf.js` builds, checks and - only if every check passes - writes the PDF (about two minutes). `--quick` runs fewer random states and never writes. |
 | `02_DOCS/reference_authority.json` | Part "DCSA's authority": ten points quoted verbatim from library release `doha-new-20261103`, each with its 32 CFR 117 paragraph and library page. Keep. |
-| `02_DOCS/DD254_Reference_Guide.pdf` | Version 1 output, 14 pages. The file the owner reviewed. |
+| `02_DOCS/DD254_Reference_Guide.pdf` | Version 2 output, 24 pages. Version 1 (14 pages, the file the owner rejected) is in the branch's history at 08ecb14. |
 | `HANDOFF.md` | Entry for this work (on this branch only; `main` has no pointer to it). |
 
 `node_modules` is not tracked. From a worktree, point Node at the main
 checkout's copy:
-`NODE_PATH="C:/Users/darin/src/dd254-interactive-source/node_modules" node make_reference_pdf.js --check`.
+`NODE_PATH="<main checkout>/node_modules" node make_reference_pdf.js`.
 jsdom there is 29.1.1; there is **no** acorn or other parser installed.
+
+`01_TOOL/dd254.htm` is not tracked either: the generator reads it, so copy the
+newest official build there first (`.github/scripts/newest_build.py` names it),
+as the regression suite expects.
+
+To look at a build without Adobe, set `DD_REF_PREVIEW` to a `.pdf` path outside
+the repository. The build is copied there, with a second `_in_use` copy that
+holds what the pages should show part-way through a session (boxes ticked, a
+refusal, findings, hidden questions). Render either with PyMuPDF.
 
 Version 1 structure worth keeping: jsdom loads `dd254.htm` and uses the pdf-lib
 embedded in the page (`w.PDFLib`); per-box guidance comes from
@@ -278,6 +289,70 @@ Acrobat (`getField` over the PDF's real field names and defaults, `display`,
    tool's advisors with one box ticked and nothing answered, and list the
    findings common to every Block 10 box once).
 
+### 4.7 Version 2 as built (2026-11-16)
+
+Built to 4.1-4.6 from v2.20.1 (build 062dfcf9). 24 pages: cover; page 2 the
+boxes; pages 3-4 the Access Eligibility Advisor and its findings in full; page
+5 the Item 11 Performance Advisor; then Parts 1-5 printed (boxes; Items 13, 14
+and 15; DCSA's authority; the cross-check rules; what the advisors ask for,
+box by box). 146 fields. Where it departs from, or adds to, the design:
+
+- **Rules are two tables in the script**, `ddH` (the fourteen refusing rules)
+  and `ddQ` (sixteen stated requirements), each a test and the tool's message.
+  Part 4 is printed from those tables, so the printed rules are the enforced
+  ones.
+- **"Item 1a / 1b is required" are stated requirements**, because the tool
+  reports them and they depend on the selection fields.
+- **Comparing with the tool excludes, it does not select.** Whatever the tool
+  reports for a form with nothing on it, less what the guide accounts for, is
+  the set of unrelated findings (Items 3, 6, 9, 12). Everything else the tool
+  reports must be matched exactly, so a new cross-check rule in the tool fails
+  the build instead of passing unnoticed.
+- **Two Item 13 set-ups on the tool side.** Box rules are compared with the
+  tool's Item 13 empty, so its 11a note and its per-box narrative warnings
+  fire; the advisors are compared with the stand-in text in it. Separate named
+  cases prove the stand-in does its job (the 11c/11d explanation is asked for;
+  answering the 11a and 11m questions clears their findings), because giving
+  the tool the same stand-in proves nothing about that.
+- **Which questions show is decided by the tool's own code.** The advisors set
+  `style.display` on the stand-in's rows and groups exactly as they do in the
+  tool; the script reads that to show or hide fields. A hidden question is a
+  dropdown plus a read-only label field (`lbl_<id>`), because static page text
+  cannot be hidden.
+- **Additions**: a `?` button beside each box shows its guidance without
+  ticking it; **Start again** clears everything; a refusal also raises an
+  Acrobat alert; the panel lists what the rules are holding in place (10b
+  under 10c, Item 14 under 10f, ...) and which boxes cannot be ticked now;
+  opening a copy saved with a forbidden selection clears it.
+- **Paging keeps a finding whole**: panels are split at blank lines, and a
+  block moves to the next part rather than being cut, unless it is longer than
+  the panel.
+- **An engine without the newer built-ins.** One in five states and one in
+  four click sequences run in a context where `Array.from`, `trim`, `forEach`,
+  `filter`, `some`, `indexOf` and `map` have been deleted, to prove the
+  script's own stand-ins for them.
+- **The build is reproducible**: no dates are written, and two runs gave the
+  same SHA-256.
+- **Dropped from version 1**: the caveat questionnaire, its reasons and
+  wording, and the list of the tool's general advisories that was printed
+  beside it.
+
+Proved on the build that wrote the file: 2500 random states (box rules, both
+advisors' findings, visible questions); 4400 clicks and changes through the
+handlers with 651 refusals, each judged by the tool; all 72 findings the
+advisors word as fixed titles came up; named cases; the tool's own
+`tgl11` / `check10c` / `check10f` behaviour. Eight deliberate breakages of the
+generator (a rule's wording, a rule's test, no refusal on a dropdown, nothing
+hidden, a refused box not put back, a missing implication, two bad Item 13
+stand-ins) were each caught. The script extracted from the written PDF parses
+as strict ES5 and ES3 with acorn 8.19 from another checkout - a one-off, not
+part of the build, because no parser is installed here. A reduced run against
+the owner's uncommitted v2.21.0 (Tool 2.171) working copy passed.
+
+**Not proved, and it cannot be here**: everything in the last bullet of
+section 6. The first thing to do with the owner's Acrobat verdict is to fix
+whatever Adobe does differently from the stand-in in `check()`.
+
 ## 5. Traps already hit
 
 - pdf-lib lives in the page's realm: arrays handed to it must be
@@ -287,7 +362,17 @@ Acrobat (`getField` over the PDF's real field names and defaults, `display`,
 - Standard fonts are Windows-1252 only: `ansi()` in the generator maps arrows
   and the like.
 - Bash heredocs collapse backslashes. Write scripts with the Write tool.
-- `item13` is a `contenteditable` div, not a textarea.
+- `item13` is a `contenteditable` div, not a textarea. The tool gives it its
+  own `value` getter and setter, so `.value` reads and writes its text.
+- This pdf-lib has no `enableSelectCommit()`: set the flag with
+  `acroField.setFlagTo(AcroChoiceFlags.CommitOnSelChange,true)`.
+- When screening the script for syntax Acrobat lacks, empty the strings rather
+  than removing them: `['a','b']` with its strings removed reads as a trailing
+  comma.
+- The rule catalog's extractor imports `01_TOOL/rebuild_kit/split.py`, so the
+  generator cannot run from a folder that holds only the tool and `02_DOCS`.
+- GateGuard also stops a shell command it reads as destructive (`rm -rf`, even
+  of a scratch folder) and asks for the same kind of statement.
 - The repository has GateGuard hooks: the first shell command of a session
   wants the request stated in a sentence plus what the command produces; the
   first write of a new file wants its callers, that no existing file does the

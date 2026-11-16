@@ -1,48 +1,56 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-11-16T10:30-06:00 by Maintainer
+Last updated: 2026-11-16T10:10-06:00 by Claude (reference-guide agent)
 
 **Branch `feature/reference-pdf` only - the DD Form 254 Reference Guide.
-Version 1 was rejected by the owner on 2026-11-16; version 2 is designed and
-not built. Start at `02_DOCS/product_planning/REFERENCE_PDF_BRIEF.md`.** The
-owner's correction: the guide needs tickable Block 10/11 boxes that obey the
-tool's cross-check rules (a conflicting box cannot be ticked), and "the advisory
-piece" is the tool's Access Eligibility Advisor and Item 11 Performance Advisor
-stating what is required - not the caveat questionnaire version 1 embedded. The
-brief holds the owner's words, the tool's rules as read, the version 2 design
-and the checks to build in. This branch must not edit the tool, the suite or
-release files: the owner is working on those on `main`. Not pushed.
+Version 2 is built and passes every check the generator can run. It has NOT
+been opened in Adobe Acrobat or Reader, and the owner has not answered on it
+yet.** Not pushed, not merged, not part of a release, not wired into the
+release workflow. Start at `02_DOCS/product_planning/REFERENCE_PDF_BRIEF.md`;
+its section 4.7 says what was built and where it departs from the design.
+This branch must not edit the tool, the suite or release files: the owner is
+working on those on `main`. (The previous watermark here read 10:30 and was
+ahead of the clock; the commits give the true order.)
 
-What follows describes version 1, which is what is on the branch today: a
-separate reference PDF the owner asked for - a guide, not the form - built by `01_TOOL/make_reference_pdf.js` into
-`02_DOCS/DD254_Reference_Guide.pdf` (14 pages). Not part of a release and not
-wired into the release workflow or the gates yet; the four Python gates were
-re-run with the new files present and still pass.
+What version 2 is: `01_TOOL/make_reference_pdf.js` builds
+`02_DOCS/DD254_Reference_Guide.pdf`, 24 pages, from v2.20.1 (build 062dfcf9).
+Page 2 has tickable Block 10 and 11 boxes with Items 1a, 1b, 14 and 15; a
+change that breaks one of the tool's fourteen blocking cross-check rules is
+refused and put back, and the panel names the rule. Pages 3 to 5 are the
+tool's Access Eligibility Advisor and Item 11 Performance Advisor: their
+function bodies are lifted out of the tool and run inside the PDF against a
+stand-in for `document`, so they ask the tool's questions and give the tool's
+findings and authorities. Printed in full behind them: boxes one by one, what
+Items 13/14/15 must say, DCSA's authority (`02_DOCS/reference_authority.json`,
+with its AI-generated notice and library release doha-new-20261103), the
+cross-check rules, and what each advisor asks for box by box. The caveat
+questionnaire of version 1 is gone.
 
-It is derived, so it cannot drift: Block 10/11 guidance comes through the rule
-catalog's own extractor (`make_rule_catalog.boxes()`), the advisory
-questionnaire is `cavEvaluate` run for all 768 answer combinations and embedded
-as a lookup table (the PDF's script is ES3 and only looks things up), and Part
-3 - DCSA's authority to inspect and enforce - is
-`02_DOCS/reference_authority.json`, ten points quoted verbatim from library
-release doha-new-20261103 with the 32 CFR 117 paragraph and library page for
-each. Part 3 carries the AI-generated notice. Pages 2 and 3 are interactive
-(AcroForm buttons, checkboxes and read-only panels driven by a document-level
-script); everything they show is also printed in full from page 4, because the
-scripts run only in Adobe Acrobat or Reader on a desktop.
+The PDF is written only when the checks pass. They read the script back out of
+the saved bytes and drive it through a stand-in for Acrobat, against the tool:
+2500 random states for the box rules, both advisors' findings and which
+questions are shown; 4400 clicks and changes through the field handlers, each
+refusal judged by the tool; named cases; and the tool's own tick handlers. Eight
+deliberate breakages of the generator were each caught. The script also parses
+as strict ES5 (checked once with a parser borrowed from another checkout; not
+part of the build). The build is reproducible: two runs gave the same SHA-256,
+04b8af28...de3a64. The four Python gates pass with these files present. A
+reduced run against the owner's uncommitted v2.21.0 (Tool 2.171) working copy
+also passed, so nothing in flight on `main` breaks it yet.
 
-`node make_reference_pdf.js --check` reads the script back OUT OF THE SAVED
-FILE and drives it against the tool for every box and every answer set - that
-passes. What it cannot prove is behaviour inside Adobe: button presses, hover
-tooltips, and whether a read-only panel shows a long entry in full. Those need
-the owner to open the file. Two realm notes for whoever edits the generator:
-pdf-lib is the copy inside the page, so arrays handed to it must be made with
-`w.Array.of(...)`, and `drawLine`'s start/end objects fail the same check - the
-rules are hairline rectangles instead.
+What is NOT proved, because Adobe cannot be run here: a box visibly unticking
+when refused, a refused dropdown snapping back, hidden questions disappearing,
+hover tool tips, the refusal alert, and how the paged panels look. The owner
+has to open the file in Acrobat or Reader and say.
 
-Assumption still standing without an answer from the owner: the audience is
-their own preparers. The assumption that "the advisory piece" meant the caveat
-questionnaire was wrong - see the top of this entry.
+Next: the owner's Acrobat verdict; then rebase onto `main` and rebuild when
+`main` moves (`01_TOOL/dd254.htm` is untracked - copy the newest official
+build there first).
+
+Open questions for the owner: should the guide ship with releases (it would
+need the release workflow, manifest and gates); who is the audience (assumed:
+their own preparers); should the caveat questionnaire come back beside the
+advisors.
 
 Latest published release: **v2.21.0 (Tool 2.171)**, build 7c7feadb. Signed tag
 at 285b874 on `main`; 12/12 checksums, the provenance attestation (official
