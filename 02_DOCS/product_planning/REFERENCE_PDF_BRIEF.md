@@ -10,7 +10,7 @@ says what was built. The owner has opened two builds in Adobe Acrobat and said
 "Works in Acrobat" of the second and of the third (section 4.9: everything
 that may not be selected is blocked, advisor contradictions included). The
 branch is rebased onto `main` at v2.21.0 and the guide rebuilt from it passes
-every check; `HANDOFF.md` says which build the tracked PDF holds.** Nothing
+every check; the tracked PDF is that build.** Nothing
 here is released, pushed, or wired into the release workflow.
 
 ## 1. What the owner asked for, in their words
@@ -73,7 +73,7 @@ drops it unless the owner asks for it back.
 | --- | --- |
 | `01_TOOL/make_reference_pdf.js` | Version 2 generator. Run from `01_TOOL`: `node make_reference_pdf.js` builds, checks and - only if every check passes - writes the PDF (about four minutes). `--quick` runs fewer random states and never writes. The write fails with EBUSY while the PDF is open in Acrobat: close it first. |
 | `02_DOCS/reference_authority.json` | Part "DCSA's authority": ten points quoted verbatim from library release `doha-new-20261103`, each with its 32 CFR 117 paragraph and library page. Keep. |
-| `02_DOCS/DD254_Reference_Guide.pdf` | Version 2 output: 24 pages in the second build, 25 in the third (see `HANDOFF.md` for which one the tracked file is). Version 1 (14 pages, the file the owner rejected) is in the branch's history at 08ecb14. |
+| `02_DOCS/DD254_Reference_Guide.pdf` | Version 2 output, third build, 25 pages, from v2.21.0. Version 1 (14 pages, the file the owner rejected) is the first commit of this branch's history ("Reference guide PDF: version 1 and the brief for version 2"). |
 | `HANDOFF.md` | Entry for this work (on this branch only; `main` has no pointer to it). |
 
 `node_modules` is not tracked. From a worktree, point Node at the main

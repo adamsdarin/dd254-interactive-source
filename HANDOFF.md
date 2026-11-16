@@ -1,6 +1,6 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-11-16T14:05-06:00 by Claude (reference-guide agent)
+Last updated: 2026-11-16T14:00-06:00 by Claude (reference-guide agent)
 
 **Branch `feature/reference-pdf` only - the DD Form 254 Reference Guide.
 Version 2 is built and passes every check the generator can run. The owner
@@ -10,8 +10,9 @@ rest of the logic: every dropdown offers only what may be chosen, a box
 another depends on is locked, and whatever an advisor would call a potential
 contradiction is blocked instead of warned about (last paragraphs of this
 entry). The branch is rebased onto `main` at a8b8d3e (v2.21.0) and the guide
-rebuilt from v2.21.0 passes every check. READ THE "State of the files"
-PARAGRAPH BELOW BEFORE REBUILDING OR COMMITTING: one step is still owed.** Not
+rebuilt from v2.21.0 passes every check; the tracked PDF is that build.
+Nothing is owed on this branch; what is left is the owner's to decide (open
+questions at the end of this entry).** Not
 pushed, not merged, not part of a release, not wired into the
 release workflow. Start at `02_DOCS/product_planning/REFERENCE_PDF_BRIEF.md`;
 its section 4.7 says what was built and where it departs from the design.
@@ -20,7 +21,7 @@ working on those on `main`. (The previous watermark here read 10:30 and was
 ahead of the clock; the commits give the true order.)
 
 What version 2 is: `01_TOOL/make_reference_pdf.js` builds
-`02_DOCS/DD254_Reference_Guide.pdf`, 24 pages (25 in the third build, below), from v2.20.1 (build 062dfcf9; rebuilt from v2.21.0 since, see the end of this entry).
+`02_DOCS/DD254_Reference_Guide.pdf`, 25 pages, now from v2.21.0 (24 pages and v2.20.1, build 062dfcf9, when this paragraph was written).
 Page 2 has tickable Block 10 and 11 boxes with Items 1a, 1b, 14 and 15; a
 change that breaks one of the tool's fourteen blocking cross-check rules is
 refused and put back, and the panel names the rule. Pages 3 to 5 are the
@@ -121,18 +122,18 @@ sits unchanged under this entry. The guide was then rebuilt from
 same counts as above, 25 pages, 251,259 bytes, SHA-256 42d10f40...d03d58.
 
 State of the files: `01_TOOL/make_reference_pdf.js` is the third-build
-generator. The tracked `02_DOCS/DD254_Reference_Guide.pdf` is STILL THE
-SECOND BUILD, from v2.20.1 (5c3e65a2...c12a65), because the owner has had it
-open in Acrobat since and Windows refuses the overwrite. An untracked copy of
-the third build from v2.20.1, `02_DOCS/DD254_Reference_Guide_NEW.pdf`
-(4bdc5202...c045b2), is what the owner tried; it is open in Acrobat too. The
-one step owed: with both closed in Acrobat, run the generator from `01_TOOL`
-(it writes the tracked file only when its checks pass; from v2.21.0 expect
-42d10f40...d03d58), delete the `_NEW` copy, commit the PDF.
+generator and the tracked `02_DOCS/DD254_Reference_Guide.pdf` is the third
+build from v2.21.0, SHA-256 42d10f40...d03d58 - the bytes the full checks
+passed on, hashed again after they were put in place. For a while the tracked
+file lagged a build behind, because the owner had it open in Acrobat and
+Windows refused the overwrite (the generator fails with EBUSY then); the
+owner tried the third build from an untracked `_NEW` copy, since deleted.
+The copy the owner opened in Acrobat was the v2.20.1 one; see above for why
+that carries over.
 
-Next: that step. After it, rebase and rebuild again whenever `main` moves
-(`01_TOOL/dd254.htm` is untracked - copy the newest official build there
-first; it is the v2.21.0 build now).
+Next: rebase and rebuild again whenever `main` moves (`01_TOOL/dd254.htm` is
+untracked - copy the newest official build there first; it is the v2.21.0
+build now). Close the guide in Acrobat before rebuilding.
 
 Open questions for the owner: should the guide ship with releases (it would
 need the release workflow, manifest and gates); who is the audience (assumed:
