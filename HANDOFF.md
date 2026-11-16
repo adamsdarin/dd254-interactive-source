@@ -2,9 +2,19 @@
 
 Last updated: 2026-11-16T10:30-06:00 by Maintainer
 
-**In the tree, uncommitted, awaiting the owner's Adobe check: the DD Form 254
-Reference Guide.** A separate reference PDF the owner asked for - a guide, not
-the form - built by `01_TOOL/make_reference_pdf.js` into
+**Branch `feature/reference-pdf` only - the DD Form 254 Reference Guide.
+Version 1 was rejected by the owner on 2026-11-16; version 2 is designed and
+not built. Start at `02_DOCS/product_planning/REFERENCE_PDF_BRIEF.md`.** The
+owner's correction: the guide needs tickable Block 10/11 boxes that obey the
+tool's cross-check rules (a conflicting box cannot be ticked), and "the advisory
+piece" is the tool's Access Eligibility Advisor and Item 11 Performance Advisor
+stating what is required - not the caveat questionnaire version 1 embedded. The
+brief holds the owner's words, the tool's rules as read, the version 2 design
+and the checks to build in. This branch must not edit the tool, the suite or
+release files: the owner is working on those on `main`. Not pushed.
+
+What follows describes version 1, which is what is on the branch today: a
+separate reference PDF the owner asked for - a guide, not the form - built by `01_TOOL/make_reference_pdf.js` into
 `02_DOCS/DD254_Reference_Guide.pdf` (14 pages). Not part of a release and not
 wired into the release workflow or the gates yet; the four Python gates were
 re-run with the new files present and still pass.
