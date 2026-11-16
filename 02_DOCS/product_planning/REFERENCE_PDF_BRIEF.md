@@ -6,9 +6,11 @@ branch while the owner goes back to the tool on `main`.
 
 **Status (2026-11-16): version 1 was rejected by the owner. Version 2 is built
 to the design below and passes every check the generator can run; section 4.7
-says what was built. It has not been opened in Adobe Acrobat or Reader, and the
-owner has not answered on it.** Nothing here is released, pushed, or wired into
-the release workflow.
+says what was built. The owner has opened two builds in Adobe Acrobat and said
+of the second "Works in Acrobat"; a third build (section 4.9: everything that
+may not be selected is blocked, advisor contradictions included) passes every
+check and has not yet been seen by them.** Nothing here is released, pushed,
+or wired into the release workflow.
 
 ## 1. What the owner asked for, in their words
 
@@ -38,6 +40,15 @@ the release workflow.
    secret minimum use 10D RD when the requirement is top secret. There's like
    no error popping up, or there's no warning being like, hey, you can't do
    that."
+9. Of the second build: "Works in Acrobat". Then: "Build in the rest of the
+   logic."
+10. Asked which logic, from three offered, they chose "Finish the blocking"
+    (Items 1a, 1b, 14 and 15 offer only the choices the rules allow; a box
+    another depends on is locked instead of refused after the click) and
+    "Advisor contradictions block" (a choice the advisor calls a
+    contradiction cannot be made at all - offered with the warning that the
+    tool itself only advises there). Of the third, the caveat questionnaire:
+    "Sorry, ignore the caveat questionnaire."
 
 So the guide must have:
 
@@ -59,9 +70,9 @@ drops it unless the owner asks for it back.
 
 | File | What it is |
 | --- | --- |
-| `01_TOOL/make_reference_pdf.js` | Version 2 generator. Run from `01_TOOL`: `node make_reference_pdf.js` builds, checks and - only if every check passes - writes the PDF (about two minutes). `--quick` runs fewer random states and never writes. |
+| `01_TOOL/make_reference_pdf.js` | Version 2 generator. Run from `01_TOOL`: `node make_reference_pdf.js` builds, checks and - only if every check passes - writes the PDF (about four minutes). `--quick` runs fewer random states and never writes. The write fails with EBUSY while the PDF is open in Acrobat: close it first. |
 | `02_DOCS/reference_authority.json` | Part "DCSA's authority": ten points quoted verbatim from library release `doha-new-20261103`, each with its 32 CFR 117 paragraph and library page. Keep. |
-| `02_DOCS/DD254_Reference_Guide.pdf` | Version 2 output, 24 pages. Version 1 (14 pages, the file the owner rejected) is in the branch's history at 08ecb14. |
+| `02_DOCS/DD254_Reference_Guide.pdf` | Version 2 output: 24 pages in the second build, 25 in the third (see `HANDOFF.md` for which one the tracked file is). Version 1 (14 pages, the file the owner rejected) is in the branch's history at 08ecb14. |
 | `HANDOFF.md` | Entry for this work (on this branch only; `main` has no pointer to it). |
 
 `node_modules` is not tracked. From a worktree, point Node at the main
@@ -411,6 +422,78 @@ If the owner expected a warning that the tool's own advisor does not give
 that is advisor logic, and it belongs in the tool on `main` - the guide lifts
 the advisors, it does not extend them.
 
+### 4.9 The rest of the logic: nothing that may not stand can be selected (2026-11-16)
+
+Requests 9 and 10 in section 1. **This goes further than the tool on
+purpose**: the tool's advisors never block; the owner chose to have the guide
+block what they call a potential contradiction.
+
+- **One test for every change.** `ddWhy(state)` gives the cross-check rules a
+  state breaks (`ddHard`) or, when it breaks none, what either advisor calls
+  a POTENTIAL CONTRADICTION in it (`ddConfl`: the lifted advisors run on the
+  state, findings of kind `conflict`, each worded
+  `Advisor - <title>: <text> Authority: <source>`). Empty means the state may
+  stand. The guide never holds a state that may not: opening on one clears it.
+- **Everything is tried in advance** (`ddScan`, on every refresh): each
+  unticked box as if ticked (with what ticking sets), each ticked box as if
+  unticked, and each other choice of every dropdown that is showing. A box
+  that may not be changed is grey and read-only, its tool tip beginning
+  `Blocked.` (cannot be ticked) or `Locked:` (cannot be unticked) and giving
+  the reason in full. A dropdown is given only the choices that may be made
+  (`setItems`, then its value put back, because setting a list moves the
+  selection). The page-2 panel lists LOCKED NOW, BLOCKED NOW and NOT OFFERED
+  NOW with short reasons; `?` on a blocked box gives the reason in full; the
+  advisor pages list their own NOT OFFERED NOW in full.
+- **Backstop.** The handlers still refuse a change that may not stand, with
+  one alert giving the reason: for a viewer that will not shorten a list or
+  lets a read-only box be clicked, and for text fields, which cannot be
+  blocked ahead (emptying the 11m specify field while 11m is ticked).
+- **A dropdown is not touched during its own change.** Acrobat is validating
+  it then. It does not need to be: what a dropdown offers does not depend on
+  its own value.
+- **A saved copy keeps its lists**, so on opening every showing dropdown's
+  list is set afresh rather than assumed whole.
+- **Gone**: the contradiction warning of 4.8 (a contradiction cannot be
+  selected any more). Kept: the once-only notice that Item 1a is blank while
+  a category level is recorded.
+- **Part 4** now prints the contradictions by title, read out of the tool's
+  source; the build fails if the tool words one in a way that list would
+  miss. The advisors' summary line reads "Advisory only in the tool, where it
+  never blocks. This guide blocks a potential contradiction before it can be
+  selected."
+
+What follows from the tool's own findings, each a named case in `check()`:
+11b, 11c, 11d and 11h are blocked until Item 1b holds a level; 11l until 10j
+and one of 11a-11d are ticked (and then locks them); 11m until its specify
+field is filled in; a category level above Item 1a is not offered, and Item
+1a then does not offer less; CNWDI is blocked under a Confidential Item 1a
+(the owner's case from request 8). Two snapshot answers, "Foreign contractor
+/ government" and "NATO activity", are never offered in any selection: the
+advisor calls either one a contradiction outright ("Check whether DD Form 254
+is the correct instrument"). The build prints the choices never offered so
+that a new one does not appear unnoticed. An exemption, if the owner wants
+one, belongs in `ddConfl`.
+
+How it is proved (`check()`, section 3 of it): the tool is the judge of every
+step - `toolWhy(candidate)` is the tool's blocking errors or, with none, its
+advisors' contradictions. A step it objects to must have been blocked (reason
+in the tool tip and on the page) or refused (one alert, reason given); a step
+it allows must go through. After every step the pages are compared with the
+script's own test, and once in each sequence with the tool's, box by box and
+choice by choice. Each sequence ends by unticking everything, to show there
+is no dead end. One sequence in four runs in a stand-in viewer whose
+`setItems` throws. Random states also compare `ddConfl` with the tool's
+contradictions directly, and one advisor at a time with both together (the
+scan runs only the advisor a question belongs to).
+
+Cost: a click is 5-8 ms in an interpreter-only Node (`node --jitless`), about
+a hundred advisor runs. Acrobat's engine is slower by an unknown factor; if a
+click drags there, the first thing to cut is the scan of dropdowns on pages
+the person is not looking at.
+
+Not seen in Acrobat yet: lists shortening and keeping their value, locked
+boxes, speed.
+
 ## 5. Traps already hit
 
 - pdf-lib lives in the page's realm: arrays handed to it must be
@@ -446,12 +529,14 @@ the advisors, it does not extend them.
   The repository is public once pushed.
 - Not yet decided, ask the owner when there is a version to show: whether the
   guide ships with releases (it would need adding to the release workflow, the
-  manifest and the gates); who the audience is (assumed: their own preparers);
-  whether the caveat questionnaire should come back alongside the advisors.
+  manifest and the gates); who the audience is (assumed: their own preparers).
+  Decided 2026-11-16: the caveat questionnaire stays out ("ignore the caveat
+  questionnaire").
 - Anything taken from the approved DCSA library keeps its AI-generated notice
   and its release id.
 - No personal information, case detail, credentials or classified information
   in the repository or in `HANDOFF.md`.
 - What cannot be proved without Adobe: button presses, hover tool tips, a
-  refused dropdown snapping back, hidden fields. The owner has to open the file
-  in Acrobat or Reader; send it to them and ask.
+  dropdown's list shortening, a refused choice snapping back, hidden fields,
+  speed. The owner has to open the file in Acrobat or Reader; send it to them
+  and ask. They have confirmed the second build's blocked boxes and alerts.

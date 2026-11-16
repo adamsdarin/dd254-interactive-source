@@ -1,14 +1,17 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-11-16T11:20-06:00 by Claude (reference-guide agent)
+Last updated: 2026-11-16T13:30-06:00 by Claude (reference-guide agent)
 
 **Branch `feature/reference-pdf` only - the DD Form 254 Reference Guide.
 Version 2 is built and passes every check the generator can run. The owner
-opened the first build and asked for two things, both now built (below) and
-not yet seen by them: conflicting boxes blocked outright, and the Access
-Eligibility Advisor warning when a selection contradicts itself. Nothing has
-been verified in Adobe Acrobat by this session.** Not pushed, not merged, not
-part of a release, not wired into the
+has opened two builds in Adobe Acrobat and said of the second (blocked boxes,
+advisor warnings) "Works in Acrobat". They then asked for the rest of the
+logic, which is built and proved here but NOT yet seen by them in Acrobat:
+every dropdown offers only what may be chosen, a box another depends on is
+locked, and whatever an advisor would call a potential contradiction is
+blocked instead of warned about (last paragraphs of this entry). READ THE
+"State of the files" PARAGRAPH BELOW BEFORE REBUILDING OR COMMITTING.** Not
+pushed, not merged, not part of a release, not wired into the
 release workflow. Start at `02_DOCS/product_planning/REFERENCE_PDF_BRIEF.md`;
 its section 4.7 says what was built and where it departs from the design.
 This branch must not edit the tool, the suite or release files: the owner is
@@ -16,7 +19,7 @@ working on those on `main`. (The previous watermark here read 10:30 and was
 ahead of the clock; the commits give the true order.)
 
 What version 2 is: `01_TOOL/make_reference_pdf.js` builds
-`02_DOCS/DD254_Reference_Guide.pdf`, 24 pages, from v2.20.1 (build 062dfcf9).
+`02_DOCS/DD254_Reference_Guide.pdf`, 24 pages (25 in the third build, below), from v2.20.1 (build 062dfcf9).
 Page 2 has tickable Block 10 and 11 boxes with Items 1a, 1b, 14 and 15; a
 change that breaks one of the tool's fourteen blocking cross-check rules is
 refused and put back, and the panel names the rule. Pages 3 to 5 are the
@@ -41,10 +44,13 @@ gave the same SHA-256. The four Python gates pass with these files present. A
 reduced run against the owner's uncommitted v2.21.0 (Tool 2.171) working copy
 also passed, so nothing in flight on `main` breaks it yet.
 
-What is NOT proved, because Adobe cannot be run here: a box visibly unticking
-when refused, a refused dropdown snapping back, hidden questions disappearing,
-hover tool tips, the refusal alert, and how the paged panels look. The owner
-has to open the file in Acrobat or Reader and say.
+What cannot be proved here, because Adobe cannot be run: how anything looks
+or behaves inside Acrobat. The owner confirmed the second build there
+(blocked boxes, tool tips, alerts). Still unseen in Acrobat, all new in the
+third build: a dropdown's list really shortening (`setItems`) and keeping its
+value, locked ticked boxes, and how long a click takes now that every change
+is tried in advance (about 5-8 ms per click in an interpreter-only Node, so
+it should be quick, but that is not Acrobat's engine).
 
 Owner feedback on the first build, 2026-11-16, and what was done (brief,
 section 4.8). (1) "it would be cool though if the 10 and 11 tick and cross
@@ -68,14 +74,58 @@ build SHA-256 5c3e65a2...c12a65; full checks pass (4400 handler steps: 272 on
 a blocked box, 379 refused, 387 advisor warnings); sixteen deliberate
 breakages caught in all.
 
-Next: the owner's Acrobat verdict on this build; then rebase onto `main` and rebuild when
-`main` moves (`01_TOOL/dd254.htm` is untracked - copy the newest official
-build there first).
+Third build, 2026-11-16 (brief, section 4.9). The owner said of the second
+build "Works in Acrobat", then "Build in the rest of the logic." Asked which
+logic, they chose "Finish the blocking" and "Advisor contradictions block",
+and of the third choice said "Sorry, ignore the caveat questionnaire." What
+that became: the guide never holds a selection that breaks a cross-check rule
+OR that either advisor calls a POTENTIAL CONTRADICTION. Every possible change
+is tried in advance; a box that may not be changed is grey and read-only
+("Blocked." if it cannot be ticked, "Locked:" if it is ticked and cannot be
+unticked), a dropdown lists only the choices that may be made, and the reason
+- the rule, or the advisor's finding with its text and authority - is in the
+tool tip and on the page. The handlers still refuse as a backstop, and for
+text, which cannot be blocked ahead. The contradiction warnings of the second
+build are gone: a contradiction can no longer be selected. This goes further
+than the tool, whose advisors never block; the owner chose that knowingly.
+
+What follows from it, and the owner has been told: on an empty guide 11b,
+11c, 11d and 11h are blocked until Item 1b holds a level (so Items 1a and 1b
+come first), 11l until 10j and one of 11a-11d are ticked, 11m until its
+specify field is filled in; and the snapshot answers "Foreign contractor /
+government" and "NATO activity" are never offered, because the advisor calls
+either a contradiction whatever else is selected. If the owner wants any of
+those back as advice, that is an exemption to add in `ddConfl`, not a change
+to the tool.
+
+Checks on the third build (full run, about four minutes): 2500 random states
+as before, 2357 of them holding a contradiction and the guide naming the same
+ones as the tool; 4816 clicks and changes through the handlers, each judged
+by the tool (829 on something blocked, 93 refused when made, 21 blank-Item-1a
+notices); once per sequence every blocked box and every dropdown list on the
+pages is judged by the tool itself; no dead end (every box can be unticked
+again from wherever a sequence ended); every box was ticked at some point;
+one sequence in four runs in a stand-in viewer that will not shorten a list,
+where the refusals carry the load. Fourteen new deliberate breakages were
+each caught (thirty in all). 25 pages, 251,281 bytes, SHA-256 4bdc5202...c045b2.
+
+State of the files: `01_TOOL/make_reference_pdf.js` is the third-build
+generator. The tracked `02_DOCS/DD254_Reference_Guide.pdf` is STILL THE
+SECOND BUILD (5c3e65a2...c12a65), because the owner had it open in Acrobat
+and Windows refused the overwrite. The third build was handed to the owner as
+an untracked copy, `02_DOCS/DD254_Reference_Guide_NEW.pdf`. To put it right:
+close the guide in Acrobat, run the generator from `01_TOOL` (it writes the
+tracked file only when its checks pass; expect the hash above), delete the
+`_NEW` copy, commit the PDF.
+
+Next: the owner's Acrobat verdict on the third build; then rebase onto `main`
+and rebuild when `main` moves (`01_TOOL/dd254.htm` is untracked - copy the
+newest official build there first).
 
 Open questions for the owner: should the guide ship with releases (it would
 need the release workflow, manifest and gates); who is the audience (assumed:
-their own preparers); should the caveat questionnaire come back beside the
-advisors.
+their own preparers). Answered 2026-11-16: the caveat questionnaire stays
+out.
 
 Latest published release: **v2.21.0 (Tool 2.171)**, build 7c7feadb. Signed tag
 at 285b874 on `main`; 12/12 checksums, the provenance attestation (official
