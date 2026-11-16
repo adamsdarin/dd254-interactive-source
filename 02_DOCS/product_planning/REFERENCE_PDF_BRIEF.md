@@ -7,10 +7,11 @@ branch while the owner goes back to the tool on `main`.
 **Status (2026-11-16): version 1 was rejected by the owner. Version 2 is built
 to the design below and passes every check the generator can run; section 4.7
 says what was built. The owner has opened two builds in Adobe Acrobat and said
-of the second "Works in Acrobat"; a third build (section 4.9: everything that
-may not be selected is blocked, advisor contradictions included) passes every
-check and has not yet been seen by them.** Nothing here is released, pushed,
-or wired into the release workflow.
+"Works in Acrobat" of the second and of the third (section 4.9: everything
+that may not be selected is blocked, advisor contradictions included). The
+branch is rebased onto `main` at v2.21.0 and the guide rebuilt from it passes
+every check; `HANDOFF.md` says which build the tracked PDF holds.** Nothing
+here is released, pushed, or wired into the release workflow.
 
 ## 1. What the owner asked for, in their words
 
@@ -491,8 +492,12 @@ a hundred advisor runs. Acrobat's engine is slower by an unknown factor; if a
 click drags there, the first thing to cut is the scan of dropdowns on pages
 the person is not looking at.
 
-Not seen in Acrobat yet: lists shortening and keeping their value, locked
-boxes, speed.
+In Acrobat: the owner tried this build and answered "Works in Acrobat" to
+whether its blocking works. They did not remark on speed.
+
+Rebuilt from v2.21.0 (Tool 2.171, build 7c7feadb) after the rebase of
+2026-11-16: no change to the generator was needed, and the full checks pass
+with the same counts. Section 3's line numbers are still those of v2.20.1.
 
 ## 5. Traps already hit
 
@@ -539,4 +544,5 @@ boxes, speed.
 - What cannot be proved without Adobe: button presses, hover tool tips, a
   dropdown's list shortening, a refused choice snapping back, hidden fields,
   speed. The owner has to open the file in Acrobat or Reader; send it to them
-  and ask. They have confirmed the second build's blocked boxes and alerts.
+  and ask. They have confirmed the second build's blocked boxes and alerts,
+  and the third build's blocking.
