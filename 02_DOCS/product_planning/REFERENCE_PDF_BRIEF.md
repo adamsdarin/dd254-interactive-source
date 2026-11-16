@@ -28,6 +28,17 @@ the release workflow.
    context from the PDF, put it in that branch, because I need to go back to
    working on the tool."
 
+7. After opening the first build of version 2: "it would be cool though if the
+   10 and 11 tick and cross check would like block off conflicting checks."
+8. Same message, on the Access Eligibility Advisor (transcribed speech;
+   "Sindwitty" is read here as CNWDI, and "10D RD" as the 10b RD row - that
+   reading is this agent's, not the owner's): "I did Sindwitty, right? And I
+   selected ComSec level, secret, RD level, secret, formerly restricted data,
+   secret, secret, secret, secret. And like no error popped up, but it did say
+   secret minimum use 10D RD when the requirement is top secret. There's like
+   no error popping up, or there's no warning being like, hey, you can't do
+   that."
+
 So the guide must have:
 
 - **Tickable Block 10 and Block 11 boxes that obey the tool's cross-check

@@ -1,11 +1,14 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-11-16T10:10-06:00 by Claude (reference-guide agent)
+Last updated: 2026-11-16T11:00-06:00 by Claude (reference-guide agent)
 
 **Branch `feature/reference-pdf` only - the DD Form 254 Reference Guide.
-Version 2 is built and passes every check the generator can run. It has NOT
-been opened in Adobe Acrobat or Reader, and the owner has not answered on it
-yet.** Not pushed, not merged, not part of a release, not wired into the
+Version 2 is built and passes every check the generator can run. The owner
+opened the first build and asked for two things, both now built (below) and
+not yet seen by them: conflicting boxes blocked outright, and the Access
+Eligibility Advisor warning when a selection contradicts itself. Nothing has
+been verified in Adobe Acrobat by this session.** Not pushed, not merged, not
+part of a release, not wired into the
 release workflow. Start at `02_DOCS/product_planning/REFERENCE_PDF_BRIEF.md`;
 its section 4.7 says what was built and where it departs from the design.
 This branch must not edit the tool, the suite or release files: the owner is
