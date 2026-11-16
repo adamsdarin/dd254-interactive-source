@@ -1,6 +1,6 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-11-16T11:00-06:00 by Claude (reference-guide agent)
+Last updated: 2026-11-16T11:20-06:00 by Claude (reference-guide agent)
 
 **Branch `feature/reference-pdf` only - the DD Form 254 Reference Guide.
 Version 2 is built and passes every check the generator can run. The owner
@@ -59,14 +59,16 @@ is set; with Item 1a at Confidential eight contradictions were listed in the
 panel with no pop-up. Now a contradiction an advisor starts to report raises
 an alert (advisory, says the tool does not block it), the advisor pages show
 the Item 1a/1b values they read, and a level recorded with Item 1a blank is
-said once in an alert and on the page. Whether the owner's Item 1a was blank
-is NOT known - asked. If they expected a warning the tool's advisor does not
-give, that is a change to the tool on `main`, not to this guide. Current
+said once in an alert and on the page. The owner then said "1a was set to
+confidential": so the advisor WAS reporting contradictions in their test and
+the first build only listed them. Their sequence replayed through the script
+in the current PDF raises a warning at each step (ticking 10c, then each
+level set to Secret). Nothing in it calls for a change to the tool. Current
 build SHA-256 5c3e65a2...c12a65; full checks pass (4400 handler steps: 272 on
 a blocked box, 379 refused, 387 advisor warnings); sixteen deliberate
 breakages caught in all.
 
-Next: the owner's Acrobat verdict on this build and which Item 1a they had; then rebase onto `main` and rebuild when
+Next: the owner's Acrobat verdict on this build; then rebase onto `main` and rebuild when
 `main` moves (`01_TOOL/dd254.htm` is untracked - copy the newest official
 build there first).
 

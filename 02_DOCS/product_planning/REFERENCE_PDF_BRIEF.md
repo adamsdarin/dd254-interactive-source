@@ -383,8 +383,10 @@ Requests 7 and 8 in section 1. What was built:
   or in the tool, because it compares a level with Item 1a only when Item 1a
   is set; the only signal was "Item 1a: FCL level is required" on page 2. With
   Item 1a at Confidential it reports eight contradictions, which the first
-  build showed only in the findings panel. Which of these the owner had is not
-  known.
+  build showed only in the findings panel. The owner then confirmed: "1a was
+  set to confidential" - the second case. Replayed through the script in the
+  current PDF, that sequence raises a warning when 10c is ticked and again as
+  each level is set to Secret.
 - **Warnings.** When a change makes either advisor start reporting a POTENTIAL
   CONTRADICTION, the guide raises an alert naming it (title, text, authority;
   the first three in full, the rest by title) and saying it is advisory and
