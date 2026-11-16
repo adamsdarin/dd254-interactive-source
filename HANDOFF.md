@@ -30,9 +30,9 @@ pdf-lib is the copy inside the page, so arrays handed to it must be made with
 `w.Array.of(...)`, and `drawLine`'s start/end objects fail the same check - the
 rules are hairline rectangles instead.
 
-Assumptions made without an answer from the owner: the audience is their own
-preparers; "the advisory piece" is the caveat questionnaire, with the tool's
-advisory messages listed beside it in Part 4 to cover the other reading.
+Assumption still standing without an answer from the owner: the audience is
+their own preparers. The assumption that "the advisory piece" meant the caveat
+questionnaire was wrong - see the top of this entry.
 
 Latest published release: **v2.21.0 (Tool 2.171)**, build 7c7feadb. Signed tag
 at 285b874 on `main`; 12/12 checksums, the provenance attestation (official
