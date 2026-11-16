@@ -1,16 +1,17 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-11-16T13:30-06:00 by Claude (reference-guide agent)
+Last updated: 2026-11-16T14:05-06:00 by Claude (reference-guide agent)
 
 **Branch `feature/reference-pdf` only - the DD Form 254 Reference Guide.
 Version 2 is built and passes every check the generator can run. The owner
-has opened two builds in Adobe Acrobat and said of the second (blocked boxes,
-advisor warnings) "Works in Acrobat". They then asked for the rest of the
-logic, which is built and proved here but NOT yet seen by them in Acrobat:
-every dropdown offers only what may be chosen, a box another depends on is
-locked, and whatever an advisor would call a potential contradiction is
-blocked instead of warned about (last paragraphs of this entry). READ THE
-"State of the files" PARAGRAPH BELOW BEFORE REBUILDING OR COMMITTING.** Not
+has opened three builds in Adobe Acrobat and said "Works in Acrobat" of the
+second (blocked boxes, advisor warnings) and of the third, which built in the
+rest of the logic: every dropdown offers only what may be chosen, a box
+another depends on is locked, and whatever an advisor would call a potential
+contradiction is blocked instead of warned about (last paragraphs of this
+entry). The branch is rebased onto `main` at a8b8d3e (v2.21.0) and the guide
+rebuilt from v2.21.0 passes every check. READ THE "State of the files"
+PARAGRAPH BELOW BEFORE REBUILDING OR COMMITTING: one step is still owed.** Not
 pushed, not merged, not part of a release, not wired into the
 release workflow. Start at `02_DOCS/product_planning/REFERENCE_PDF_BRIEF.md`;
 its section 4.7 says what was built and where it departs from the design.
@@ -19,7 +20,7 @@ working on those on `main`. (The previous watermark here read 10:30 and was
 ahead of the clock; the commits give the true order.)
 
 What version 2 is: `01_TOOL/make_reference_pdf.js` builds
-`02_DOCS/DD254_Reference_Guide.pdf`, 24 pages (25 in the third build, below), from v2.20.1 (build 062dfcf9).
+`02_DOCS/DD254_Reference_Guide.pdf`, 24 pages (25 in the third build, below), from v2.20.1 (build 062dfcf9; rebuilt from v2.21.0 since, see the end of this entry).
 Page 2 has tickable Block 10 and 11 boxes with Items 1a, 1b, 14 and 15; a
 change that breaks one of the tool's fourteen blocking cross-check rules is
 refused and put back, and the panel names the rule. Pages 3 to 5 are the
@@ -46,11 +47,14 @@ also passed, so nothing in flight on `main` breaks it yet.
 
 What cannot be proved here, because Adobe cannot be run: how anything looks
 or behaves inside Acrobat. The owner confirmed the second build there
-(blocked boxes, tool tips, alerts). Still unseen in Acrobat, all new in the
-third build: a dropdown's list really shortening (`setItems`) and keeping its
-value, locked ticked boxes, and how long a click takes now that every change
-is tried in advance (about 5-8 ms per click in an interpreter-only Node, so
-it should be quick, but that is not Acrobat's engine).
+(blocked boxes, tool tips, alerts) and then the third ("Works in Acrobat",
+2026-11-16, in answer to whether its blocking works: shortened dropdown
+lists, locked boxes). They said nothing either way about speed (5-8 ms per
+click in an interpreter-only Node; Acrobat's engine was not measured). The
+copy they tried was built from v2.20.1; the v2.21.0 rebuild carries the
+identical script (the two were taken out of the PDFs and compared byte for
+byte) and differs only in the printed pages, but that file has not itself
+been opened in Acrobat.
 
 Owner feedback on the first build, 2026-11-16, and what was done (brief,
 section 4.8). (1) "it would be cool though if the 10 and 11 tick and cross
@@ -109,18 +113,26 @@ one sequence in four runs in a stand-in viewer that will not shorten a list,
 where the refusals carry the load. Fourteen new deliberate breakages were
 each caught (thirty in all). 25 pages, 251,281 bytes, SHA-256 4bdc5202...c045b2.
 
+Rebase, 2026-11-16: `main` moved to a8b8d3e (v2.21.0 published), so the
+branch was rebased onto it (head 01ca98a before this note's commit; the old
+head was 16c252b). `main` touched no guide file; in `HANDOFF.md` its own text
+sits unchanged under this entry. The guide was then rebuilt from
+`DD254_Interactive_v2.21.0.HTM` (build 7c7feadb) with the full checks: PASS,
+same counts as above, 25 pages, 251,259 bytes, SHA-256 42d10f40...d03d58.
+
 State of the files: `01_TOOL/make_reference_pdf.js` is the third-build
 generator. The tracked `02_DOCS/DD254_Reference_Guide.pdf` is STILL THE
-SECOND BUILD (5c3e65a2...c12a65), because the owner had it open in Acrobat
-and Windows refused the overwrite. The third build was handed to the owner as
-an untracked copy, `02_DOCS/DD254_Reference_Guide_NEW.pdf`. To put it right:
-close the guide in Acrobat, run the generator from `01_TOOL` (it writes the
-tracked file only when its checks pass; expect the hash above), delete the
-`_NEW` copy, commit the PDF.
+SECOND BUILD, from v2.20.1 (5c3e65a2...c12a65), because the owner has had it
+open in Acrobat since and Windows refuses the overwrite. An untracked copy of
+the third build from v2.20.1, `02_DOCS/DD254_Reference_Guide_NEW.pdf`
+(4bdc5202...c045b2), is what the owner tried; it is open in Acrobat too. The
+one step owed: with both closed in Acrobat, run the generator from `01_TOOL`
+(it writes the tracked file only when its checks pass; from v2.21.0 expect
+42d10f40...d03d58), delete the `_NEW` copy, commit the PDF.
 
-Next: the owner's Acrobat verdict on the third build; then rebase onto `main`
-and rebuild when `main` moves (`01_TOOL/dd254.htm` is untracked - copy the
-newest official build there first).
+Next: that step. After it, rebase and rebuild again whenever `main` moves
+(`01_TOOL/dd254.htm` is untracked - copy the newest official build there
+first; it is the v2.21.0 build now).
 
 Open questions for the owner: should the guide ship with releases (it would
 need the release workflow, manifest and gates); who is the audience (assumed:
