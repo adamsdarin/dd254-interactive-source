@@ -1,0 +1,80 @@
+{
+  "release_id": "doha-new-20261103",
+  "retrieved": "2026-11-16",
+  "notice": "AI-generated: this section was assembled by an AI assistant from the approved DCSA Library release named above, not by a security professional, and may be wrong, incomplete or out of date. Verify every point against the cited source and consult your FSO, ISR, GCA or counsel before acting.",
+  "document": "32 CFR Part 117, National Industrial Security Program Operating Manual (NISPOM), as held in the approved library (up to date as of 7/24/2026)",
+  "human_source_path": "HUMAN_READABLE_DIRECTORY/AUTHORITIES/CFR/32 CFR 117 National Industrial Security Program Operating Manual 2025-07-01.pdf",
+  "framing": "The rule gives these powers to the Cognizant Security Agency (CSA) and its Cognizant Security Office (CSO). It names DCSA as the DoD CSO, so for a DoD-cognizant contractor what follows is DCSA's authority. Quotations are verbatim from the library's copy; page numbers are that copy's.",
+  "points": [
+    {
+      "heading": "Who holds the authority",
+      "cite": "32 CFR 117.6(b)(1) and (b)(3)",
+      "page": 22,
+      "text": "The Secretary of Defense oversees and manages DCSA, and DCSA carries the security oversight of the NISP for DoD components and for the non-DoD agencies that have agreements with DoD.",
+      "quote": "Oversees and manages DCSA, which serves as the DoD CSO. ... Provides security oversight of the NISP as the DoD CSO on behalf of DoD components and those non-DoD executive branch agencies who enter into agreements with DoD"
+    },
+    {
+      "heading": "Recurring security reviews are required, not optional",
+      "cite": "32 CFR 117.7(h)(1)",
+      "page": 26,
+      "text": "The CSA reviews the contractor's security program on a recurring basis, and taking part is a condition of keeping the facility's eligibility.",
+      "quote": "The applicable CSA will conduct recurring oversight reviews of contractors' NISP security programs to verify that the contractor is protecting classified information and implementing the provisions of this rule. The contractor's participation in the security review is required for maintaining the entity's eligibility for access to classified information."
+    },
+    {
+      "heading": "The CSA sets how often and how deep",
+      "cite": "32 CFR 117.7(h)(1)(i)",
+      "page": 26,
+      "text": "Scope and frequency are the CSA's decision and move with risk.",
+      "quote": "The CSA will determine the scope and frequency of security reviews, which may be increased or decreased consistent with risk management principles."
+    },
+    {
+      "heading": "Reviews may be unannounced and reach people, areas and containers",
+      "cite": "32 CFR 117.7(h)(1)(ii)(A) and (C)",
+      "page": 27,
+      "text": "Notice is the norm but not a right. A review may examine employees and everything under the contractor's control; containers not authorized for classified material may be opened, always with a contractor representative present.",
+      "quote": "The CSA will generally provide notice to the contractor of a forthcoming review, but may also conduct unannounced reviews at its discretion. The CSA security review may subject contractor employees and all areas and receptacles under the control of the contractor to examination."
+    },
+    {
+      "heading": "The contractor must cooperate",
+      "cite": "32 CFR 117.7(f)",
+      "page": 26,
+      "text": "Cooperation covers private interviews with employees during working hours, employment, personnel, security and insider-threat records on request, access to records held offsite, and other necessary assistance.",
+      "quote": "Contractors will cooperate with Federal agencies and their officially credentialed USG or contractor representatives during official reviews, investigations concerning the protection of classified information, or personnel security investigations of present or former employees and others"
+    },
+    {
+      "heading": "Self-inspection records are kept for the CSA",
+      "cite": "32 CFR 117.7(h)(2)",
+      "page": 27,
+      "text": "A formal self-inspection is due at least annually. Its report is retained for the CSA until after the next security review, and the Senior Management Official certifies it to the CSA in writing each year.",
+      "quote": "The contractor will retain the formal report for CSA review until after the next CSA security review is completed."
+    },
+    {
+      "heading": "CUI is outside the NISP, but may be assessed alongside a review",
+      "cite": "32 CFR 117.7(h)(1)(iii)",
+      "page": 27,
+      "text": "CUI compliance is not a NISP requirement. A CSA may still assess it during a NISP review when the contractor is in the NISP for classified access, a classified contract under that CSA includes CUI provisions, and the CSA has given the contractor its assessment criteria and methodology.",
+      "quote": "compliance with CUI requirements is outside the scope of the NISP and this rule. However, CSAs may conduct CUI assessments in conjunction with NISP USG reviews"
+    },
+    {
+      "heading": "Enforcement: revocation",
+      "cite": "32 CFR 117.9(n) and (n)(2)",
+      "page": 39,
+      "text": "The CSA may revoke the facility's eligibility. On termination or revocation the contractor returns all classified material to the GCA or disposes of it as the CSA instructs.",
+      "quote": "Revoke an entity eligibility determination if the contractor is unable or unwilling to protect classified information or is unable to comply with the security requirements of this rule."
+    },
+    {
+      "heading": "Enforcement: invalidation",
+      "cite": "32 CFR 117.9(o)",
+      "page": 39,
+      "text": "Short of revocation, the CSA may invalidate eligibility. New classified work stops; existing classified work continues only if the GCA agrees.",
+      "quote": "While the entity eligibility determination is in an invalidated status, the contractor may not bid on or be awarded new classified contracts or solicitations. The contractor may continue to work on existing classified contracts if the GCA agrees."
+    },
+    {
+      "heading": "Where DCSA's oversight stops - and why Item 15 exists",
+      "cite": "32 CFR 117.6(b)(3), 117.6(c)(3) and 117.6(e)(2)",
+      "page": 22,
+      "text": "DCSA is relieved of oversight for a DoD Special Access Program when a carve-out is approved; the Secretary of Energy inspects and monitors programs involving information classified under the Atomic Energy Act; and the DNI retains authority over access to intelligence sources, methods and activities, including SCI. Item 15 of the DD Form 254 is where a contract says that some element of it is inspected by somebody other than the CSO, and who.",
+      "quote": "The Director, DCSA, will be relieved of this oversight function for DoD special access programs (SAPs) when the Secretary of Defense or the Deputy Secretary of Defense approves a carve-out provision"
+    }
+  ]
+}

@@ -1,6 +1,38 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-11-16T13:25-06:00 by Maintainer
+Last updated: 2026-11-16T10:30-06:00 by Maintainer
+
+**In the tree, uncommitted, awaiting the owner's Adobe check: the DD Form 254
+Reference Guide.** A separate reference PDF the owner asked for - a guide, not
+the form - built by `01_TOOL/make_reference_pdf.js` into
+`02_DOCS/DD254_Reference_Guide.pdf` (14 pages). Not part of a release and not
+wired into the release workflow or the gates yet; the four Python gates were
+re-run with the new files present and still pass.
+
+It is derived, so it cannot drift: Block 10/11 guidance comes through the rule
+catalog's own extractor (`make_rule_catalog.boxes()`), the advisory
+questionnaire is `cavEvaluate` run for all 768 answer combinations and embedded
+as a lookup table (the PDF's script is ES3 and only looks things up), and Part
+3 - DCSA's authority to inspect and enforce - is
+`02_DOCS/reference_authority.json`, ten points quoted verbatim from library
+release doha-new-20261103 with the 32 CFR 117 paragraph and library page for
+each. Part 3 carries the AI-generated notice. Pages 2 and 3 are interactive
+(AcroForm buttons, checkboxes and read-only panels driven by a document-level
+script); everything they show is also printed in full from page 4, because the
+scripts run only in Adobe Acrobat or Reader on a desktop.
+
+`node make_reference_pdf.js --check` reads the script back OUT OF THE SAVED
+FILE and drives it against the tool for every box and every answer set - that
+passes. What it cannot prove is behaviour inside Adobe: button presses, hover
+tooltips, and whether a read-only panel shows a long entry in full. Those need
+the owner to open the file. Two realm notes for whoever edits the generator:
+pdf-lib is the copy inside the page, so arrays handed to it must be made with
+`w.Array.of(...)`, and `drawLine`'s start/end objects fail the same check - the
+rules are hairline rectangles instead.
+
+Assumptions made without an answer from the owner: the audience is their own
+preparers; "the advisory piece" is the caveat questionnaire, with the tool's
+advisory messages listed beside it in Part 4 to cover the other reading.
 
 Latest published release: **v2.21.0 (Tool 2.171)**, build 7c7feadb. Signed tag
 at 285b874 on `main`; 12/12 checksums, the provenance attestation (official
