@@ -9544,7 +9544,12 @@ const CPSRC=async function(id,extra){
   },extra||{}))+")");
 };
 
-await ta('the copy dialog arrives pre-filled and asks the stage', async()=>{
+/* RESTATED v2.26.0 (a copy does not carry the task order; owner, 1 December
+   2026): this asserted the order field arrived pre-filled with the original's
+   'TO-0007'. The requester, the e-mail and the prime contract still arrive
+   filled in; the order now starts empty, because the original's order riding
+   along unread is what the owner reported. */
+await ta('the copy dialog arrives pre-filled, except the task order, and asks the stage', async()=>{
   await CPSRC('CP1');
   const pr=E("dashDuplicate('CP1')");
   const d=await waitFor(()=>w.document.getElementById('dashCopyDlg'),'copy dialog',10000);
@@ -9552,7 +9557,7 @@ await ta('the copy dialog arrives pre-filled and asks the stage', async()=>{
   const v=function(id){ const e=d.querySelector('#'+id); return e?e.value:null; };
   const ok=v('cp_first')==='Jane' && v('cp_last')==='Doe'
         && v('cp_email')==='jane.doe@example.com'
-        && v('cp_prime')==='N00178-24-D-1234' && v('cp_order')==='TO-0007'
+        && v('cp_prime')==='N00178-24-D-1234' && v('cp_order')===''
         && !!d.querySelector('#cpStageOrig') && !!d.querySelector('#cpStageSol')
         && d.querySelector('#cpStageOrig').getAttribute('aria-checked')==='true';
   d.querySelector('#cpCancel').click(); await pr;
@@ -10572,6 +10577,292 @@ await ta('a manager with several leaves the choice to the operator', async()=>{
   return (blank===''&&kept==='BIRCH'&&dropped==='')
       ? true : JSON.stringify({blank,kept,dropped}); });
 
+H('162. v2.26.0 a copy does not carry the original’s task order or Item 18f');
+/* The owner, 1 December 2026: "the task order number, if I copy a contract, is
+   being carried over, and 18F is also being carried over. If 18F is blank in a
+   template, those shouldn't carry over if I'm copying from an existing 254 in
+   the workflow." Two causes for the order: the dialog pre-filled it, and a
+   cleared box still left the old number on the copied form (dashPartyApply
+   writes the order only when it is not blank). 18f was kept on purpose - "who
+   gets a copy" was treated as something a copy keeps - and a template with a
+   blank 18f never clears it. A copy now starts with neither; a template that
+   names an 18f addressee still supplies its own. A Revision is not a copy and
+   keeps both. */
+const CXSRC=(extra)=>Object.assign({id:'CX1',title:'Rae Quinn — CX-ALPHA · 0042',status:'Draft',stage:'orig',
+  meta:{contract:'CX-ALPHA',identity:{prime:'CX-ALPHA',order:'0042',sub:'N/A',solicitation:''}},todos:[],dist:[],holds:[],notes:'',
+  requestedBy:'r.q@example.test',requestedByName:'Rae Quinn',requester:{firstName:'Rae',lastName:'Quinn',email:'r.q@example.test'},
+  workspace:{texts:{i2a:'CX-ALPHA',i2b:'N/A',iEffort:'0042',i6a:'Example Contractor',item13:'This is in support of effort 0042.\n\nTYPED GUIDANCE.',dist18fOther:'other.office@example.test'},
+             checks:{c11c:true,dist18a:true,dist18f:true},radios:{},selects:{},perf:[]}},extra||{});
+const cxPut=(d,id,v)=>{ const e=d.querySelector('#'+id); e.value=v; if(e.oninput) e.oninput(); };
+const cxCopy=async(setup)=>{
+  E("window.uiConfirm=async function(){return true;};window.__D=dashDuplicate('CX1');");
+  const d=await waitFor(()=>w.document.getElementById('dashCopyDlg'),'the copy dialog');
+  const out=setup?setup(d):null;
+  d.querySelector('#cpForm').click();
+  await E("window.__D");
+  const all=await E("draftAll()");
+  return {copy:all.filter(function(r){ return r.copiedFrom==='CX1'; })[0]||{},orig:all.filter(function(r){ return r.id==='CX1'; })[0]||{},out:out};
+};
+const cxReset=async()=>{
+  E("window.TPL_EDIT=null;window.TPL_EDIT_KIND='';clearTimeout(DASH.timer);DASH.current=null;showDashView();resetFormFields();");
+  await wipe();
+};
+await ta('the copy dialog does not start with the original’s task order, and the copy has none', async()=>{
+  await cxReset(); await E("tplSave(TPL_CT,[])"); await E("tplSave(TPL_B13,[])"); await E("tplSave(TPL_ORDERS,[])");
+  await E("draftPut("+JSON.stringify(CXSRC())+")");
+  const r=await cxCopy(function(d){ return {order:d.querySelector('#cp_order').value,prime:d.querySelector('#cp_prime').value,title:d.querySelector('#cp_title').value}; });
+  const ws=r.copy.workspace||{}, tx=ws.texts||{}, id=((r.copy.meta||{}).identity)||{};
+  const otx=((r.orig.workspace||{}).texts)||{};
+  await cxReset();
+  return (r.out.order==='' && r.out.prime==='CX-ALPHA' && !/0042/.test(r.out.title)
+       && tx.iEffort==='' && id.order==='' && tx.item13==='TYPED GUIDANCE.' && tx.i2a==='CX-ALPHA'
+       && otx.iEffort==='0042' && /^This is in support of effort 0042\./.test(otx.item13))
+    ? true : JSON.stringify({out:r.out,iEffort:tx.iEffort,idOrder:id.order,i13:tx.item13,orig:otx.iEffort});
+});
+await ta('an order typed for the copy is the copy’s order, on the form and in Item 13', async()=>{
+  await E("draftPut("+JSON.stringify(CXSRC())+")");
+  const r=await cxCopy(function(d){ cxPut(d,'cp_order','0099'); return d.querySelector('#cp_title').value; });
+  const tx=((r.copy.workspace||{}).texts)||{}, id=((r.copy.meta||{}).identity)||{};
+  await cxReset();
+  return (tx.iEffort==='0099' && id.order==='0099' && tx.item13==='This is in support of effort 0099.\n\nTYPED GUIDANCE.' && /0099/.test(r.out) && !/0042/.test(r.out))
+    ? true : JSON.stringify({iEffort:tx.iEffort,idOrder:id.order,i13:tx.item13,title:r.out});
+});
+await ta('a copy kept as copied leaves Item 18f behind and keeps the rest of Item 18', async()=>{
+  await E("draftPut("+JSON.stringify(CXSRC())+")");
+  const r=await cxCopy();
+  const ws=r.copy.workspace||{}, ch=ws.checks||{}, tx=ws.texts||{};
+  const och=((r.orig.workspace||{}).checks)||{}, otx=((r.orig.workspace||{}).texts)||{};
+  await cxReset();
+  return (!ch.dist18f && String(tx.dist18fOther||'')==='' && ch.dist18a===true && ch.c11c===true
+       && och.dist18f===true && otx.dist18fOther==='other.office@example.test')
+    ? true : JSON.stringify({f:ch.dist18f,other:tx.dist18fOther,a:ch.dist18a,orig:och.dist18f});
+});
+await ta('a copy rebuilt from a template takes Item 18f from the template: blank stays blank, an addressee is used', async()=>{
+  await E("tplSave(TPL_CT,[{ioId:'cx-blank',label:'Blank 18f',data:Object.assign(ctBlankData(),{primeContract:'CX-BLANK',i13:'BLANK WORDING.'})},"
+    +"{ioId:'cx-18f',label:'With 18f',data:Object.assign(ctBlankData(),{primeContract:'CX-18F',i13:'WITH WORDING.',c18:{'18f':true},t18f:'template.office@example.test'})}])");
+  const src=CXSRC(); src.workspace.selects={ctTplSel:'cx-blank'};
+  await E("draftPut("+JSON.stringify(src)+")");
+  const a=await cxCopy(function(d){ cxPut(d,'cp_prime','CX-BLANK'); return d.querySelector('#cp_order').value; });
+  const aw=a.copy.workspace||{};
+  await cxReset();
+  await E("draftPut("+JSON.stringify(src)+")");
+  const b=await cxCopy(function(d){ cxPut(d,'cp_prime','CX-18F'); });
+  const bw=b.copy.workspace||{};
+  await cxReset(); await E("tplSave(TPL_CT,[])");
+  return (a.out==='' && !(aw.checks||{}).dist18f && String((aw.texts||{}).dist18fOther||'')==='' && /BLANK WORDING\./.test((aw.texts||{}).item13||'') && (aw.texts||{}).iEffort===''
+       && (bw.checks||{}).dist18f===true && (bw.texts||{}).dist18fOther==='template.office@example.test' && /WITH WORDING\./.test((bw.texts||{}).item13||''))
+    ? true : JSON.stringify({a:{f:(aw.checks||{}).dist18f,o:(aw.texts||{}).dist18fOther,i13:(aw.texts||{}).item13,e:(aw.texts||{}).iEffort},b:{f:(bw.checks||{}).dist18f,o:(bw.texts||{}).dist18fOther}});
+});
+await ta('a Revision is not a copy: it keeps the task order and Item 18f', async()=>{
+  await E("draftPut("+JSON.stringify(CXSRC({status:'Issued',issuedAt:'2026-10-01T00:00:00Z'}))+")");
+  E("window.uiConfirm=async function(){return true;};");
+  const before=(await E("draftAll()")).map(r=>r.id);
+  await E("dashSpawn('CX1','rev')");
+  const child=(await E("draftAll()")).filter(r=>before.indexOf(r.id)<0)[0]||{};
+  const ws=child.workspace||{};
+  await cxReset();
+  return ((ws.texts||{}).iEffort==='0042' && (ws.checks||{}).dist18f===true && (ws.texts||{}).dist18fOther==='other.office@example.test')
+    ? true : JSON.stringify({id:child.id,e:(ws.texts||{}).iEffort,f:(ws.checks||{}).dist18f,o:(ws.texts||{}).dist18fOther});
+});
+
+H('161. v2.26.0 the template list is racked and stacked under its prime contract');
+/* The owner, 1 December 2026, of the template drop-down in the create and copy
+   dialogs: "I don't like how they're structured ... Is there a better way to
+   organize that so that way when a user is looking at it, it's all just racked
+   and stacked appropriately", then of the draft: an order that follows its
+   prime should say "follows prime contract", and "I don't think we need to
+   list the original because it's been superseded. All we care about is what's
+   current." One group per prime contract; orders that follow the prime nested
+   under its DD-254; orders with their own DD-254 under their own sub-heading
+   with their own version; current revisions only. */
+const TDSEED=async()=>{
+  E("window.TPL_EDIT=null;window.TPL_EDIT_KIND='';clearTimeout(DASH.timer);DASH.current=null;showDashView();resetFormFields();");
+  await wipe();
+  const T=(id,label,src,prime,order,more)=>"{ioId:'"+id+"',label:'"+label+"',"+src+"data:Object.assign(ctBlankData(),{primeContract:'"+prime+"',taskOrder:'"+order+"',i13:'"+id.toUpperCase()+" WORDING.'})"+(more||'')+"}";
+  await E("tplSave(TPL_CT,["+[
+    T('td-o','Aurora prime original',"srcType:'orig',srcDate:'2025-01-10',",'TD-42',''),
+    T('td-r1','Aurora prime',"srcType:'rev',srcRev:'1',srcDate:'2026-03-01',",'TD-42',''),
+    T('td-to3','Aurora TO 0003',"srcType:'orig',srcDate:'2025-06-01',",'TD-42','0003'),
+    T('td-to7a','Aurora TO 0007 original',"srcType:'orig',srcDate:'2025-07-01',",'TD-42','0007'),
+    T('td-to7b','Aurora TO 0007',"srcType:'rev',srcRev:'2',srcDate:'2026-05-12',",'TD-42','0007'),
+    T('td-c','Cedar IDIQ',"srcType:'orig',srcDate:'2025-02-02',",'TD-15',''),
+    T('td-b','Birch R&D',"srcType:'final',srcDate:'2024-09-09',",'TD-81','',",closed:true,closedOn:'2025-01-01'"),
+    T('td-g','CPFF generic',"",'',''),
+    T('td-old','Received DD 254 OLD',"srcType:'rev',srcRev:'1',srcDate:'2026-02-01',",'','')
+  ].join(',')+"])");
+  const O=(id,prime,num,type,cov)=>"{recordType:'order',ioId:'"+id+"',label:'"+prime+" · "+num+"',primeContract:'"+prime+"',number:'"+num+"',orderType:'"+type+"',coverageMode:'"+cov+"',sourceMode:'review',createdAt:'2026-01-01T00:00:00Z',updatedAt:'2026-01-01T00:00:00Z'}";
+  await E("tplSave(TPL_ORDERS,["+[
+    O('to-5','TD-42','0005','Task Order','prime'), O('to-9','TD-42','0009','Task Order','prime'),
+    O('to-3','TD-42','0003','Task Order','order'), O('to-7','TD-42','0007','Task Order','order'),
+    O('to-11','TD-42','0011','Task Order','order'), O('do-2','TD-15','0002','Delivery Order','prime')
+  ].join(',')+"])");
+  await E("tplSave(TPL_B13,[{label:'CPFF R&D',data:Object.assign(ctBlankData(),{i13:'TYPE WORDING.'})},{label:'T&M Services',data:Object.assign(ctBlankData(),{i13:'TM WORDING.'})}])");
+};
+const TDCLEAR=async()=>{
+  E("window.TPL_EDIT=null;window.TPL_EDIT_KIND='';clearTimeout(DASH.timer);DASH.current=null;showDashView();resetFormFields();");
+  await wipe();
+  await E("tplSave(TPL_CT,[])"); await E("tplSave(TPL_ORDERS,[])"); await E("tplSave(TPL_B13,[])");
+};
+/* How a person works the list: open it, read the options by their accessible
+   names, pick one. Shared with the older sections that used a plain select. */
+const tdOpen=(d,p)=>{ const b=d.querySelector('#'+p+'_tplbtn'); if(b&&b.getAttribute('aria-expanded')!=='true') b.click(); return d.querySelector('#'+p+'_tpllist'); };
+const tdOptEls=(d,p)=>Array.from(tdOpen(d,p).querySelectorAll('[role=option]'));
+const tdNames=(d,p)=>tdOptEls(d,p).map(o=>o.getAttribute('aria-label'));
+const tdPick=(d,p,frag)=>{ const o=tdOptEls(d,p).filter(x=>frag===''?x.getAttribute('data-key')==='':String(x.getAttribute('aria-label')||'').indexOf(frag)>=0)[0];
+  if(!o) throw new Error('no option named '+JSON.stringify(frag)); o.click(); };
+const tdShown=(d,p)=>String((d.querySelector('#'+p+'_tplbtn')||{getAttribute(){return '';}}).getAttribute('aria-label')||'');
+const tdKey=(d,p,key)=>d.querySelector('#'+p+'_tplq').dispatchEvent(new w.KeyboardEvent('keydown',{key:key,bubbles:true,cancelable:true}));
+const tdNew=async()=>{ E("window.__N=dashNewDraft('orig');"); return await waitFor(()=>w.document.getElementById('dashPartyDlg'),'the create dialog'); };
+const tdPut=(d,id,v)=>{ const e=d.querySelector('#'+id); e.value=v; if(e.oninput) e.oninput(); };
+const tdRows=(prime,order)=>E("dashTplModel("+JSON.stringify(prime)+","+JSON.stringify(order||'')+").rows.map(function(r){ return {type:r.type,text:r.text,key:r.key||'',cls:r.cls||'',aria:r.aria||'',tid:(r.t&&r.t.ioId)||'',dis:!!r.disabled,why:r.why||'',matched:!!r.matched,tags:(r.tags||[]).map(function(x){return x.t;}).join('|')}; })");
+
+await ta('templates are racked under their prime contract, current revisions only', async()=>{
+  await TDSEED();
+  const rows=tdRows('TD-42','');
+  const heads=rows.filter(r=>r.type==='head'||r.type==='section').map(r=>r.text+(r.matched?' [matched]':''));
+  const tids=rows.filter(r=>r.type==='opt').map(r=>r.tid);
+  const prime=rows.filter(r=>r.tid==='td-r1'&&r.cls==='prime')[0]||{};
+  return (heads.join(' / ')==='TD-42 [matched] / TD-15 / Closed contracts / TD-81 / No contract number recorded'
+       && tids.indexOf('td-o')<0 && tids.indexOf('td-to7a')<0
+       && prime.text==='Prime contract DD-254 · Aurora prime' && prime.tags==='v2 Gov Rev 1'
+       && /^TD-42, prime contract DD-254, Aurora prime, version 2, Government Revision 1/.test(prime.aria))
+    ? true : JSON.stringify({heads,tids,prime});
+});
+await ta('an order that follows the prime is nested under the prime’s DD-254 and uses its current revision', async()=>{
+  const rows=tdRows('TD-42','').filter(r=>r.type==='opt');
+  const at=rows.findIndex(r=>r.tid==='td-r1'&&r.cls==='prime');
+  const f5=rows[at+1]||{}, f9=rows[at+2]||{};
+  const cedar=tdRows('','').filter(r=>r.cls==='follow'&&/0002/.test(r.text))[0]||{};
+  return (f5.cls==='follow' && f5.text==='Task Order 0005 — follows prime contract, uses this DD-254' && f5.tid==='td-r1' && !f5.dis
+       && /^TD-42, Task Order 0005, follows prime contract, uses Aurora prime, version 2, Government Revision 1/.test(f5.aria)
+       && f9.cls==='follow' && /Task Order 0009/.test(f9.text) && f9.tid==='td-r1'
+       && cedar.text==='Delivery Order 0002 — follows prime contract, uses this DD-254' && cedar.tid==='td-c')
+    ? true : JSON.stringify({f5,f9,cedar});
+});
+await ta('orders with their own DD-254 sit under their own sub-heading with their own version', async()=>{
+  const rows=tdRows('TD-42','');
+  const sub=rows.findIndex(r=>r.type==='sub');
+  const own=rows.slice(sub+1).filter(r=>r.type==='opt'&&r.cls==='own');
+  const o3=own[0]||{}, o7=own[1]||{}, o11=own[2]||{};
+  return (sub>=0 && rows[sub].text==='Orders with their own DD-254'
+       && o3.text==='Task Order 0003 · Aurora TO 0003' && o3.tags==='v1 Gov Original' && o3.tid==='td-to3'
+       && o7.text==='Task Order 0007 · Aurora TO 0007' && o7.tags==='v2 Gov Rev 2' && o7.tid==='td-to7b'
+       && /^TD-42, Task Order 0007, own DD-254, Aurora TO 0007, version 2, Government Revision 2/.test(o7.aria)
+       && /Task Order 0011/.test(o11.text) && o11.dis===true && o11.why==='source needs review' && o11.tid==='')
+    ? true : JSON.stringify({sub:rows[sub],o3,o7,o11});
+});
+await ta('closed contracts and templates with no contract number come last; a typed closed contract still comes first', async()=>{
+  const rows=tdRows('TD-42','');
+  const birch=rows.filter(r=>r.tid==='td-b')[0]||{}, generic=rows.filter(r=>r.tid==='td-g')[0]||{}, old=rows.filter(r=>r.tid==='td-old')[0]||{};
+  const order=rows.filter(r=>r.type==='opt'&&r.tid).map(r=>r.tid);
+  const typedClosed=tdRows('td-81','').filter(r=>r.type==='head')[0]||{};
+  return (birch.tags==='Final|closed' && generic.tags==='no source recorded' && old.tags==='Gov Rev 1|needs 2a'
+       && order.indexOf('td-b')>order.indexOf('td-c') && order.indexOf('td-g')>order.indexOf('td-b') && order.indexOf('td-old')>order.indexOf('td-b')
+       && typedClosed.text==='TD-81' && typedClosed.matched===true)
+    ? true : JSON.stringify({birch,generic,old,order,typedClosed});
+});
+await ta('a typed order that follows its prime is pre-selected, said in the status line, and built from the prime’s current DD-254', async()=>{
+  const d=await tdNew();
+  tdPut(d,'np_first','Rae'); tdPut(d,'np_last','Quinn'); tdPut(d,'np_email','r.q@example.test'); tdPut(d,'np_prime','TD-42'); tdPut(d,'np_sub','N/A');
+  const primeOnly=tdShown(d,'np');
+  tdPut(d,'np_order','0005');
+  const shown=tdShown(d,'np'), note=d.querySelector('#np_match').textContent;
+  d.querySelector('#np_ok').click(); await E("window.__N"); await E("dashSaveNow()");
+  const rec=await E("draftGet(DASH.current)"), ws=(rec||{}).workspace||{};
+  E("clearTimeout(DASH.timer);DASH.current=null;showDashView();resetFormFields();"); await wipe();
+  return (/^Template: TD-42, prime contract DD-254, Aurora prime/.test(primeOnly)
+       && /^Template: TD-42, Task Order 0005, follows prime contract, uses Aurora prime/.test(shown)
+       && /Task Order 0005 follows prime contract TD-42\. “Aurora prime” \(v2 · Government Revision 1[^)]*\) will be applied\./.test(note)
+       && (ws.selects||{}).ctTplSel==='td-r1' && String((ws.texts||{}).item13||'').indexOf('TD-R1 WORDING.')>=0 && (ws.texts||{}).i2a==='TD-42')
+    ? true : JSON.stringify({primeOnly,shown,note,sel:(ws.selects||{}).ctTplSel,i13:(ws.texts||{}).item13});
+});
+await ta('the list is a labelled listbox worked from the keyboard, and its keys do not submit or close the dialog', async()=>{
+  const d=await tdNew();
+  tdPut(d,'np_prime','TD-42');
+  const btn=d.querySelector('#np_tplbtn'), pop=d.querySelector('#np_tplpop'), q=d.querySelector('#np_tplq'), list=d.querySelector('#np_tpllist');
+  if(!btn||!pop||!q||!list){ d.querySelector('#np_cancel').click(); await E("window.__N"); return 'the custom list is not there'; }
+  const closed0=btn.getAttribute('aria-expanded')==='false' && pop.style.display==='none';
+  btn.click();
+  const open=btn.getAttribute('aria-expanded')==='true' && pop.style.display!=='none' && w.document.activeElement===q
+    && list.getAttribute('role')==='listbox' && !!list.getAttribute('aria-label') && btn.getAttribute('aria-haspopup')==='listbox'
+    && q.getAttribute('aria-controls')===list.id && !!q.getAttribute('aria-label');
+  const named=Array.from(list.querySelectorAll('[role=option]')).every(o=>!!o.getAttribute('aria-label')&&!!o.id);
+  const groups=list.querySelectorAll('[role=group][aria-label]').length;
+  const act=()=>{ const id=q.getAttribute('aria-activedescendant'); const el=id?w.document.getElementById(id):null; return el?el.getAttribute('aria-label'):''; };
+  const start=act();
+  /* from the pre-selected prime line: 0005, 0009, 0003, 0007, then past the
+     order that cannot be chosen to the next contract's prime line */
+  const walk=[]; for(let i=0;i<5;i++){ tdKey(d,'np','ArrowDown'); walk.push(act()); }
+  tdKey(d,'np','ArrowUp'); tdKey(d,'np','ArrowUp');
+  const back=act();
+  tdKey(d,'np','Enter');
+  const afterEnter={dlg:!!w.document.getElementById('dashPartyDlg'),expanded:btn.getAttribute('aria-expanded'),shown:tdShown(d,'np'),focus:w.document.activeElement===btn};
+  afterEnter.sel=tdOptEls(d,'np').filter(o=>o.getAttribute('aria-selected')==='true').map(o=>o.getAttribute('aria-label'));
+  tdKey(d,'np','Escape');
+  const afterEsc={dlg:!!w.document.getElementById('dashPartyDlg'),expanded:btn.getAttribute('aria-expanded')};
+  d.querySelector('#np_cancel').click(); await E("window.__N");
+  return (closed0 && open && named && groups>=3
+       && /prime contract DD-254, Aurora prime/.test(start)
+       && /Task Order 0005, follows/.test(walk[0]) && /Task Order 0009, follows/.test(walk[1]) && /Task Order 0003, own/.test(walk[2])
+       && /Task Order 0007, own/.test(walk[3]) && /^TD-15, prime contract DD-254, Cedar IDIQ/.test(walk[4])
+       && /Task Order 0003, own/.test(back)
+       && afterEnter.dlg && afterEnter.expanded==='false' && /Task Order 0003, own DD-254, Aurora TO 0003/.test(afterEnter.shown) && afterEnter.focus
+       && afterEnter.sel.length===1 && /Task Order 0003/.test(afterEnter.sel[0])
+       && afterEsc.dlg && afterEsc.expanded==='false')
+    ? true : JSON.stringify({closed0,open,named,groups,start,walk,back,afterEnter,afterEsc});
+});
+await ta('typing in the filter narrows the list and keeps the heading of what is left', async()=>{
+  const d=await tdNew();
+  tdPut(d,'np_prime','TD-42');
+  const q=d.querySelector('#np_tplq'), list=d.querySelector('#np_tpllist');
+  if(!q||!list){ d.querySelector('#np_cancel').click(); await E("window.__N"); return 'the custom list is not there'; }
+  tdOpen(d,'np');
+  q.value='0007'; q.oninput();
+  const names=Array.from(list.querySelectorAll('[role=option]')).map(o=>o.getAttribute('aria-label'));
+  const heads=Array.from(list.querySelectorAll('.tplpick-head')).map(h=>h.textContent.replace(/\s+/g,' ').trim());
+  q.value='cedar'; q.oninput();
+  const cedar=Array.from(list.querySelectorAll('[role=option]')).map(o=>o.getAttribute('aria-label'));
+  q.value='zzz-nothing'; q.oninput();
+  const none=list.textContent.replace(/\s+/g,' ').trim();
+  d.querySelector('#np_cancel').click(); await E("window.__N");
+  return (names.length===1 && /Task Order 0007, own DD-254/.test(names[0]) && heads.length===1 && /^TD-42/.test(heads[0])
+       && cedar.length===2 && /Cedar IDIQ/.test(cedar[0]) && /Delivery Order 0002, follows prime contract, uses Cedar IDIQ/.test(cedar[1])
+       && /No template matches/.test(none))
+    ? true : JSON.stringify({names,heads,cedar,none});
+});
+await ta('the match can still be overruled from the list, and Contract Type still lists every Contract Type', async()=>{
+  const d=await tdNew();
+  if(!d.querySelector('#np_tplbtn')){ d.querySelector('#np_cancel').click(); await E("window.__N"); return 'the custom list is not there'; }
+  tdPut(d,'np_first','Rae'); tdPut(d,'np_last','Quinn'); tdPut(d,'np_email','r.q@example.test'); tdPut(d,'np_prime','TD-42'); tdPut(d,'np_sub','N/A');
+  tdPick(d,'np','Delivery Order 0002');
+  const note=d.querySelector('#np_match').textContent;
+  d.querySelector('#np_tk_b13').click();
+  const types=tdNames(d,'np');
+  tdPick(d,'np','T&M Services');
+  const typeNote=d.querySelector('#np_match').textContent;
+  d.querySelector('#np_tk_ct').click();
+  const backOn=tdShown(d,'np');
+  d.querySelector('#np_cancel').click(); await E("window.__N");
+  return (/“Cedar IDIQ” will be applied — chosen here\. Delivery Order 0002 follows prime contract TD-15\./.test(note) && /filed under TD-15, not the contract entered here/.test(note)
+       && types.length===3 && types[1]==='CPFF R&D' && types[2]==='T&M Services'
+       && /“T&M Services” will be applied/.test(typeNote)
+       && /^Template: TD-42, prime contract DD-254, Aurora prime/.test(backOn))
+    ? true : JSON.stringify({note,types,typeNote,backOn});
+});
+await ta('a template name cannot create markup in the list or on its button', async()=>{
+  await E("tplSave(TPL_ORDERS,[])");
+  await E("tplSave(TPL_CT,[{ioId:'td-x',label:'<img id=tplpick-probe src=x onerror=window.__tdInj=true>',srcType:'orig',srcDate:'2025-01-01',data:Object.assign(ctBlankData(),{primeContract:'TD-<b id=tplpick-probe2>X</b>'})}])");
+  E("window.__tdInj=false;");
+  const d=await tdNew();
+  if(!d.querySelector('#np_tplbtn')){ d.querySelector('#np_cancel').click(); await E("window.__N"); await TDCLEAR(); return 'the custom list is not there'; }
+  tdPut(d,'np_prime','TD-<b id=tplpick-probe2>X</b>');
+  const names=tdNames(d,'np'), text=d.querySelector('#np_tpllist').textContent+d.querySelector('#np_tplbtn').textContent;
+  const clean=!w.document.getElementById('tplpick-probe') && !w.document.getElementById('tplpick-probe2') && E("window.__tdInj")===false;
+  d.querySelector('#np_cancel').click(); await E("window.__N");
+  await TDCLEAR();
+  return (clean && text.indexOf('<img id=tplpick-probe')>=0 && names.some(n=>String(n).indexOf('<img id=tplpick-probe')>=0)) ? true : JSON.stringify({clean,names});
+});
+
 H('160. v2.25.1 Phase 0: verified defects from the November 2026 review');
 /* REVIEW_AND_ROADMAP_2026-11.md section 7, items P0.1 to P0.11. Each item's
    assertions are labelled with its number. P0.1 (the portfolio export test) is
@@ -11088,7 +11379,10 @@ await ta('a Contract Type is watched the same way', async()=>{
   const d=await waitFor(()=>w.document.getElementById('dashPartyDlg'),'the create dialog');
   const put=function(x,v){ const e=d.querySelector('#'+x); e.value=v; if(e.oninput) e.oninput(); };
   put('np_first','Rae'); put('np_last','Quinn'); put('np_email','r.q@example.test'); put('np_prime','TC-NONE'); put('np_sub','N/A');
-  d.querySelector('#np_tk_b13').click(); const sel=d.querySelector('#np_tpl'); sel.value='0'; sel.onchange();
+  /* RESTATED v2.26.0 (the template list): this picked the first Contract Type
+     by position in a plain select (value '0'). The control is the grouped list
+     now, so it is picked by its name, the way a person picks it. */
+  d.querySelector('#np_tk_b13').click(); tdPick(d,'np','CPFF R&D');
   d.querySelector('#np_ok').click(); await E("window.__N");
   const id=E("DASH.current"); RUN();
   const s=tcSnap()||{};
@@ -11259,11 +11553,20 @@ await ta('every picker marks a closed template', async()=>{
   const closed=opts.filter(function(x){ return /\u2014 CLOSED$/.test(x); });
   E("window.__N=dashNewDraft('orig');");
   const d=await waitFor(()=>w.document.getElementById('dashPartyDlg'),'the create dialog');
-  const list=Array.from(d.querySelector('#np_tpl').options).map(function(o){ return o.textContent; });
+  /* RESTATED v2.26.0 (the template list): this read the create dialog's plain
+     select for the option texts "Closed prime \u00b7 PX-1 \u2014 CLOSED" and "Open prime Z
+     \u00b7 PZ-1". The dialog's list is grouped by contract now, so the same two
+     templates are looked for by their accessible names - the closed one saying
+     closed, the open one not - and the closed contract must sit below the open
+     ones, under "Closed contracts". */
+  const list=tdNames(d,'np');
+  const heads=Array.from(d.querySelectorAll('#np_tpllist .tplpick-head')).map(function(h){ return h.textContent.replace(/\s+/g,' ').trim(); });
   d.querySelector('#np_cancel').click(); await E("window.__N");
-  return (closed.length===2 && list.some(function(x){ return x==='Closed prime \u00b7 PX-1 \u2014 CLOSED'; })
-       && list.some(function(x){ return x==='Open prime Z \u00b7 PZ-1'; }))
-    ? true : JSON.stringify({opts,list});
+  return (closed.length===2 && list.some(function(x){ return /^PX-1, prime contract DD-254, Closed prime, .*closed$/.test(x); })
+       && list.some(function(x){ return /^PZ-1, prime contract DD-254, Open prime Z/.test(x)&&!/closed/.test(x); })
+       && list.some(function(x){ return /^PY-1, Task Order TO-9, own DD-254, Closed order, .*closed$/.test(x); })
+       && heads.indexOf('Closed contracts')>heads.indexOf('PZ-1') && heads.indexOf('PX-1')>heads.indexOf('Closed contracts'))
+    ? true : JSON.stringify({opts,list,heads});
 });
 
 await ta('the create dialog shows the closure in red, by number or by choice', async()=>{
@@ -11275,8 +11578,10 @@ await ta('the create dialog shows the closure in red, by number or by choice', a
   const byNumber={shown:box.style.display,text:box.textContent};
   put('np_prime','PZ-1');
   const open=box.style.display;
-  const sel=d.querySelector('#np_tpl');
-  sel.value=String(Array.from(sel.options).findIndex(function(o){ return /^Closed order/.test(o.textContent); })-1); sel.onchange();
+  /* RESTATED v2.26.0 (the template list): the closed order's template was
+     chosen by its position in a plain select. It is chosen from the grouped
+     list by name now. */
+  tdPick(d,'np','Closed order');
   const byChoice=box.style.display;
   d.querySelector('#np_cancel').click(); await E("window.__N");
   return (byNumber.shown==='block'&&/This contract is closed\. PX-1 is marked closed/.test(byNumber.text)&&/ask why/.test(byNumber.text)
@@ -11665,9 +11970,18 @@ const TKSRC=(extra)=>Object.assign({id:'TK1',title:'Rae Quinn \u2014 TK-ALPHA',s
   workspace:{texts:{i2a:'TK-ALPHA',i2b:'N/A',i6a:'Example Contractor',item13:'TYPED BY HAND.'},
              checks:{c11c:true},radios:{},selects:{},perf:[]}},extra||{});
 const tkPut=(d,id,v)=>{ const el=d.querySelector('#'+id); if(!el) return; el.value=v; if(el.oninput) el.oninput(); };
-const tkPick=(d,id,v)=>{ const el=d.querySelector('#'+id); el.value=v; if(el.onchange) el.onchange(); };
-const tkOpts=(d,id)=>Array.from(d.querySelector('#'+id).options).map(o=>o.textContent);
-const tkShown=(d,id)=>{ const s=d.querySelector('#'+id); const o=s.options[s.selectedIndex]; return o?o.textContent:''; };
+/* RESTATED v2.26.0 (the template list): these three helpers drove #np_tpl and
+   #cp_tpl as a plain <select> - a value by position, .options, selectedIndex.
+   The control is the grouped listbox now (dashTplChooser), so they work it the
+   way a person does, through section 161's helpers: open it, read the options
+   by their accessible names, click one. Every test below that passed a
+   position ('0', '1') passes the name of the line that position held, and
+   every expected option text became that line's accessible name - the same
+   template, described by contract, kind, name and version instead of "name ·
+   contract". */
+const tkPick=(d,id,name)=>tdPick(d,id.replace(/_tpl$/,''),name);
+const tkOpts=(d,id)=>tdNames(d,id.replace(/_tpl$/,''));
+const tkShown=(d,id)=>tdShown(d,id.replace(/_tpl$/,''));
 const tkNew=async(stage)=>{
   E("window.__N=dashNewDraft('"+stage+"');");
   return await waitFor(()=>w.document.getElementById('dashPartyDlg'),'the create dialog');
@@ -11705,7 +12019,7 @@ await ta('the create dialog offers both kinds, and starts on the template filed 
   const shown=tkShown(d,'np_tpl'), on=d.querySelector('#np_tk_ct').getAttribute('aria-checked');
   const note=d.querySelector('#np_match').textContent;
   d.querySelector('#np_cancel').click(); await E("window.__N");
-  return (has&&shown==='Alpha contract \u00b7 TK-ALPHA'&&on==='true'&&/matches this contract and will be applied/.test(note))
+  return (has&&shown==='Template: TK-ALPHA, prime contract DD-254, Alpha contract, no source recorded'&&on==='true'&&/matches this contract and will be applied/.test(note))
     ? true : JSON.stringify({has,shown,on,note}); });
 
 await ta('Contract Type lists every Contract Type that is saved', async()=>{
@@ -11723,7 +12037,7 @@ await ta('a Contract Type chosen at creation is applied, and the DD-254 remember
      the page a few lines later. */
   const d=await tkNew('orig');
   tkFill(d,'TK-NOBODY');
-  d.querySelector('#np_tk_b13').click(); tkPick(d,'np_tpl','0');
+  d.querySelector('#np_tk_b13').click(); tkPick(d,'np_tpl','CPFF R&D');
   const note=d.querySelector('#np_match').textContent;
   d.querySelector('#np_ok').click();
   const m=await tkMade(), rec=m.rec||{}, tx=((rec.workspace||{}).texts)||{};
@@ -11736,7 +12050,7 @@ await ta('a Contract Type chosen at creation is applied, and the DD-254 remember
 await ta('the match can be overruled, and the dialog says where the other template is filed', async()=>{
   const d=await tkNew('orig');
   tkFill(d,'TK-ALPHA');
-  tkPick(d,'np_tpl','1');
+  tkPick(d,'np_tpl','Bravo contract');
   const note=d.querySelector('#np_match').textContent;
   d.querySelector('#np_ok').click();
   const m=await tkMade(), rec=m.rec||{}, tx=((rec.workspace||{}).texts)||{};
@@ -11786,7 +12100,7 @@ await ta('choosing a Contract Type for a copy rebuilds Blocks 10 to 16 from it',
   await E("draftPut("+JSON.stringify(TKSRC())+")");
   let note='';
   const r=await tkCopy('TK1',function(d){
-    d.querySelector('#cp_tk_b13').click(); tkPick(d,'cp_tpl','1');
+    d.querySelector('#cp_tk_b13').click(); tkPick(d,'cp_tpl','T&M Services');
     note=d.querySelector('#cp_match').textContent;
   });
   const c=r.copy||{}, tx=((c.workspace||{}).texts)||{}, ch=((c.workspace||{}).checks)||{};
@@ -11802,14 +12116,14 @@ await ta('choosing DD-254 template lists the repository, and the one picked is a
   const r=await tkCopy('TK1',function(d){
     d.querySelector('#cp_tk_ct').click();
     opts=tkOpts(d,'cp_tpl'); start=tkShown(d,'cp_tpl');
-    tkPick(d,'cp_tpl','1');
+    tkPick(d,'cp_tpl','Bravo contract');
   });
   const c=r.copy||{}, tx=((c.workspace||{}).texts)||{};
   await wipe();
   /* it starts on the one filed under this copy's contract number, because
      switching kind is not a reason to lose the match */
-  return (opts.length===3&&opts[1]==='Alpha contract \u00b7 TK-ALPHA'&&opts[2]==='Bravo contract \u00b7 TK-BRAVO'
-       && start==='Alpha contract \u00b7 TK-ALPHA'
+  return (opts.length===3&&opts[1]==='TK-ALPHA, prime contract DD-254, Alpha contract, no source recorded'&&opts[2]==='TK-BRAVO, prime contract DD-254, Bravo contract, no source recorded'
+       && start==='Template: TK-ALPHA, prime contract DD-254, Alpha contract, no source recorded'
        && String(tx.item13||'').indexOf('BRAVO WORDING.')>=0 && ((c.workspace||{}).selects||{}).ctTplSel==='tk-b')
     ? true : JSON.stringify({opts,start,i13:tx.item13}); });
 
@@ -11824,7 +12138,7 @@ await ta('a copy built from a contract\u2019s own template is not offered Keep a
   });
   const tx=((r.copy||{}).workspace||{}).texts||{};
   await wipe();
-  return (seen.keep===false&&seen.shown==='Bravo contract \u00b7 TK-BRAVO'&&seen.on==='true'
+  return (seen.keep===false&&seen.shown==='Template: TK-BRAVO, prime contract DD-254, Bravo contract, no source recorded'&&seen.on==='true'
        && String(tx.item13||'').indexOf('BRAVO WORDING.')>=0)
     ? true : JSON.stringify({seen,i13:tx.item13}); });
 

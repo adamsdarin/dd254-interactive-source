@@ -1,6 +1,53 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-11-26 by Claude
+Last updated: 2026-12-01 by Claude
+
+**v2.26.0 (Tool 2.178) is PACKAGED on branch `feature/v2.26.0-tpl-dropdown`,
+build 5cb15dc9 (demo 209d0261); not merged, not tagged, not pushed, demo not
+updated. Waiting for the owner's go-ahead to publish.** 1697 assertions, 0
+failures (14 new: section 161, the list, nine; section 162, the copy, five; 10
+restated, listed in RELEASE_ASSESSMENT_v2.26.0.md). check_scripts,
+check_release_tools, check_documentation, check_manifest and verify_pdflib
+pass; the kit rebuilds byte-identically; both builds pass the native-browser
+smoke test (its `tplChooserOk` now drives the list, keyboard included); the
+CSP is byte-for-byte v2.25.1's; the open list was photographed in headless
+Chrome with fictional data.
+
+What v2.26.0 changes. Two owner requests, 1 December 2026.
+
+1. **The DD-254 template list in the create and copy dialogs is "racked and
+   stacked".** `dashTplModel(prime,order)` builds rows: one group per prime
+   contract (the typed one first, "matches this DD-254"); the prime's current
+   DD-254 with a version tag; orders that FOLLOW the prime nested under it
+   ("Task Order N — follows prime contract, uses this DD-254", resolving to
+   the prime's current template via `ctLatestSource`); "Orders with their own
+   DD-254" with each order's own version (from order records AND templates
+   that carry an order number); superseded revisions not listed ("All we care
+   about is what's current"); closed contracts, then "No contract number
+   recorded" ("needs 2a" where `ctChainGap`). `dashTplChooser` is a button +
+   filter box + `role=listbox` in the flow of the dialog (ids `<p>_tplbtn`,
+   `_tplpop`, `_tplq`, `_tpllist`; `<p>_tpl` is the wrapper). The dialogs
+   close on Escape and submit on Enter in any input, so the list stops both
+   keys while it is open. `match(m,prime,order)` now takes what is typed; a
+   typed follower order lands on its own line and the status line says so
+   (`dashTplFollowNote`). The owner approved draft one only: the Contract
+   Type list is still flat, and `ctPickerEntries` (picker above Item 13, card
+   type-ahead) is untouched - drafts two and three were shown, not approved.
+2. **A copy does not carry the original's task order or Item 18f.** Causes:
+   the copy dialog pre-filled the order; `dashPartyApply` writes the order
+   only when non-empty, so a cleared box left the old number on the form; 18f
+   was kept on a copy on purpose (v2.15.0 exemption) and a template with a
+   blank 18f never cleared it. Now `cp_order` starts empty; `dashDuplicate`
+   clears `dist18f`/`dist18fOther` BEFORE any template is applied (a template
+   naming an 18f addressee still supplies it), writes `iEffort` from the
+   dialog even when empty, sets `iStandalone` from `dd254OrderStandalone`, and
+   reconciles the supported-effort line (`supText`). Revisions and Finals
+   (`dashSpawn`) keep both, asserted.
+
+Open for the owner: publish v2.26.0; whether to build draft two (Contract
+Types by programme) and draft three (the same layout for the picker above Item
+13 and the card type-ahead); and the v2.25.1 question about `ctDuplicatePairs`
+treating an Original and its Revisions as duplicates.
 
 Latest published release: **v2.25.1 (Tool 2.177)**, build 7dc93921, published
 2026-11-26 on the owner's go-ahead. `verify` passed on e52d5bc (branch

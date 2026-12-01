@@ -1,4 +1,4 @@
-BUILD_SHA256 7dc93921a5a9c15da1435163a1bc6a839a9d20c3a10cef4fa5043cafc85c009e
+BUILD_SHA256 5cb15dc9b79255a3cdcf4433f031b90ec735edc209b38f4e706deb5ec5c4c51d
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1678,7 +1678,7 @@ BUILD_SHA256 7dc93921a5a9c15da1435163a1bc6a839a9d20c3a10cef4fa5043cafc85c009e
   PASS  each bulk group panel lists what that e-mail must carry
 
 ### 126. v2.12.0 copying asks the stage and the intake, once (REQ-02)
-  PASS  the copy dialog arrives pre-filled and asks the stage
+  PASS  the copy dialog arrives pre-filled, except the task order, and asks the stage
   PASS  only one dialog opens, so nothing is left waiting on a second
   PASS  a matching template never overwrites the copied language
   PASS  a copy does not inherit the original issue date
@@ -1792,6 +1792,24 @@ BUILD_SHA256 7dc93921a5a9c15da1435163a1bc6a839a9d20c3a10cef4fa5043cafc85c009e
   PASS  the editor row holds a programme each, and can add and remove them
   PASS  assigning a manager with one programme fills it in
   PASS  a manager with several leaves the choice to the operator
+
+### 162. v2.26.0 a copy does not carry the original’s task order or Item 18f
+  PASS  the copy dialog does not start with the original’s task order, and the copy has none
+  PASS  an order typed for the copy is the copy’s order, on the form and in Item 13
+  PASS  a copy kept as copied leaves Item 18f behind and keeps the rest of Item 18
+  PASS  a copy rebuilt from a template takes Item 18f from the template: blank stays blank, an addressee is used
+  PASS  a Revision is not a copy: it keeps the task order and Item 18f
+
+### 161. v2.26.0 the template list is racked and stacked under its prime contract
+  PASS  templates are racked under their prime contract, current revisions only
+  PASS  an order that follows the prime is nested under the prime’s DD-254 and uses its current revision
+  PASS  orders with their own DD-254 sit under their own sub-heading with their own version
+  PASS  closed contracts and templates with no contract number come last; a typed closed contract still comes first
+  PASS  a typed order that follows its prime is pre-selected, said in the status line, and built from the prime’s current DD-254
+  PASS  the list is a labelled listbox worked from the keyboard, and its keys do not submit or close the dialog
+  PASS  typing in the filter narrows the list and keeps the heading of what is left
+  PASS  the match can still be overruled from the list, and Contract Type still lists every Contract Type
+  PASS  a template name cannot create markup in the list or on its button
 
 ### 160. v2.25.1 Phase 0: verified defects from the November 2026 review
   PASS  P0.2 an imported DD-254 carries its prime contract, and Items 1a/1b as source facts
@@ -2020,5 +2038,5 @@ BUILD_SHA256 7dc93921a5a9c15da1435163a1bc6a839a9d20c3a10cef4fa5043cafc85c009e
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1683   FAIL 0
+  PASS 1697   FAIL 0
 ================================

@@ -1,10 +1,16 @@
 # -*- coding: utf-8 -*-
 TITLE="DD-254 Interactive — User Manual"
 SUB="Preparing, validating, issuing and tracking DD Form 254"
-VER="DD254 Interactive v2.25.1 (tool version 2.177)"
+VER="DD254 Interactive v2.26.0 (tool version 2.178)"
 
 DOC = [
-("h1","DD254 Interactive v2.25.1 changes"),
+("h1","DD254 Interactive v2.26.0 changes"),
+("b","<b>New: the template list is organised by contract.</b> In the create and copy dialogs, <b>DD-254 template</b> now opens a list with one group per prime contract, the contract you typed first. Under each contract is its current DD-254 with its version, the task orders that <i>follow the prime contract</i> nested beneath it, and the orders that have a DD-254 of their own under their own heading, each with its own version. See 3.18."),
+("b","<b>Current revisions only.</b> A revision that has been superseded is no longer offered when a DD-254 is made. It stays in the repository as the record of what earlier DD-254s were built from."),
+("b","<b>Type to filter.</b> The list has a filter box for the contract, the order or the template name. Up and down arrows move, Enter chooses, Esc closes the list."),
+("b","<b>Changed: a copy does not carry the original’s task order or Item 18f.</b> The task order box in the copy dialog starts empty, and the copy’s Item 18f starts unticked with no address. A template that names an 18f addressee still supplies its own. A Revision or a Final keeps both. See 3.4."),
+("n","The Contract Type list, the template picker above Item 13 and the template box on a dashboard card are unchanged in this version."),
+("h2","DD254 Interactive v2.25.1 changes"),
 ("b","<b>Fixed: a received DD-254 joins its contract’s revision chain.</b> <i>Create from a received DD-254</i> now records Item 2a as the template’s prime contract (and a task order’s own order number), so an imported government Revision joins the chain of the Original saved for that contract."),
 ("b","<b>Items 1a and 1b of a received DD-254 are recorded, not applied.</b> The import preview, the template’s row and the revision review show what the source said. They are never written to a form."),
 ("b","<b>A template recorded as an Original or a Revision with no prime contract</b> — every received DD-254 imported before this version — shows <i>Contract number missing — revision chain cannot include this</i> on its row. Enter the prime contract (2a) to bring it into its chain."),
@@ -284,6 +290,7 @@ DOC = [
         ["Copy the form only","The form and the NISS verification. The notes and to-dos stay on the original, because they are the record of work already done on it."]]),
 ("note","Either way the copy starts at <b>Draft</b> with no workflow history: status, holds, distribution record, countersignature, issue date, review date and the validation override stay with the original. Those are things that happened to that DD-254, and a copy they did not happen to must not claim them. Copying uses the same routine a spawned revision uses, so this means the same thing everywhere."),
 ("p","<b>Blocks 10 to 16 of the copy.</b> The copy dialog asks the question the create dialog asks. <b>Keep as copied</b> carries the original’s Item 10 and 11 selections and its Block 13 across, and is the default. <b>DD-254 template</b> or <b>Contract Type</b> rebuilds Blocks 10 to 16 from the one you pick, and the dialog names it before the copy is made. A copy of a DD-254 that was built from a contract’s own template is not offered <b>Keep as copied</b>: its language belongs to one contract, so the copy is rebuilt from the template for the contract you name."),
+("n","<b>Not copied: the task order and Item 18f.</b> The task order box starts empty — enter the order this copy is for, if it has one — and Item 18f starts unticked with no address, because sending a copy to somebody else was an instruction about the original. A template that names an 18f addressee supplies its own. Items 18a to 18e stay as they were."),
 ("n","<b>The copy’s name</b> is shown at the bottom of the dialog and follows the fields as you change them: give the copy another contract number and it is named for that contract. With nothing changed it is <i>Copy of</i> the original, so the two can be told apart. Type in the box to call it something else."),
 ("p","<b>Resetting a DD-254 in place.</b> A card carrying workflow history shows a <b>Reset workflow</b> button, so a DD-254 you have worked on can be put back to a clean run without copying it and losing everything done since. It is the same reset a copy performs, with a confirmation listing exactly what will go."),
 ("n","Kept: the form, your notes, to-dos and NISS verification."),
@@ -403,7 +410,7 @@ DOC = [
 ("n","An <b>Original</b> also asks for <b>Block 2b</b>. It cannot be left blank: enter the subcontract number, or <b>N/A</b> when the DD-254 is not a subcontract. <b>N/A</b> goes in Item 2b but is not used in the name."),
 ("n","A <b>Solicitation</b> also asks for <b>Block 2c</b> and the <b>due date</b> beside it. Both are required."),
 ("n","An optional <b>task order, BPA, call or effort number</b> is carried into the task-order field and shown as the DD-254\u2019s primary identifier, with the prime contract beside it."),
-("n","<b>Which template is this DD-254 built from?</b> The dialog offers two kinds. <b>DD-254 template</b> lists the templates saved for individual contracts; if what you typed matches exactly one, it is already selected. <b>Contract Type</b> lists every Contract Type you have saved. The one selected is named beneath the list and applied in full when the DD-254 is created. Pick another, or pick none. What you typed is not replaced by what the template carries."),
+("n","<b>Which template is this DD-254 built from?</b> The dialog offers two kinds. <b>DD-254 template</b> opens a list grouped by prime contract, the contract you typed first. Each contract shows its current DD-254 with its version (for example <i>v2 Gov Rev 1</i>); the task orders that follow the prime contract sit beneath it and use that DD-254; orders with a DD-254 of their own are listed under <i>Orders with their own DD-254</i>, each with its own version. Superseded revisions are not listed. Closed contracts come after the open ones, and templates with no contract number last. If what you typed matches, the matching line is already selected — for an order that follows its prime, the order’s own line. Type in the filter box to narrow the list. <b>Contract Type</b> lists every Contract Type you have saved. The one selected is named beneath the list and applied in full when the DD-254 is created. Pick another, or pick none. What you typed is not replaced by what the template carries."),
 ("n","A DD-254 template is filed under one contract. Choosing one filed under a different contract is allowed — you may know it is the right starting point — and the dialog says where it is filed before you create."),
 ("n","The <b>Security Manager</b> chosen here is kept on this DD-254. Changing the repository later does not change it."),
 ("h1","4. The form — preparing the DD-254"),

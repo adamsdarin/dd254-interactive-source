@@ -1,3 +1,40 @@
+## v2.26.0 — 1 December 2026
+
+Tool version 2.178. The template list is organised by contract, and a copy no
+longer carries the task order or Item 18f.
+
+- **New: the template list is racked and stacked.** In the create and copy
+  dialogs, **DD-254 template** opens a list with one group per prime contract,
+  the contract you typed first and marked *matches this DD-254*. Under each
+  contract: its current DD-254 with its version (*v2 Gov Rev 1*); the task
+  orders that **follow the prime contract** nested beneath it, each saying it
+  uses that DD-254; and, under *Orders with their own DD-254*, the orders that
+  have one, each with its own version. Closed contracts come after the open
+  ones, and templates with no contract number last.
+- **Current revisions only.** A superseded revision is no longer offered when a
+  DD-254 is made. It stays in the repository as the record of what earlier
+  DD-254s were built from.
+- **A typed order that follows its prime lands on its own line**, and the
+  dialog says so: "Task Order 0005 follows prime contract … “Aurora prime”
+  (v2 · Government Revision 1) will be applied." Choosing such a line applies
+  the prime's current template.
+- **Type to filter** by contract, order or template name. The list works from
+  the keyboard (arrows, Enter, Esc) and every line has a spoken name for a
+  screen reader.
+- **Changed: a copy does not carry the original's task order.** The task order
+  box in the copy dialog starts empty. A box left empty now also clears the
+  order on the copied form, the "specific to the order above" box and the
+  supported-effort line in Item 13 — it used to leave the original's number
+  on the form.
+- **Changed: a copy does not carry the original's Item 18f.** The copy starts
+  with 18f unticked and no address. A template that names an 18f addressee
+  still supplies its own. Items 18a to 18e are kept. A Revision or a Final
+  keeps the order and 18f, as before.
+- Unchanged in this version: the Contract Type list, the template picker above
+  Item 13 and the template box on a dashboard card.
+
+1697 assertions pass; both builds pass the native-browser smoke test.
+
 ## v2.25.1 — 26 November 2026
 
 Tool version 2.177. A patch release of verified defects from the November 2026

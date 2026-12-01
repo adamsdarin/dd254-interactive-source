@@ -342,25 +342,58 @@ class CDP {
          from - a DD-254 template or a Contract Type - and lists what is saved
          under each. Driven in the browser because it is a control the owner
          presses. The libraries are put back as they were found. */
-      const tkCtWas=tplLoad(TPL_CT), tkB13Was=tplLoad(TPL_B13);
-      await tplSave(TPL_CT,[{ioId:'smk-a',label:'Smoke Alpha',data:Object.assign(ctBlankData(),{primeContract:'SMK-ALPHA',i13:'SMOKE ALPHA.'})}]);
+      /* RESTATED v2.26.0: this drove a plain select (selectedIndex, .options,
+         value by position). The control is the grouped listbox now, so it is
+         driven as one, in a real browser, where focus and layout are real:
+         the superseded Original is not listed, a typed order that follows its
+         prime lands on its own line, the arrow keys and Enter work the list
+         without submitting or closing the dialog, and Contract Type still
+         lists what is saved. */
+      const tkCtWas=tplLoad(TPL_CT), tkB13Was=tplLoad(TPL_B13), tkOrdWas=tplLoad(TPL_ORDERS);
+      await tplSave(TPL_CT,[{ioId:'smk-o',label:'Smoke Alpha original',srcType:'orig',srcDate:'2025-01-01',data:Object.assign(ctBlankData(),{primeContract:'SMK-ALPHA',i13:'SMOKE OLD.'})},
+        {ioId:'smk-a',label:'Smoke Alpha',srcType:'rev',srcRev:'1',srcDate:'2026-01-01',data:Object.assign(ctBlankData(),{primeContract:'SMK-ALPHA',i13:'SMOKE ALPHA.'})}]);
+      await tplSave(TPL_ORDERS,[{recordType:'order',ioId:'smk-ord',label:'SMK-ALPHA 0005',primeContract:'SMK-ALPHA',number:'0005',orderType:'Task Order',coverageMode:'prime',sourceMode:'review'}]);
       await tplSave(TPL_B13,[{label:'Smoke Type',data:Object.assign(ctBlankData(),{i13:'SMOKE TYPE.'})}]);
       const dlgT=dashPartyPrompt({heading:'smoke',stage:'orig'});
-      for(let i=0;i<100&&!document.getElementById('np_tpl');i++) await new Promise(function(r){setTimeout(r,20);});
-      let tkAuto='',tkTypes=[],tkNote='';
-      const tkPrime=document.getElementById('np_prime'), tkSel=document.getElementById('np_tpl');
-      if(tkPrime&&tkSel){
+      for(let i=0;i<100&&!document.getElementById('np_tplbtn');i++) await new Promise(function(r){setTimeout(r,20);});
+      let tkAuto='',tkFollow='',tkNames=[],tkTypes=[],tkNote=''; const tkKeys={};
+      const tkPrime=document.getElementById('np_prime'), tkOrder=document.getElementById('np_order'), tkBtn=document.getElementById('np_tplbtn');
+      if(tkPrime&&tkOrder&&tkBtn){
+        const tkQ=document.getElementById('np_tplq'), tkList=document.getElementById('np_tpllist');
+        const tkLabels=function(){ return Array.from(tkList.querySelectorAll('[role=option]')).map(function(o){ return o.getAttribute('aria-label'); }); };
+        const tkKey=function(k){ tkQ.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true})); };
         tkPrime.value='SMK-ALPHA'; tkPrime.oninput();
-        tkAuto=(tkSel.options[tkSel.selectedIndex]||{}).textContent||'';
+        tkAuto=tkBtn.getAttribute('aria-label')||'';
+        tkOrder.value='0005'; tkOrder.oninput();
+        tkFollow=tkBtn.getAttribute('aria-label')||'';
+        tkBtn.click();
+        tkNames=tkLabels();
+        tkKeys.focus=(document.activeElement===tkQ);
+        tkKeys.visible=tkList.getBoundingClientRect().height>0;
+        tkKey('ArrowUp');
+        const tkActId=tkQ.getAttribute('aria-activedescendant');
+        tkKeys.act=tkActId?(document.getElementById(tkActId).getAttribute('aria-label')||''):'';
+        tkKey('Enter');
+        tkKeys.after=tkBtn.getAttribute('aria-label')||'';
+        tkKeys.dialog=!!document.getElementById('dashPartyDlg');
+        tkKeys.closed=(tkBtn.getAttribute('aria-expanded')==='false');
+        tkKeys.back=(document.activeElement===tkBtn);
         document.getElementById('np_tk_b13').click();
-        tkTypes=Array.from(tkSel.options).map(function(o){ return o.textContent; });
-        tkSel.value='0'; tkSel.onchange();
+        tkBtn.click();
+        tkTypes=tkLabels();
+        const tkType=Array.from(tkList.querySelectorAll('[role=option]')).filter(function(o){ return o.getAttribute('aria-label')==='Smoke Type'; })[0];
+        if(tkType) tkType.click();
         tkNote=document.getElementById('np_match').textContent;
       }
       const tkCancel=document.getElementById('np_cancel'); if(tkCancel) tkCancel.click();
       await dlgT;
-      await tplSave(TPL_CT,tkCtWas); await tplSave(TPL_B13,tkB13Was);
-      const tplChooserOk=tkAuto==='Smoke Alpha \u00b7 SMK-ALPHA'&&tkTypes.length===2&&tkTypes[1]==='Smoke Type'
+      await tplSave(TPL_CT,tkCtWas); await tplSave(TPL_B13,tkB13Was); await tplSave(TPL_ORDERS,tkOrdWas);
+      const tplChooserOk=/^Template: SMK-ALPHA, prime contract DD-254, Smoke Alpha, version 2, Government Revision 1/.test(tkAuto)
+        &&/^Template: SMK-ALPHA, Task Order 0005, follows prime contract, uses Smoke Alpha/.test(tkFollow)
+        &&tkNames.length===3&&!tkNames.some(function(n){ return /Smoke Alpha original/.test(n); })
+        &&tkKeys.focus&&tkKeys.visible&&/prime contract DD-254, Smoke Alpha/.test(tkKeys.act)&&/prime contract DD-254, Smoke Alpha/.test(tkKeys.after)
+        &&tkKeys.dialog&&tkKeys.closed&&tkKeys.back
+        &&tkTypes.length===2&&tkTypes[1]==='Smoke Type'
         &&/Smoke Type/.test(tkNote)&&/will be applied/.test(tkNote);
       /* v2.17.0: the two policies an organisation can require, and the Done
          button that now says what is outstanding instead of pointing at a
