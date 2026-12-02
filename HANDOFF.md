@@ -1,17 +1,28 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-12-01 by Claude
+Last updated: 2026-12-02 by Claude
 
-**v2.26.0 (Tool 2.178) is PACKAGED on branch `feature/v2.26.0-tpl-dropdown`,
-build 5cb15dc9 (demo 209d0261); not merged, not tagged, not pushed, demo not
-updated. Waiting for the owner's go-ahead to publish.** 1697 assertions, 0
-failures (14 new: section 161, the list, nine; section 162, the copy, five; 10
-restated, listed in RELEASE_ASSESSMENT_v2.26.0.md). check_scripts,
-check_release_tools, check_documentation, check_manifest and verify_pdflib
-pass; the kit rebuilds byte-identically; both builds pass the native-browser
-smoke test (its `tplChooserOk` now drives the list, keyboard included); the
-CSP is byte-for-byte v2.25.1's; the open list was photographed in headless
-Chrome with fictional data.
+**Latest published release: v2.26.0 (Tool 2.178)**, build 5cb15dc9 (demo
+209d0261), published 2026-12-02 on the owner's go-ahead ("go ahead and publish
+v2.26.0"). `verify` passed on 778b5ea (branch `feature/v2.26.0-tpl-dropdown`),
+main fast-forwarded to it, SSH-signed tag v2.26.0 at 778b5ea (GitHub reports
+the signature valid); the release workflow passed on its first run. Verified
+from a fresh download: 12/12 checksums; both HTML files byte-identical to the
+local build; the provenance attestation (official 5cb15dc9..., demo
+209d0261..., ref refs/tags/v2.26.0, attested commit 778b5ea); every attached
+document is v2.26.0 / 2.178; the kit holds no bytecode and rebuilds the build
+byte-identically; both downloaded builds pass the native-browser smoke test.
+Live demo published as dd254-interactive 579542b (staged blob checked against
+the release demo first) and served by Pages, byte-identical to the attested
+demo asset.
+
+At packaging: 1697 assertions, 0 failures (14 new: section 161, the list,
+nine; section 162, the copy, five; 10 restated, listed in
+RELEASE_ASSESSMENT_v2.26.0.md). check_scripts, check_release_tools,
+check_documentation, check_manifest and verify_pdflib pass; the smoke test's
+`tplChooserOk` now drives the list, keyboard included; the CSP is
+byte-for-byte v2.25.1's; the open list was photographed in headless Chrome
+with fictional data.
 
 What v2.26.0 changes. Two owner requests, 1 December 2026.
 
@@ -44,12 +55,12 @@ What v2.26.0 changes. Two owner requests, 1 December 2026.
    reconciles the supported-effort line (`supText`). Revisions and Finals
    (`dashSpawn`) keep both, asserted.
 
-Open for the owner: publish v2.26.0; whether to build draft two (Contract
+Open for the owner: whether to build draft two (Contract
 Types by programme) and draft three (the same layout for the picker above Item
 13 and the card type-ahead); and the v2.25.1 question about `ctDuplicatePairs`
 treating an Original and its Revisions as duplicates.
 
-Latest published release: **v2.25.1 (Tool 2.177)**, build 7dc93921, published
+Previous release: **v2.25.1 (Tool 2.177)**, build 7dc93921, published
 2026-11-26 on the owner's go-ahead. `verify` passed on e52d5bc (branch
 `fix/v2.25.1`), main fast-forwarded to it, SSH-signed tag v2.25.1 at e52d5bc;
 the release workflow passed on its first run. Verified from a fresh download:
