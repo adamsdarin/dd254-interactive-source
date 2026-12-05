@@ -10577,6 +10577,131 @@ await ta('a manager with several leaves the choice to the operator', async()=>{
   return (blank===''&&kept==='BIRCH'&&dropped==='')
       ? true : JSON.stringify({blank,kept,dropped}); });
 
+H('163. v2.27.0 the office’s own Item 13 rules, by stage');
+/* The owner, 4 December 2026: "custom warnings for text in block 13 based on
+   something be a solicitation vs original defined within the settings". Asked
+   how: both kinds of rule (must contain / must not contain), severity chosen
+   per rule (warning or blocking), on any of Solicitation, Original, Revision
+   and Final. */
+const I13R=(rules)=>E("i13RulesSet("+JSON.stringify(rules)+")");
+const I13RUN=(stage,text)=>{
+  E("window.DD254_STAGE="+JSON.stringify(stage)+";document.getElementById('item13').value="+JSON.stringify(text)+";run();");
+  const mine=a=>(a||[]).filter(m=>/\(Item 13 rule in Settings\.\)$/.test(m));
+  return {err:mine(E("window.DD254_ERRORS")),warn:mine(E("window.DD254_WARNS"))};
+};
+const I13RESET=async()=>{
+  E("i13RulesSet([]);window.TPL_EDIT=null;window.TPL_EDIT_KIND='';clearTimeout(DASH.timer);DASH.current=null;showDashView();resetFormFields();");
+  await wipe();
+};
+await I13RESET();
+t('a rule is cleaned on the way in, so storage only ever holds a rule this version can describe', ()=>{
+  I13R([{kind:'sometimes',severity:'loud',stages:['sol','bogus','final'],text:5,label:null}]);
+  const r=E("i13RulesGet()")[0]||{};
+  const bad=E("localStorage.setItem('dd254_i13_rules','not json');i13RulesGet().length");
+  E("i13RulesSet([])");
+  return (r.kind==='must'&&r.severity==='warn'&&JSON.stringify(r.stages)==='["sol","final"]'&&r.text==='5'&&r.label===''&&typeof r.id==='string'&&r.id&&bad===0)
+    ? true : JSON.stringify({r,bad});
+});
+t('must contain: a Solicitation without the wording is warned, and one with it is not', ()=>{
+  I13R([{label:'Bid wording',kind:'must',text:'for solicitation purposes only',stages:['sol'],severity:'warn'}]);
+  const miss=I13RUN('sol','Bids are due on the date in Item 2c.');
+  const has=I13RUN('sol','THIS DD-254 IS  FOR\nSOLICITATION purposes only.');
+  const msg=miss.warn[0]||'';
+  return (miss.warn.length===1&&!miss.err.length&&has.warn.length===0
+       && msg.indexOf('Item 13 (Bid wording): a Solicitation must contain “for solicitation purposes only”, and this Item 13 does not.')===0
+       && msg.indexOf('set this finding aside')<0)
+    ? true : JSON.stringify({miss,has});
+});
+t('a rule checks only the stages it names', ()=>{
+  const orig=I13RUN('orig','Bids are due on the date in Item 2c.');
+  const rev=I13RUN('rev','Bids are due on the date in Item 2c.');
+  return (!orig.warn.length&&!orig.err.length&&!rev.warn.length) ? true : JSON.stringify({orig,rev});
+});
+t('must not contain, blocking: an award holding solicitation wording is held at Draft', ()=>{
+  I13R([{label:'No bid wording on an award',kind:'mustnot',text:'solicitation',stages:['orig','rev'],severity:'block'}]);
+  const o=I13RUN('orig','Guidance carried over from the solicitation.');
+  const r=I13RUN('rev','Guidance carried over from the Solicitation.');
+  const f=I13RUN('final','Guidance carried over from the solicitation.');
+  const clean=I13RUN('orig','Guidance for the award.');
+  const m=o.err[0]||'';
+  return (o.err.length===1&&!o.warn.length&&/^Item 13 \(No bid wording on an award\): an Original must not contain “solicitation”, and this Item 13 does\./.test(m)
+       && /Correct the wording, or set this finding aside with a reason\./.test(m)
+       && (r.err[0]||'').indexOf(': a Revision must not contain')>0
+       && !f.err.length && !clean.err.length)
+    ? true : JSON.stringify({o,r,f,clean});
+});
+t('capital letters, extra spaces, curly quotes and long dashes do not defeat a rule', ()=>{
+  I13R([{kind:'must',text:"contractor's facility - building 2",stages:['orig'],severity:'warn'}]);
+  const a=I13RUN('orig','Work is at the CONTRACTOR’S   facility – Building 2.');
+  const b=I13RUN('orig','Work is at the contractor’s facility — building 2.');
+  const c=I13RUN('orig','Work is at building 2.');
+  return (!a.warn.length&&!b.warn.length&&c.warn.length===1&&/^Item 13: an Original must contain/.test(c.warn[0]))
+    ? true : JSON.stringify({a,b,c});
+});
+t('a half-written rule is kept but checks nothing', ()=>{
+  I13R([{label:'no wording yet',kind:'must',text:'   ',stages:['sol'],severity:'block'},
+        {label:'no stage yet',kind:'must',text:'proposal',stages:[],severity:'block'}]);
+  const r=I13RUN('sol','Nothing here.');
+  const kept=E("i13RulesGet().length");
+  return (!r.err.length&&!r.warn.length&&kept===2) ? true : JSON.stringify({r,kept});
+});
+t('with no record open, the stage is read from the form', ()=>{
+  I13R([{kind:'must',text:'proposal',stages:['sol'],severity:'warn'}]);
+  E("resetFormFields();document.getElementById('i2c').value='SOL-26-R-0001';");
+  const sol=E("i13RuleStageForForm()");
+  E("resetFormFields();");
+  const orig=E("i13RuleStageForForm()");
+  return (sol==='sol'&&orig==='orig') ? true : JSON.stringify({sol,orig});
+});
+await ta('a Solicitation record is checked as a Solicitation, and a blocking rule can be set aside with a reason', async()=>{
+  await I13RESET();
+  I13R([{label:'Proposal line',kind:'must',text:'proposal',stages:['sol'],severity:'block'}]);
+  await E("draftPut({id:'i13r-sol',title:'Rule test',status:'Draft',stage:'sol',meta:{},workspace:{texts:{i2c:'SOL-26-R-0002',item13:'Bids only.'},checks:{},radios:{},selects:{},perf:[]}})");
+  await E("dashOpen('i13r-sol')");
+  const stage=E("window.DD254_STAGE");
+  const msg=(E("window.DD254_ERRORS")||[]).filter(m=>/Proposal line/.test(m))[0]||'';
+  E("window.uiPrompt=async function(){return 'Proposal wording is in the cover letter for this one.';};");
+  const ok=await E("dismissAdd("+JSON.stringify(msg)+")");
+  E("run();");
+  const after=(E("window.DD254_ERRORS")||[]).filter(m=>/Proposal line/.test(m)).length;
+  const set=(E("window.DD254_DISMISSED")||[]).indexOf(msg)>=0;
+  await I13RESET();
+  return (stage==='sol'&&/^Item 13 \(Proposal line\): a Solicitation must contain “proposal”/.test(msg)&&ok===true&&after===0&&set)
+    ? true : JSON.stringify({stage,msg,ok,after,set});
+});
+t('the rules travel in a Full Backup and come back cleaned', ()=>{
+  I13R([{label:'Kept',kind:'mustnot',text:'draft',stages:['final'],severity:'block'}]);
+  const out=E("settingsExport()").i13Rules||[];
+  E("i13RulesSet([])");
+  E("settingsImport({i13Rules:[{label:'Kept',kind:'mustnot',text:'draft',stages:['final','nope'],severity:'block'}]})");
+  const back=E("i13RulesGet()");
+  E("i13RulesSet([])");
+  return (out.length===1&&out[0].label==='Kept'&&back.length===1&&back[0].kind==='mustnot'&&JSON.stringify(back[0].stages)==='["final"]')
+    ? true : JSON.stringify({out,back});
+});
+await ta('Settings lists each rule to edit, escapes what was typed, and logs every change', async()=>{
+  E("AUD_CACHE=[];");
+  I13R([{label:'<i id="i13x">x</i>',kind:'must',text:'<b id="i13y">y</b>',stages:['sol'],severity:'warn'}]);
+  await E("settingsOpen()");
+  const host=w.document.getElementById('settingsView');
+  const shown=!!host.querySelector('#i13rText_0')&&host.querySelector('#i13rText_0').value==='<b id="i13y">y</b>'
+    &&!!host.querySelector('#i13rStsol_0')&&host.querySelector('#i13rStsol_0').checked&&!host.querySelector('#i13rStorig_0').checked;
+  const escaped=!w.document.getElementById('i13x')&&!w.document.getElementById('i13y');
+  E("i13RuleEdit(0,'stage','orig');i13RuleEdit(0,'severity','block');i13RuleEdit(0,'kind','mustnot');i13RuleEdit(0,'text','bid only');");
+  const r=E("i13RulesGet()")[0]||{};
+  const status=(w.document.getElementById('i13rSt_0')||{}).textContent||'';
+  E("i13RuleAdd();");
+  const added=E("i13RulesGet().length");
+  await E("i13RuleDrop(1)");
+  const left=E("i13RulesGet().length");
+  const log=E("audAll()").filter(x=>x.action==='setting-changed'&&/Item 13 rule/.test(x.detail)).length;
+  E("settingsClose();");
+  await I13RESET();
+  return (shown&&escaped&&JSON.stringify(r.stages)==='["sol","orig"]'&&r.severity==='block'&&r.kind==='mustnot'&&r.text==='bid only'
+       && /Solicitation, Original/.test(status)&&/Blocking/.test(status)&&added===2&&left===1&&log>=6)
+    ? true : JSON.stringify({shown,escaped,r,status,added,left,log});
+});
+
 H('162. v2.26.0 a copy does not carry the original’s task order or Item 18f');
 /* The owner, 1 December 2026: "the task order number, if I copy a contract, is
    being carried over, and 18F is also being carried over. If 18F is blank in a

@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
 TITLE="DD-254 Interactive — User Manual"
 SUB="Preparing, validating, issuing and tracking DD Form 254"
-VER="DD254 Interactive v2.26.0 (tool version 2.178)"
+VER="DD254 Interactive v2.27.0 (tool version 2.179)"
 
 DOC = [
-("h1","DD254 Interactive v2.26.0 changes"),
+("h1","DD254 Interactive v2.27.0 changes"),
+("b","<b>New: Item 13 rules.</b> In Settings, each rule names some wording and says whether Item 13 <i>must contain</i> it or <i>must not contain</i> it, on Solicitations, Originals, Revisions or Finals \u2014 for example, a Solicitation must contain \u201cfor solicitation purposes only\u201d, and an Original must not contain \u201csolicitation\u201d."),
+("b","<b>Warning or Blocking, per rule.</b> A Warning shows with the recommendations and holds nothing. Blocking holds the DD-254 at Draft until the wording is fixed or the finding is set aside with a reason."),
+("n","Capital letters, extra spaces, curly quotes and long dashes do not matter. A rule with no wording or no stage checks nothing. Every change is written to the audit log, and the rules travel in a Full Backup."),
+("h2","DD254 Interactive v2.26.0 changes"),
 ("b","<b>New: the template list is organised by contract.</b> In the create and copy dialogs, <b>DD-254 template</b> now opens a list with one group per prime contract, the contract you typed first. Under each contract is its current DD-254 with its version, the task orders that <i>follow the prime contract</i> nested beneath it, and the orders that have a DD-254 of their own under their own heading, each with its own version. See 3.18."),
 ("b","<b>Current revisions only.</b> A revision that has been superseded is no longer offered when a DD-254 is made. It stays in the repository as the record of what earlier DD-254s were built from."),
 ("b","<b>Type to filter.</b> The list has a filter box for the contract, the order or the template name. Up and down arrows move, Enter chooses, Esc closes the list."),

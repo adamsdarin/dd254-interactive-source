@@ -1,3 +1,27 @@
+## v2.27.0 — 5 December 2026
+
+Tool version 2.179. Your own checks on Item 13 wording, by stage.
+
+- **New: Item 13 rules (Settings).** Each rule names some wording and says
+  whether Item 13 **must contain** it or **must not contain** it, on any of
+  Solicitation, Original, Revision and Final. "A Solicitation must contain
+  'for solicitation purposes only'" and "an Original must not contain
+  'solicitation'" are the two shapes it was built for.
+- **Severity is chosen per rule.** A **Warning** shows with the
+  recommendations and holds nothing. **Blocking** holds the DD-254 at Draft,
+  like any other finding, until the wording is fixed or the finding is set
+  aside with a reason.
+- **The stage comes from the record.** A DD-254 opened from the dashboard is
+  checked as the Solicitation, Original, Revision or Final it is; a form with
+  no record is read from its own solicitation marking and Item 3.
+- Matching ignores capital letters, extra spaces and line breaks, curly
+  quotes and long dashes, so wording pasted from Word still counts. A rule
+  with no wording or no stage is kept but checks nothing.
+- Every change to a rule is written to the audit log, and the rules travel in
+  a Full Backup with the other settings.
+
+1707 assertions pass; both builds pass the native-browser smoke test.
+
 ## v2.26.0 — 1 December 2026
 
 Tool version 2.178. The template list is organised by contract, and a copy no

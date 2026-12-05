@@ -1,4 +1,4 @@
-BUILD_SHA256 5cb15dc9b79255a3cdcf4433f031b90ec735edc209b38f4e706deb5ec5c4c51d
+BUILD_SHA256 0672a018f91696eb520333e75b6003fe037b1410a353d1d5096f1e6b3aaf10ef
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1793,6 +1793,18 @@ BUILD_SHA256 5cb15dc9b79255a3cdcf4433f031b90ec735edc209b38f4e706deb5ec5c4c51d
   PASS  assigning a manager with one programme fills it in
   PASS  a manager with several leaves the choice to the operator
 
+### 163. v2.27.0 the office’s own Item 13 rules, by stage
+  PASS  a rule is cleaned on the way in, so storage only ever holds a rule this version can describe
+  PASS  must contain: a Solicitation without the wording is warned, and one with it is not
+  PASS  a rule checks only the stages it names
+  PASS  must not contain, blocking: an award holding solicitation wording is held at Draft
+  PASS  capital letters, extra spaces, curly quotes and long dashes do not defeat a rule
+  PASS  a half-written rule is kept but checks nothing
+  PASS  with no record open, the stage is read from the form
+  PASS  a Solicitation record is checked as a Solicitation, and a blocking rule can be set aside with a reason
+  PASS  the rules travel in a Full Backup and come back cleaned
+  PASS  Settings lists each rule to edit, escapes what was typed, and logs every change
+
 ### 162. v2.26.0 a copy does not carry the original’s task order or Item 18f
   PASS  the copy dialog does not start with the original’s task order, and the copy has none
   PASS  an order typed for the copy is the copy’s order, on the form and in Item 13
@@ -2038,5 +2050,5 @@ BUILD_SHA256 5cb15dc9b79255a3cdcf4433f031b90ec735edc209b38f4e706deb5ec5c4c51d
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1697   FAIL 0
+  PASS 1707   FAIL 0
 ================================
