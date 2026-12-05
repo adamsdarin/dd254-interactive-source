@@ -1,8 +1,68 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-12-02 by Claude
+Last updated: 2026-12-05 by Claude
 
-**Latest published release: v2.26.0 (Tool 2.178)**, build 5cb15dc9 (demo
+**Latest published release: v2.27.0 (Tool 2.179)**, build 0672a018 (demo
+00b6c201), published 2026-12-05 on the owner's go-ahead ("Commit, tag and
+publish"). `verify` passed on 22423fc (branch `release/v2.27.0`), main
+fast-forwarded to it, SSH-signed tag v2.27.0 at 22423fc; the release workflow
+passed on its first run. Verified from a fresh download: 12/12 checksums; both
+HTML files byte-identical to the local build; the provenance attestation
+(official 0672a018..., demo 00b6c201..., ref refs/tags/v2.27.0, attested
+commit 22423fc); the kit holds no bytecode and rebuilds the build
+byte-identically; both downloaded builds pass the native-browser smoke test.
+Live demo published as dd254-interactive ede5dbe (staged blob checked against
+the release demo first) and served by Pages, byte-identical to the attested
+demo asset (sha256 00b6c201...).
+
+At packaging: 1707 assertions, 0 failures (10 new in section 163, none
+restated). check_scripts, check_release_tools, check_documentation,
+check_manifest and verify_pdflib pass; the Settings editor and the finding it
+raises were photographed in headless Chrome with fictional data.
+
+What v2.27.0 changes. Owner request, 3-4 December 2026, after the templated
+standard-language draft (fill-in fields and variants) was shown and declined:
+"custom warnings for text in block 13 based on something be a solicitation vs
+original defined within the settings". Owner chose both kinds of rule,
+severity per rule, and all four stages.
+
+- **Item 13 rules (Settings, `SETTINGS_DEFS` key `i13Rules`).** localStorage
+  `dd254_i13_rules`, a JSON array cleaned on every read and write by
+  `i13RuleClean` to `{id,label,kind:'must'|'mustnot',text,stages:[sol|orig|
+  rev|final],severity:'warn'|'block'}`. Phrase match after `i13RuleNorm`
+  (case, whitespace, curly quotes, dashes folded). A rule with no wording or no
+  stage checks nothing. Every edit audited (`setting-changed`). Rides in
+  `settingsExport`/`settingsImport`, so in a Full Backup.
+- **Findings.** `i13RuleFindings()` returns `{block,warn}`. The validation pass
+  pushes blocking ones into errors BEFORE the dismissal filter (so they set
+  aside with a reason) and warnings into recommendations; the prep worksheet
+  does the same with `must`/`warn`. `i13RuleMessage` depends only on the rule
+  and the stage, so a set-aside survives edits to the surrounding text.
+- **Stage.** `window.DD254_STAGE` is set from `dashStageOf(rec)` in `dashOpen`
+  and the post-upgrade recount, cleared in `resetFormFields`;
+  `i13RuleStageForForm` falls back to the solicitation marking, then Item 3.
+  (Note: `slScenarioForForm` calls `DASH.stageOfCurrent`, which is defined
+  nowhere, so that branch never runs and it always reads the form. Not
+  changed here.)
+
+**In progress, not committed (2026-12-05): batches, the v2.28.0 candidate.**
+Owner request 2026-12-05: "I want the ability to click a block to 'batch'
+requests from a single person ... rather than renaming the request B1 and
+B2." Owner chose: select the cards and press Batch; one collapsible header per
+batch; auto name, editable; hold/release the batch and move between batches.
+Built in the working `01_TOOL/dd254.htm` (gitignored) with section 164 (12
+assertions) in `dd254_regression.js` on main's working tree; 1719 pass. The
+owner has seen screenshots but has NOT approved a release. Design:
+`rec.batch={id,n,name,at}` on the ROOT record of each chain (spawn and copy
+delete it); `dashBatchSelected` (one requester per batch, roots resolved from
+any selected card), `dashBatchDialog` (new / move into / take out),
+`dashBatchRename`, `dashBatchHold` (one reason, an ordinary hold tagged
+`batch:id`, locked statuses skipped), `dashBatchRelease` (clears only holds
+tagged with that batch; Draft only when no other hold is open),
+`dashBatchHtml` (header + members; under "Recently edited" grouped by the
+batch's received date). Search text includes the batch label.
+
+Previous release: **v2.26.0 (Tool 2.178)**, build 5cb15dc9 (demo
 209d0261), published 2026-12-02 on the owner's go-ahead ("go ahead and publish
 v2.26.0"). `verify` passed on 778b5ea (branch `feature/v2.26.0-tpl-dropdown`),
 main fast-forwarded to it, SSH-signed tag v2.26.0 at 778b5ea (GitHub reports
