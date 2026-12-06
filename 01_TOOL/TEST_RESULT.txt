@@ -1,4 +1,4 @@
-BUILD_SHA256 0672a018f91696eb520333e75b6003fe037b1410a353d1d5096f1e6b3aaf10ef
+BUILD_SHA256 6432fd80037bb643042430a3b675793fa4e568e80d6afcb586bc686593eda67a
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1793,6 +1793,21 @@ BUILD_SHA256 0672a018f91696eb520333e75b6003fe037b1410a353d1d5096f1e6b3aaf10ef
   PASS  assigning a manager with one programme fills it in
   PASS  a manager with several leaves the choice to the operator
 
+### 164. v2.28.0 one person’s requests are batched, held and released together
+  PASS  one person only: a selection from two requesters, or with no requester, is refused
+  PASS  Batch makes Batch 1, received the day the first request came in, and logs it
+  PASS  the dashboard shows the batch as one block with its requests inside, and the rest outside
+  PASS  a second set is Batch 2 with the date chosen in the dialog
+  PASS  a request moves between batches, and can be taken out of its batch
+  PASS  selecting a Revision batches the request it belongs to
+  PASS  Hold batch blocks every request that can still change, with one reason; Release returns them to Draft
+  PASS  Release leaves a request Blocked when it has a hold of its own, and says so
+  PASS  a batch can be renamed, and a blank name goes back to the automatic one
+  PASS  the search box finds a request by its batch
+  PASS  a batch folds away to its header and opens again
+  PASS  a copy and a Revision are new requests: neither joins the batch
+  PASS  selection-bar buttons are white on a dark background, not on the browser’s grey
+
 ### 163. v2.27.0 the office’s own Item 13 rules, by stage
   PASS  a rule is cleaned on the way in, so storage only ever holds a rule this version can describe
   PASS  must contain: a Solicitation without the wording is warned, and one with it is not
@@ -2050,5 +2065,5 @@ BUILD_SHA256 0672a018f91696eb520333e75b6003fe037b1410a353d1d5096f1e6b3aaf10ef
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1707   FAIL 0
+  PASS 1720   FAIL 0
 ================================

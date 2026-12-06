@@ -1,3 +1,35 @@
+## v2.28.0 — 6 December 2026
+
+Tool version 2.180. Batches: one person's requests, grouped by when they came in.
+
+- **New: Batch.** Tick one person's requests on the dashboard and press
+  **🗂 Batch…** in the selection bar. They are grouped under a header instead
+  of being renamed "B1" and "B2". A batch belongs to one requestor: a
+  selection from two people, or a request with no requestor e-mail, is
+  refused with the names that need attention.
+- **Named for you, renamed if you like.** A new batch is called
+  "*Requestor* · Batch *n* · received *date*". The number counts up per
+  person; the date defaults to the earliest selected request's creation day
+  and can be changed in the dialog. **Rename** gives the batch your own name;
+  a blank name returns to the automatic one.
+- **Move between batches, or out.** Pressing Batch on requests that are
+  already batched offers that person's other batches and **Take out of the
+  batch**. Follow-on Revisions and Finals stay with their Original.
+- **Hold and release the whole batch.** **Hold batch** puts every open
+  request in the batch on hold (Blocked) with one reason. **Release batch**
+  clears that hold; a request with another open hold of its own stays
+  Blocked, and you are told which.
+- The batch header shows the count by status, collapses, and **Select**
+  ticks every request in it. Search finds a batch by its name. A duplicated
+  or follow-on DD-254 starts outside any batch. Every batch change is written
+  to the audit log of each request it touches.
+- **Fixed: the selection-bar buttons are readable.** Issue selected, Batch,
+  Export selected and Clear selection showed white text on the browser's
+  light-grey button. They are now white on dark slate, in light and dark
+  themes; any other dashboard button without its own colour gets the same.
+
+1720 assertions pass; both builds pass the native-browser smoke test.
+
 ## v2.27.0 — 5 December 2026
 
 Tool version 2.179. Your own checks on Item 13 wording, by stage.

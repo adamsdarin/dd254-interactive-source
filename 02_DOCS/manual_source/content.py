@@ -1,10 +1,16 @@
 # -*- coding: utf-8 -*-
 TITLE="DD-254 Interactive — User Manual"
 SUB="Preparing, validating, issuing and tracking DD Form 254"
-VER="DD254 Interactive v2.27.0 (tool version 2.179)"
+VER="DD254 Interactive v2.28.0 (tool version 2.180)"
 
 DOC = [
-("h1","DD254 Interactive v2.27.0 changes"),
+("h1","DD254 Interactive v2.28.0 changes"),
+("b","<b>New: batches.</b> Tick one person\u2019s requests on the dashboard and press <b>Batch</b> in the selection bar. They are grouped under a header, named \u201cRequestor \u00b7 Batch n \u00b7 received date\u201d, instead of being renamed B1 and B2. <b>Rename</b> sets your own name; a blank name returns to the automatic one."),
+("b","<b>Move or take out.</b> Pressing Batch on requests already in a batch offers that person\u2019s other batches, or takes them out. A batch holds one requestor\u2019s requests; Revisions and Finals stay with their Original."),
+("b","<b>Hold and release.</b> <b>Hold batch</b> puts every open request in the batch on hold with one reason; <b>Release batch</b> clears it, leaving Blocked any request with another hold of its own."),
+("n","Search finds a batch by its name, the header collapses and <b>Select</b> ticks every request in it. Every batch change is written to each request\u2019s audit log."),
+("b","<b>Fixed: readable selection-bar buttons.</b> Issue selected, Batch, Export selected and Clear selection are now white on dark slate instead of white on light grey."),
+("h2","DD254 Interactive v2.27.0 changes"),
 ("b","<b>New: Item 13 rules.</b> In Settings, each rule names some wording and says whether Item 13 <i>must contain</i> it or <i>must not contain</i> it, on Solicitations, Originals, Revisions or Finals \u2014 for example, a Solicitation must contain \u201cfor solicitation purposes only\u201d, and an Original must not contain \u201csolicitation\u201d."),
 ("b","<b>Warning or Blocking, per rule.</b> A Warning shows with the recommendations and holds nothing. Blocking holds the DD-254 at Draft until the wording is fixed or the finding is set aside with a reason."),
 ("n","Capital letters, extra spaces, curly quotes and long dashes do not matter. A rule with no wording or no stage checks nothing. Every change is written to the audit log, and the rules travel in a Full Backup."),

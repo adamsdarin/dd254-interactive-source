@@ -10577,6 +10577,172 @@ await ta('a manager with several leaves the choice to the operator', async()=>{
   return (blank===''&&kept==='BIRCH'&&dropped==='')
       ? true : JSON.stringify({blank,kept,dropped}); });
 
+H('164. v2.28.0 one person’s requests are batched, held and released together');
+/* The owner, 5 December 2026: "I want the ability to click a block to 'batch'
+   requests from a single person. Often one person will submit a bunch of
+   requests, they'll sit in a holding pattern and submit a new batch, i need a
+   way to organize those rather than renaming the request B1 and B2." Asked
+   how: select the cards and press Batch; one collapsible header per batch;
+   named automatically and renameable; hold and release the batch, and move
+   requests between batches. */
+const BRQ=(id,extra)=>Object.assign({id:id,title:'Request '+id,status:'Draft',stage:'orig',createdAt:'2026-12-03T10:00:00.000Z',updatedAt:'2026-12-03T10:00:00.000Z',
+  requestedBy:'rae.quinn@example.test',requestedByName:'Rae Quinn',meta:{},todos:[],dist:[],holds:[],notes:'',
+  workspace:{texts:{},checks:{},radios:{},selects:{},perf:[]}},extra||{});
+const BRESET=async()=>{
+  E("window.TPL_EDIT=null;window.TPL_EDIT_KIND='';clearTimeout(DASH.timer);DASH.current=null;DASH.selected.clear();DASH.batchClosed=new Set();DASH.filterPerson='';DASH.statusFilter='';DASH.search='';DASH.sort='edited';showDashView();resetFormFields();");
+  await wipe();
+};
+const BSEED=async()=>{
+  await BRESET();
+  for(const r of [BRQ('BQ1'),BRQ('BQ2'),BRQ('BQ3',{createdAt:'2026-12-04T09:00:00.000Z'}),
+                  BRQ('BQ4',{requestedBy:'sam.other@example.test',requestedByName:'Sam Other'}),
+                  BRQ('BQ5',{requestedBy:'',requestedByName:''})])
+    await E("draftPut("+JSON.stringify(r)+")");
+  await E("dashRenderCards()");
+};
+/* Select ids, press Batch, and answer the dialog with fn(dialog). */
+const BDO=async(ids,fn)=>{
+  E("window.__A='';window.uiAlert=async function(m){window.__A=m;};DASH.selected.clear();"+ids.map(i=>"DASH.selected.add('"+i+"');").join(''));
+  E("window.__B=dashBatchSelected();");
+  let d=null;
+  for(let i=0;i<40&&!d;i++){ d=w.document.getElementById('dashBatchDlg'); if(!d){ const a=E("window.__A"); if(a) break; await new Promise(r=>setTimeout(r,25)); } }
+  if(d&&fn) fn(d);
+  await E("window.__B");
+  return {dialog:!!d,alert:String(E("window.__A")||'')};
+};
+const BGET=async id=>await E("draftGet('"+id+"')");
+await BSEED();
+await ta('one person only: a selection from two requesters, or with no requester, is refused', async()=>{
+  const two=await BDO(['BQ1','BQ4']);
+  const none=await BDO(['BQ1','BQ5']);
+  const a=await BGET('BQ1');
+  return (!two.dialog&&/one person’s requests/.test(two.alert)&&/Rae Quinn/.test(two.alert)&&/Sam Other/.test(two.alert)
+       && !none.dialog&&/no requestor e-mail/.test(none.alert)&&!a.batch)
+    ? true : JSON.stringify({two,none,b:a.batch});
+});
+await ta('Batch makes Batch 1, received the day the first request came in, and logs it', async()=>{
+  E("AUD_CACHE=[];");
+  const r=await BDO(['BQ1','BQ2'],d=>{ d.querySelector('#btOk').click(); });
+  const a=await BGET('BQ1'), b=await BGET('BQ2');
+  const log=E("audAll()").filter(x=>x.action==='batch'&&/added to Rae Quinn · Batch 1 · received 3 Dec 2026/.test(x.detail)).length;
+  return (r.dialog&&a.batch&&b.batch&&a.batch.id===b.batch.id&&a.batch.n===1&&a.batch.at==='2026-12-03'&&a.batch.name===''&&log===2
+       && E("DASH.selected.size")===0)
+    ? true : JSON.stringify({r,a:a.batch,b:b.batch,log});
+});
+await ta('the dashboard shows the batch as one block with its requests inside, and the rest outside', async()=>{
+  await E("dashRenderCards()");
+  const blocks=Array.from(w.document.querySelectorAll('#dashCards .dash-batch'));
+  const inside=blocks[0]?Array.from(blocks[0].querySelectorAll('.dash-card')).map(c=>c.getAttribute('data-id')).sort():[];
+  const head=blocks[0]?blocks[0].querySelector('.dash-batch-head').textContent:'';
+  const outside=Array.from(w.document.querySelectorAll('#dashCards > .dash-card')).map(c=>c.getAttribute('data-id')).sort();
+  return (blocks.length===1&&JSON.stringify(inside)==='["BQ1","BQ2"]'&&/Rae Quinn · Batch 1 · received 3 Dec 2026/.test(head)
+       && /2 requests · 2 Draft/.test(head)&&JSON.stringify(outside)==='["BQ3","BQ4","BQ5"]')
+    ? true : JSON.stringify({n:blocks.length,inside,head,outside});
+});
+await ta('a second set is Batch 2 with the date chosen in the dialog', async()=>{
+  const r=await BDO(['BQ3'],d=>{ d.querySelector('#btAt').value='2026-12-04'; d.querySelector('#btOk').click(); });
+  const c=await BGET('BQ3'), a=await BGET('BQ1');
+  return (r.dialog&&c.batch&&c.batch.n===2&&c.batch.at==='2026-12-04'&&c.batch.id!==a.batch.id) ? true : JSON.stringify({c:c.batch});
+});
+await ta('a request moves between batches, and can be taken out of its batch', async()=>{
+  const b2=(await BGET('BQ3')).batch.id;
+  const mv=await BDO(['BQ2'],d=>{ d.querySelector('#btInto_'+b2).click(); d.querySelector('#btOk').click(); });
+  const moved=(await BGET('BQ2')).batch||{};
+  const out=await BDO(['BQ2'],d=>{ d.querySelector('#btOut').click(); d.querySelector('#btOk').click(); });
+  const gone=(await BGET('BQ2')).batch;
+  const log=E("audAll()").filter(x=>x.id==='BQ2'&&x.action==='batch').map(x=>x.detail);
+  return (mv.dialog&&moved.id===b2&&moved.n===2&&out.dialog&&!gone
+       && log.some(t=>/^moved from Rae Quinn · Batch 1 .* to Rae Quinn · Batch 2/.test(t))&&log.some(t=>/^taken out of Rae Quinn · Batch 2/.test(t)))
+    ? true : JSON.stringify({moved,gone,log});
+});
+await ta('selecting a Revision batches the request it belongs to', async()=>{
+  await E("draftPut("+JSON.stringify(BRQ('BQ2R',{parentId:'BQ2',rootId:'BQ2',stage:'rev',createdAt:'2026-12-05T09:00:00.000Z'}))+")");
+  const b1=(await BGET('BQ1')).batch.id;
+  const r=await BDO(['BQ2R'],d=>{ d.querySelector('#btInto_'+b1).click(); d.querySelector('#btOk').click(); });
+  const root=(await BGET('BQ2')).batch||{}, kid=(await BGET('BQ2R')).batch;
+  await E("dashRenderCards()");
+  const blk=w.document.querySelector('#dashCards .dash-batch[data-batch="'+b1+'"]');
+  const ids=blk?Array.from(blk.querySelectorAll('.dash-card')).map(c=>c.getAttribute('data-id')).sort():[];
+  return (r.dialog&&root.id===b1&&!kid&&JSON.stringify(ids)==='["BQ1","BQ2","BQ2R"]') ? true : JSON.stringify({root,kid,ids});
+});
+await ta('Hold batch blocks every request that can still change, with one reason; Release returns them to Draft', async()=>{
+  const b1=(await BGET('BQ1')).batch.id;
+  await E("draftPatch('BQ2',function(x){ x.status='Issued'; })");
+  E("window.dashHoldPrompt=async function(){ return 'Waiting on the SCG for the whole set'; };");
+  await E("dashBatchHold('"+b1+"')");
+  const a=await BGET('BQ1'), iss=await BGET('BQ2');
+  const ah=(a.holds||[])[0]||{};
+  await E("dashRenderCards()");
+  const head=(w.document.querySelector('.dash-batch[data-batch="'+b1+'"] .dash-batch-head')||{}).textContent||'';
+  await E("dashBatchRelease('"+b1+"')");
+  const a2=await BGET('BQ1');
+  const log=E("audAll()").filter(x=>x.action==='batch-held'||x.action==='batch-released').length;
+  return (a.status==='Blocked'&&ah.t==='Waiting on the SCG for the whole set'&&ah.batch===b1&&!ah.done
+       && iss.status==='Issued'&&!(iss.holds||[]).length&&/batch on hold/.test(head)&&/Release batch/.test(head)
+       && a2.status==='Draft'&&a2.holds[0].done===true&&a2.holds[0].how==='batch released'&&log===2)
+    ? true : JSON.stringify({a:a.status,ah,iss:iss.status,head,a2:a2.status,h2:a2.holds,log});
+});
+await ta('Release leaves a request Blocked when it has a hold of its own, and says so', async()=>{
+  await E("draftPatch('BQ2',function(x){ x.status='Draft'; })");
+  const b1=(await BGET('BQ1')).batch.id;
+  await E("dashBatchHold('"+b1+"')");
+  await E("draftPatch('BQ1',function(x){ x.holds.push({t:'Own question to the GCA',s:'Blocked',d:'2026-12-05',ts:'x',done:false}); })");
+  E("window.__A='';window.uiAlert=async function(m){window.__A=m;};");
+  await E("dashBatchRelease('"+b1+"')");
+  const a=await BGET('BQ1'), b=await BGET('BQ2');
+  const own=a.holds.filter(h=>!h.done).map(h=>h.t);
+  return (a.status==='Blocked'&&JSON.stringify(own)==='["Own question to the GCA"]'&&b.status==='Draft'
+       && /stays Blocked/.test(String(E("window.__A")))&&/Request BQ1/.test(String(E("window.__A"))))
+    ? true : JSON.stringify({a:a.status,own,b:b.status,alert:E("window.__A")});
+});
+await ta('a batch can be renamed, and a blank name goes back to the automatic one', async()=>{
+  const b1=(await BGET('BQ1')).batch.id;
+  E("window.uiPrompt=async function(){ return 'Spring site visits'; };");
+  await E("dashBatchRename('"+b1+"')");
+  const named=[(await BGET('BQ1')).batch.name,(await BGET('BQ2')).batch.name];
+  E("window.uiPrompt=async function(){ return ''; };");
+  await E("dashBatchRename('"+b1+"')");
+  const back=(await BGET('BQ1')).batch;
+  return (JSON.stringify(named)==='["Spring site visits","Spring site visits"]'&&back.name===''&&E("dashBatchLabel("+JSON.stringify(back)+",{requestedByName:'Rae Quinn'})")==='Rae Quinn · Batch 1 · received 3 Dec 2026')
+    ? true : JSON.stringify({named,back});
+});
+t('the search box finds a request by its batch', ()=>{
+  const x=E("dashSearchText("+JSON.stringify(BRQ('S1',{batch:{id:'bS',n:2,name:'',at:'2026-12-04'}}))+")");
+  /* The search text is folded to lower case; matching is case-insensitive. */
+  return /rae quinn · batch 2 · received 4 dec 2026/.test(x) ? true : x;
+});
+await ta('a batch folds away to its header and opens again', async()=>{
+  const b1=(await BGET('BQ1')).batch.id;
+  E("dashBatchToggle('"+b1+"')"); await E("dashRenderCards()");
+  const shut=w.document.querySelectorAll('.dash-batch[data-batch="'+b1+'"] .dash-card').length;
+  const tog=w.document.querySelector('.dash-batch[data-batch="'+b1+'"] .dash-batch-tog').getAttribute('aria-expanded');
+  E("dashBatchToggle('"+b1+"')"); await E("dashRenderCards()");
+  const open=w.document.querySelectorAll('.dash-batch[data-batch="'+b1+'"] .dash-card').length;
+  return (shut===0&&tog==='false'&&open===3) ? true : JSON.stringify({shut,tog,open});
+});
+await ta('a copy and a Revision are new requests: neither joins the batch', async()=>{
+  E("window.uiConfirm=async function(){return true;};");
+  await E("draftPatch('BQ1',function(x){ x.status='Issued'; x.issuedAt='2026-12-05T00:00:00Z'; x.holds=[]; })");
+  const before=(await E("draftAll()")).map(r=>r.id);
+  await E("dashSpawn('BQ1','rev')");
+  const rev=(await E("draftAll()")).filter(r=>before.indexOf(r.id)<0)[0]||{};
+  E("window.__D=dashDuplicate('BQ3');");
+  const d=await waitFor(()=>w.document.getElementById('dashCopyDlg'),'the copy dialog');
+  d.querySelector('#cpForm').click();
+  await E("window.__D");
+  const cp=(await E("draftAll()")).filter(r=>r.copiedFrom==='BQ3')[0]||{};
+  await BRESET();
+  return (rev.id&&rev.parentId==='BQ1'&&!rev.batch&&cp.id&&!cp.batch) ? true : JSON.stringify({rev:{id:rev.id,b:rev.batch},cp:{id:cp.id,b:cp.batch}});
+});
+await ta('selection-bar buttons are white on a dark background, not on the browser’s grey', async()=>{
+  const css=Array.from(w.document.querySelectorAll('style')).map(s=>s.textContent).join('\n');
+  const base=(css.match(/(^|\})\s*\.dash-btn\{border:none[^}]*\}/m)||[''])[0];
+  const bar=(css.match(/\.dash-sel-bar \.dash-btn\{[^}]*\}/)||[''])[0];
+  const btns=w.document.querySelectorAll('#dashSelBar .dash-btn').length;
+  const ok=/color:#fff/.test(base)&&/background:var\(--dcsa-slate/.test(base)&&/background:var\(--dcsa-slate[^;]*!important/.test(bar)&&btns>=4;
+  return ok ? true : JSON.stringify({base,bar,btns});
+});
+
 H('163. v2.27.0 the office’s own Item 13 rules, by stage');
 /* The owner, 4 December 2026: "custom warnings for text in block 13 based on
    something be a solicitation vs original defined within the settings". Asked
