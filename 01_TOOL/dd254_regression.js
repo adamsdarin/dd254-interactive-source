@@ -3306,11 +3306,14 @@ t('the print stylesheet is untouched by the theme', ()=>{
   const css=w.document.getElementById('themeSheet').textContent;
   return css.indexOf('@media print')<0 ? true : 'theme sheet declares print rules';
 });
+/* Restated for the SF-328 redesign (owner request, December 2026): the dark
+   theme is now a swap of the shared design tokens, so the severity colours are
+   --err, --warn and --ok beside the body ink --ink. Same property, new names. */
 t('severity colours stay distinct from body text in dark', ()=>{
   const css=w.document.getElementById('themeSheet').textContent;
   const dark=css.slice(css.indexOf('[data-theme="dark"]{'), css.indexOf('}',css.indexOf('[data-theme="dark"]{')));
-  const g=k=>{ const m=dark.match(new RegExp('--sh-'+k+':\\s*(#[0-9a-fA-F]{6})')); return m&&m[1].toLowerCase(); };
-  const ink=g('ink'), bad=g('bad'), warn=g('warn'), good=g('good');
+  const g=k=>{ const m=dark.match(new RegExp('--'+k+':\\s*(#[0-9a-fA-F]{6})')); return m&&m[1].toLowerCase(); };
+  const ink=g('ink'), bad=g('err'), warn=g('warn'), good=g('ok');
   const all=[ink,bad,warn,good];
   return all.every(Boolean) && new Set(all).size===4 ? true : {ink,bad,warn,good};
 });
