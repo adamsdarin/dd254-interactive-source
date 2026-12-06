@@ -17,6 +17,28 @@ At packaging: 1720 assertions, 0 failures (13 new in section 164, none
 restated). check_scripts, check_release_tools, check_documentation,
 check_manifest and verify_pdflib pass.
 
+**After v2.28.0, not released (branch `fix/notices-and-smoke-diagnostics`).**
+Two defects found while building the SF-328 tool on this pattern, fixed at
+the owner's request ("fix the DD-254 defects too"). Neither touches a build.
+
+- **The tslib notice was misquoted.** `THIRD_PARTY_NOTICES.md` said its quote
+  was "present verbatim in the shipped file", but it quoted tslib's later
+  0BSD grant ("Permission to use, copy, modify...") joined to the Apache
+  disclaimer. The bundle carries the Apache-2.0 header ("All rights reserved.
+  Licensed under the Apache License..."). The quote is now the build's exact
+  block, and `check_documentation.py` fails if it is ever not in the newest
+  build as quoted (shown to fail on the old text). The notices file is not a
+  release asset, so no published release needs correcting.
+- **The smoke test's start-up diagnostics were built too early.**
+  `browserDiagnostics()` was evaluated as the port wait's label, before Chrome
+  had written anything, so a timeout always read "chrome said nothing". It is
+  now read when a wait gives up; Chrome's exit is tracked and ends the wait at
+  once ("Chrome exited (code N) before opening DevTools"); the port wait is
+  60s instead of 15s, for cold starts on a runner. SF-328's CI failed exactly
+  this way once on a green commit. Proved with `DD254_BROWSER_PATH` set to
+  node: fails in 4s showing exit code 9 and the stderr lines. Release and demo
+  pass locally.
+
 What v2.28.0 changes.
 
 - **Batches.** Owner request 2026-12-05: "I want the ability to click a block

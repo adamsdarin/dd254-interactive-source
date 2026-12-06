@@ -59,4 +59,14 @@ assert bom.exists(), 'The SBOM is missing; run python 02_DOCS/make_sbom.py'
 assert bom.read_text(encoding='utf-8')==sbom.build_doc(), (
     'The SBOM does not match the build; run python 02_DOCS/make_sbom.py')
 
-print('DOCUMENTATION: PASS (manual, published copies, guidance, fact sheet, ISSM brief, rule catalog and SBOM)')
+# THIRD_PARTY_NOTICES.md quotes the tslib notice and tells the reader it is in
+# the shipped file exactly as quoted. Up to v2.28.0 it quoted a different text
+# (tslib's later 0BSD grant joined to the Apache disclaimer), which the bundle
+# has never carried, and nothing compared the two.
+notices=(ROOT/'THIRD_PARTY_NOTICES.md').read_text(encoding='utf-8')
+quote=re.search(r"\*\*On tslib's licence\.\*\*.*?```\n(.*?)\n```",notices,re.S)
+assert quote and len(quote.group(1))>200, 'THIRD_PARTY_NOTICES.md has no quoted tslib notice'
+assert quote.group(1) in build.read_text(encoding='utf-8'), (
+    f'The tslib notice quoted in THIRD_PARTY_NOTICES.md is not in {build.name} as quoted')
+
+print('DOCUMENTATION: PASS (manual, published copies, guidance, fact sheet, ISSM brief, rule catalog, SBOM and tslib notice)')

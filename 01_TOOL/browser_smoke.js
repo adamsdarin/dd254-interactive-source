@@ -43,26 +43,40 @@ const child = cp.spawn(chrome, chromeArgs, { stdio: ['ignore', 'ignore', 'pipe']
    reported nothing but "timeout waiting for Chrome DevTools port" -- which is
    the symptom, never the cause. */
 let chromeStderr = '';
+let chromeExit = null;
 child.stderr.on('data', function (buf) { chromeStderr += String(buf); });
-child.on('error', function (err) { chromeStderr += 'spawn failed: ' + err.message; });
+child.on('error', function (err) { chromeStderr += 'spawn failed: ' + err.message; chromeExit = chromeExit || 'spawn error'; });
+child.on('exit', function (code, signal) { chromeExit = signal ? 'signal ' + signal : 'code ' + code; });
+/* Called when a wait gives up, not when it starts. It used to be evaluated as
+   the wait's label, before Chrome had written a byte, so every timeout read
+   "chrome said nothing" whatever Chrome had said by then. */
 function browserDiagnostics() {
   const lines = chromeStderr.trim().split(/\r?\n/).slice(-12);
   const tail = lines.join('\n    ');
   return '\n  browser: ' + chrome
        + '\n  sandbox dropped for CI: ' + (ciBrowser ? 'yes' : 'no')
+       + '\n  chrome process: ' + (chromeExit ? 'exited, ' + chromeExit : 'still running')
        + (chromeStderr.trim() ? '\n  chrome said:\n    ' + tail : '\n  chrome said nothing');
 }
 
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+/* `label` may be a function, so that what it reports is read at the moment of
+   failure. An error marked `fatal` ends the wait at once instead of being
+   retried until the time runs out. */
 async function waitFor(fn, ms, label) {
   const stop = Date.now() + ms;
+  const name = () => (typeof label === 'function' ? label() : label);
   let last;
   while (Date.now() < stop) {
-    try { const value = await fn(); if (value) return value; } catch (err) { last = err; }
+    try { const value = await fn(); if (value) return value; } catch (err) {
+      if (err && err.fatal) throw new Error(err.message + ' while waiting for ' + name());
+      last = err;
+    }
     await pause(100);
   }
-  throw new Error('timeout waiting for ' + label + (last ? ': ' + last.message : ''));
+  throw new Error('timeout after ' + (ms / 1000) + 's waiting for ' + name() + (last ? ': ' + last.message : ''));
 }
+const fatal = msg => Object.assign(new Error(msg), { fatal: true });
 
 class CDP {
   constructor(url) {
@@ -95,10 +109,13 @@ class CDP {
   let cdp;
   try {
     const portFile = path.join(profile, 'DevToolsActivePort');
+    /* A cold start on a hosted runner can take longer than 15s; a Chrome that
+       has already exited will never open the port, so that ends the wait. */
     const port = await waitFor(() => {
-      if (!fs.existsSync(portFile)) return 0;
-      return Number(fs.readFileSync(portFile, 'utf8').split(/\r?\n/)[0]);
-    }, 15000, 'Chrome DevTools port' + browserDiagnostics());
+      if (fs.existsSync(portFile)) return Number(fs.readFileSync(portFile, 'utf8').split(/\r?\n/)[0]);
+      if (chromeExit) throw fatal('Chrome exited (' + chromeExit + ') before opening DevTools');
+      return 0;
+    }, 60000, () => 'Chrome DevTools port' + browserDiagnostics());
     const target = await waitFor(async () => {
       const list = await (await fetch('http://127.0.0.1:' + port + '/json/list')).json();
       return list.find(x => x.type === 'page');

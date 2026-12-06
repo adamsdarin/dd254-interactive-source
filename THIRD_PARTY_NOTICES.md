@@ -64,23 +64,26 @@ shipped here. Microsoft later relicensed tslib to 0BSD (from 1.14.0 onward);
 that relicensing does not retroactively change the notice embedded in this
 bundle, so the Apache-2.0 text is reproduced rather than the newer terms.
 
-The notice below is present verbatim in the shipped file, immediately after
+The notice below is in the shipped file exactly as quoted, immediately after
 the library's opening wrapper — you do not have to take this document's word
-for it:
+for it. `.github/scripts/check_documentation.py` fails if this quotation and
+the newest build ever differ.
 
 ```
-Copyright (c) Microsoft Corporation.
+/*! *****************************************************************************
+    Copyright (c) Microsoft Corporation. All rights reserved.
+    Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+    this file except in compliance with the License. You may obtain a copy of the
+    License at http://www.apache.org/licenses/LICENSE-2.0
 
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted.
+    THIS CODE IS PROVIDED ON AN *AS IS* BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+    KIND, EITHER EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED
+    WARRANTIES OR CONDITIONS OF TITLE, FITNESS FOR A PARTICULAR PURPOSE,
+    MERCHANTABLITY OR NON-INFRINGEMENT.
 
-THIS CODE IS PROVIDED ON AN *AS IS* BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-KIND, EITHER EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED
-WARRANTIES OR CONDITIONS OF TITLE, FITNESS FOR A PARTICULAR PURPOSE,
-MERCHANTABLITY OR NON-INFRINGEMENT.
-
-See the Apache Version 2.0 License for specific language governing permissions
-and limitations under the License.
+    See the Apache Version 2.0 License for specific language governing permissions
+    and limitations under the License.
+    ***************************************************************************** */
 ```
 
 Full Apache-2.0 text: <https://www.apache.org/licenses/LICENSE-2.0>
