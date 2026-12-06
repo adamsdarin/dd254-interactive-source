@@ -33,6 +33,7 @@
    this selector is the whole change if that decision is reversed. */
 :root,.fw{--navy:#2b3440;--navy2:#3a4552;--steel:#4a5866;--accent:#5a6b7c;--line:#d5dbe1;--bg:#f3f5f7;--card:#fff;--ink:#1d232a;--muted:#5d6a77;
   --err:#b03a2e;--err-bg:#fdf0ef;--warn:#99600a;--warn-bg:#fef6e7;--ok:#1e7d47;--ok-bg:#eaf7ef;--info:#2d5f8b;--info-bg:#edf3f9;--blue:#2f5d8a;--focus:#2f6fb0;
+  --mark-u:#1a6030;--mark-u-bg:#e7f3ea;--mark-cui:#5c1a8a;--mark-cui-bg:#f3e8fb;
 /* DD-254's earlier names, kept as aliases so every rule that still uses one
    moves with the palette. Declared here, not only on :root, because a custom
    property inherits its resolved value: an alias resolved on <html> would carry
@@ -43,7 +44,7 @@
   --dcsa-blue:var(--blue);--dcsa-blue-dk:var(--blue);--dcsa-crimson:var(--err);--dcsa-slate:var(--navy2)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:14px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-.layout{display:flex;gap:0;max-width:1280px;margin:16px auto}.form-col{flex:1;min-width:0}.panel-col{width:320px;flex-shrink:0;position:sticky;top:16px;align-self:flex-start;height:calc(100vh - 32px);max-height:calc(100vh - 32px);overflow-y:auto}.fw{background:var(--white);box-shadow:0 4px 20px rgba(0,0,0,.3)}.fh{background:var(--navy);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.fh h1{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;line-height:1.4}.fh .omb{font-size:9.5px;color:#7a9fc0;text-align:right;white-space:nowrap}.cls-banner{background:#1a6030;color:#fff;text-align:center;padding:6px;font-size:10.5px;font-weight:bold;letter-spacing:2px;display:block}.top-bar{background:var(--navy2);padding:7px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.top-bar select,.top-bar input{background:var(--steel);color:#fff;border:1px solid #6a7a8a;padding:3px 7px;font-size:11px;border-radius:3px}.top-bar label{font-size:11px;color:#b0bcc4}.print-bar{background:var(--steel2);padding:8px 18px;display:flex;justify-content:space-between;align-items:center}.print-bar span{font-size:10.5px;color:#c0d8f0}.pbtn{background:var(--accent);color:#fff;border:none;padding:7px 18px;border-radius:4px;font-size:11px;font-weight:bold;cursor:pointer;letter-spacing:.4px;text-transform:uppercase}.pbtn:hover{background:#46545f}.ebtn{background:#46606f;color:#fff;border:none;padding:7px 18px;border-radius:4px;font-size:11px;font-weight:bold;cursor:pointer;letter-spacing:.4px;text-transform:uppercase}.ebtn:hover{background:#38505e}.ebtn:disabled{background:#5a7a8a;cursor:wait}.sec{border-bottom:2px solid var(--navy);padding:10px 16px}.sec:last-child{border-bottom:none}.sec-hdr{background:var(--navy);color:#fff;padding:5px 16px;font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px}.sec-row{display:flex;gap:10px;flex-wrap:wrap}.sc{flex:1;min-width:180px}.sc2{flex:2}.sc3{flex:3}.ilabel{display:flex;align-items:flex-start;gap:5px;margin-bottom:5px}.inum{background:var(--navy);color:#fff;font-size:10.5px;font-weight:bold;padding:2px 6px;border-radius:3px;min-width:26px;text-align:center;flex-shrink:0}.ititle{font-size:11px;font-weight:bold;color:var(--navy);text-transform:uppercase;letter-spacing:.3px;line-height:1.3}.inst-box{background:var(--info-bg);border-left:3px solid var(--info);border-radius:0 4px 4px 0;padding:7px 10px;margin:4px 0 6px 0;font-size:10.5px;color:#3a4552;font-family:Arial,sans-serif}.inst-box summary{cursor:pointer;font-weight:bold;color:var(--info);list-style:none;display:flex;align-items:center;gap:5px;user-select:none}.inst-box summary::before{content:'▶';font-size:9px;transition:transform .15s}details[open]>summary::before{content:'▼'}.inst-box .rule-r{background:var(--rule-bg);border:1px solid #e8a09a;border-radius:3px;padding:4px 7px;margin:4px 0;font-size:10px}.inst-box .rule-r::before{content:'🔴 REQUIRED:';font-weight:bold;color:var(--rule-red)}.inst-box .rule-w{background:var(--rule-abg);border:1px solid #e8c880;border-radius:3px;padding:4px 7px;margin:4px 0;font-size:10px}.inst-box .rule-w::before{content:'🟡 RECOMMENDED:';font-weight:bold;color:var(--rule-amber)}.inst-box .rule-n{background:#f0f0f4;border:1px solid #c0a0e0;border-radius:3px;padding:4px 7px;margin:4px 0;font-size:10px}.inst-box .rule-n::before{content:'⛔ DO NOT:';font-weight:bold;color:#4a4a5a}.inst-box p{margin:3px 0;line-height:1.5}.inst-box ul{padding-left:14px;margin:3px 0}.inst-box li{margin-bottom:2px}input[type=text],textarea,select{width:100%;border:1px solid var(--border);padding:5px 7px;font-size:11.5px;font-family:Arial,sans-serif;color:var(--text);background:#f9fafc;border-radius:3px;transition:border-color .15s}input[type=text]:focus,textarea:focus,select:focus{border-color:var(--steel);background:#fff;box-shadow:0 0 0 2px rgba(46,80,119,.15)}input.dis,textarea.dis{background:var(--disabled-bg);color:var(--disabled);cursor:not-allowed}textarea{resize:vertical;min-height:55px}input.df{font-family:monospace;width:120px}.hint{font-size:10px;color:var(--muted);margin-top:2px;font-style:italic;font-family:Arial,sans-serif}.req{color:var(--req-red)}.sub-lbl{font-size:11px;font-weight:bold;color:var(--label);margin:6px 0 2px;display:flex;align-items:center;gap:4px}.sub-ltr{background:var(--light);border:1px solid var(--border);padding:1px 4px;border-radius:2px;font-size:10px;color:var(--navy);font-weight:bold}.alert{padding:7px 10px;border-radius:4px;font-size:10.5px;margin-top:6px;display:none;font-family:Arial,sans-serif;line-height:1.5}.alert.show{display:block}.alert-tpl{font-size:9.5px!important;line-height:1.35!important;padding:5px 7px!important;margin-top:4px!important;word-break:normal;overflow-wrap:anywhere}.alert-r{background:var(--req-bg);border-left:3px solid var(--req-red);color:#7a1008}.alert-w{background:var(--warn-bg);border-left:3px solid var(--warn-amber);color:#5a3000}.alert-ok{background:var(--ok-bg);border-left:3px solid var(--ok);color:#0a4020}.alert-i{background:var(--info-bg);border-left:3px solid var(--info);color:#0a2a50}.alert strong{display:block;margin-bottom:1px}.yn{display:flex;gap:16px;align-items:center;margin:4px 0}.yn label{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:bold;cursor:pointer}.yn input[type=radio]{accent-color:var(--navy);width:13px;height:13px}.crev{margin-top:7px;padding:8px 10px;border:1px dashed var(--steel);border-radius:4px;background:#eef3fa;display:none}.crev.show{display:block}.cbgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;align-items:start}.cbgrid.one{grid-template-columns:1fr}.cbcol{display:flex;flex-direction:column;gap:5px;min-width:0}.dash-daygroup{font-size:12px;font-weight:bold;color:#2b3440;background:#dfe6ee;border-left:4px solid #566573;border-radius:3px;padding:5px 10px;margin:8px 0 8px;letter-spacing:.3px}.cbi{display:flex;align-items:flex-start;gap:6px;padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--light);cursor:pointer;transition:background .1s,border-color .1s,box-shadow .1s}.cbi:hover{background:var(--accent2);border-color:var(--navy)}.cbi:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(43,52,64,.18)}.cbi.on{background:#e4ecf8;border-color:var(--steel)}.cbi.dis{opacity:.4;cursor:not-allowed;pointer-events:none;background:var(--disabled-bg)}.cbi.conflict{background:var(--req-bg);border-color:var(--req-red)}.cbi input[type=checkbox]{accent-color:var(--navy);margin-top:2px;flex-shrink:0;pointer-events:none}.cbl{flex:1;font-size:10.5px;line-height:1.3}.cbl .ck{font-weight:bold;color:var(--navy)}.cbl .cd{color:var(--label)}.cbi-rules{font-size:9.5px;margin-top:3px;display:none}.cbi.on .cbi-rules{display:block}.cbi-rules .rr{color:var(--rule-red);background:var(--rule-bg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rw{color:var(--rule-amber);background:var(--rule-abg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rn{color:#4a4a5a;background:#f0f0f4;border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.sigbox{border:1px solid var(--border);min-height:38px;background:#fff;border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--disabled);font-size:11px;font-style:italic}.distrow{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px dotted var(--border);font-size:11.5px}.distrow:last-child{border:none}.distrow input[type=checkbox]{accent-color:var(--navy);width:13px;height:13px}.bpbtn{background:var(--navy2);color:#fff;border:none;padding:4px 10px;border-radius:3px;font-size:10.5px;cursor:pointer;margin:3px 3px 0 0}.bpbtn:hover{background:var(--steel)}.bparea{margin-top:6px}.rpanel{background:var(--white);box-shadow:-2px 0 12px rgba(0,0,0,.15);border-radius:0 6px 6px 0}.rp-hdr{background:var(--navy);color:#fff;padding:10px 14px;font-size:11.5px;font-weight:bold;text-transform:uppercase;letter-spacing:.4px;border-radius:0 6px 0 0}.rp-section{padding:10px 12px;border-bottom:1px solid #e0e6f0}.rp-section h4{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--navy);font-weight:bold;margin-bottom:6px}.check-item{display:flex;align-items:flex-start;gap:6px;padding:4px 0;border-bottom:1px dotted #e0e8f0;font-size:10px;font-family:Arial,sans-serif;color:var(--label)}.check-item:last-child{border:none}.ci-icon{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:bold}.ci-pending{background:#e8eaed;color:#888}.ci-warn{background:#ffeaa7;color:#d4840a}.ci-error{background:#fde8e6;color:#c0392b}.ci-ok{background:#edfaf3;color:#27ae60}.ci-text{flex:1;line-height:1.4}.ci-text.error{color:#c0392b;font-weight:bold}.ci-text.warn{color:#d4840a}.ci-text.ok{color:#27ae60}.item13-needed{background:var(--warn-bg);border-radius:4px;padding:8px 10px;font-size:10px;font-family:Arial,sans-serif;margin-top:5px}.item13-needed h5{color:var(--rule-amber);font-size:10px;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px}.i13tag{display:inline-block;background:#fde8c0;border:1px solid #e8c080;border-radius:3px;padding:2px 5px;font-size:9.5px;color:#7a4000;margin:2px 2px 0 0}.ffoot{background:var(--navy);color:#6090b0;padding:7px 18px;font-size:9.5px;display:flex;justify-content:space-between}@media print{body{background:#fff}.layout{display:block;max-width:100%}.panel-col,.print-bar,.top-bar{display:none!important}.fw{box-shadow:none}.inst-box{display:none!important}.crev,.alert{display:block!important}.cbi.dis{opacity:1}}.tplcard{border:1px solid #d0d8e8;border-radius:5px;margin-bottom:6px;background:#f7f9fb;overflow:hidden}.tplcard-hdr{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;background:#edf1f7;gap:4px}.tplcard-label{font-size:10.5px;font-weight:bold;color:var(--navy);flex:1}
+.layout{display:flex;gap:0;max-width:1280px;margin:16px auto}.form-col{flex:1;min-width:0}.panel-col{width:320px;flex-shrink:0;position:sticky;top:16px;align-self:flex-start;height:calc(100vh - 32px);max-height:calc(100vh - 32px);overflow-y:auto}.fw{background:var(--white);box-shadow:0 4px 20px rgba(0,0,0,.3)}.fh{background:var(--navy);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.fh h1{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;line-height:1.4}.fh .omb{font-size:9.5px;color:#7a9fc0;text-align:right;white-space:nowrap}.cls-banner{background:#1a6030;color:#fff;text-align:center;padding:6px;font-size:10.5px;font-weight:bold;letter-spacing:2px;display:block}.top-bar{background:var(--navy2);padding:7px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.top-bar select,.top-bar input{background:var(--steel);color:#fff;border:1px solid #6a7a8a;padding:3px 7px;font-size:11px;border-radius:3px}.top-bar label{font-size:11px;color:#b0bcc4}.print-bar{background:var(--steel2);padding:8px 18px;display:flex;justify-content:space-between;align-items:center}.print-bar span{font-size:10.5px;color:#c0d8f0}.ebtn{background:#46606f;color:#fff;border:none;padding:7px 18px;border-radius:4px;font-size:11px;font-weight:bold;cursor:pointer;letter-spacing:.4px;text-transform:uppercase}.ebtn:hover{background:#38505e}.ebtn:disabled{background:#5a7a8a;cursor:wait}.sec{border-bottom:2px solid var(--navy);padding:10px 16px}.sec:last-child{border-bottom:none}.sec-hdr{background:var(--navy);color:#fff;padding:5px 16px;font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px}.sec-row{display:flex;gap:10px;flex-wrap:wrap}.sc{flex:1;min-width:180px}.sc2{flex:2}.sc3{flex:3}.ilabel{display:flex;align-items:flex-start;gap:5px;margin-bottom:5px}.inum{background:var(--navy);color:#fff;font-size:10.5px;font-weight:bold;padding:2px 6px;border-radius:3px;min-width:26px;text-align:center;flex-shrink:0}.ititle{font-size:11px;font-weight:bold;color:var(--navy);text-transform:uppercase;letter-spacing:.3px;line-height:1.3}.inst-box{background:var(--info-bg);border-left:3px solid var(--info);border-radius:0 4px 4px 0;padding:7px 10px;margin:4px 0 6px 0;font-size:10.5px;color:#3a4552;font-family:Arial,sans-serif}.inst-box summary{cursor:pointer;font-weight:bold;color:var(--info);list-style:none;display:flex;align-items:center;gap:5px;user-select:none}.inst-box summary::before{content:'▶';font-size:9px;transition:transform .15s}details[open]>summary::before{content:'▼'}.inst-box .rule-r{background:var(--rule-bg);border:1px solid #e8a09a;border-radius:3px;padding:4px 7px;margin:4px 0;font-size:10px}.inst-box .rule-r::before{content:'🔴 REQUIRED:';font-weight:bold;color:var(--rule-red)}.inst-box .rule-w{background:var(--rule-abg);border:1px solid #e8c880;border-radius:3px;padding:4px 7px;margin:4px 0;font-size:10px}.inst-box .rule-w::before{content:'🟡 RECOMMENDED:';font-weight:bold;color:var(--rule-amber)}.inst-box .rule-n{background:#f0f0f4;border:1px solid #c0a0e0;border-radius:3px;padding:4px 7px;margin:4px 0;font-size:10px}.inst-box .rule-n::before{content:'⛔ DO NOT:';font-weight:bold;color:#4a4a5a}.inst-box p{margin:3px 0;line-height:1.5}.inst-box ul{padding-left:14px;margin:3px 0}.inst-box li{margin-bottom:2px}input[type=text],textarea,select{width:100%;border:1px solid var(--border);padding:5px 7px;font-size:11.5px;font-family:Arial,sans-serif;color:var(--text);background:#f9fafc;border-radius:3px;transition:border-color .15s}input[type=text]:focus,textarea:focus,select:focus{border-color:var(--steel);background:#fff;box-shadow:0 0 0 2px rgba(46,80,119,.15)}input.dis,textarea.dis{background:var(--disabled-bg);color:var(--disabled);cursor:not-allowed}textarea{resize:vertical;min-height:55px}input.df{font-family:monospace;width:120px}.hint{font-size:10px;color:var(--muted);margin-top:2px;font-style:italic;font-family:Arial,sans-serif}.req{color:var(--req-red)}.sub-lbl{font-size:11px;font-weight:bold;color:var(--label);margin:6px 0 2px;display:flex;align-items:center;gap:4px}.sub-ltr{background:var(--light);border:1px solid var(--border);padding:1px 4px;border-radius:2px;font-size:10px;color:var(--navy);font-weight:bold}.alert{padding:7px 10px;border-radius:4px;font-size:10.5px;margin-top:6px;display:none;font-family:Arial,sans-serif;line-height:1.5}.alert.show{display:block}.alert-tpl{font-size:9.5px!important;line-height:1.35!important;padding:5px 7px!important;margin-top:4px!important;word-break:normal;overflow-wrap:anywhere}.alert-r{background:var(--req-bg);border-left:3px solid var(--req-red);color:#7a1008}.alert-w{background:var(--warn-bg);border-left:3px solid var(--warn-amber);color:#5a3000}.alert-ok{background:var(--ok-bg);border-left:3px solid var(--ok);color:#0a4020}.alert-i{background:var(--info-bg);border-left:3px solid var(--info);color:#0a2a50}.alert strong{display:block;margin-bottom:1px}.yn{display:flex;gap:16px;align-items:center;margin:4px 0}.yn label{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:bold;cursor:pointer}.yn input[type=radio]{accent-color:var(--navy);width:13px;height:13px}.crev{margin-top:7px;padding:8px 10px;border:1px dashed var(--steel);border-radius:4px;background:#eef3fa;display:none}.crev.show{display:block}.cbgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;align-items:start}.cbgrid.one{grid-template-columns:1fr}.cbcol{display:flex;flex-direction:column;gap:5px;min-width:0}.cbi{display:flex;align-items:flex-start;gap:6px;padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--light);cursor:pointer;transition:background .1s,border-color .1s,box-shadow .1s}.cbi:hover{background:var(--accent2);border-color:var(--navy)}.cbi:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(43,52,64,.18)}.cbi.on{background:#e4ecf8;border-color:var(--steel)}.cbi.dis{opacity:.4;cursor:not-allowed;pointer-events:none;background:var(--disabled-bg)}.cbi.conflict{background:var(--req-bg);border-color:var(--req-red)}.cbi input[type=checkbox]{accent-color:var(--navy);margin-top:2px;flex-shrink:0;pointer-events:none}.cbl{flex:1;font-size:10.5px;line-height:1.3}.cbl .ck{font-weight:bold;color:var(--navy)}.cbl .cd{color:var(--label)}.cbi-rules{font-size:9.5px;margin-top:3px;display:none}.cbi.on .cbi-rules{display:block}.cbi-rules .rr{color:var(--rule-red);background:var(--rule-bg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rw{color:var(--rule-amber);background:var(--rule-abg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rn{color:#4a4a5a;background:#f0f0f4;border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.sigbox{border:1px solid var(--border);min-height:38px;background:#fff;border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--disabled);font-size:11px;font-style:italic}.distrow{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px dotted var(--border);font-size:11.5px}.distrow:last-child{border:none}.distrow input[type=checkbox]{accent-color:var(--navy);width:13px;height:13px}.bpbtn{background:var(--navy2);color:#fff;border:none;padding:4px 10px;border-radius:3px;font-size:10.5px;cursor:pointer;margin:3px 3px 0 0}.bpbtn:hover{background:var(--steel)}.bparea{margin-top:6px}.rpanel{background:var(--white);box-shadow:-2px 0 12px rgba(0,0,0,.15);border-radius:0 6px 6px 0}.rp-hdr{background:var(--navy);color:#fff;padding:10px 14px;font-size:11.5px;font-weight:bold;text-transform:uppercase;letter-spacing:.4px;border-radius:0 6px 0 0}.rp-section{padding:10px 12px;border-bottom:1px solid #e0e6f0}.rp-section h4{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--navy);font-weight:bold;margin-bottom:6px}.check-item{display:flex;align-items:flex-start;gap:6px;padding:4px 0;border-bottom:1px dotted #e0e8f0;font-size:10px;font-family:Arial,sans-serif;color:var(--label)}.check-item:last-child{border:none}.ci-icon{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:bold}.ci-pending{background:#e8eaed;color:#888}.ci-warn{background:#ffeaa7;color:#d4840a}.ci-error{background:#fde8e6;color:#c0392b}.ci-ok{background:#edfaf3;color:#27ae60}.ci-text{flex:1;line-height:1.4}.ci-text.error{color:#c0392b;font-weight:bold}.ci-text.warn{color:#d4840a}.ci-text.ok{color:#27ae60}.item13-needed{background:var(--warn-bg);border-radius:4px;padding:8px 10px;font-size:10px;font-family:Arial,sans-serif;margin-top:5px}.item13-needed h5{color:var(--rule-amber);font-size:10px;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px}.i13tag{display:inline-block;background:#fde8c0;border:1px solid #e8c080;border-radius:3px;padding:2px 5px;font-size:9.5px;color:#7a4000;margin:2px 2px 0 0}.ffoot{background:var(--navy);color:#6090b0;padding:7px 18px;font-size:9.5px;display:flex;justify-content:space-between}@media print{body{background:#fff}.layout{display:block;max-width:100%}.panel-col,.print-bar,.top-bar{display:none!important}.fw{box-shadow:none}.inst-box{display:none!important}.crev,.alert{display:block!important}.cbi.dis{opacity:1}}.tplcard{border:1px solid #d0d8e8;border-radius:5px;margin-bottom:6px;background:#f7f9fb;overflow:hidden}.tplcard-hdr{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;background:#edf1f7;gap:4px}.tplcard-label{font-size:10.5px;font-weight:bold;color:var(--navy);flex:1}
 
 /* ── WIZARD STYLES ── */
 .wizard-step { display: none; padding-bottom: 20px;}
@@ -146,15 +147,14 @@ body{font:14px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;backgrou
 .tplcard-preview,.tplcard-editor textarea,.tplbtn{font-size:11px!important}
 .tpl-empty{font-size:11.5px!important}
 .inst-box{font-size:12.5px!important}
-/* Button hierarchy */
-.pbtn{transition:background .15s ease,box-shadow .15s ease}
-.pbtn-primary{background:#173049!important;border:1px solid #4a6684!important;box-shadow:0 1px 3px rgba(10,20,35,.35)!important}
-.pbtn-primary:hover{background:#0e2033!important}
-.pbtn-secondary{background:var(--steel2)!important;border:1px solid transparent!important}
-.pbtn-secondary:hover{background:#46545f!important}
-.pbtn-tertiary{background:#fff!important;color:var(--navy)!important;border:1px solid var(--border)!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important}
-.pbtn-tertiary:hover{background:#edf2f7!important}
-.dash-btn-primary{background:var(--navy)!important;font-weight:bold!important}
+
+
+
+
+
+
+
+
 /* Alerts: clearer weight difference between blocking (red) vs advisory (amber) */
 .alert-r{border-left:4px solid var(--req-red)!important;font-weight:600!important}
 .alert-w{border-left:3px solid var(--warn-amber)!important;font-weight:400!important;opacity:.95!important}
@@ -171,17 +171,17 @@ body{font:14px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;backgrou
 .print-bar{background:#3f4c58!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important}
 .print-bar>span{margin:0!important}
 .print-bar>div{width:100%!important;justify-content:flex-start!important;flex-wrap:wrap!important}
-.pbtn-primary{background:#1d5fa8!important;border:1px solid #4a8fd6!important}
-.pbtn-primary:hover{background:#164b87!important}
+
+
 .top-bar,.print-bar,.wizard-progress,.top-controls{margin-bottom:0!important}
 /* Round 3 */
-.pbtn{text-transform:none!important;font-weight:600!important}
-.pbtn-primary{font-weight:700!important}
+
+
 .clause-num.far,.inst-box .clause-tag.far{background:#4a5866!important}
 .clause-num.dfars,.inst-box .clause-tag{background:#2b3440!important}
 .cls-banner{padding:3px!important;font-size:9px!important;letter-spacing:.8px!important;font-weight:600!important;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)!important}
-#dashStatusCounts{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(100px,1fr))!important}
-.dash-btn-primary,#dashCards button[onclick^="dashNewDraft"]{white-space:nowrap!important}
+
+
 .wizard-nav{padding-right:24px!important}
 .wizard-nav #btnNext{margin-left:8px!important}
 .wizard-progress{flex-wrap:wrap!important}
@@ -191,26 +191,26 @@ body{font:14px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;backgrou
 .wp-dot.wp-current{background:#1d5fa8;color:#fff;border-color:#1d5fa8}
 </style>
 <style id="design-pass-2">
-.dash-link-btn{background:none;border:none;color:#1d5fa8;font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:underline;padding:6px 4px;font-family:Arial,sans-serif;}
-.dash-link-btn:hover{color:#164b87;}
-.dash-manage-menu{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid #c4ccd4;border-radius:8px;box-shadow:0 8px 24px rgba(20,30,45,.18);padding:8px 0;z-index:50;min-width:230px;}
+
+
+
 .dash-card-more{position:relative;display:inline-block;}
-.dash-card-more-btn{background:none!important;border:1px solid #c4ccd4!important;color:#5a6a80!important;font-size:14px!important;line-height:1!important;padding:6px 9px!important;border-radius:4px!important;}
-.dash-card-more-btn:hover{background:#eef1f4!important;color:#2b3440!important;}
+
+
 .dash-card-menu{display:none;position:absolute;top:calc(100% + 4px);right:0;background:#fff;border:1px solid #c4ccd4;border-radius:8px;box-shadow:0 8px 24px rgba(20,30,45,.18);padding:6px 0;z-index:40;min-width:210px;}
 .dash-card-menu .dash-menu-item{white-space:nowrap;}
-.dash-card-menu .dash-menu-override{display:flex;align-items:center;gap:6px;padding:7px 14px;font-size:11.5px;color:#5a6a80;border-top:1px solid #e8ecef;margin-top:4px;}
-[data-theme="dark"] .dash-card-menu{background:var(--sh-surface)!important;border-color:var(--sh-line)!important;}
-[data-theme="dark"] .dash-card-more-btn{border-color:var(--sh-line)!important;color:var(--sh-ink)!important;}
-[data-theme="dark"] .dash-card-menu .dash-menu-override{color:var(--sh-ink)!important;border-color:var(--sh-line)!important;}
-.dash-menu-section{padding:2px 0 8px;border-bottom:1px solid #e4e8ec;}
-.dash-menu-section:last-child{border-bottom:none;padding-bottom:2px;}
-.dash-menu-search-wrap{padding:2px 10px 8px;border-bottom:1px solid #e4e8ec;margin-bottom:6px;}
-.dash-menu-search{width:100%;font-size:12px;padding:6px 8px;border:1px solid #c4ccd4;border-radius:5px;font-family:Arial,sans-serif;}
-.dash-menu-search:focus{border-color:var(--dcsa-blue);box-shadow:0 0 0 2px rgba(23,66,125,.15);}
-.dash-menu-empty{padding:14px;text-align:center;font-size:12px;color:#8a94a0;}
-.dash-sel-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;background:#eef3fa;border:1px solid #c8d4e4;border-radius:6px;padding:8px 14px;margin-bottom:10px;font-size:12px;color:#2b3440;}
-[data-theme="dark"] .dash-sel-bar{background:var(--sh-surface-2)!important;border-color:var(--sh-line)!important;color:var(--sh-ink)!important;}
+
+
+
+
+
+
+
+
+
+
+
+
 .guide-search-results{display:none;position:absolute;top:calc(100% + 4px);right:0;left:0;background:#fff;border:1px solid #c0d0e0;border-radius:6px;box-shadow:0 8px 24px rgba(20,30,45,.18);z-index:60;max-height:340px;overflow:auto;}
 .guide-result{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid #eef1f4;padding:8px 12px;cursor:pointer;font-family:Arial,sans-serif;}
 .guide-result:last-child{border-bottom:none;}
@@ -226,22 +226,22 @@ body{font:14px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;backgrou
 [data-theme="dark"] .guide-result{border-color:var(--sh-line)!important;}
 [data-theme="dark"] .guide-result:hover,[data-theme="dark"] .guide-result:focus{background:var(--sh-surface-2)!important;}
 [data-theme="dark"] .guide-result .gr-title{color:var(--sh-ink)!important;}
-[data-theme="dark"] .dash-menu-search{background:var(--sh-surface-2)!important;color:var(--sh-ink)!important;border-color:var(--sh-line)!important;}
-[data-theme="dark"] .dash-menu-search-wrap,[data-theme="dark"] .dash-menu-section{border-color:var(--sh-line)!important;}
-.dash-menu-hdr{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#8a94a0;font-weight:bold;padding:6px 14px 4px;font-family:Arial,sans-serif;}
-.dash-menu-item{display:block;width:100%;text-align:left;background:none;border:none;padding:7px 14px;font-size:12.5px;color:#2b3440;cursor:pointer;font-family:Arial,sans-serif;}
-.dash-menu-item:hover{background:#eef2f6;}
-.dash-status-chip{cursor:pointer;transition:box-shadow .15s ease;}
-.dash-status-chip:hover{box-shadow:0 2px 8px rgba(20,30,45,.15);}
-.dash-status-chip.active{box-shadow:0 0 0 2px currentColor inset;}
-.dash-toolbar-status{font-size:11px;color:#6a7888;text-align:center;margin:0 0 14px;font-family:Arial,sans-serif;}
+
+
+
+
+
+
+
+
+
 </style>
 <style id="design-pass-3">
 /* ── DCSA palette alignment + design pass 3 ── */
 /* Primary actions → DCSA Security Blue with a gold hairline */
-.pbtn-primary,.dash-btn-primary{background:var(--dcsa-blue)!important;border:1px solid var(--dcsa-blue)!important;box-shadow:none!important}
-.pbtn-primary:hover,.dash-btn-primary:hover{background:var(--dcsa-blue-dk)!important}
-.dash-link-btn{color:var(--dcsa-blue)!important}.dash-link-btn:hover{color:var(--dcsa-blue-dk)!important}
+
+
+
 a{color:var(--dcsa-blue)}a:hover{color:var(--dcsa-blue-dk)}
 /* One focus ring for every control, SF-328's. Not !important: the :focus rules
    that used to set outline:none (inputs, Item 10/11 tiles, the menu filter) no
@@ -262,9 +262,8 @@ a{color:var(--dcsa-blue)}a:hover{color:var(--dcsa-blue-dk)}
 .rpanel h4.sev-warn{border-left-color:var(--warn)!important}
 .rpanel h4.sev-ok{border-left-color:#1a6a2a!important}
 .rp-hdr{background:var(--dcsa-blue)!important}
-/* FIX 5 — unify the copy pills in the validation panel */
-.rpanel .dash-btn{background:var(--dcsa-slate)!important;border-radius:4px!important}
-.rpanel .dash-btn:hover{background:var(--dcsa-blue)!important}
+
+
 /* FIX 6 — severity row-markers + uniform dots in the validation panel */
 .rpanel .check-item{padding:5px 0 5px 10px!important;border-left:3px solid transparent!important;font-size:11px!important}
 .rpanel .check-item:has(.ci-error){border-left-color:var(--err)!important;background:var(--err-bg)!important}
@@ -287,12 +286,12 @@ a{color:var(--dcsa-blue)}a:hover{color:var(--dcsa-blue-dk)}
 
 .dash-menu-row{display:flex;align-items:center;gap:6px;padding:5px 8px;font-size:11px;color:#3a4552;font-family:Arial,sans-serif}
 .dash-menu-row input[type="email"],.dash-menu-row select{flex:1;font-size:11px;padding:4px 6px;border:1px solid #c4ccd4;border-radius:4px;min-width:0}
-#dashCards .dash-btn{background:var(--dcsa-slate)!important;border-radius:4px!important}
-#dashCards .dash-btn:hover{background:var(--dcsa-blue)!important}
-#dashCards .dash-btn.dash-btn-primary{background:var(--dcsa-blue)!important}
-#dashCards .dash-btn.dash-btn-primary:hover{background:var(--dcsa-blue-dk)!important}
-#dashCards .dash-btn.dash-btn-danger{background:var(--dcsa-crimson)!important}
-#dashCards .dash-btn.dash-btn-danger:hover{background:#7d1527!important}
+
+
+
+
+
+
 .wizard-nav button:not(.btn-prev){background:var(--dcsa-blue)!important}
 .wizard-nav button:not(.btn-prev):hover{background:var(--dcsa-blue-dk)!important}
 .wizard-nav button:disabled{background:var(--disabled)!important}
@@ -301,19 +300,19 @@ a{color:var(--dcsa-blue)}a:hover{color:var(--dcsa-blue-dk)}
 /* Dashboard view switching */
 body.dash-mode .layout, body.dash-mode #batchBox, body.dash-mode #clsBannerBottomWrap, body.dash-mode #draftBar { display:none !important; }
 body:not(.dash-mode) #dashView { display:none !important; }
-.dash-card{background:#fff;border:1px solid #c0d0e0;border-radius:7px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(10,35,66,.08);}
-.dash-card h3{margin:0;font-size:15px;color:#2b3440;}
-.dash-title-badges{white-space:nowrap;}
+
+
+
 .wp-dot{position:relative;}
 .wp-mark{position:absolute;top:-5px;right:-5px;min-width:13px;height:13px;line-height:13px;border-radius:7px;font-size:9px;font-weight:bold;text-align:center;padding:0 2px;}
 .wp-mark-bad{background:#c0392b;color:#fff;}
 .wp-mark-ok{background:#1a6a2a;color:#fff;}
 .wp-dot.wp-bad{border-color:#c0392b;}
-.dash-card h3 .dash-badge{vertical-align:2px;margin-right:4px;}
-.dash-badge{display:inline-block;border-radius:10px;padding:2px 10px;font-size:10.5px;font-weight:bold;margin-right:6px;}
-.dash-badge-btn{cursor:pointer;border:1px solid rgba(0,0,0,.18);}
-.dash-badge-btn:hover{filter:brightness(.94);box-shadow:0 1px 3px rgba(10,35,66,.25);}
-.dash-badge-btn:active{transform:translateY(1px);}
+
+
+
+
+
 /* v2.26.0: the template list in the create and copy dialogs (dashTplChooser).
    Light colours on purpose: the dialogs it sits in are white in both themes. */
 .tplpick{font-family:Arial,sans-serif;}
@@ -340,9 +339,9 @@ body:not(.dash-mode) #dashView { display:none !important; }
 .tplpick-tag-note{background:#e6eaee;color:#4a5866;}
 .tplpick-hint,.tplpick-empty{font-size:9.5px;color:#5a6a80;padding:3px 8px;}
 .tplpick-empty{font-size:11px;padding:8px;}
-.dash-btn{border:none;border-radius:4px;padding:5px 14px;font-size:11px;cursor:pointer;color:#fff;background:var(--dcsa-slate,#3a4552);}.dash-sel-bar .dash-btn{background:var(--dcsa-slate,#3a4552)!important;color:#fff!important;font-weight:bold;}.dash-sel-bar .dash-btn:hover{background:var(--dcsa-blue,#17427d)!important;}.dash-btn.dash-btn-danger{background:var(--dcsa-crimson,#9e1b32);}
-.dash-todo{display:flex;align-items:center;gap:7px;padding:2px 0;font-size:12px;}
-.dash-todo.done span{text-decoration:line-through;color:#8a9ab0;}
+
+
+
 </style>
 
 <style id="themeSheet">
@@ -375,7 +374,8 @@ body:not(.dash-mode) #dashView { display:none !important; }
    token swap, not a patch per component. Severity stays severe: red, amber and
    green are lightened for contrast on a dark surface, never neutralised. */
 [data-theme="dark"]{--navy:#0f151b;--navy2:#26313c;--steel:#8fa1b3;--accent:#9fb0c2;--line:#34414d;--bg:#141a20;--card:#1c242d;--ink:#e3e8ed;--muted:#9aa7b4;
-  --err:#f08a7e;--err-bg:#3a2321;--warn:#f0b35a;--warn-bg:#382c1b;--ok:#73d39d;--ok-bg:#1b3226;--info:#8cc0ef;--info-bg:#1b2938;--blue:#4b82b8;--focus:#8cc0ef}
+  --err:#f08a7e;--err-bg:#3a2321;--warn:#f0b35a;--warn-bg:#382c1b;--ok:#73d39d;--ok-bg:#1b3226;--info:#8cc0ef;--info-bg:#1b2938;--blue:#4b82b8;--focus:#8cc0ef;
+  --mark-u:#73d39d;--mark-u-bg:#1b3226;--mark-cui:#d3a6f0;--mark-cui-bg:#2e2238}
 /* The shell theme's earlier names, now aliases of the tokens. Each goes when
    the last rule that uses it is restyled. */
 :root{
@@ -397,11 +397,11 @@ body:not(.dash-mode) #dashView { display:none !important; }
 [data-theme="dark"] #dashView,
 [data-theme="dark"] #tplView,
 [data-theme="dark"] #dashRollupView{background:var(--sh-canvas);color:var(--sh-ink);}
-[data-theme="dark"] .dash-card{background:var(--sh-surface)!important;border-color:var(--sh-line)!important;color:var(--sh-ink);}
-[data-theme="dark"] .dash-card h3{color:var(--sh-ink)!important;}
-[data-theme="dark"] .dash-daygroup{background:var(--sh-surface-3)!important;color:var(--sh-ink)!important;border-left-color:var(--sh-bar-2)!important;}
-[data-theme="dark"] .dash-status-chip{background:var(--sh-surface-2)!important;color:var(--sh-ink)!important;border-color:var(--sh-line)!important;}
-[data-theme="dark"] .dash-toolbar-status{color:var(--sh-ink-2)!important;}
+
+
+
+
+
 [data-theme="dark"] .tplcard{background:var(--sh-surface-2)!important;border-color:var(--sh-line)!important;}
 [data-theme="dark"] .tplcard-hdr{background:var(--sh-surface-3)!important;}
 [data-theme="dark"] .tplcard-label{color:var(--sh-ink)!important;}
@@ -409,11 +409,11 @@ body:not(.dash-mode) #dashView { display:none !important; }
 [data-theme="dark"] .tpl-empty{color:var(--sh-ink-3)!important;}
 
 /* ---- menus and modals ---- */
-[data-theme="dark"] .dash-manage-menu{background:var(--sh-surface)!important;border-color:var(--sh-line)!important;}
-[data-theme="dark"] .dash-menu-item{color:var(--sh-ink)!important;}
-[data-theme="dark"] .dash-menu-item:hover{background:var(--sh-surface-3)!important;}
-[data-theme="dark"] .dash-menu-hdr{color:var(--sh-ink-3)!important;}
-[data-theme="dark"] .dash-menu-section{border-color:var(--sh-line)!important;}
+
+
+
+
+
 /* Every dialog fits the window. A long message (the Item 13 language review can
    run to pages) scrolls inside the dialog, so OK, Cancel and Escape stay within
    reach; before v1.15.5 the buttons were pushed below the screen. */
@@ -552,20 +552,211 @@ body.ws-dragging{user-select:none;}
 </style>
 <style>
 </style>
-<style>.completion-tools{padding:9px;margin:8px 0;border-left:3px solid #2d6592;background:#eef4fa;font:12px/1.5 Arial;color:#173b58}.completion-tools button{margin:4px}.completion-inline{font:11px/1.5 Arial;color:#8b1a0a;white-space:pre-line;margin:3px 0 8px}.completion-jump{margin-left:6px}.completion-target{outline:3px solid #2674b5!important;outline-offset:3px}#completionPromptHint{color:#8b1a0a;font-weight:bold}@media print{.completion-tools,.completion-inline,.completion-jump,#completionNext{display:none!important}.completion-target{outline:none!important}}</style></head>
+<style>.completion-tools{padding:9px;margin:8px 0;border-left:3px solid #2d6592;background:#eef4fa;font:12px/1.5 Arial;color:#173b58}.completion-tools button{margin:4px}.completion-inline{font:11px/1.5 Arial;color:#8b1a0a;white-space:pre-line;margin:3px 0 8px}.completion-jump{margin-left:6px}.completion-target{outline:3px solid #2674b5!important;outline-offset:3px}#completionPromptHint{color:#8b1a0a;font-weight:bold}@media print{.completion-tools,.completion-inline,.completion-jump,#completionNext{display:none!important}.completion-target{outline:none!important}}</style>
+<style id="sf328Design">
+/* ── SF-328 DESIGN SYSTEM ───────────────────────────────────────────────────
+   SF328 Interactive's components, applied to DD-254's own elements so the two
+   tools read as one product family. It comes after the earlier style blocks so
+   that it wins wherever both style the same element while those blocks are
+   retired; the tokens it uses are at the top of the first block.
+   Rules that keep a DD-254 class name (.dash-btn, .pbtn, .dash-badge ...) do so
+   because scripts and the regression suite find elements by those names. */
+h2{font-size:17px;line-height:1.25} h3{font-size:15px;line-height:1.25}
+a{color:var(--blue)} a:hover{color:var(--blue)}
+.sp{flex:1}
+.muted{color:var(--muted)} .small{font-size:12px}
+input[type=text],input[type=date],input[type=search],input[type=email],input[type=number],select,textarea{font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+
+/* top bar, notice, banners */
+.topbar{background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 18px;position:sticky;top:0;z-index:30}
+.brand{font-weight:700;font-size:16px;letter-spacing:.2px}
+.brand small{font-weight:400;opacity:.78;margin-left:8px;font-size:12px}
+.topbar .sub{font-size:12px;opacity:.8}
+.notice{background:var(--info-bg);border-bottom:1px solid var(--line);padding:6px 18px;font-size:12px}
+.demo-banner{background:#7a3e00;color:#fff;text-align:center;font-weight:700;padding:4px;font-size:12.5px}
+/* The demo seed builds its banner with inline styles, and the seed is shared
+   with the released v2.28.0 demo, whose bytes it must keep. Until the seed is
+   changed at release, these !important rules are the only way to give the
+   banner SF-328's look and to stop it sitting sticky over the top bar. */
+#demoBanner{position:static!important;background:#7a3e00!important;font:700 12.5px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif!important;letter-spacing:0!important;padding:4px 10px!important}
+/* The form's sticky columns start below the sticky top bar. */
+.panel-col{top:60px;height:calc(100vh - 72px);max-height:calc(100vh - 72px)}
+
+/* buttons. .dash-btn and .pbtn are DD-254's names for the same control. */
+.btn,.dash-btn,.pbtn,.dash-card-more-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:6px 12px;font:inherit;font-size:13px;font-weight:400;line-height:1.3;cursor:pointer;text-decoration:none;text-transform:none;letter-spacing:0;box-shadow:none;white-space:nowrap}
+.btn:hover,.dash-btn:hover,.pbtn:hover,.dash-card-more-btn:hover{border-color:var(--accent);background:var(--card);color:var(--ink)}
+.btn.primary,.dash-btn-primary,.pbtn-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover,.dash-btn-primary:hover,.pbtn-primary:hover{background:var(--blue);border-color:var(--accent);color:#fff}
+.btn.danger,.dash-btn-danger{color:var(--err)}
+.btn.small,.dash-btn{padding:3px 9px;font-size:12px}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.btn.ghost:hover{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.6)}
+.btn:disabled,.dash-btn:disabled,.pbtn:disabled{opacity:.5;cursor:not-allowed}
+.dash-link-btn{background:none;border:none;color:var(--blue);font:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline;padding:4px}
+
+/* cards and chips */
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.chip,.dash-badge{display:inline-block;border-radius:10px;padding:1px 8px;font-size:11.5px;font-weight:600;line-height:1.5;border:1px solid var(--line);background:var(--bg);color:var(--ink);white-space:nowrap;letter-spacing:0;vertical-align:1px}
+.dash-badge{margin:0 4px 4px 0}
+.chip.err,.dash-badge.err{color:var(--err);background:var(--err-bg);border-color:transparent}
+.chip.warn,.dash-badge.warn{color:var(--warn);background:var(--warn-bg);border-color:transparent}
+.chip.ok,.dash-badge.ok{color:var(--ok);background:var(--ok-bg);border-color:transparent}
+.chip.info,.dash-badge.info{color:var(--info);background:var(--info-bg);border-color:transparent}
+/* Classification markings keep the colours the marking conventionally carries:
+   they are markings, not decoration. */
+.chip.mark-u{color:var(--mark-u);background:var(--mark-u-bg);border-color:transparent}
+.chip.mark-cui{color:var(--mark-cui);background:var(--mark-cui-bg);border-color:transparent}
+.dash-badge-btn{cursor:pointer}
+.dash-badge-btn:hover{border-color:var(--accent)}
+
+/* menus: a floating card, the one place besides a dialog with a shadow */
+.dash-manage-menu,.dash-card-menu{background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px 0;color:var(--ink)}
+.dash-manage-menu{position:absolute;top:calc(100% + 6px);right:0;left:auto;transform:none;z-index:50;min-width:250px}
+.dash-menu-hdr{font-size:11.5px;font-weight:600;color:var(--muted);padding:6px 14px 3px;text-transform:none;letter-spacing:0;font-family:inherit}
+.dash-menu-item{display:block;width:100%;text-align:left;background:none;border:none;padding:6px 14px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+.dash-menu-item:hover,.dash-menu-item:focus-visible{background:var(--bg)}
+.dash-menu-section{padding:2px 0 6px;border-bottom:1px solid var(--line)}
+.dash-menu-section:last-child{border-bottom:none}
+.dash-menu-search-wrap{padding:4px 10px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.dash-menu-search{font-size:12.5px}
+.dash-menu-empty{padding:14px;text-align:center;font-size:12.5px;color:var(--muted)}
+.dash-card-more-btn{padding:3px 9px;font-size:14px;line-height:1.2}
+.dash-card-menu .dash-menu-override{display:flex;align-items:center;gap:6px;padding:7px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:4px}
+
+/* dashboard */
+#dashWrap{margin:16px auto 48px;padding:0 18px}
+.dashbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.dashbar input[type=search]{width:auto;flex:1 1 220px;max-width:320px}
+.dashbar select{width:auto;max-width:220px}
+.dashbar .flabel{margin-left:4px}
+/* Requestor and Sort wrap as one group, right-aligned, when the row is full. */
+.dash-picks{display:flex;align-items:center;gap:6px;margin-left:auto}
+.dash-filters select{width:auto;max-width:200px;font-size:13px;padding:4px 8px}
+.flabel{font-size:12px;font-weight:600;color:var(--muted)}
+#backupStatus{cursor:pointer}
+.dash-filters{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 12px}
+.dash-status-chip{display:inline-flex;align-items:center;gap:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
+.dash-status-chip:hover{border-color:var(--accent)}
+.dash-status-chip .n{font-weight:700;margin-right:5px}
+.dash-status-chip.active{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.dash-filters .dash-filter-note{font-size:12px;color:var(--muted);margin-left:6px}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;align-items:start}
+.dash-grid>.dash-daygroup,.dash-grid>.dash-batch,.dash-grid>.dash-empty{grid-column:1/-1}
+.dash-daygroup{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--muted);margin:6px 0 0}
+.dash-daygroup::after{content:'';flex:1;border-top:1px solid var(--line)}
+.dash-chain{display:flex;flex-direction:column;gap:8px;min-width:0}
+.dash-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0;color:var(--ink)}
+/* status as the card's left edge */
+.dash-card.st-draft{border-left-color:var(--info)}
+.dash-card.st-blocked{border-left-color:var(--err)}
+.dash-card.st-ready{border-left-color:var(--ok)}
+.dash-card.st-issued{border-left-color:var(--navy2)}
+.dash-card.st-skipped,.dash-card.st-cancelled{border-left-color:var(--muted)}
+.dash-card.superseded{background:var(--bg);border-left-color:var(--line)}
+/* a revision sits under the card it was spawned from, a step in */
+.dash-card[data-depth="1"]{margin-left:14px}
+.dash-card[data-depth="2"]{margin-left:28px}
+.dash-card[data-depth="3"],.dash-card[data-depth="4"]{margin-left:42px}
+.dash-card h3{margin:0;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+.dash-card-head{display:flex;gap:10px;align-items:flex-start}
+.dash-card-head .dash-card-sel{margin-top:4px;flex-shrink:0}
+.dash-card-main{flex:1;min-width:0}
+.dash-depth{color:var(--muted);font-weight:400}
+.dash-rename{background:none;border:none;cursor:pointer;font-size:12px;color:var(--muted);padding:0 2px}
+.dash-title-badges{white-space:normal}
+.dash-title-badges .dash-badge{vertical-align:2px}
+.dash-card-ids{font-size:12px;color:var(--muted);margin-top:3px}
+.dash-card-tpl{font-size:12px;color:var(--muted);margin-top:1px}
+.dash-card-fields{display:flex;flex-wrap:wrap;gap:6px}
+.dash-card-fields select,.dash-card-fields input{flex:1 1 140px;width:auto;min-width:0;font-size:13px;padding:5px 8px}
+.dash-card-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dash-card-acts .dash-btn{padding:5px 11px;font-size:12.5px}
+.dash-card-badges{display:flex;flex-wrap:wrap;align-items:center;gap:0}
+.dash-card-when{font-size:11.5px;color:var(--muted);margin:0 0 4px 4px;white-space:nowrap}
+.dash-daygroup .n{font-weight:400}
+.dash-badge[onclick]{cursor:pointer}
+.dash-badge[onclick]:hover{border-color:var(--accent)}
+.dash-badge.mark-u{color:var(--mark-u);background:var(--mark-u-bg);border-color:transparent}
+.dash-badge.mark-cui{color:var(--mark-cui);background:var(--mark-cui-bg);border-color:transparent}
+.dash-badge.stage-final{background:var(--navy2);color:#fff;border-color:transparent}
+.dash-manage{position:relative}
+.dash-filters #dashStatusCounts{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dash-filters .chip{font-weight:400;color:var(--muted)}
+.dash-foot{margin:16px 0 0;font-size:12px;text-align:right}
+.dash-foot .chip{font-weight:400}
+.dash-welcome .dash-welcome-alt{margin-top:14px;font-size:12.5px}
+.dash-empty .dash-btn{margin-top:12px}
+.pbtn.ngc-on{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.dash-note{border-left:3px solid var(--line);border-radius:0 5px 5px 0;background:var(--bg);padding:8px 10px;font-size:12.5px}
+.dash-note.err{border-left-color:var(--err);background:var(--err-bg)}
+.dash-note-h{font-weight:600;margin-bottom:3px}
+.dash-note.err .dash-note-h{color:var(--err)}
+.dash-hold-row{display:flex;align-items:flex-start;gap:8px;padding:3px 0;border-bottom:1px solid var(--line)}
+.dash-hold-row:last-of-type{border-bottom:none}
+.dash-hold-row .done{text-decoration:line-through;color:var(--muted)}
+.dash-x{background:none;border:none;color:var(--err);cursor:pointer;padding:0 4px;font-size:13px}
+.dash-notes{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.dash-notes .flabel{display:block;margin-top:4px}
+.dash-notes input[type=date]{width:auto;font-size:12.5px;padding:3px 6px}
+.dash-notes .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.dash-notes textarea{min-height:44px}
+.dash-notes .row input[type=text]{flex:1}
+.dash-hint{font-size:12px;color:var(--muted);font-weight:400}
+.dash-notes .row .dash-hint{flex-basis:100%}
+.dash-sub{border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.dash-att-grp{font-size:12px;font-weight:600;color:var(--muted);margin:5px 0 1px}
+.dash-att-grp.req{color:var(--err)}
+.dash-att-item{font-size:12px;padding:1px 0 1px 12px}
+.dash-log-row{display:flex;align-items:center;gap:8px;font-size:12px;padding:2px 0;border-bottom:1px solid var(--line)}
+.dash-log-row .when{color:var(--muted);white-space:nowrap}
+.dash-log-row .who{flex:1}
+.dash-log-row .how{color:var(--muted)}
+.dash-todo{display:flex;align-items:center;gap:7px;padding:2px 0;font-size:12.5px;flex-wrap:wrap}
+.dash-todo-text{flex:1}
+.dash-todo.done .dash-todo-text{text-decoration:line-through;color:var(--muted)}
+.dash-hold-text{flex:1}
+.dash-hold-text.done{text-decoration:line-through;color:var(--muted)}
+.dash-note .row{display:flex;gap:6px;margin-top:6px}
+.dash-note .row input{flex:1}
+.dash-note.warn{border-left-color:var(--warn);background:var(--warn-bg);margin:0 0 12px}
+.dash-note.warn .dash-btn{margin-left:6px}
+.dash-batch{border:1px solid var(--line);border-left:4px solid var(--info);border-radius:8px;padding:10px 12px;background:transparent}
+.dash-batch.held{border-left-color:var(--err)}
+.dash-batch-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dash-batch-head .title{font-size:13.5px;font-weight:600}
+.dash-batch-head .meta{font-size:12px;color:var(--muted)}
+.dash-batch-tog{background:none;border:none;cursor:pointer;font-size:13px;color:var(--ink);padding:0 4px}
+.dash-batch-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;align-items:start;margin-top:10px}
+.dash-sel-bar{position:sticky;top:52px;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-size:13px;color:var(--ink)}
+.dash-sel-bar label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.dash-sel-bar #dashSelCount{font-weight:600}
+.dash-empty{text-align:center;color:var(--muted);padding:40px 0;font-size:14px}
+.dash-welcome{max-width:520px;margin:30px auto;text-align:center;padding:36px 32px}
+.dash-welcome h2{margin:0 0 8px}
+.dash-welcome p{color:var(--muted);margin:0 0 20px}
+</style>
+</head>
 <body>
 <a href="#mainFormContent" style="position:absolute;left:-9999px;top:0;background:#1d5fa8;color:#fff;padding:10px 16px;z-index:9999;border-radius:0 0 6px 0;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to form content</a>
+<header class="topbar" id="topBar">
+  <div class="brand">DD254 Interactive <small id="topRelease"></small></div>
+  <div class="sub">Contract Security Classification Specification · DD Form 254 (Apr 2018)</div>
+  <div class="sp"></div>
+  <button type="button" class="btn ghost" id="navDash" onclick="topNavDash()">Dashboard</button>
+  <button type="button" class="btn ghost" id="navSettings" onclick="topNavSettings()">Settings</button>
+</header>
+<div class="notice" role="note"><b>Drafting aid only.</b> Not affiliated with, endorsed by, or approved by DCSA, DoD, or any U.S. Government agency. Drafts autosave to this browser as you work; clearing browser site data erases them, so take a backup regularly. <b>UNCLASSIFIED / CUI only:</b> never enter classified content.</div>
 <div id="dashView">
-<div id="dashWrap" style="max-width:1100px;margin:24px auto;padding:0 20px;font-family:Arial,sans-serif;">
-  <div style="background:var(--dcsa-blue);color:#fff;border-radius:8px;padding:18px 24px;margin-bottom:16px;">
-    <div style="font-size:20px;font-weight:bold;">DD-254 Workspace Dashboard</div>
-    <div style="font-size:11.5px;color:#9ab8d8;margin-top:4px;">Drafts autosave to this browser as you work. Clearing browser site data erases them — take a backup regularly. UNCLASSIFIED / CUI only.</div>
-  </div>
-  <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
-    <button class="pbtn dash-btn-primary" style="font-size:14px;padding:12px 26px;" onclick="dashNewDraft('sol')">＋ New Solicitation</button>
-    <button class="pbtn pbtn-tertiary" style="font-size:13px;padding:12px 22px;" onclick="dashNewDraft('orig')">＋ Original (no solicitation)</button>
-    <div style="position:relative;">
-      <button class="pbtn pbtn-tertiary" style="font-size:12px;" onclick="dashToggleManageMenu(event)">Manage ▾</button>
+<div id="dashWrap">
+  <div class="dashbar">
+    <button class="pbtn dash-btn-primary" onclick="dashNewDraft('sol')">＋ New Solicitation</button>
+    <button class="pbtn pbtn-tertiary" onclick="dashNewDraft('orig')">＋ Original (no solicitation)</button>
+    <input type="search" id="dashSearchBox" oninput="dashSetSearch(this.value)" placeholder="Search requestor, CAGE, contract # — any order" title="Every word must match the same DD-254, in any order. Put a phrase in quotes to match it exactly." aria-label="Search drafts">
+    <span class="sp"></span>
+    <span id="backupStatus" onclick="fullBackup()" title="Click to take a full backup now"></span>
+    <div class="dash-manage">
+      <button class="pbtn pbtn-tertiary" onclick="dashToggleManageMenu(event)">Manage ▾</button>
       <div id="dashManageMenu" class="dash-manage-menu" style="display:none;">
         <div class="dash-menu-search-wrap">
           <input type="search" id="dashManageSearch" class="dash-menu-search" placeholder="🔎 Filter actions…" oninput="dashManageMenuFilter(this.value)" onclick="event.stopPropagation()">
@@ -621,20 +812,20 @@ body.ws-dragging{user-select:none;}
     <input type="file" id="dashRestoreFile" accept=".json" style="display:none;" onchange="dashRestore(event)">
 <input type="file" id="tplPackFile" accept=".json" style="display:none;" onchange="tplPackImport(event)">
   </div>
-  <div class="dash-toolbar-status"><span id="backupStatus" onclick="fullBackup()" title="Click to take a full backup now" style="cursor:pointer;"></span> <span id="storageMeter"></span></div>
-  <div id="dashStatusCounts" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;justify-content:center;"></div>
-  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;justify-content:center;">
-    <input type="search" id="dashSearchBox" oninput="dashSetSearch(this.value)" placeholder="Search requestor, CAGE, contract # — any order" title="Every word must match the same DD-254, in any order. Put a phrase in quotes to match it exactly." style="font-size:12px;padding:5px 10px;min-width:min(340px,100%);border:1px solid #c4ccd4;border-radius:4px;">
-    <label style="font-size:11px;color:#5a6a80;font-weight:bold;">Requestor:</label>
-    <select id="dashPersonFilter" onchange="dashSetPersonFilter(this.value)" style="font-size:12px;padding:5px 8px;border:1px solid #c4ccd4;border-radius:4px;background:#fff;"><option value="">All requestors</option></select>
-    <label style="font-size:11px;color:#5a6a80;font-weight:bold;">Sort:</label>
-    <select id="dashSortSel" onchange="dashSetSort(this.value)" style="font-size:12px;padding:5px 8px;border:1px solid #c4ccd4;border-radius:4px;background:#fff;"><option value="edited">Recently edited</option><option value="created">Date created</option><option value="title">Title A–Z</option><option value="status">Status (urgency)</option></select>
+  <div class="dash-filters">
+    <div id="dashStatusCounts"></div>
+    <div class="dash-picks">
+    <label class="flabel" for="dashPersonFilter">Requestor</label>
+    <select id="dashPersonFilter" onchange="dashSetPersonFilter(this.value)"><option value="">All requestors</option></select>
+    <label class="flabel" for="dashSortSel">Sort</label>
+    <select id="dashSortSel" onchange="dashSetSort(this.value)"><option value="edited">Recently edited</option><option value="created">Date created</option><option value="title">Title A–Z</option><option value="status">Status (urgency)</option></select>
+    </div>
   </div>
   <div id="dashSelBar" class="dash-sel-bar" style="display:none;">
-    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+    <label>
       <input type="checkbox" id="dashSelAll" onchange="dashSelAllVisible(this.checked)"> Select all
     </label>
-    <span id="dashSelCount" style="font-weight:bold;"></span>
+    <span id="dashSelCount"></span>
     <button class="dash-btn" onclick="dashBulkIssueSelected()">📤 Issue selected</button>
     <button class="dash-btn" onclick="dashBatchSelected()" title="Group the selected requests from one requester into a batch, move them into another of that person's batches, or take them out of their batch">🗂 Batch…</button>
     <button class="dash-btn" onclick="portfolioCsvSelected()">📊 Export selected (.csv)</button>
@@ -642,6 +833,7 @@ body.ws-dragging{user-select:none;}
   </div>
   <div id="dashRevNeeded" role="status" style="display:none;"></div>
   <div id="dashCards"></div>
+  <div class="dash-foot"><span id="storageMeter"></span></div>
   <div id="dashRollupView" style="display:none;"></div>
   <div id="tplView" style="display:none;"></div>
   <div id="settingsView" style="display:none;"></div>
@@ -649,7 +841,7 @@ body.ws-dragging{user-select:none;}
 </div>
 <div id="dashDiff" style="display:none;position:fixed;inset:0;background:rgba(20,26,34,.55);z-index:1000;overflow:auto;" role="dialog" aria-modal="true" aria-label="Compare two DD-254 revisions" onclick="if(event.target===this)this.style.display='none'"></div>
 <div id="draftBar" style="display:none;max-width:1280px;margin:6px auto;padding:6px 14px;background:#e4e8ec;border:1px solid #b8c0c8;border-radius:5px;font-family:Arial,sans-serif;font-size:11.5px;color:#3a4552;">
-  <button class="pbtn" style="background:var(--dcsa-blue);font-size:11px;padding:4px 12px;margin-right:12px;" onclick="showDashView()">← Dashboard</button>
+  <button class="pbtn" style="font-size:11px;padding:4px 12px;margin-right:12px;" onclick="showDashView()">← Dashboard</button>
   <strong id="draftBarTitle">Untitled draft</strong> <button title="Rename" onclick="dashRename(DASH.current)" style="background:none;border:none;cursor:pointer;font-size:12px;color:#6a7888;">✏</button>
   <span id="draftBarSaved" style="color:#6a7888;margin-left:10px;"></span>
   <div id="tplChangedBanner" role="alert" style="display:none;margin-top:6px;padding:6px 10px;background:#fdf3d8;border:1px solid #e0b860;border-radius:4px;color:#6b4300;font-size:11.5px;line-height:1.6;"></div>
@@ -782,7 +974,7 @@ body.ws-dragging{user-select:none;}
 <div id="piid_tooltip" style="display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;background:#7a1008;color:#fff;font-size:10.5px;font-family:Arial,sans-serif;padding:7px 10px;border-radius:4px;border-left:4px solid #c0392b;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,0.25);line-height:1.5;">
   ⚠️ <strong>Prime Contract Number exceeds 17 characters (<a class="src-link" href="https://www.acquisition.gov/far/4.1603" target="_blank" rel="noopener">FAR 4.1603</a>).</strong> Per DD Form 254 instructions, all other numbers are to be placed in Block 13.
 </div>
-<button type="button" id="i2a_ngc_btn" class="pbtn" style="font-size:9.5px;padding:2px 10px;background:#8a94a0;margin-top:3px;text-transform:none;" onclick="toggleNgc()">Non-Government Contract Override: OFF</button>
+<button type="button" id="i2a_ngc_btn" class="pbtn" style="font-size:9.5px;padding:2px 10px;margin-top:3px;text-transform:none;" onclick="toggleNgc()">Non-Government Contract Override: OFF</button>
 <input type="checkbox" id="i2a_ngc" style="display:none;">
 </div>
 <div class="hint">GCA enters when issuing to prime. Prime enters when issuing to sub. Required if 2b is filled.</div>
@@ -954,7 +1146,7 @@ body.ws-dragging{user-select:none;}
 <label class="sub-lbl" for="i7c" style="margin-top:5px;"><span class="sub-ltr">7c</span> CSO</label>
 <select class="cso-tpl-sel" onchange="applyCsoTpl(this,'i7c',false)" style="margin-bottom:3px;font-size:10.5px;background:#eef1f4;"><option value="">— apply CSO template… —</option></select>
 <textarea id="i7c" placeholder="DCSA [Field Office Name]&#10;Address, ZIP&#10;Phone: (xxx) xxx-xxxx&#10;E-mail: name@dcsa.mil" style="min-height:52px;"></textarea>
-<div class="sub-lbl" style="margin-top:7px;"><span class="sub-ltr">FSO</span> Subcontractor FSO e-mail <span class="req">*</span></div><input type="text" id="i7fsoEmail" placeholder="fso@subcontractor.com" oninput="if(typeof run==='function')run()"><div class="hint">Workflow only &#8212; never printed on the DD Form 254. Feeds the FSO send list and the distribution record.</div><div class="sub-lbl" style="margin-top:7px;"><span class="sub-ltr">CMA</span> Classified mailing address <span style="font-weight:normal;color:#6a7888;">(optional)</span></div><textarea id="i7cma" placeholder="PO Box 0000&#10;Anytown, ST 00000" style="min-height:44px;" oninput="cmaSync()"></textarea><div class="hint">Optional. Only if the contractor holds a separate classified mailing address. Appears at the bottom of Item 13.</div><div class="alert alert-r" id="a7email">🔴 <strong>REQUIRED:</strong> A subcontractor is identified, so the subcontractor FSO e-mail must be recorded — the DD Form 254 has to reach them.</div><button type="button" class="pbtn" style="font-size:10px;padding:3px 10px;background:#4a5866;margin-top:4px;text-transform:none;" onclick="saveBlock7ToTpl(this)">💾 Save this sub-contractor to Performance/Sub templates</button>
+<div class="sub-lbl" style="margin-top:7px;"><span class="sub-ltr">FSO</span> Subcontractor FSO e-mail <span class="req">*</span></div><input type="text" id="i7fsoEmail" placeholder="fso@subcontractor.com" oninput="if(typeof run==='function')run()"><div class="hint">Workflow only &#8212; never printed on the DD Form 254. Feeds the FSO send list and the distribution record.</div><div class="sub-lbl" style="margin-top:7px;"><span class="sub-ltr">CMA</span> Classified mailing address <span style="font-weight:normal;color:#6a7888;">(optional)</span></div><textarea id="i7cma" placeholder="PO Box 0000&#10;Anytown, ST 00000" style="min-height:44px;" oninput="cmaSync()"></textarea><div class="hint">Optional. Only if the contractor holds a separate classified mailing address. Appears at the bottom of Item 13.</div><div class="alert alert-r" id="a7email">🔴 <strong>REQUIRED:</strong> A subcontractor is identified, so the subcontractor FSO e-mail must be recorded — the DD Form 254 has to reach them.</div><button type="button" class="pbtn" style="font-size:10px;padding:3px 10px;margin-top:4px;text-transform:none;" onclick="saveBlock7ToTpl(this)">💾 Save this sub-contractor to Performance/Sub templates</button>
 </div>
 </div>
 <div class="alert alert-i show" style="margin-top:5px;">ℹ️ Item 7 is the subcontractor this DD Form 254 is issued to. A second subcontractor needs its own DD Form 254 from the prime.</div>
@@ -1506,6 +1698,7 @@ const RELEASE_VERSION='2.28.0';
 function releaseLabel(){ return 'DD254 Interactive v'+RELEASE_VERSION; }
 document.getElementById('toolVer').textContent='Tool v'+TOOL_VERSION;
 document.getElementById('releaseVer').textContent=releaseLabel();
+(function(){ var t=document.getElementById('topRelease'); if(t) t.textContent='v'+RELEASE_VERSION; })();
 /* The one shared normaliser for text drawn into a PDF with pdf-lib's standard
    (WinAnsi) fonts \u2014 this used to be a second, looser implementation that a
    duplicate inside the flat-PDF module shadowed for its own callers, leaving
@@ -1519,7 +1712,7 @@ function sanitizePdfText(t){return String(t==null?'':t).replace(/[\u2018\u2019\u
 <div style="margin-top:10px;border-top:1px dashed #b8c0c8;padding-top:8px;">
 <div style="font-size:11px;font-weight:bold;color:#3a4552;font-family:Arial,sans-serif;margin-bottom:4px;">Internal reviewing officials — each gets a digital signature block on the exported PDF (up to 6 on the fillable official form):</div>
 <div id="reviewersList"></div>
-<button class="pbtn" onclick="addReviewer()" style="font-size:11px;padding:4px 10px;background:#4a5866;margin:6px 0 10px 0;">+ Add Reviewing Official</button>
+<button class="pbtn" onclick="addReviewer()" style="font-size:11px;padding:4px 10px;margin:6px 0 10px 0;">+ Add Reviewing Official</button>
 </div>
 </div>
 <div class="sec">
@@ -1665,7 +1858,7 @@ function sanitizePdfText(t){return String(t==null?'':t).replace(/[\u2018\u2019\u
 <div id="distSmList" style="font-size:11px;line-height:1.7;margin:5px 0;"></div>
 <div class="hint">Choose from Security Manager templates. The manager assigned to the DD-254 language template is included automatically.</div>
 </div>
-<div style="border-top:1px dotted #b0bac6;margin-top:12px;padding-top:8px;"><button type="button" class="pbtn" id="ctSaveFormBtn" style="font-size:11px;padding:6px 12px;background:#2e5077;text-transform:none;" onclick="ctSaveFormTemplate(this)">💾 Save this language template</button><span id="ctSaveFormState" role="status" style="display:block;font-size:11px;margin-top:5px;"></span><div class="hint">Name and save the current template language to DD-254 Template Language without leaving this workflow.</div></div>
+<div style="border-top:1px dotted #b0bac6;margin-top:12px;padding-top:8px;"><button type="button" class="pbtn" id="ctSaveFormBtn" style="font-size:11px;padding:6px 12px;text-transform:none;" onclick="ctSaveFormTemplate(this)">💾 Save this language template</button><span id="ctSaveFormState" role="status" style="display:block;font-size:11px;margin-top:5px;"></span><div class="hint">Name and save the current template language to DD-254 Template Language without leaving this workflow.</div></div>
 <div class="alert alert-w" id="a18d">🟡 <strong>REQUIRED (11f Overseas):</strong> Item 18d (U.S. Activity Responsible for Overseas Security Administration) should be checked.</div>
 <div class="alert alert-r" id="a18bReq" style="display:none;">⚠️ <strong>REQUIRED (Subcontract):</strong> Item 18b (Subcontractor FSO) must be checked — distribution to the subcontractor FSO is required when this is a subcontract DD Form 254.</div>
 </div>
@@ -1740,19 +1933,19 @@ function sanitizePdfText(t){return String(t==null?'':t).replace(/[\u2018\u2019\u
   <div style="display:flex;align-items:center;gap:6px;margin-top:2px;">
     <strong style="color:#2b3440;">1 · CC — Facility FSOs, CSOs and managers</strong>
     <span style="color:#8a94a0;">(auto + selected managers)</span>
-    <button class="dash-btn" style="background:#566573;padding:1px 8px;font-size:9.5px;" onclick="emailDistCopy('cc',this)">⧉ copy</button>
+    <button class="dash-btn" style="padding:1px 8px;font-size:9.5px;" onclick="emailDistCopy('cc',this)">⧉ copy</button>
   </div>
   <div id="csoEmailList" style="padding:3px 0 6px;color:#3a4552;">—</div>
   <div style="display:flex;align-items:center;gap:6px;border-top:1px dotted #d0d8e0;padding-top:5px;">
     <strong style="color:#2b3440;">2 · To — Requestor and performance / sub FSOs</strong>
     <span style="color:#8a94a0;">(auto — Items 7, 8 + requestor)</span>
-    <button class="dash-btn" style="background:#566573;padding:1px 8px;font-size:9.5px;" onclick="emailDistCopy('to',this)">⧉ copy</button>
+    <button class="dash-btn" style="padding:1px 8px;font-size:9.5px;" onclick="emailDistCopy('to',this)">⧉ copy</button>
   </div>
   <div id="fsoEmailList" style="padding:3px 0 4px;color:#3a4552;">—</div><textarea id="fsoEmails" placeholder="Additional FSO addresses — CC" style="width:100%;min-height:34px;font-size:10px;margin:3px 0 6px;" oninput="if(typeof run==='function')run();"></textarea>
   <div style="display:flex;align-items:center;gap:6px;border-top:1px dotted #d0d8e0;padding-top:5px;">
     <strong style="color:#2b3440;">3 · Additional contacts in the DD-254</strong>
     <span style="color:#8a94a0;">(auto — Items 13 &amp; 18f)</span>
-    <button class="dash-btn" style="background:#566573;padding:1px 8px;font-size:9.5px;" onclick="emailDistCopy('req',this)">⧉ copy</button>
+    <button class="dash-btn" style="padding:1px 8px;font-size:9.5px;" onclick="emailDistCopy('req',this)">⧉ copy</button>
   </div>
   <div id="reqEmailList" style="padding:3px 0 2px;color:#3a4552;">—</div>
 </div>
@@ -1765,7 +1958,7 @@ function sanitizePdfText(t){return String(t==null?'':t).replace(/[\u2018\u2019\u
   <div style="display:flex;align-items:center;gap:6px;margin-top:2px;">
     <strong style="color:#2b3440;">1 · MUST ATTACH</strong>
     <span style="color:#8a94a0;">(auto — from selections)</span>
-    <button class="dash-btn" style="background:#566573;padding:1px 8px;font-size:9.5px;" onclick="attachCopy(this)">⧉ copy</button>
+    <button class="dash-btn" style="padding:1px 8px;font-size:9.5px;" onclick="attachCopy(this)">⧉ copy</button>
   </div>
   <div id="attachAutoList" style="padding:3px 0 6px;color:#3a4552;">—</div>
   <div id="attachTplWrap" style="display:none;">
@@ -2035,7 +2228,7 @@ d.innerHTML =
 "<div class=\"sub-lbl\" style=\"margin-top:6px;\"><span class=\"sub-ltr\">CMA</span> Classified mailing address <span style=\"font-weight:normal;color:#6a7888;\">(optional)</span></div>" +
 "<textarea class=\"cma-loc\" placeholder=\"PO Box 0000&#10;Anytown, ST 00000\" style=\"min-height:40px;\" oninput=\"cmaSync()\"></textarea>" +
 "<div class=\"hint\">Optional. Appears at the bottom of Item 13.</div>" +
-"<button type=\"button\" class=\"pbtn\" style=\"font-size:10px;padding:3px 10px;background:#4a5866;margin-top:5px;text-transform:none;\" onclick=\"saveBlock8ToTpl(this)\">&#128190; Save this location to Performance/Sub templates</button>" +
+"<button type=\"button\" class=\"pbtn\" style=\"font-size:10px;padding:3px 10px;margin-top:5px;text-transform:none;\" onclick=\"saveBlock8ToTpl(this)\">&#128190; Save this location to Performance/Sub templates</button>" +
 "<div class=\"hint\">If inspections at this location will be by other than DCSA CSO &#8594; complete Item 15.</div>" +
 "</div>" +
 "</div>";
@@ -2121,7 +2314,7 @@ function validationFindingsRender(panel,items,level,emptyText,canDismiss){
     body.appendChild(document.createTextNode(String(message)));
     if(items.length&&canDismiss){
       const button=document.createElement('button'); button.className='dash-btn';
-      button.style.cssText='background:#7a5a38;padding:1px 7px;font-size:9px;margin-left:6px;';
+      button.style.cssText='padding:1px 7px;font-size:11px;margin-left:6px;';
       button.title='Set this check aside for this DD-254, with a reason';
       button.textContent='set aside';
       button.addEventListener('click',function(){ dismissAdd(message); });
@@ -5618,8 +5811,8 @@ function audView(){
     +'<h3 style="margin:0;font-size:14px;color:#2b3440;">🧾 Audit Log ('+a.length+' events'+(a.length>500?', showing latest 500':'')+')</h3>'
     +'<input type="search" id="audFilter" placeholder="🔎 Filter…" style="font-size:11px;padding:3px 7px;width:170px;">'
     +'<span style="flex:1;"></span>'
-    +'<button class="dash-btn" style="background:#1f6f4a;" onclick="audExport()">⬇ Export (.csv)</button>'
-    +'<button class="dash-btn" style="background:#2b3440;" id="audClose">✕ Close</button></div>'
+    +'<button class="dash-btn" onclick="audExport()">⬇ Export (.csv)</button>'
+    +'<button class="dash-btn" id="audClose">✕ Close</button></div>'
     +'<table style="width:100%;border-collapse:collapse;font-size:10.5px;" id="audTable"><thead><tr style="text-align:left;border-bottom:2px solid #c4ccd4;"><th>When</th><th>Draft</th><th>Action</th><th>Detail</th></tr></thead><tbody>'
     +(rows||'<tr><td colspan="4" style="color:#8a94a0;padding:16px 0;">No events yet.</td></tr>')+'</tbody></table>';
   ov.appendChild(box); document.body.appendChild(ov);
@@ -5946,26 +6139,26 @@ function dashHoldBadge(r){
   const all=r.holds||[]; if(!all.length) return '';
   const n=dashHoldsOpen(r).length;
   return n
-    ? '<span class="dash-badge" style="background:#fbe3e0;color:#9e1b32;">✋ '+n+' open hold'+(n>1?'s':'')+'</span>'
-    : '<span class="dash-badge" style="background:#e0f2e2;color:#1a6a2a;">✓ holds cleared</span>';
+    ? '<span class="dash-badge err">✋ '+n+' open hold'+(n>1?'s':'')+'</span>'
+    : '<span class="dash-badge ok">✓ holds cleared</span>';
 }
 function dashHoldsHtml(r){
   const all=r.holds||[]; if(!all.length) return '';
   const n=dashHoldsOpen(r).length;
-  return '<div style="margin-top:10px;border:1px solid #e8a09a;border-left:4px solid #9e1b32;background:#fdf0ef;padding:9px 12px;">'
-    +'<div style="font-size:11px;font-weight:bold;color:#9e1b32;margin-bottom:5px;">✋ Holds ('+n+' open)</div>'
+  return '<div class="dash-note err">'
+    +'<div class="dash-note-h">✋ Holds ('+n+' open)</div>'
     +all.map(function(h,i){
       const d=!!h.done;
-      return '<div style="display:flex;align-items:flex-start;gap:8px;font-size:11.5px;padding:3px 0;border-bottom:1px dotted #e8b0aa;">'
-        +'<input type="checkbox" '+(d?'checked':'')+' title="Mark this hold resolved" onchange="dashHoldToggle(\''+r.id+'\','+i+')" style="width:13px;height:13px;margin-top:3px;">'
-        +'<span style="flex:1;'+(d?'text-decoration:line-through;color:#8a94a0;':'color:#7a1008;')+'">'+dashEsc(h.t||'')+'</span>'
-        +'<span class="dash-badge" style="background:#fff;color:#5a6a80;white-space:nowrap;">'+dashEsc((h.s||'')+' '+(h.d||''))+'</span>'
-        +'<button onclick="dashHoldDel(\''+r.id+'\','+i+')" title="Delete this hold" style="background:none;border:none;color:#7a4038;cursor:pointer;">✕</button>'
+      return '<div class="dash-hold-row">'
+        +'<input type="checkbox" '+(d?'checked':'')+' title="Mark this hold resolved" onchange="dashHoldToggle(\''+r.id+'\','+i+')">'
+        +'<span class="dash-hold-text'+(d?' done':'')+'">'+dashEsc(h.t||'')+'</span>'
+        +'<span class="dash-badge">'+dashEsc((h.s||'')+' '+(h.d||''))+'</span>'
+        +'<button class="dash-x" onclick="dashHoldDel(\''+r.id+'\','+i+')" title="Delete this hold">✕</button>'
         +'</div>';
     }).join('')
-    +'<div style="display:flex;gap:6px;margin-top:6px;">'
-    +'<input type="text" id="holdIn_'+r.id+'" placeholder="Add another hold…" style="flex:1;font-size:12px;padding:5px 8px;" onkeydown="if(event.key===\'Enter\')dashHoldAdd(\''+r.id+'\')">'
-    +'<button class="dash-btn" style="background:#9e1b32;" onclick="dashHoldAdd(\''+r.id+'\')">Add</button></div>'
+    +'<div class="row">'
+    +'<input type="text" id="holdIn_'+r.id+'" placeholder="Add another hold…" onkeydown="if(event.key===\'Enter\')dashHoldAdd(\''+r.id+'\')">'
+    +'<button class="dash-btn dash-btn-danger" onclick="dashHoldAdd(\''+r.id+'\')">Add</button></div>'
     +'</div>';
 }
 async function dashHoldToggle(id,i){
@@ -6180,7 +6373,7 @@ function distSmRender(){
   }).join(''); sel.value=prev;
   const s=distSmSources({texts:{distSmAssigned:ctGv('distSmAssigned'),distSmRecipients:ctGv('distSmRecipients')},selects:{ctTplSel:ctGv('ctTplSel')}});
   el.innerHTML=s.assigned.map(function(m){return '<div>'+tplEsc([m.name,m.email,m.program].filter(Boolean).join(' · '))+' <span style="color:#6a7888;">(assigned to template · CC)</span></div>';}).join('')
-    +s.manual.map(function(m,i){return '<div>'+tplEsc([m.name,m.email,m.program].filter(Boolean).join(' · '))+' <button type="button" class="dash-btn" style="background:#7a4038;padding:1px 6px;" aria-label="Remove '+tplEsc(m.name||m.email)+'" onclick="distSmRemove('+i+')">✕</button></div>';}).join('');
+    +s.manual.map(function(m,i){return '<div>'+tplEsc([m.name,m.email,m.program].filter(Boolean).join(' · '))+' <button type="button" class="dash-btn dash-btn-danger" style="padding:1px 6px;" aria-label="Remove '+tplEsc(m.name||m.email)+'" onclick="distSmRemove('+i+')">✕</button></div>';}).join('');
 }
 /* \u2500\u2500 THE SECURITY MANAGER ON A DD-254 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
    Snapshotted onto the draft when it is created, from the chosen or matched
@@ -6497,11 +6690,10 @@ function dashDistStats(r){ return {n:(r.dist||[]).length}; }
 function dashClsOf(r){ return dashDistIsCUI(r)?'CUI':'UNCLASSIFIED'; }
 function dashClsBadge(r){
   const cui=dashClsOf(r)==='CUI';
-  const marking='<span class="dash-badge" title="'+(cui
+  const marking='<span class="dash-badge '+(cui?'mark-cui':'mark-u')+'" title="'+(cui
       ?'Marked CUI — must be transmitted encrypted (DoDI 5200.48)'
       :'Marked UNCLASSIFIED — the DD Form 254 itself carries no classified content')
-    +'" style="background:'+(cui?'#f3e8fb':'#e7f3ea')+';color:'+(cui?'#5c1a8a':'#1a6030')
-    +';letter-spacing:.4px;font-weight:bold;">'+(cui?'🔒 CUI':'UNCLASSIFIED')+'</span>';
+    +'">'+(cui?'🔒 CUI':'UNCLASSIFIED')+'</span>';
   /* The contract's CUI requirements earn their place on the card - they drive
      Item 13 guidance and the GCA's protection direction - but they are stated
      as what they are, beside the marking rather than as the marking. Dropped
@@ -6518,8 +6710,8 @@ function dashAttStats(r){
 function dashAttBadge(r,isOpen){
   const st=dashAttStats(r);
   if(!st.n) return '';
-  return '<span class="dash-badge dash-badge-btn" title="'+(isOpen?'Close the attachment list':'Open the attachment list')
-    +'" onclick="dashAttOpen(\''+r.id+'\','+(isOpen?'true':'false')+')" style="background:#fdf3d8;color:#8a6a00;">📎 '
+  return '<span class="dash-badge dash-badge-btn warn" title="'+(isOpen?'Close the attachment list':'Open the attachment list')
+    +'" onclick="dashAttOpen(\''+r.id+'\','+(isOpen?'true':'false')+')">📎 '
     +st.n+' attachment'+(st.n===1?'':'s')+'</span>';
 }
 async function dashAttOpen(id,isOpen){
@@ -6535,10 +6727,10 @@ function dashDistBadge(r,isOpen){
   const st=dashDistStats(r);
   const act=' class="dash-badge dash-badge-btn" title="'+(isOpen?'Close the distribution log':'Open the distribution log')+'" onclick="dashDistOpen(\''+r.id+'\','+(isOpen?'true':'false')+')"';
   if(!st.n){
-    if((r.status||'')==='Issued') return '<span'+act+' style="background:#fdf3d8;color:#8a6a00;">📤 issued · no distribution recorded</span>';
+    if((r.status||'')==='Issued') return '<span'+act.replace('dash-badge-btn','dash-badge-btn warn')+'>📤 issued · no distribution recorded</span>';
     return '';
   }
-  return '<span'+act+' style="background:#e8ecf0;color:#46606f;">📤 '+st.n+' distributed</span>';
+  return '<span'+act+'>📤 '+st.n+' distributed</span>';
 }
 async function dashDistOpen(id,isOpen){
   await dashRenderCards(isOpen?'':id);
@@ -6992,12 +7184,12 @@ function storageMeter(){
   const capChars=2500000;               /* ≈5 MB of UTF-16 — conservative */
   const pct=Math.min(999,Math.round(chars/capChars*100));
   const mb=(chars*2/1048576).toFixed(1);
-  if(window.DRAFT_STORAGE_FAIL){ el.textContent='💽 ⚠ DRAFT NOT SAVED — emergency copy is in this tab only. Take a Full Backup NOW.'; el.style.color='#c0392b'; el.style.fontWeight='bold'; }
-  else if(window.AUD_STORAGE_FAIL){ el.textContent='💽 ⚠ AUDIT HISTORY NOT SAVED — keep this tab open and take a Full Backup NOW.'; el.style.color='#c0392b'; el.style.fontWeight='bold'; }
-  else if(window.TPL_STORAGE_FAIL){ el.textContent='💽 ⚠ STORAGE FULL — changes are NOT being saved! Take a Full Backup NOW.'; el.style.color='#c0392b'; el.style.fontWeight='bold'; }
-  else if(pct>=90){ el.textContent='💽 ⚠ '+mb+' MB — '+pct+'% of ~5 MB local storage. Back up and clean up now.'; el.style.color='#c0392b'; el.style.fontWeight='bold'; }
-  else if(pct>=60){ el.textContent='💽 '+mb+' MB — '+pct+'% of ~5 MB local storage (getting full)'; el.style.color='#a55f00'; el.style.fontWeight='bold'; }
-  else { el.textContent='💽 '+mb+' MB local ('+pct+'%)'+(window.TDB_READY?(TDB.useLS?' · ⚠ templates in 5MB store (DB unavailable)':' · templates in local DB'):''); el.style.color=(window.TDB_READY&&TDB.useLS)?'#a55f00':'#1a6a2a'; el.style.fontWeight='normal'; }
+  if(window.DRAFT_STORAGE_FAIL){ el.textContent='💽 ⚠ DRAFT NOT SAVED — emergency copy is in this tab only. Take a Full Backup NOW.'; el.className='chip err'; }
+  else if(window.AUD_STORAGE_FAIL){ el.textContent='💽 ⚠ AUDIT HISTORY NOT SAVED — keep this tab open and take a Full Backup NOW.'; el.className='chip err'; }
+  else if(window.TPL_STORAGE_FAIL){ el.textContent='💽 ⚠ STORAGE FULL — changes are NOT being saved! Take a Full Backup NOW.'; el.className='chip err'; }
+  else if(pct>=90){ el.textContent='💽 ⚠ '+mb+' MB — '+pct+'% of ~5 MB local storage. Back up and clean up now.'; el.className='chip err'; }
+  else if(pct>=60){ el.textContent='💽 '+mb+' MB — '+pct+'% of ~5 MB local storage (getting full)'; el.className='chip warn'; }
+  else { el.textContent='💽 '+mb+' MB local ('+pct+'%)'+(window.TDB_READY?(TDB.useLS?' · ⚠ templates in 5MB store (DB unavailable)':' · templates in local DB'):''); el.className=(window.TDB_READY&&TDB.useLS)?'chip warn':'chip'; }
   if(navigator.storage&&navigator.storage.estimate){
     navigator.storage.estimate().then(function(est){
       if(est&&est.quota) el.title='Whole-origin storage incl. the drafts database: '+((est.usage||0)/1048576).toFixed(1)+' MB used of '+(est.quota/1073741824).toFixed(1)+' GB allowed';
@@ -7012,9 +7204,9 @@ function bkStatus(){
      had before Settings existed. Below the threshold the count is still shown
      — it is suppressed as a warning, not hidden as a fact. */
   const every=(typeof bkEveryGet==='function')?bkEveryGet():1;
-  if(n>=every&&n>0){ el.innerHTML='⚠ <b>'+n+' change'+(n===1?'':'s')+'</b> since last backup ('+lastTxt+') — click to back up'; el.style.color='#a03028'; }
-  else if(n>0){ el.innerHTML=n+' change'+(n===1?'':'s')+' since last backup ('+lastTxt+')'; el.style.color='#5a6a80'; }
-  else { el.innerHTML='✓ backed up '+lastTxt; el.style.color='#1a6a2a'; }
+  if(n>=every&&n>0){ el.innerHTML='⚠ <b>'+n+' change'+(n===1?'':'s')+'</b> since last backup ('+lastTxt+') — click to back up'; el.className='chip warn'; }
+  else if(n>0){ el.innerHTML=n+' change'+(n===1?'':'s')+' since last backup ('+lastTxt+')'; el.className='chip'; }
+  else { el.innerHTML='✓ backed up '+lastTxt; el.className='chip ok'; }
   storageMeter();
 }
 async function fullBackup(){
@@ -7455,7 +7647,7 @@ function dismissRender(){
         +'<span class="ci-text"><span style="text-decoration:line-through;">'+dismissEsc(d.text)+'</span>'
         +'<br><em>'+dismissEsc(d.reason)+'</em>'
         +(d.by?' — '+dismissEsc(d.by):'')+(d.ts?' · '+dismissEsc(String(d.ts).replace('T',' ').substring(0,16)):'')
-        +' <button class="dash-btn" style="background:#566573;padding:1px 7px;font-size:9px;" onclick="dismissClear(\''+k+'\')">put back</button>'
+        +' <button class="dash-btn" style="padding:1px 7px;font-size:9px;" onclick="dismissClear(\''+k+'\')">put back</button>'
         +'</span></div>';
     }).join('')+'</div>';
 }
@@ -9396,19 +9588,23 @@ function dashBatchHtml(b,members,all,kids,walkHtml){
   const label=dashBatchLabel(b,all[0]||b.lead);
   const held=dashBatchHasHold(all);
   const shown=(members.length<all.length)?' · '+members.length+' shown':'';
-  let h='<div class="dash-batch" data-batch="'+id+'" style="border:1px solid #c8d4e4;border-left:5px solid '+(held?'#9e1b32':'#46606f')+';border-radius:0;background:#f4f7fb;padding:8px 10px 2px;margin-bottom:12px;">'
-    +'<div class="dash-batch-head" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">'
-    +'<button type="button" class="dash-batch-tog" aria-expanded="'+(closed?'false':'true')+'" aria-label="'+(closed?'Show':'Hide')+' the requests in '+dashEsc(label)+'" onclick="dashBatchToggle(\''+id+'\')" style="background:none;border:none;cursor:pointer;font-size:13px;color:#2b3440;padding:0 4px;">'+(closed?'▸':'▾')+'</button>'
-    +'<span style="font-size:13px;font-weight:bold;color:#2b3440;">🗂 '+dashEsc(label)+'</span>'
-    +'<span style="font-size:11px;color:#5a6a80;">'+all.length+' request'+(all.length===1?'':'s')+' · '+dashEsc(dashBatchCounts(all,kids))+shown+'</span>'
-    +(held?'<span class="dash-badge" style="background:#fbe3e0;color:#9e1b32;">✋ batch on hold</span>':'')
-    +'<span style="flex:1;"></span>'
+  let h='<div class="dash-batch'+(held?' held':'')+'" data-batch="'+id+'">'
+    +'<div class="dash-batch-head">'
+    +'<button type="button" class="dash-batch-tog" aria-expanded="'+(closed?'false':'true')+'" aria-label="'+(closed?'Show':'Hide')+' the requests in '+dashEsc(label)+'" onclick="dashBatchToggle(\''+id+'\')">'+(closed?'▸':'▾')+'</button>'
+    +'<span class="title">🗂 '+dashEsc(label)+'</span>'
+    +'<span class="meta">'+all.length+' request'+(all.length===1?'':'s')+' · '+dashEsc(dashBatchCounts(all,kids))+shown+'</span>'
+    +(held?'<span class="dash-badge err">✋ batch on hold</span>':'')
+    +'<span class="sp"></span>'
     +'<button class="dash-btn" onclick="dashBatchSelect(\''+id+'\')" title="Select every request in this batch, to move, issue or export them">Select</button>'
     +'<button class="dash-btn" onclick="dashBatchRename(\''+id+'\')">Rename</button>'
     +(held?'<button class="dash-btn dash-btn-primary" onclick="dashBatchRelease(\''+id+'\')" title="Clear the batch hold on every request and return each one with no other hold to Draft">Release batch</button>'
           :'<button class="dash-btn dash-btn-danger" onclick="dashBatchHold(\''+id+'\')" title="Mark every request in this batch Blocked, with one reason">✋ Hold batch</button>')
     +'</div>';
-  if(!closed) members.forEach(function(r){ h+=walkHtml(r)+'<div style="height:10px;"></div>'; });
+  if(!closed){
+    h+='<div class="dash-batch-cards">';
+    members.forEach(function(r){ h+='<div class="dash-chain">'+walkHtml(r)+'</div>'; });
+    h+='</div>';
+  }
   return h+'</div>';
 }
 async function portfolioCsvSelected(){
@@ -9725,7 +9921,8 @@ async function dashIssuanceOrigin(rec){
   }
   return null;
 }
-function dashStageChip(r){ const s=DASH_STAGES[dashStageOf(r)]||DASH_STAGES.orig; return '<span class="dash-badge" style="background:'+s.bg+';color:'+s.fg+';letter-spacing:.5px;">'+s.chip+'</span>'; }
+/* The stage reads as a plain chip; only a Final, which closes the chain, is filled. */
+function dashStageChip(r){ const k=DASH_STAGES[dashStageOf(r)]?dashStageOf(r):'orig'; return '<span class="dash-badge stage-'+k+'">'+DASH_STAGES[k].chip+'</span>'; }
 async function dashRenderCards(openId){
   if(typeof bkStatus==='function') bkStatus();
   const host=document.getElementById('dashCards'); if(!host) return;
@@ -9760,28 +9957,24 @@ async function dashRenderCards(openId){
       /* a skipped solicitation is closed-out work, so it lands in Issued */
       if(st==='Skipped') st='Issued';
       if(counts[st]!==undefined) counts[st]++; });
-    const col={'Draft':'#566573','Blocked':'#c0392b','Ready to sign':'#1a6a2a','Issued':'#2b3440','Cancelled':'#7a4038'};
     const sf0=DASH.statusFilter||'';
+    /* SF-328's filter buttons: the count, then the status, with no separator,
+       so "1 Issued" is what a screen reader says and what the tests read. */
     sc.innerHTML=Object.keys(counts).map(function(k){
       const active=sf0===k;
-      return '<button class="dash-status-chip'+(active?' active':'')+'" onclick="dashSetStatusFilter(\''+k+'\')" style="color:'+col[k]+';background:#fff;border:1px solid #c4ccd4;border-left:4px solid '+col[k]+';border-radius:6px;padding:8px 16px;text-align:center;min-width:90px;font-family:Arial,sans-serif;">'
-        +'<div style="font-size:20px;font-weight:bold;">'+counts[k]+'</div>'
-        +'<div style="font-size:10px;color:#5a6a80;text-transform:uppercase;letter-spacing:.4px;">'+k+'</div></button>';
+      return '<button class="dash-status-chip'+(active?' active':'')+'" aria-pressed="'+(active?'true':'false')+'" onclick="dashSetStatusFilter(\''+k+'\')">'
+        +'<span class="n">'+counts[k]+'</span>'+k+'</button>';
     }).join('')
-    +'<div style="background:var(--dcsa-blue);border-radius:6px;padding:8px 16px;text-align:center;min-width:90px;border-left:4px solid var(--blue);">'
-    +'<div style="font-size:20px;font-weight:bold;color:#fff;">'+drafts.length+'</div>'
-    +'<div style="font-size:10px;color:#9ab;text-transform:uppercase;letter-spacing:.4px;">Total</div></div>'
+    +'<span class="chip dash-total" title="Every DD-254 in this browser">'+drafts.length+' total</span>'
     +(function(){
       const iss=drafts.filter(function(r){return r.issuedAt&&r.createdAt;});
       if(!iss.length) return '';
       const avg=Math.round(iss.reduce(function(a,r){return a+Math.max(0,(new Date(r.issuedAt)-new Date(r.createdAt))/86400000);},0)/iss.length);
       const l90=iss.filter(function(r){return (Date.now()-new Date(r.issuedAt))<90*86400000;}).length;
-      return '<div style="background:#fff;border:1px solid #c4ccd4;border-radius:6px;padding:8px 16px;text-align:center;min-width:120px;" title="Average days from draft creation to issuance">'
-        +'<div style="font-size:18px;font-weight:bold;color:#2b3440;line-height:1.2;">'+avg+'<span style="font-size:11px;font-weight:normal;"> days</span></div>'
-        +'<div style="font-size:10px;color:#5a6a80;text-transform:uppercase;letter-spacing:.4px;">avg draft→issued · '+l90+' issued/90d</div></div>';
+      return '<span class="chip dash-avg" title="Average days from draft creation to issuance">'+avg+' days avg draft→issued · '+l90+' issued/90d</span>';
     })();
   }
-  if(!drafts.length){ var _sc0=document.getElementById('dashStatusCounts'); if(_sc0) _sc0.innerHTML=''; host.innerHTML='<div style="max-width:520px;margin:30px auto;text-align:center;background:#fff;border:1px solid #c0d0e0;border-radius:10px;padding:40px 32px;box-shadow:0 1px 3px rgba(10,35,66,.08);"><div style="width:56px;height:56px;border-radius:50%;border:2px solid var(--dcsa-blue);color:var(--dcsa-blue);font-size:28px;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">＋</div><div style="font-size:18px;font-weight:bold;color:#2b3440;margin-bottom:8px;">No solicitations yet</div><div style="font-size:13px;color:#5a6a80;line-height:1.6;margin-bottom:22px;">Start a new DD-254 workspace. A <strong>solicitation DD-254</strong> is issued before award; the original, revisions, and final all flow from it.</div><button class="pbtn dash-btn-primary" style="font-size:14px;padding:12px 28px;" onclick="dashNewDraft(\'sol\')">＋ New Solicitation</button><div style="margin-top:14px;"><a href="#" onclick="dashNewDraft(\'orig\');return false;" style="font-size:12px;color:var(--dcsa-blue);">or start an Original (no solicitation on file)</a></div></div>'; return; }
+  if(!drafts.length){ var _sc0=document.getElementById('dashStatusCounts'); if(_sc0) _sc0.innerHTML=''; host.innerHTML='<div class="card dash-welcome"><h2>No solicitations yet</h2><p>Start a new DD-254 workspace. A <strong>solicitation DD-254</strong> is issued before award; the original, revisions, and final all flow from it.</p><button class="pbtn dash-btn-primary" onclick="dashNewDraft(\'sol\')">＋ New Solicitation</button><div class="dash-welcome-alt"><a href="#" onclick="dashNewDraft(\'orig\');return false;">or start an Original (no solicitation on file)</a></div></div>'; return; }
   const byId={}; drafts.forEach(function(r){byId[r.id]=r;});
   const kids={};
   drafts.forEach(function(r){ if(r.parentId&&byId[r.parentId]){ (kids[r.parentId]=kids[r.parentId]||[]).push(r); } });
@@ -9789,19 +9982,22 @@ async function dashRenderCards(openId){
   function latest(r){ let m=r.updatedAt||''; (kids[r.id]||[]).forEach(function(k){ const v=latest(k); if(v>m)m=v; }); return m; }
   roots.sort(function(a,b){ return latest(b).localeCompare(latest(a)); });
 
+  /* SF-328's card: title line, identifiers, fields, actions, then state. Every
+     control, id and handler is the one the card had before; only the layout and
+     the colours (now classes on the design tokens) changed. */
   function cardHtml(r,depth){
     const m=r.meta||{}; const stage=dashStageOf(r);
     const open=(r.todos||[]).filter(function(t){return !t.done;}).length;
-    const errB=m.errors?'<span class="dash-badge" style="background:#fbe3e0;color:var(--dcsa-crimson);">✕ '+m.errors+' errors</span>':'<span class="dash-badge" style="background:#e0f2e2;color:#1a6a2a;">✓ validation clean</span>';
-    const warnB=m.warns?'<span class="dash-badge" style="background:#fdf3d8;color:#8a6a00;">! '+m.warns+' warnings</span>':'';
-    const todoB=open?'<span class="dash-badge" style="background:#e8ecf0;color:#46606f;">'+open+' open item'+(open>1?'s':'')+'</span>':'';
-    const solB=(depth===0&&stage!=='sol')?'<span class="dash-badge" style="background:var(--warn-bg);border:1px solid var(--warn);color:var(--warn);">⚠ no solicitation on file</span>':'';
+    const errB=m.errors?'<span class="dash-badge err">✕ '+m.errors+' errors</span>':'<span class="dash-badge ok">✓ validation clean</span>';
+    const warnB=m.warns?'<span class="dash-badge warn">! '+m.warns+' warnings</span>':'';
+    const todoB=open?'<span class="dash-badge">'+open+' open item'+(open>1?'s':'')+'</span>':'';
+    const solB=(depth===0&&stage!=='sol')?'<span class="dash-badge warn">⚠ no solicitation on file</span>':'';
     const when=(r.updatedAt||'').replace('T',' ').substring(0,16);
     const nissB=(r.niss&&r.niss.on)
-      ?'<span class="dash-badge" style="background:#e0f2e2;color:#1a6a2a;cursor:pointer;" title="Click to clear" onclick="dashNissToggle(\''+r.id+'\')">NISS ✓ '+dashEsc(r.niss.date||'')+(r.niss.by?' ('+dashEsc(r.niss.by)+')':'')+'</span>'
+      ?'<span class="dash-badge ok" title="Click to clear" onclick="dashNissToggle(\''+r.id+'\')">NISS ✓ '+dashEsc(r.niss.date||'')+(r.niss.by?' ('+dashEsc(r.niss.by)+')':'')+'</span>'
       :(r.nissPrior
-        ? '<span class="dash-badge dash-niss-reconfirm" style="background:#fbe3e0;color:var(--dcsa-crimson);cursor:pointer;" title="'+dashEsc('New issuance: the '+({sol:'solicitation',orig:'original',rev:'revision',final:'final'}[r.nissPrior.from]||'parent')+' was verified '+(r.nissPrior.date||'')+(r.nissPrior.by?' by '+r.nissPrior.by:'')+'. Re-check FCL and safeguarding in NISS and click to record it for this DD-254.')+'" onclick="dashNissToggle(\''+r.id+'\')">NISS re-confirm</span>'
-        : '<span class="dash-badge" style="background:#fbe3e0;color:var(--dcsa-crimson);cursor:pointer;" title="Click to record NISS FCL/safeguarding verification" onclick="dashNissToggle(\''+r.id+'\')">NISS not verified</span>');
+        ? '<span class="dash-badge dash-niss-reconfirm err" title="'+dashEsc('New issuance: the '+({sol:'solicitation',orig:'original',rev:'revision',final:'final'}[r.nissPrior.from]||'parent')+' was verified '+(r.nissPrior.date||'')+(r.nissPrior.by?' by '+r.nissPrior.by:'')+'. Re-check FCL and safeguarding in NISS and click to record it for this DD-254.')+'" onclick="dashNissToggle(\''+r.id+'\')">NISS re-confirm</span>'
+        : '<span class="dash-badge err" title="Click to record NISS FCL/safeguarding verification" onclick="dashNissToggle(\''+r.id+'\')">NISS not verified</span>');
     /* The subcontractor's signature is a SAP rule. DoDM 5205.07 10.1.d: a
        subcontract DD Form 254 must be signed by the subcontractor. The DD Form
        254 instructions ask for no such signature on any other form - Item 17 is
@@ -9813,66 +10009,67 @@ async function dashRenderCards(openId){
     const _sapSub=dashSapSub(r);
     const _csGot=!!(r.countersign&&r.countersign.received);
     const csB=_sapSub?(_csGot
-      ?'<span class="dash-badge" style="background:#e0f2e2;color:#1a6a2a;cursor:pointer;" title="Signed — '+dashEsc((r.countersign&&r.countersign.how)||'location not recorded')+' — click to clear" onclick="dashCsToggle(\''+r.id+'\')">countersigned ✓ '+dashEsc(r.countersign.date||'')+'</span>'
-      :'<span class="dash-badge" style="background:#fbe3e0;color:var(--dcsa-crimson);font-weight:bold;cursor:pointer;" title="SAP subcontract — this DD Form 254 is not complete until the subcontractor’s authorized representative signs it. The form provides no subcontractor signature block, so capture it by the method your programme accepts. Do not grant access until you hold it. Click to record it. (DoDM 5205.07 §10.1.d)" onclick="dashCsToggle(\''+r.id+'\')">✋ SAP countersignature owed</span>'):'';
+      ?'<span class="dash-badge ok" title="Signed — '+dashEsc((r.countersign&&r.countersign.how)||'location not recorded')+' — click to clear" onclick="dashCsToggle(\''+r.id+'\')">countersigned ✓ '+dashEsc(r.countersign.date||'')+'</span>'
+      :'<span class="dash-badge err" title="SAP subcontract — this DD Form 254 is not complete until the subcontractor’s authorized representative signs it. The form provides no subcontractor signature block, so capture it by the method your programme accepts. Do not grant access until you hold it. Click to record it. (DoDM 5205.07 §10.1.d)" onclick="dashCsToggle(\''+r.id+'\')">✋ SAP countersignature owed</span>'):'';
     /* v2.25.1 (P0.3): the flow-down chip that stood here compared a card with its
        parentId record, which is always an earlier issuance of the same contract,
        so it never showed. Removed until a subcontract can name its prime. */
     const todos=(r.todos||[]).map(function(t,i){
       let chip;
-      if(!t.due) chip='<span class="dash-badge" style="background:#fdf3d8;color:#8a6a00;">no date</span>';
-      else chip='<span class="dash-badge" style="background:#e8ecf0;color:#46606f;">taken '+t.due+'</span>';
+      if(!t.due) chip='<span class="dash-badge warn">no date</span>';
+      else chip='<span class="dash-badge">taken '+t.due+'</span>';
       const _today=new Date().toISOString().split('T')[0];
       if(t.review){
         const late=(!t.done&&t.review<_today);
-        chip+='<span class="dash-badge" style="background:'+(late?'#fbe3e0':'#e8ecf0')+';color:'+(late?'var(--dcsa-crimson)':'#46606f')+';">scheduled for review '+t.review+(late?' — overdue':'')+'</span>';
+        chip+='<span class="dash-badge'+(late?' err':'')+'">scheduled for review '+t.review+(late?' — overdue':'')+'</span>';
       } else if(!t.done){
-        chip+='<span class="dash-badge" style="background:#fdf3d8;color:#8a6a00;">no review date at time of note</span>';
+        chip+='<span class="dash-badge warn">no review date at time of note</span>';
       }
-      return '<div class="dash-todo'+(t.done?' done':'')+'"><input type="checkbox" '+(t.done?'checked':'')+' onchange="dashToggleTodo(\''+r.id+'\','+i+')"><span style="flex:1;">'+dashEsc(t.text)+'</span>'+chip+'<button title="Create an Outlook calendar invite" onclick="dashTodoIcs(\''+r.id+'\','+i+')" style="background:var(--dcsa-slate);color:#fff;border:none;border-radius:3px;padding:1px 7px;cursor:pointer;font-size:10px;">Outlook</button><button onclick="dashDelTodo(\''+r.id+'\','+i+')" style="background:none;border:none;color:#7a4038;cursor:pointer;">✕</button></div>';
+      return '<div class="dash-todo'+(t.done?' done':'')+'"><input type="checkbox" '+(t.done?'checked':'')+' onchange="dashToggleTodo(\''+r.id+'\','+i+')"><span class="dash-todo-text">'+dashEsc(t.text)+'</span>'+chip+'<button class="btn small" title="Create an Outlook calendar invite" onclick="dashTodoIcs(\''+r.id+'\','+i+')">Outlook</button><button class="dash-x" onclick="dashDelTodo(\''+r.id+'\','+i+')">✕</button></div>';
     }).join('');
     let spawn='';
     if(stage==='sol')  spawn='<button class="dash-btn" onclick="dashSpawn(\''+r.id+'\',\'orig\')">⤷ Spawn Original</button>';
     if(stage==='orig'||stage==='rev') spawn='<button class="dash-btn" onclick="dashSpawn(\''+r.id+'\',\'rev\')">⤷ Revision</button>'
       +'<button class="dash-btn" onclick="dashSpawn(\''+r.id+'\',\'final\')">⤷ Final</button>';
     const cmp=r.parentId?'<button class="dash-btn" onclick="dashCompare(\''+r.id+'\')">Δ Compare</button>':'';
-    const stCol={'Draft':'#17427d','Blocked':'#9e1b32','Ready to sign':'#15702e','Issued':'#1f2833','Skipped':'#6a7888','Cancelled':'#7a4038'};
     const st=r.status||'Draft';
-    /* The status colour wraps the whole card rather than sitting on the left edge.
-       A card turns grey once it HAS children — grey means "superseded, the live
-       status is on the revision below" — so every leaf, including a standalone
-       DD-254 with no revisions spawned yet, carries its own status colour.
-       Nesting is still read from the indent and the └ prefix on the title. */
+    /* Status is a 4px left edge, SF-328's convention, never a whole coloured
+       border. A card that HAS children is superseded: its edge goes neutral,
+       because the live status is on the newest card below it. */
     const superseded=!!(kids[r.id]&&kids[r.id].length);
-    const bandCol=superseded?'#b8c0c8':(stCol[st]||'#c4ccd4');
+    const stKey={'Draft':'draft','Blocked':'blocked','Ready to sign':'ready','Issued':'issued','Skipped':'skipped','Cancelled':'cancelled'}[st]||'draft';
     const bandTip=superseded?' title="Superseded — a revision or final exists; the live status colour is on the newest card below."':'';
-    return '<div class="dash-card" data-id="'+r.id+'"'+bandTip+' style="margin-left:'+(depth*28)+'px;border:2px solid '+bandCol+';border-left-width:6px;">'
-      +'<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">'
-      +'<input type="checkbox" class="dash-card-sel" title="Select for a bulk action" onchange="dashSelToggle(\''+r.id+'\',this.checked)" '+(DASH.selected&&DASH.selected.has(r.id)?'checked':'')+' style="margin-top:2px;flex-shrink:0;">'
-      +'<div style="flex:1;min-width:220px;"><h3>'+(depth?'<span style="color:#8a94a0;">└ </span>':'')+dashEsc(r.title||m.contract||'Untitled draft')
-      +' <button title="Rename" onclick="dashRename(\''+r.id+'\')" style="background:none;border:none;cursor:pointer;font-size:12px;color:#6a7888;">✏</button>'
+    return '<div class="dash-card st-'+stKey+(superseded?' superseded':'')+'" data-id="'+r.id+'" data-depth="'+Math.min(depth,4)+'"'+bandTip+'>'
+      +'<div class="dash-card-head">'
+      +'<input type="checkbox" class="dash-card-sel" title="Select for a bulk action" onchange="dashSelToggle(\''+r.id+'\',this.checked)" '+(DASH.selected&&DASH.selected.has(r.id)?'checked':'')+'>'
+      +'<div class="dash-card-main"><h3>'+(depth?'<span class="dash-depth">└ </span>':'')+dashEsc(r.title||m.contract||'Untitled draft')
+      +' <button class="dash-rename" title="Rename" onclick="dashRename(\''+r.id+'\')">✏</button>'
       /* Stage and the form's own classification marking sit on the title line:
          they identify WHAT this record is, so they read as part of its name.
          The counts and workflow badges below describe its state instead. */
       +' <span class="dash-title-badges">'+dashStageChip(r)+dashClsBadge(r)+tplRevChip((DASH.revBy||{})[r.id])+'</span></h3>'
       +(function(){
         const c7=String(m.cage7||(((r.workspace||{}).texts||{}).i7b)||'').trim();
-        return '<div class="dash-card-ids" style="font-size:11.5px;color:#5a6a80;margin-top:2px;">'
+        return '<div class="dash-card-ids">'
           +dashCardNumbers(r)+' · '+dashEsc(m.contractor||'— contractor not yet entered —')
           +(c7?' · <span title="Item 7b">Subcontractor CAGE: '+dashEsc(c7)+'</span>':'')
           +'</div>'+tplProvLine(r)+'</div>'; })()
-      +'<select onchange="dashSetStatus(\''+r.id+'\',this.value)" style="font-size:12px;padding:5px 8px;border:1px solid #c4ccd4;border-radius:4px;background:#fff;">'
+      +'</div>'
+      +'<div class="dash-card-fields">'
+      +'<select onchange="dashSetStatus(\''+r.id+'\',this.value)">'
       +dashStatusOptions(r).map(function(s){return '<option'+(r.status===s?' selected':'')+'>'+s+'</option>';}).join('')+'</select>'
       /* Both pickers are type-aheads rather than plain dropdowns: a library of a
          thousand templates cannot be scrolled, and the number the preparer
          knows -- the contract or the order -- is what they want to type. */
       +(function(){ const b13=(typeof tplLoad==='function')?tplLoad(TPL_B13):[]; if(!b13.length) return '';
-        return '<input type="search" list="dashTypeList" placeholder="\u2014 Contract type\u2026 \u2014" title="Apply a contract type (Block 13 default guidance) to this DD-254. Type to search; the list narrows as you type." onchange="dashCardType(\''+r.id+'\',this)" style="font-size:12px;padding:5px 8px;border:1px solid #c4ccd4;border-radius:4px;background:#fff;width:160px;">'; })()
+        return '<input type="search" list="dashTypeList" placeholder="— Contract type… —" title="Apply a contract type (Block 13 default guidance) to this DD-254. Type to search; the list narrows as you type." onchange="dashCardType(\''+r.id+'\',this)">'; })()
       +(function(){ const n=(typeof ctEnsureIds==='function')?ctEnsureIds().length:0;
         const orders=(typeof ctOrderRows==='function')?ctOrderRows().length:0;
         if(!n&&!orders) return '';
-        return '<input type="search" list="dashTplList" placeholder="\u2014 DD-254 template\u2026 \u2014" title="Apply a saved DD-254 template to this DD-254. Task orders are listed under their own number; one that follows its prime resolves to the prime&#39;s template. Type to search." onchange="dashCardTpl(\''+r.id+'\',this)" style="font-size:12px;padding:5px 8px;border:1px solid #c4ccd4;border-radius:4px;background:#fff;width:200px;">'; })()
-      +'<input type="email" value="'+dashEsc(r.requestedBy||'')+'" placeholder="Requestor e-mail\u2026" onchange="dashSetRequestedBy(\''+r.id+'\',this.value)" style="font-size:12px;padding:5px 8px;border:1px solid #c4ccd4;border-radius:4px;width:150px;" title="Requestor e-mail - also added to the CSO and Requestor send list">'
+        return '<input type="search" list="dashTplList" placeholder="— DD-254 template… —" title="Apply a saved DD-254 template to this DD-254. Task orders are listed under their own number; one that follows its prime resolves to the prime&#39;s template. Type to search." onchange="dashCardTpl(\''+r.id+'\',this)">'; })()
+      +'<input type="email" value="'+dashEsc(r.requestedBy||'')+'" placeholder="Requestor e-mail…" onchange="dashSetRequestedBy(\''+r.id+'\',this.value)" title="Requestor e-mail - also added to the CSO and Requestor send list">'
+      +'</div>'
+      +'<div class="dash-card-acts">'
       +'<button class="dash-btn dash-btn-primary" onclick="dashOpen(\''+r.id+'\')">Open</button>'
         +'<button class="dash-btn" onclick="dashRenderCards(\''+(openId===r.id?'':r.id)+'\')">Notes ('+(r.todos||[]).length+')'+((r.dist||[]).length?' · Dist ('+r.dist.length+')':'')+'</button>'
       +spawn
@@ -9897,52 +10094,52 @@ async function dashRenderCards(openId){
             +'</div></span>';
         })()
       +'</div>'
-      +'<div style="margin-top:8px;">'+solB+errB+warnB+todoB+nissB+csB+dashHoldBadge(r)+dashAttBadge(r,openId===r.id)+dashDistBadge(r,openId===r.id)+dashReviewBadge(r)+dashRetentionBadge(r)+dashPopBadge(r,{superseded:superseded,hasFinal:dashChainHasFinal(r,drafts)})
-      +'<span style="font-size:10px;color:#8a94a0;margin-left:8px;">last edited '+when+'</span></div>'
+      +'<div class="dash-card-badges">'+solB+errB+warnB+todoB+nissB+csB+dashHoldBadge(r)+dashAttBadge(r,openId===r.id)+dashDistBadge(r,openId===r.id)+dashReviewBadge(r)+dashRetentionBadge(r)+dashPopBadge(r,{superseded:superseded,hasFinal:dashChainHasFinal(r,drafts)})
+      +'<span class="dash-card-when">last edited '+when+'</span></div>'
       +((r.status==='Cancelled'&&r.cancel&&r.cancel.reason)
-        ?'<div style="margin-top:10px;border:1px solid #d8b0a8;border-left:4px solid #7a4038;background:#fbf1ef;padding:8px 12px;">'
-          +'<div style="font-size:11px;font-weight:bold;color:#7a4038;margin-bottom:3px;">\u2715 Cancelled '+dashEsc(r.cancel.date||'')+(r.cancel.from?' \u2014 was '+dashEsc(r.cancel.from):'')+'</div>'
-          +'<div style="font-size:11.5px;color:#5a4038;">'+dashEsc(r.cancel.reason)+'</div></div>'
+        ?'<div class="dash-note">'
+          +'<div class="dash-note-h">✕ Cancelled '+dashEsc(r.cancel.date||'')+(r.cancel.from?' — was '+dashEsc(r.cancel.from):'')+'</div>'
+          +'<div>'+dashEsc(r.cancel.reason)+'</div></div>'
         :'')
       +dashHoldsHtml(r)
-      +(openId===r.id?('<div style="margin-top:10px;border-top:1px dashed #c8d4e4;padding-top:8px;">'
-        +'<div style="font-size:11px;font-weight:bold;color:#3a4552;margin-bottom:4px;">Notes:</div>'
-        +'<textarea id="notesIn_'+r.id+'" placeholder="General free text — appears in the Notes report and the manager rollup." oninput="dashNotesInput(\''+r.id+'\',this.value)" style="width:100%;min-height:44px;font-size:12px;padding:6px 8px;">'+dashEsc(dashNotesValue(r))+'</textarea>'
-        +'<div style="font-size:11px;font-weight:bold;color:#3a4552;margin:10px 0 4px;">To-do (“I need…”):</div>'+(todos||'')
-        +'<div style="display:flex;gap:6px;margin-top:5px;"><input type="text" id="todoIn_'+r.id+'" placeholder="I need the SCG from the program office…" style="flex:1;font-size:13px;padding:7px 9px;" onkeydown="if(event.key===\'Enter\')dashAddTodo(\''+r.id+'\')"><button class="dash-btn" style="background:#4a5866;" onclick="dashAddTodo(\''+r.id+'\')">Add</button></div>'
-        +'<div style="font-size:11px;font-weight:bold;color:#3a4552;margin:8px 0 3px;">Note taken date: <input type="date" id="todoTaken_'+r.id+'" value="'+(new Date().toISOString().split('T')[0])+'" title="Date the note was taken (required to add a note)" style="font-size:11px;width:auto;margin-right:14px;">Review date (tickler): <input type="date" value="'+dashEsc(r.reviewDate||'')+'" onchange="dashSetReview(\''+r.id+'\',this.value)" style="font-size:11px;width:auto;"> <button class="dash-btn" style="background:#8a94a0;padding:2px 8px;" onclick="dashSetReview(\''+r.id+'\',null)">clear</button></div>'
-        +'<div class="dash-pop-row" style="font-size:11px;font-weight:bold;color:#3a4552;margin:4px 0 3px;">Performance ends (tool only, never printed): <input type="date" id="popEnd_'+r.id+'" value="'+dashEsc(r.popEnd||'')+'" onchange="dashSetPopEnd(\''+r.id+'\',this.value)" style="font-size:11px;width:auto;"> <button class="dash-btn" style="background:#8a94a0;padding:2px 8px;" onclick="dashSetPopEnd(\''+r.id+'\',null)">clear</button>'+(r.popEnd?' <button class="dash-btn" style="background:#46606f;padding:2px 8px;" onclick="dashPopIcsById(\''+r.id+'\')">\ud83d\udcc5 invite</button>':'')
-        +'<div style="font-weight:normal;color:#8a94a0;margin-top:2px;">Prompts at 120, 60 and 30 days before performance ends and before the two-year retention window closes, until a Final is issued. Extending the date for an option year is not a reason to revise the DD Form 254 (Instructions, Item 3b(2)).</div></div>'
+      +(openId===r.id?('<div class="dash-notes">'
+        +'<div class="flabel">Notes:</div>'
+        +'<textarea id="notesIn_'+r.id+'" placeholder="General free text — appears in the Notes report and the manager rollup." oninput="dashNotesInput(\''+r.id+'\',this.value)">'+dashEsc(dashNotesValue(r))+'</textarea>'
+        +'<div class="flabel">To-do (“I need…”):</div>'+(todos||'')
+        +'<div class="row"><input type="text" id="todoIn_'+r.id+'" placeholder="I need the SCG from the program office…" onkeydown="if(event.key===\'Enter\')dashAddTodo(\''+r.id+'\')"><button class="dash-btn" onclick="dashAddTodo(\''+r.id+'\')">Add</button></div>'
+        +'<div class="row flabel">Note taken date: <input type="date" id="todoTaken_'+r.id+'" value="'+(new Date().toISOString().split('T')[0])+'" title="Date the note was taken (required to add a note)">Review date (tickler): <input type="date" value="'+dashEsc(r.reviewDate||'')+'" onchange="dashSetReview(\''+r.id+'\',this.value)"> <button class="dash-btn" onclick="dashSetReview(\''+r.id+'\',null)">clear</button></div>'
+        +'<div class="dash-pop-row row flabel">Performance ends (tool only, never printed): <input type="date" id="popEnd_'+r.id+'" value="'+dashEsc(r.popEnd||'')+'" onchange="dashSetPopEnd(\''+r.id+'\',this.value)"> <button class="dash-btn" onclick="dashSetPopEnd(\''+r.id+'\',null)">clear</button>'+(r.popEnd?' <button class="dash-btn" onclick="dashPopIcsById(\''+r.id+'\')">📅 invite</button>':'')
+        +'<div class="dash-hint">Prompts at 120, 60 and 30 days before performance ends and before the two-year retention window closes, until a Final is issued. Extending the date for an option year is not a reason to revise the DD Form 254 (Instructions, Item 3b(2)).</div></div>'
         +(function(){
           const st=dashAttStats(r), a=st.a;
           let body='';
           if(!st.n){
-            body='<div style="font-size:11px;color:#8a94a0;padding:2px 0;">Nothing is triggered by this DD-254\u2019s selections and nothing is recorded on it.</div>';
+            body='<div class="dash-hint">Nothing is triggered by this DD-254’s selections and nothing is recorded on it.</div>';
           } else {
-            const grp=function(title,list,col){
+            const grp=function(title,list,req){
               if(!list||!list.length) return '';
-              return '<div style="font-size:10.5px;font-weight:bold;color:'+col+';margin:5px 0 1px;">'+title+'</div>'
-                +list.map(function(x){ return '<div style="font-size:11px;padding:1px 0 1px 12px;">\u2022 '+dashEsc(x)+'</div>'; }).join('');
+              return '<div class="dash-att-grp'+(req?' req':'')+'">'+title+'</div>'
+                +list.map(function(x){ return '<div class="dash-att-item">• '+dashEsc(x)+'</div>'; }).join('');
             };
-            body=grp('Required by this form\u2019s selections',a.auto,'#8b1a0a')
-                +grp('Required by the template it was built from',a.tpl,'#8b1a0a')
-                +grp('Recorded on this DD-254',a.manual,'#46606f');
+            body=grp('Required by this form’s selections',a.auto,true)
+                +grp('Required by the template it was built from',a.tpl,true)
+                +grp('Recorded on this DD-254',a.manual,false);
           }
           const sl=(r.stdLang||[]);
           const slLine=sl.length
-            ? '<div style="font-size:11px;color:#3a4552;margin:8px 0 0;border-top:1px dashed #c8d4e4;padding-top:8px;"><b>\ud83d\udcd1 Standard language:</b> <span style="font-weight:normal;">'+sl.map(function(x){return dashEsc(x);}).join(', ')+'</span></div>'
+            ? '<div class="dash-sub"><b>📑 Standard language:</b> <span>'+sl.map(function(x){return dashEsc(x);}).join(', ')+'</span></div>'
             : '';
-          return slLine+'<div id="attList_'+r.id+'" style="font-size:11px;font-weight:bold;color:#3a4552;margin:10px 0 3px;border-top:1px dashed #c8d4e4;padding-top:8px;">\ud83d\udcce Attachments ('+st.n+') <span style="font-weight:normal;color:#8a94a0;">\u2014 what has to travel with this DD-254</span></div>'+body;
+          return slLine+'<div id="attList_'+r.id+'" class="dash-sub flabel">📎 Attachments ('+st.n+') <span class="dash-hint">— what has to travel with this DD-254</span></div>'+body;
         })()
-        +'<div id="distLog_'+r.id+'" style="font-size:11px;font-weight:bold;color:#3a4552;margin:10px 0 3px;border-top:1px dashed #c8d4e4;padding-top:8px;">📤 Distribution log ('+((r.dist||[]).length)+') <span style="font-weight:normal;color:#8a94a0;">— who this DD-254 was sent to</span></div>'
+        +'<div id="distLog_'+r.id+'" class="dash-sub flabel">📤 Distribution log ('+((r.dist||[]).length)+') <span class="dash-hint">— who this DD-254 was sent to</span></div>'
         +((r.dist||[]).map(function(dx,di){
-          return '<div style="display:flex;align-items:center;gap:8px;font-size:11px;padding:2px 0;border-bottom:1px dotted #e0e8f0;">'
-            +'<span style="color:#5a6a80;white-space:nowrap;">'+dashEsc(String(dx.ts||'').replace('T',' ').substring(0,16))+'</span>'
-            +'<span style="flex:1;">'+dashEsc(dx.party?(dx.party+(dx.to?' · '+dx.to:'')):(dx.to||''))+'</span>'
-            +'<span style="color:#46606f;">'+dashEsc(dx.method||'')+'</span>'
-            +'<button onclick="dashDistDel(\''+r.id+'\','+di+')" style="background:none;border:none;color:#7a4038;cursor:pointer;">✕</button></div>';
-        }).join('')||'<div style="font-size:10.5px;color:#8a94a0;">No distributions recorded.</div>')
-        +'<button class="dash-btn" style="background:#46606f;margin-top:4px;" onclick="dashDistAdd(\''+r.id+'\')">Log distribution</button>'
+          return '<div class="dash-log-row">'
+            +'<span class="when">'+dashEsc(String(dx.ts||'').replace('T',' ').substring(0,16))+'</span>'
+            +'<span class="who">'+dashEsc(dx.party?(dx.party+(dx.to?' · '+dx.to:'')):(dx.to||''))+'</span>'
+            +'<span class="how">'+dashEsc(dx.method||'')+'</span>'
+            +'<button class="dash-x" onclick="dashDistDel(\''+r.id+'\','+di+')">✕</button></div>';
+        }).join('')||'<div class="dash-hint">No distributions recorded.</div>')
+        +'<div class="row"><button class="dash-btn" onclick="dashDistAdd(\''+r.id+'\')">Log distribution</button></div>'
         +'</div>'):'')
       +'</div>';
   }
@@ -10002,13 +10199,15 @@ async function dashRenderCards(openId){
   const walkHtml=function(r){ const save=html; html=''; walk(r,0); const out=html; html=save; return out; };
   const emit=function(r,list){
     const b=_bOf(r);
-    if(!b){ walk(r,0); html+='<div style="height:12px;"></div>'; return; }
+    /* A chain (an issuance and the revisions spawned from it) shares one grid
+       cell, so a revision stays under the card it came from. */
+    if(!b){ html+='<div class="dash-chain">'; walk(r,0); html+='</div>'; return; }
     if(_bDone[b.id]) return;
     _bDone[b.id]=1;
     const members=list.filter(function(x){ const xb=_bOf(x); return xb&&xb.id===b.id; });
     html+=dashBatchHtml(b,members,b.members,kids,walkHtml);
   };
-  if(!shown.length){ html='<div style="text-align:center;color:#7a8aa0;padding:40px 0;font-size:14px;">No drafts match these filters.<br><button class="dash-btn" style="margin-top:12px;" onclick="dashClearFilters()">Clear filters</button></div>'; }
+  if(!shown.length){ html='<div class="dash-empty">No drafts match these filters.<br><button class="dash-btn" onclick="dashClearFilters()">Clear filters</button></div>'; }
   else if(sortMode==='edited'){
     /* A batch sits under the day it was received, so its requests stay
        together even when they were entered over several days. */
@@ -10019,7 +10218,7 @@ async function dashRenderCards(openId){
     const dayKeys=Object.keys(groups).sort(function(a,b){return b.localeCompare(a);});
     dayKeys.forEach(function(k){ groups[k].sort(function(a,b){return latest(b).localeCompare(latest(a));}); });
     dayKeys.forEach(function(k){
-      html+='<div class="dash-daygroup">'+dashDayLabel(k)+' <span style="color:#8a94a0;font-weight:normal;">('+groups[k].length+')</span></div>';
+      html+='<div class="dash-daygroup">'+dashDayLabel(k)+' <span class="n">('+groups[k].length+')</span></div>';
       groups[k].forEach(function(r){ emit(r,groups[k]); });
     });
   } else {
@@ -10031,7 +10230,7 @@ async function dashRenderCards(openId){
   }
   /* The two datalists the card type-aheads read, written once per render
      rather than once per card. */
-  host.innerHTML=(typeof dashPickerLists==='function'?dashPickerLists():'')+html;
+  host.innerHTML=(typeof dashPickerLists==='function'?dashPickerLists():'')+'<div class="dash-grid">'+html+'</div>';
   if(openId){ var _ni=document.getElementById('todoIn_'+openId); if(_ni&&_pnT) _ni.value=_pnT; var _nd=document.getElementById('todoTaken_'+openId); if(_nd&&_pnD) _nd.value=_pnD; }
   if(typeof apply508==='function') apply508();
   /* A selected draft that was deleted cannot stay selected. One narrowed by
@@ -10964,12 +11163,12 @@ function dashRetentionBadge(r){
   const today=new Date().toISOString().split('T')[0];
   const soon=new Date(Date.now()+90*86400000).toISOString().split('T')[0];
   const tip=' title="32 CFR 117.15 \u2014 advise the subcontractor to return, transfer or destroy the classified material it holds, unless the GCA authorises retention in writing."';
-  if(r.retentionDue<today) return '<span class="dash-badge"'+tip+' style="background:#fbe3e0;color:#7a1008;font-weight:bold;">\u23f3 disposition OVERDUE ('+r.retentionDue+')</span>';
+  if(r.retentionDue<today) return '<span class="dash-badge err"'+tip+'>\u23f3 disposition OVERDUE ('+r.retentionDue+')</span>';
   /* Ninety days rather than the review badge's fourteen: getting classified
      material back from another company is not a task that can be started in a
      fortnight. */
-  if(r.retentionDue<=soon) return '<span class="dash-badge"'+tip+' style="background:#fdf3d8;color:#8a6a00;font-weight:bold;">\u23f3 disposition due '+r.retentionDue+'</span>';
-  return '<span class="dash-badge"'+tip+' style="background:#e8ecf0;color:#46606f;">\u23f3 disposition '+r.retentionDue+'</span>';
+  if(r.retentionDue<=soon) return '<span class="dash-badge warn"'+tip+'>\u23f3 disposition due '+r.retentionDue+'</span>';
+  return '<span class="dash-badge"'+tip+'>\u23f3 disposition '+r.retentionDue+'</span>';
 }
 function dashRetentionIcs(rec){
   const due=rec.retentionDue; if(!due) return;
@@ -11048,13 +11247,13 @@ function dashPopClock(r,opt){
 const DASH_POP_TIP='Tool-only date, never printed. 32 CFR 117.13(d)(5) and 117.17(c): at completion, return USG-provided and deliverable information. Copies may be kept for two years after completion unless the GCA advises otherwise. Keeping them longer needs GCA authorisation and a Final DD Form 254 with disposition instructions; for a subcontract, requested through the prime.';
 function dashPopBadge(r,opt){
   const c=dashPopClock(r,opt); if(!c) return '';
-  const sty=['background:#e8ecf0;color:#46606f;','background:#fdf3d8;color:#8a6a00;','background:#fdf3d8;color:#8a6a00;font-weight:bold;','background:#fbe3e0;color:#7a1008;font-weight:bold;'][c.level];
+  const cls=['','warn','warn','err'][c.level];
   const n=function(d){ return d+' day'+(d===1?'':'s'); };
   let txt;
   if(c.phase==='before') txt=c.level?('\ud83c\udfc1 performance ends in '+n(c.days)+' ('+c.end+') \u2014 retention decision due'):('\ud83c\udfc1 performance ends '+c.end);
   else if(c.phase==='window') txt=c.level?('\ud83c\udfc1 retention window closes in '+n(c.days)+' ('+c.close+') \u2014 Final needed to keep copies'):('\ud83c\udfc1 performance ended '+c.end+' \u2014 retention window closes '+c.close);
   else txt='\ud83c\udfc1 retention window closed '+c.close+' \u2014 no Final on record';
-  return '<span class="dash-badge dash-pop-badge" data-phase="'+c.phase+'" data-level="'+c.level+'" title="'+dashEsc(DASH_POP_TIP)+'" style="'+sty+'">'+dashEsc(txt)+'</span>';
+  return '<span class="dash-badge dash-pop-badge'+(cls?' '+cls:'')+'" data-phase="'+c.phase+'" data-level="'+c.level+'" title="'+dashEsc(DASH_POP_TIP)+'">'+dashEsc(txt)+'</span>';
 }
 async function dashSetPopEnd(id,val){
   if(window.DD254_READONLY){ alert('This tab is read-only \u2014 another tab holds the lock.'); return; }
@@ -11102,9 +11301,9 @@ function dashReviewBadge(r){
   if(!r.reviewDate) return '';
   const today=new Date().toISOString().split('T')[0];
   const soon=new Date(Date.now()+14*86400000).toISOString().split('T')[0];
-  if(r.reviewDate<today) return '<span class="dash-badge" style="background:#fbe3e0;color:#7a1008;">⏰ review overdue ('+r.reviewDate+')</span>';
-  if(r.reviewDate<=soon) return '<span class="dash-badge" style="background:#fdf3d8;color:#8a6a00;">⏰ review due '+r.reviewDate+'</span>';
-  return '<span class="dash-badge" style="background:#e8ecf0;color:#46606f;">⏰ '+r.reviewDate+'</span>';
+  if(r.reviewDate<today) return '<span class="dash-badge err">⏰ review overdue ('+r.reviewDate+')</span>';
+  if(r.reviewDate<=soon) return '<span class="dash-badge warn">⏰ review due '+r.reviewDate+'</span>';
+  return '<span class="dash-badge">⏰ '+r.reviewDate+'</span>';
 }
 /* manager rollup — read-only, session-only */
 function dashRollupPick(){ document.getElementById('dashRollupFile').click(); }
@@ -11130,7 +11329,7 @@ function dashRollupRender(teams){
   host.style.display='block';
   host.innerHTML='<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">'
     +'<h3 style="margin:0;color:#2b3440;font-size:15px;">👁 Manager Rollup — read-only ('+teams.length+' member file'+(teams.length>1?'s':'')+')</h3>'
-    +'<button class="dash-btn" style="background:#566573;" onclick="dashRollupClose()">← Back to my drafts</button></div>'
+    +'<button class="dash-btn" onclick="dashRollupClose()">← Back to my drafts</button></div>'
     +teams.map(function(t){
       if(!t.drafts) return '<div style="color:#7a1008;font-size:12px;margin-bottom:8px;">⚠ '+dashEsc(t.owner)+': not a valid backup file.</div>';
       return '<div style="margin-bottom:16px;"><div style="font-weight:bold;color:#3a4552;font-size:13px;border-bottom:2px solid #c4ccd4;padding-bottom:3px;margin-bottom:8px;">'+dashEsc(t.owner)+' — '+t.drafts.length+' draft'+(t.drafts.length!==1?'s':'')+'</div>'
@@ -12703,7 +12902,7 @@ function ctRepoToolbar(){
     +'<label>Task Order / BPA / Delivery Order <input type="search" id="ctRepoOrder" placeholder="All orders" style="width:115px;font-size:11px;" oninput="ctRepoFilter()"></label>'
     +'<label>Coverage <select id="ctRepoBasis" style="width:160px;font-size:11px;" onchange="ctRepoFilter()"><option value="">All DD254s</option><option value="prime">Follows prime DD254</option><option value="order">Task-order-specific DD254</option><option value="review">Needs review</option></select></label>'
     +'<label>Sort <select id="ctRepoSort" style="width:130px;font-size:11px;" onchange="ctRepoFilter()"><option value="newest">Newest first</option><option value="contract">Contract number</option><option value="program">Program</option></select></label>'
-    +'<button type="button" class="dash-btn" style="background:#7a4038;" onclick="ctRepoFindDuplicates()">Find duplicates</button><span id="ctRepoCount" aria-live="polite"></span></div><div id="ctOrderPanel" aria-live="polite"></div>';
+    +'<button type="button" class="dash-btn dash-btn-danger" onclick="ctRepoFindDuplicates()">Find duplicates</button><span id="ctRepoCount" aria-live="polite"></span></div><div id="ctOrderPanel" aria-live="polite"></div>';
 }
 function ctRepoFilter(){
   [['tplFilter','q'],['ctRepoPrime','prime'],['ctRepoOrder','order'],['ctRepoProgram','program'],['ctRepoSort','sort'],['ctRepoBasis','basis']].forEach(function(p){CT_REPO_VIEW[p[1]]=ctGv(p[0]);});
@@ -12718,7 +12917,7 @@ function ctRepoRowHtml(t,i){return '<div class="tpl-row" data-index="'+i+'" data
 function ctRepoWarnings(pairs){
   const arr=window.TPL_EDIT||[];pairs=pairs||ctDuplicatePairs(arr);
   const byRow=new Map();pairs.forEach(function(p){[p.a,p.b].forEach(function(i){if(!byRow.has(i))byRow.set(i,[]);byRow.get(i).push(p);});});
-  document.querySelectorAll('#tplRows .tpl-row').forEach(function(r){const i=+r.dataset.index,p=byRow.get(i)||[],warning=r.querySelector('.ct-dup-warning');if(!warning)return;warning.style.display=p.length?'':'none';warning.innerHTML=p.slice(0,3).map(function(x){const j=x.a===i?x.b:x.a;return '<div>⚠ '+tplEsc(ctDuplicateLabel(x))+' with <b>'+tplEsc(arr[j].label||'(unnamed)')+'</b>'+(x.reviewed?' · reviewed':'')+' <button type="button" class="dash-btn" style="background:#7a4038;padding:2px 8px;" onclick="ctRepoCompare('+i+','+j+')">Compare</button></div>';}).join('')+(p.length>3?'<div>More matches are available in the duplicate view.</div>':'');});
+  document.querySelectorAll('#tplRows .tpl-row').forEach(function(r){const i=+r.dataset.index,p=byRow.get(i)||[],warning=r.querySelector('.ct-dup-warning');if(!warning)return;warning.style.display=p.length?'':'none';warning.innerHTML=p.slice(0,3).map(function(x){const j=x.a===i?x.b:x.a;return '<div>⚠ '+tplEsc(ctDuplicateLabel(x))+' with <b>'+tplEsc(arr[j].label||'(unnamed)')+'</b>'+(x.reviewed?' · reviewed':'')+' <button type="button" class="dash-btn dash-btn-danger" style="padding:2px 8px;" onclick="ctRepoCompare('+i+','+j+')">Compare</button></div>';}).join('')+(p.length>3?'<div>More matches are available in the duplicate view.</div>':'');});
 }
 function ctRepoRender(force){
   if(window.TPL_EDIT_KIND!=='ct'||!window.CT_REPO_ROW)return;
@@ -12746,7 +12945,7 @@ function ctRepoRender(force){
     const open=CT_REPO_VIEW.open[g.key]!==false;
     const primeRows=g.sources.filter(function(x){return !(x.t.data||{}).taskOrder;}),primary=primeRows[0],program=ctPrimeProgram(g.prime,arr);
     let html='<section class="ct-prime-group" data-prime="'+tplEsc(g.key)+'" style="border-top:1px solid #c4ccd4;padding-top:8px;margin-top:10px;">'
-      +'<div class="ct-group-heading" style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:11px;margin-bottom:8px;"><button type="button" class="dash-btn" style="background:transparent;color:#17427d;padding:3px 0;max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere;" aria-expanded="'+open+'" onclick="ctRepoToggle('+gi+')">'+(open?'▼ ':'▶ ')+tplEsc(g.prime+(primary?' · '+primary.t.label:''))+'</button>'+(program?'<span>'+tplEsc(program)+'</span>':'')+'<span>'+g.orders.length+' task orders / BPAs / delivery orders</span>'+(g.key?'<button type="button" class="dash-btn" style="background:#46606f;margin-left:auto;" onclick="ctOrderAddPanel('+gi+')">＋ Add task order</button>':'')+'</div>';
+      +'<div class="ct-group-heading" style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:11px;margin-bottom:8px;"><button type="button" class="dash-btn" style="background:transparent;border:none;color:var(--blue);padding:3px 0;max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere;" aria-expanded="'+open+'" onclick="ctRepoToggle('+gi+')">'+(open?'▼ ':'▶ ')+tplEsc(g.prime+(primary?' · '+primary.t.label:''))+'</button>'+(program?'<span>'+tplEsc(program)+'</span>':'')+'<span>'+g.orders.length+' task orders / BPAs / delivery orders</span>'+(g.key?'<button type="button" class="dash-btn" style="margin-left:auto;" onclick="ctOrderAddPanel('+gi+')">＋ Add task order</button>':'')+'</div>';
     if(open){
       html+='<div style="border-left:2px solid #bac5d1;padding-left:12px;">';
       const displayed=new Set();
@@ -12774,22 +12973,22 @@ function ctOrderRowHtml(o,records,arr){
   return '<div class="ct-order-row" data-order-id="'+tplEsc(o.ioId)+'" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid #c4ccd4;border-radius:5px;padding:8px;margin-bottom:5px;font-size:11px;">'
     +'<b>'+tplEsc(o.orderType+' '+o.number)+'</b><span style="color:#5a6a80;">'+(coverage==='prime'?'Follows prime DD254':'Task-order-specific DD254')+'</span>'
     +(coverage!=='order'?'<label>Program <input type="text" value="'+tplEsc(ctOrderProgram(o,arr))+'" style="width:130px;font-size:11px;" onchange="ctOrderSetProgram('+ctOrderJs(o.ioId)+',this.value)"></label>':'')
-    +(coverage==='prime'&&own.length?'<button type="button" class="dash-btn" style="background:#46606f;" onclick="ctRepoGo('+arr.indexOf(own[0])+')">Edit saved task-order template</button>':'')
-    +'<button type="button" class="dash-btn" style="background:#2e5077;margin-left:auto;" onclick="ctOrderStart('+ctOrderJs(o.ioId)+')">'+(o.draftId?'Open DD254':'Create DD254')+'</button>'
+    +(coverage==='prime'&&own.length?'<button type="button" class="dash-btn" onclick="ctRepoGo('+arr.indexOf(own[0])+')">Edit saved task-order template</button>':'')
+    +'<button type="button" class="dash-btn" style="margin-left:auto;" onclick="ctOrderStart('+ctOrderJs(o.ioId)+')">'+(o.draftId?'Open DD254':'Create DD254')+'</button>'
     /* Coverage can be changed after creation again (owner request, 6 October
        2026). The button names the destination, not the current state, so there
        is no reading required to know what pressing it does. */
-    +'<button type="button" class="dash-btn" style="background:#46606f;" title="'
+    +'<button type="button" class="dash-btn" title="'
       +(coverage==='order'?'Make this order follow the prime DD-254. Its own template is kept in DD-254 Template Language.':'Give this order its own DD-254 template, started from the prime&#39;s language.')
       +'" onclick="ctOrderSetCoverage('+ctOrderJs(o.ioId)+','+ctOrderJs(coverage==='order'?'prime':'order')+')">'
       +(coverage==='order'?'⇄ Follow the prime':'⇄ Give it its own DD-254')+'</button>'
-    +'<button type="button" class="dash-btn" style="background:#7a4038;" title="Delete this order. The saved template and any DD-254 already created from it are kept." onclick="ctOrderDelete('+ctOrderJs(o.ioId)+')">✕</button>'
-    +(review?'<div style="flex-basis:100%;color:#8a6a00;">⚠ '+tplEsc(review)+' <button type="button" class="dash-btn" style="background:#8a6a00;padding:2px 7px;" onclick="ctOrderSourcePanel('+ctOrderJs(o.ioId)+')">Review DD254</button></div>':'')+'</div>';
+    +'<button type="button" class="dash-btn dash-btn-danger" title="Delete this order. The saved template and any DD-254 already created from it are kept." onclick="ctOrderDelete('+ctOrderJs(o.ioId)+')">✕</button>'
+    +(review?'<div style="flex-basis:100%;color:#8a6a00;">⚠ '+tplEsc(review)+' <button type="button" class="dash-btn" style="padding:2px 7px;" onclick="ctOrderSourcePanel('+ctOrderJs(o.ioId)+')">Review DD254</button></div>':'')+'</div>';
 }
-function ctOrderPanel(html){const p=document.getElementById('ctOrderPanel');if(p){p.style.cssText='background:#f5f7fa;border:1px solid #c4ccd4;border-radius:5px;padding:10px;margin-bottom:10px;font-size:11px;';p.innerHTML=html+' <button type="button" class="dash-btn" style="background:#7a8aa0;" onclick="ctOrderPanelClose()">Close</button>';if(p.scrollIntoView)p.scrollIntoView({block:'nearest'});}}
+function ctOrderPanel(html){const p=document.getElementById('ctOrderPanel');if(p){p.style.cssText='background:#f5f7fa;border:1px solid #c4ccd4;border-radius:5px;padding:10px;margin-bottom:10px;font-size:11px;';p.innerHTML=html+' <button type="button" class="dash-btn" onclick="ctOrderPanelClose()">Close</button>';if(p.scrollIntoView)p.scrollIntoView({block:'nearest'});}}
 function ctOrderPanelClose(){const p=document.getElementById('ctOrderPanel');if(p){p.innerHTML='';p.removeAttribute('style');}}
 function ctPrimeAddPanel(){
-  ctOrderPanel('<b>Add prime-contract DD254 template</b><div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:8px 0;"><label>Prime contract (Block 2A)<br><input id="ctNewPrime" maxlength="120" style="width:190px;font-size:11px;"></label><label>Template name<br><input id="ctNewPrimeName" style="width:220px;font-size:11px;"></label><label>Program<br><input id="ctNewPrimeProgram" list="ctProgramList" style="width:165px;font-size:11px;"></label><button type="button" class="dash-btn" style="background:#2e5077;" onclick="ctPrimeAddSubmit(this)">Add prime template</button></div><div id="ctNewPrimeError" role="alert" style="color:#a03028;"></div>');document.getElementById('ctNewPrime').focus();
+  ctOrderPanel('<b>Add prime-contract DD254 template</b><div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:8px 0;"><label>Prime contract (Block 2A)<br><input id="ctNewPrime" maxlength="120" style="width:190px;font-size:11px;"></label><label>Template name<br><input id="ctNewPrimeName" style="width:220px;font-size:11px;"></label><label>Program<br><input id="ctNewPrimeProgram" list="ctProgramList" style="width:165px;font-size:11px;"></label><button type="button" class="dash-btn" onclick="ctPrimeAddSubmit(this)">Add prime template</button></div><div id="ctNewPrimeError" role="alert" style="color:#a03028;"></div>');document.getElementById('ctNewPrime').focus();
 }
 async function ctPrimeCreate(prime,label,program){
   if(window.DD254_READONLY)return {error:'This tab is read-only.'};
@@ -12808,7 +13007,7 @@ async function ctPrimeAddSubmit(button){
 }
 function ctOrderAddPanel(i){
   const g=window.CT_REPO_GROUPS[i];if(!g)return;window.CT_ORDER_ADD_PRIME=g.prime;
-  ctOrderPanel('<b>Add Task Order / BPA / Delivery Order</b><div style="margin-top:6px;color:#5a6a80;">Choose DD254 coverage when creating this task order. Saved orders show that choice as a label.</div><div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:8px 0;"><label>Prime contract (Block 2A)<br><input value="'+tplEsc(g.prime)+'" readonly style="width:180px;font-size:11px;"></label><label>Order number<br><input type="text" id="ctNewOrderNumber" maxlength="120" style="width:150px;font-size:11px;"></label><label>Type<br><select id="ctNewOrderType" style="font-size:11px;">'+CT_ORDER_TYPES.map(function(x){return '<option>'+x+'</option>';}).join('')+'</select></label><label>DD254 coverage<br><select id="ctNewOrderMode" style="font-size:11px;"><option value="order">Use task-order-specific DD254</option><option value="prime">Use prime DD254</option></select></label><label>Template name (optional)<br><input id="ctNewOrderName" style="width:180px;font-size:11px;"></label><label>Program<br><input id="ctNewOrderProgram" list="ctProgramList" value="'+tplEsc(ctPrimeProgram(g.prime))+'" style="width:140px;font-size:11px;"></label><button type="button" class="dash-btn" style="background:#2e5077;" onclick="ctOrderAddSubmit(this)">Add task order</button></div><div id="ctNewOrderError" role="alert" style="color:#a03028;"></div>');document.getElementById('ctNewOrderNumber').focus();
+  ctOrderPanel('<b>Add Task Order / BPA / Delivery Order</b><div style="margin-top:6px;color:#5a6a80;">Choose DD254 coverage when creating this task order. Saved orders show that choice as a label.</div><div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:8px 0;"><label>Prime contract (Block 2A)<br><input value="'+tplEsc(g.prime)+'" readonly style="width:180px;font-size:11px;"></label><label>Order number<br><input type="text" id="ctNewOrderNumber" maxlength="120" style="width:150px;font-size:11px;"></label><label>Type<br><select id="ctNewOrderType" style="font-size:11px;">'+CT_ORDER_TYPES.map(function(x){return '<option>'+x+'</option>';}).join('')+'</select></label><label>DD254 coverage<br><select id="ctNewOrderMode" style="font-size:11px;"><option value="order">Use task-order-specific DD254</option><option value="prime">Use prime DD254</option></select></label><label>Template name (optional)<br><input id="ctNewOrderName" style="width:180px;font-size:11px;"></label><label>Program<br><input id="ctNewOrderProgram" list="ctProgramList" value="'+tplEsc(ctPrimeProgram(g.prime))+'" style="width:140px;font-size:11px;"></label><button type="button" class="dash-btn" onclick="ctOrderAddSubmit(this)">Add task order</button></div><div id="ctNewOrderError" role="alert" style="color:#a03028;"></div>');document.getElementById('ctNewOrderNumber').focus();
 }
 async function ctOrderCreateEditable(prime,number,type,mode,label,program){
   if(window.DD254_READONLY)return {error:'This tab is read-only.'};
@@ -12864,7 +13063,7 @@ function ctOrderSourcePanel(id){
   const o=ctOrderRows().find(function(x){return x.ioId===id;});if(!o)return;const mode=ctOrderCoverage(o);
   window.CT_ORDER_SOURCE_ID=id;window.CT_ORDER_SOURCE_MODE=mode;
   const candidates=ctSourceCandidates(o,mode,window.TPL_EDIT),v=ctOrderSource(o);
-  ctOrderPanel('<b>Select '+(mode==='prime'?'prime':'order-specific')+' DD254 for '+tplEsc(o.number)+'</b><div style="margin:7px 0;">'+(v?'Saved DD254: '+tplEsc([v.snapshot.label,ctSrcLabel(v.snapshot),v.snapshot.srcDate].filter(Boolean).join(' · ')):'No DD254 selected.')+'</div>'+(candidates.length?'<label>DD254 template <select id="ctOrderSourceChoice" style="font-size:11px;max-width:100%;">'+candidates.map(function(t){return '<option value="'+tplEsc(t.ioId)+'">'+tplEsc([t.label,ctSrcLabel(t),t.srcDate].filter(Boolean).join(' · '))+'</option>';}).join('')+'</select></label> <button type="button" class="dash-btn" style="background:#2e5077;" onclick="ctOrderLinkSubmit(this)">Use selected DD254</button>':'No matching template is saved. Add or import the received DD254 and set its prime'+(mode==='order'?' and order number':' contract number')+'.')+(mode==='order'&&!candidates.length?' <button type="button" class="dash-btn" style="background:#46606f;" onclick="ctOrderRepairTemplate('+ctOrderJs(id)+')">Create editable task-order template</button>':'')+(v?' <button type="button" class="dash-btn" style="background:#46606f;" onclick="ctOrderView('+ctOrderJs(id)+')">Review saved DD254 blocks</button>':'')+'<div id="ctOrderLinkError" role="alert" style="color:#a03028;margin-top:6px;"></div>');
+  ctOrderPanel('<b>Select '+(mode==='prime'?'prime':'order-specific')+' DD254 for '+tplEsc(o.number)+'</b><div style="margin:7px 0;">'+(v?'Saved DD254: '+tplEsc([v.snapshot.label,ctSrcLabel(v.snapshot),v.snapshot.srcDate].filter(Boolean).join(' · ')):'No DD254 selected.')+'</div>'+(candidates.length?'<label>DD254 template <select id="ctOrderSourceChoice" style="font-size:11px;max-width:100%;">'+candidates.map(function(t){return '<option value="'+tplEsc(t.ioId)+'">'+tplEsc([t.label,ctSrcLabel(t),t.srcDate].filter(Boolean).join(' · '))+'</option>';}).join('')+'</select></label> <button type="button" class="dash-btn" onclick="ctOrderLinkSubmit(this)">Use selected DD254</button>':'No matching template is saved. Add or import the received DD254 and set its prime'+(mode==='order'?' and order number':' contract number')+'.')+(mode==='order'&&!candidates.length?' <button type="button" class="dash-btn" onclick="ctOrderRepairTemplate('+ctOrderJs(id)+')">Create editable task-order template</button>':'')+(v?' <button type="button" class="dash-btn" onclick="ctOrderView('+ctOrderJs(id)+')">Review saved DD254 blocks</button>':'')+'<div id="ctOrderLinkError" role="alert" style="color:#a03028;margin-top:6px;"></div>');
 }
 async function ctOrderLinkSubmit(button){
   if(button)button.disabled=true;
@@ -12931,7 +13130,7 @@ function ctRepoCompare(i,j){
   panel.innerHTML='<b>Compare possible duplicates</b><div style="max-height:300px;overflow:auto;margin:6px 0;"><table style="width:100%;border-collapse:collapse;table-layout:fixed;"><thead><tr><th style="width:22%;text-align:left;">Field</th><th>This template</th><th>Existing template</th></tr></thead><tbody>'+Object.keys(names).map(function(k){
     const x=ctDupDisplay(a,k)||'', y=ctDupDisplay(b,k)||'';
     return '<tr style="background:'+(ctDupText(x)===ctDupText(y)?'transparent':'#fff0cf')+';"><td style="border-top:1px solid #d5dce4;padding:4px;">'+names[k]+'</td><td style="border-top:1px solid #d5dce4;padding:4px;white-space:pre-wrap;overflow-wrap:anywhere;">'+tplEsc(x||'— blank —')+'</td><td style="border-top:1px solid #d5dce4;padding:4px;white-space:pre-wrap;overflow-wrap:anywhere;">'+tplEsc(y||'— blank —')+'</td></tr>';
-  }).join('')+'</tbody></table></div><button type="button" class="dash-btn" style="background:#46606f;" onclick="ctRepoGo('+j+')">Go to existing</button> <button type="button" class="dash-btn" style="background:#46606f;" onclick="ctRepoKeepBoth('+i+','+j+')">Keep both · mark reviewed</button> <button type="button" class="dash-btn" style="background:#7a8aa0;" onclick="this.parentElement.remove()">Close</button>';
+  }).join('')+'</tbody></table></div><button type="button" class="dash-btn" onclick="ctRepoGo('+j+')">Go to existing</button> <button type="button" class="dash-btn" onclick="ctRepoKeepBoth('+i+','+j+')">Keep both · mark reviewed</button> <button type="button" class="dash-btn" onclick="this.parentElement.remove()">Close</button>';
 }
 function ctRepoGo(i){
   const t=(window.TPL_EDIT||[])[i];if(!t)return;
@@ -13484,7 +13683,7 @@ function buildCtPanel(){
      the common case, and doing it by hand invites missing one. Uses the same
      path a Contract Type takes, so the two cannot behave differently. */
   cards.push('<div style="background:#eef3fa;border:1px solid #9fb6cc;border-radius:4px;padding:7px 10px;margin-bottom:8px;font-family:Arial,sans-serif;">'
-    +'<button class="dash-btn" style="background:#17427d;width:100%;font-size:11.5px;padding:6px 10px;" onclick="ctInsertAll('+idx+')">\u2b07 Insert all of this template</button>'
+    +'<button class="dash-btn" style="width:100%;font-size:11.5px;padding:6px 10px;" onclick="ctInsertAll('+idx+')">\u2b07 Insert all of this template</button>'
     +'<div style="font-size:9.5px;color:#5a6a80;margin-top:4px;line-height:1.4;">Applies every section below in one go. Fields the template leaves blank are not touched, so nothing already on the form is wiped.</div>'
     +'</div>');
   if(d.cls) cards.push(ctCard('Classification of the form',ctPrev('CUI'),ctBtn("ctInsCls("+idx+")",'\u2b07 Apply')));
@@ -13862,24 +14061,24 @@ function tplRevNeeded(drafts){
 }
 function tplRevChip(x){
   if(!x) return '';
-  return '<span class="dash-badge tpl-rev-chip" style="background:#fdf3d8;color:#7a4a00;font-weight:bold;cursor:pointer;" title="'
+  return '<span class="dash-badge tpl-rev-chip warn" title="'
     +dashEsc('Built from '+(x.from.label||'the template')+' ('+x.fromVer+'). The contract’s template is now '+(x.to.label||'')+' ('+x.toVer+').')
     +'" onclick="tplRevOpen()">⟳ Revision needed</span>';
 }
 function tplRevNotice(list){
   const host=document.getElementById('dashRevNeeded'); if(!host) return;
   if(!list||!list.length){ host.style.display='none'; host.innerHTML=''; return; }
-  host.style.cssText='display:block;max-width:1280px;margin:8px auto;padding:8px 12px;background:#fdf3d8;border:1px solid #e0b860;border-radius:6px;color:#6b4300;font-family:Arial,sans-serif;font-size:12px;line-height:1.5;';
+  host.className='dash-note warn'; host.style.display='block';
   host.innerHTML='<b>⟳ '+list.length+' DD-254'+(list.length===1?' was':'s were')+' built from an earlier revision of '+(list.length===1?'its':'their')+' contract’s template.</b> '
     +'A newer government revision is in the repository. '
-    +'<button type="button" id="tplRevReview" onclick="tplRevOpen()" style="margin-left:6px;background:#17427d;color:#fff;border:none;border-radius:4px;padding:3px 10px;font-size:11px;font-weight:bold;cursor:pointer;">Review</button>';
+    +'<button type="button" id="tplRevReview" class="dash-btn" onclick="tplRevOpen()">Review</button>';
 }
 /* What a DD-254 was built from, as recorded when it was applied: the record of
    "we issued this with that template on this day". */
 function tplProvLine(r){
   const s=tplChangeSnapOf((r||{}).workspace);
   if(!s||!s.srcLabel) return '';
-  return '<div class="dash-card-tpl" style="font-size:10.5px;color:#6a7888;margin-top:1px;">Template: '+dashEsc(s.srcLabel)
+  return '<div class="dash-card-tpl">Template: '+dashEsc(s.srcLabel)
     +(s.srcVer?' — '+dashEsc(s.srcVer):'')+(s.srcAt?' · applied '+dashEsc(String(s.srcAt).slice(0,10)):'')+'</div>';
 }
 async function tplRevOpen(){
@@ -14988,7 +15187,7 @@ function lbStandardBody(st){
       +'<div style="display:flex;gap:6px;align-items:center;">'
       +'<b class="sl-name" style="flex:1;font-size:10.5px;color:#2b3440;">'+lbEsc(t.label||'(unnamed)')+'</b>'
       +(applied?'<span style="font-size:9.5px;color:#1a6a2a;font-weight:bold;">\u2713 in Block 13</span>'
-               :'<button class="dash-btn" style="background:#17427d;padding:2px 8px;font-size:10px;" onclick="slInsert('+i+')">\u2b07 Insert</button>')
+               :'<button class="dash-btn" style="padding:2px 8px;font-size:10px;" onclick="slInsert('+i+')">\u2b07 Insert</button>')
       +'</div>'
       +'<div style="font-size:9px;color:#8a94a0;margin-top:1px;">'+lbEsc(tags)+'</div>'
       +'<div style="font-size:9.5px;color:#5a6a80;margin-top:2px;">'+lbEsc(prev)+(prev.length>=90?'\u2026':'')+'</div>'
@@ -15011,7 +15210,7 @@ function lbContractBody(){
     return '<div style="border:1px solid #c8d4e4;border-radius:4px;padding:5px 7px;margin-bottom:4px;background:#fff;">'
       +'<div style="display:flex;gap:6px;align-items:center;">'
       +'<b class="ct-name" style="flex:1;font-size:10.5px;color:#2b3440;">'+lbEsc(t.label)+'</b>'
-      +'<button class="dash-btn" style="background:#17427d;padding:2px 8px;font-size:10px;" onclick="ctInsertAll('+JSON.stringify(id).split('"').join("'")+')">\u2b07 Apply</button>'
+      +'<button class="dash-btn" style="padding:2px 8px;font-size:10px;" onclick="ctInsertAll('+JSON.stringify(id).split('"').join("'")+')">\u2b07 Apply</button>'
       +'</div>'
       +'<div style="font-size:9px;color:#8a94a0;margin-top:1px;">'+lbEsc(bits.join(' \u00b7 '))+'</div>'
       +(prev?'<div style="font-size:9.5px;color:#5a6a80;margin-top:2px;">'+lbEsc(prev)+(prev.length>=90?'\u2026':'')+'</div>'
@@ -15122,14 +15321,14 @@ function cavEnginePanelHtml(){
             const p=cavPending(out);
             if(!p.offered) return '<button type="button" class="dash-btn" disabled '
               +'title="Answer the questions above and this will apply what they settle." '
-              +'style="font-size:10px;padding:4px 10px;background:#9aa6b2!important;cursor:not-allowed;">Nothing to apply yet</button>';
+              +'style="font-size:10px;padding:4px 10px;background:#9aa6b2!important;cursor:not-allowed;color:#fff;">Nothing to apply yet</button>';
             if(!p.total) return '<button type="button" class="dash-btn" '
               +'title="The form already carries everything these answers settle. Press it again after changing an answer." '
-              +'style="font-size:10px;padding:4px 10px;background:#2e5077!important;" onclick="cavEngineApply()">'
+              +'style="font-size:10px;padding:4px 10px;background:#2e5077!important;color:#fff;" onclick="cavEngineApply()">'
               +'<span style="color:#8ff0a4;font-weight:bold;">\u2713</span> Applied</button>';
             return '<button type="button" class="dash-btn" '
               +'title="'+lbEsc(p.boxes+' box(es) and '+p.paras+' paragraph(s) to write.')+'" '
-              +'style="font-size:10px;padding:4px 10px;background:#2e5077!important;" onclick="cavEngineApply()">'
+              +'style="font-size:10px;padding:4px 10px;background:#2e5077!important;color:#fff;" onclick="cavEngineApply()">'
               +'Apply to this DD-254</button>';
           })()
       +'</div>'
@@ -15304,9 +15503,9 @@ function scgRenderPanel(){
   const order=arr.map(function(t,i){ return i; }).sort(function(a,b){ return (linked[b].length?1:0)-(linked[a].length?1:0)||a-b; });
   host.innerHTML=order.map(function(i){ const t=arr[i];
     const mine=cites.filter(function(c){ return c.idx===i; }), stale=mine.some(scgStale);
-    const state=stale?'<button class="dash-btn scg-update" style="background:#8a6a00;padding:2px 8px;font-size:10px;" title="Item 13 cites a different date than the library" onclick="scgUpdate('+i+')">↻ Update citation</button>'
+    const state=stale?'<button class="dash-btn scg-update" style="padding:2px 8px;font-size:10px;" title="Item 13 cites a different date than the library" onclick="scgUpdate('+i+')">↻ Update citation</button>'
       :(mine.length?'<span style="font-size:9.5px;color:#1a6a2a;font-weight:bold;">✓ cited in Item 13</span>'
-      :'<button class="dash-btn scg-insert" style="background:#17427d;padding:2px 8px;font-size:10px;" onclick="scgInsert('+i+')">⬇ Cite</button>');
+      :'<button class="dash-btn scg-insert" style="padding:2px 8px;font-size:10px;" onclick="scgInsert('+i+')">⬇ Cite</button>');
     const sub=[scgClean(t.ident),t.date?'dated '+t.date:'no date',scgClean(t.office)].filter(Boolean).join(' · ');
     const tie=linked[i].length?'<div class="scg-linked" style="font-size:9.5px;color:#17427d;font-weight:bold;margin-top:2px;">\ud83d\udd17 Linked to this contract: '+tplEsc(linked[i].map(scgCtLabel).join('; '))+'</div>':'';
     return '<div class="scg-card" data-scg="'+i+'" style="border:1px solid '+(stale?'#e0b84a':(linked[i].length?'#7d9fd0':'#c8d4e4'))+';border-radius:4px;padding:5px 7px;margin-bottom:4px;background:'+(stale?'#fdf3d8':(mine.length?'#edfaf3':'#fff'))+';">'
@@ -16792,8 +16991,8 @@ async function dashTplEdit(kind){
   function row(t,i){
     const csoArr=tplLoad(TPL_CSO), certArr=tplLoad(TPL_CERT);
     const mv=function(i){ return '<span style="display:flex;flex-direction:column;gap:2px;">'
-      +'<button class="dash-btn" style="background:#8a94a0;padding:1px 7px;" title="Move up" onclick="dashTplMove('+i+',-1)">▲</button>'
-      +'<button class="dash-btn" style="background:#8a94a0;padding:1px 7px;" title="Move down" onclick="dashTplMove('+i+',1)">▼</button></span>'; };
+      +'<button class="dash-btn" style="padding:1px 7px;" title="Move up" onclick="dashTplMove('+i+',-1)">▲</button>'
+      +'<button class="dash-btn" style="padding:1px 7px;" title="Move down" onclick="dashTplMove('+i+',1)">▼</button></span>'; };
     if(kind==='fac'){
       const csoOpts='<option value="">— 6c CSO: none —</option>'+csoArr.map(function(x){return '<option'+(t.csoLabel===x.label?' selected':'')+' value="'+tplEsc(x.label)+'">'+tplEsc(x.label||x.name)+'</option>';}).join('');
       const certOpts='<option value="">— 17 certifier: none —</option>'+certArr.map(function(x){return '<option'+(t.certLabel===x.label?' selected':'')+' value="'+tplEsc(x.label)+'">'+tplEsc(x.label||x.name)+'</option>';}).join('');
@@ -16805,7 +17004,7 @@ async function dashTplEdit(kind){
       +'<input type="text" value="'+tplEsc(t.email||'')+'" placeholder="FSO e-mail" title="Contractor FSO e-mail — workflow only, never printed on the form" style="width:170px;font-size:11px;" oninput="TPL_EDIT['+i+'].email=this.value">'
       +'<select style="width:150px;font-size:11px;" title="6c CSO applied with this facility" onchange="dashTplFacCso('+i+',this.value)">'+csoOpts+'</select>'
       +'<select style="width:150px;font-size:11px;" title="Item 17 certifying official applied with this facility — kept in the Certifying Officials library" onchange="dashTplFacCert('+i+',this.value)">'+certOpts+'</select>'
-      +'<button class="dash-btn" style="background:#7a4038;" onclick="dashTplDel('+i+')">✕</button></div>';
+      +'<button class="dash-btn dash-btn-danger" onclick="dashTplDel('+i+')">✕</button></div>';
     }
     if(kind==='cert'){
       return '<div style="display:flex;gap:6px;margin-bottom:6px;align-items:flex-start;background:#fff;border:1px solid #c4ccd4;border-radius:5px;padding:8px;flex-wrap:wrap;">'
@@ -16817,7 +17016,7 @@ async function dashTplEdit(kind){
       +'<input type="text" value="'+tplEsc(t.cage)+'" placeholder="17e CAGE" maxlength="5" style="width:72px;font-size:11px;" oninput="TPL_EDIT['+i+'].cage=this.value">'
       +'<input type="text" value="'+tplEsc(t.phone)+'" placeholder="17f Phone" style="width:110px;font-size:11px;" oninput="TPL_EDIT['+i+'].phone=this.value">'
       +'<input type="text" value="'+tplEsc(t.email)+'" placeholder="17g Email" style="width:170px;font-size:11px;" oninput="TPL_EDIT['+i+'].email=this.value">'
-      +'<button class="dash-btn" style="background:#7a4038;" onclick="dashTplDel('+i+')">✕</button></div>';
+      +'<button class="dash-btn dash-btn-danger" onclick="dashTplDel('+i+')">✕</button></div>';
     }
     if(kind==='perf'){
       /* Wraps. With eight fixed-width siblings the row overflowed its container
@@ -16837,7 +17036,7 @@ async function dashTplEdit(kind){
       +'<textarea placeholder="Classified mailing address (optional)" title="Appears at the bottom of Item 13 when this template is applied" style="flex:0 1 190px;min-width:170px;min-height:66px;resize:both;font-size:11px;" oninput="TPL_EDIT['+i+'].cma=this.value">'+tplEsc(t.cma||'')+'</textarea>'
       +'<select style="width:130px;font-size:11px;" title="Link a CSO template — fills and live-updates the CSO text" onchange="dashTplPerfCso('+i+',this.value)">'+'<option value="">— CSO link: none —</option>'+csoArr.map(function(x){return '<option'+(t.csoLabel===x.label?' selected':'')+' value="'+tplEsc(x.label)+'">'+tplEsc(x.label||x.name)+'</option>';}).join('')+'</select>'
       +'<input type="text" value="'+tplEsc(t.cso)+'" placeholder="7c/8c CSO" style="width:200px;font-size:11px;" oninput="TPL_EDIT['+i+'].cso=this.value">'
-      +'<button class="dash-btn" style="background:#7a4038;" onclick="dashTplDel('+i+')">✕</button></div>';
+      +'<button class="dash-btn dash-btn-danger" onclick="dashTplDel('+i+')">✕</button></div>';
     }
     if(kind==='ct'||kind==='b13'){
       return '<div style="background:#fff;border:1px solid #c4ccd4;border-radius:5px;padding:8px;margin-bottom:6px;">'
@@ -16886,9 +17085,9 @@ async function dashTplEdit(kind){
       +'<span id="ctSmInfo_'+i+'" style="font-size:9.5px;color:#5a6a80;">'+tplEsc(t.smName?((t.smEmail||'—')+(t.smProgram?' · '+t.smProgram:'')):'')+'</span>'
       +'</div>'
       +'<div style="flex:1;min-width:170px;"><div id="ctSum_'+i+'" style="font-size:10.5px;color:#4a5866;line-height:1.5;">'+ctSummary(t)+'</div><div id="ctUpd_'+i+'" style="font-size:9.5px;color:#8a94a0;margin-top:2px;font-style:italic;">'+ctUpdText(t)+'</div></div>'
-      +'<button class="dash-btn" style="background:#46606f;" title="Write or edit this template&#39;s block content by hand" onclick="ctMgrToggle('+i+')">✎ Edit blocks</button>'
-      +'<button class="dash-btn" style="background:#2e5077;" title="Snapshot Blocks 2a, 10, 11, 12, 13, 14, 15, 16 and 18 from the form as it is right now (required attachments are kept, not overwritten)" onclick="dashCtCapture('+i+')">⇪ Capture from form</button>'
-      +'<button class="dash-btn" style="background:#7a4038;" onclick="dashTplDel('+i+')">\u2715</button></div>'
+      +'<button class="dash-btn" title="Write or edit this template&#39;s block content by hand" onclick="ctMgrToggle('+i+')">✎ Edit blocks</button>'
+      +'<button class="dash-btn" title="Snapshot Blocks 2a, 10, 11, 12, 13, 14, 15, 16 and 18 from the form as it is right now (required attachments are kept, not overwritten)" onclick="dashCtCapture('+i+')">⇪ Capture from form</button>'
+      +'<button class="dash-btn dash-btn-danger" onclick="dashTplDel('+i+')">\u2715</button></div>'
       +(kind==='ct'?ctEditorShell(i):ctEditorHtml(t,i))+'</div>';
     }
     if(kind==='scg'){
@@ -16904,7 +17103,7 @@ async function dashTplEdit(kind){
         +'<input type="text" class="scg-office" value="'+tplEsc(t.office||'')+'" placeholder="Issuing office (OCA / OPR)" style="width:180px;font-size:11px;" oninput="TPL_EDIT['+i+'].office=this.value">'
         +'<input type="text" class="scg-dist" value="'+tplEsc(t.dist||'')+'" placeholder="Distribution statement (optional)" style="width:170px;font-size:11px;" oninput="TPL_EDIT['+i+'].dist=this.value">'
         +'<select class="scg-delivery" title="How the guide reaches the contractor" style="width:175px;font-size:11px;" onchange="TPL_EDIT['+i+'].delivery=this.value">'+dOpt('','— delivery not stated —')+dOpt('attached','Attached')+dOpt('separate','Forwarded under separate cover')+'</select>'
-        +'<button class="dash-btn" style="background:#7a4038;" onclick="dashTplDel('+i+')">✕</button>'
+        +'<button class="dash-btn dash-btn-danger" onclick="dashTplDel('+i+')">✕</button>'
         +scgLinkHtml(t,i)+'</div>';
     }
     if(kind==='req'){
@@ -16918,7 +17117,7 @@ async function dashTplEdit(kind){
         +'<input type="text" value="'+tplEsc(t.email||'')+'" placeholder="E-mail" style="flex:1;min-width:200px;font-size:11px;" oninput="TPL_EDIT['+i+'].email=this.value">'
         +'<span style="font-size:10px;color:'+(done?'#1a6a2a':'#8a94a0')+';white-space:nowrap;" title="DD-254s issued for this requester. Only a requester with at least one is offered automatically.">'
           +(done?('\u2713 '+done+' issued'+(t.lastCompletedAt?' \u00b7 '+tplEsc(String(t.lastCompletedAt).slice(0,10)):'')):'none issued yet')+'</span>'
-        +'<button class="dash-btn" style="background:#7a4038;" onclick="dashTplDel('+i+')">\u2715</button></div>';
+        +'<button class="dash-btn dash-btn-danger" onclick="dashTplDel('+i+')">\u2715</button></div>';
     }
     if(kind==='sl'){
       /* Name, the text itself, and the two things that decide which entry a new
@@ -16939,7 +17138,7 @@ async function dashTplEdit(kind){
         +'</select>'
         +'</div>'
         +'<textarea placeholder="The text to insert at the top of Block 13\u2026" style="flex:1;min-height:110px;font-size:11px;" oninput="TPL_EDIT['+i+'].text=this.value">'+tplEsc(t.text)+'</textarea>'
-        +'<button class="dash-btn" style="background:#7a4038;" onclick="dashTplDel('+i+')">\u2715</button></div>';
+        +'<button class="dash-btn dash-btn-danger" onclick="dashTplDel('+i+')">\u2715</button></div>';
     }
     if(kind==='sm'){
       return '<div style="display:flex;gap:8px;margin-bottom:6px;align-items:center;background:#fff;border:1px solid #c4ccd4;border-radius:5px;padding:8px;flex-wrap:wrap;">'
@@ -16956,13 +17155,13 @@ async function dashTplEdit(kind){
           return rows.map(function(p,n){
             return '<div style="display:flex;gap:3px;align-items:center;">'
               +'<input type="text" class="sm-program" value="'+tplEsc(p||'')+'" placeholder="Program'+(n?' (another)':'')+'" style="flex:1;font-size:11px;" oninput="smProgramEdit('+i+','+n+',this.value)">'
-              +(rows.length>1?'<button class="dash-btn" title="Remove this programme" style="background:#8a94a0;padding:2px 7px;font-size:10px;" onclick="smProgramDel('+i+','+n+')">\u2715</button>':'')
+              +(rows.length>1?'<button class="dash-btn" title="Remove this programme" style="padding:2px 7px;font-size:10px;" onclick="smProgramDel('+i+','+n+')">\u2715</button>':'')
               +'</div>';
           }).join('');
         })()
-      +'<button class="dash-btn sm-program-add" style="background:#46606f;padding:3px 8px;font-size:10px;align-self:flex-start;" onclick="smProgramAdd('+i+')">+ Programme</button>'
+      +'<button class="dash-btn sm-program-add" style="padding:3px 8px;font-size:10px;align-self:flex-start;" onclick="smProgramAdd('+i+')">+ Programme</button>'
       +'</div>'
-      +'<button class="dash-btn" style="background:#7a4038;" onclick="dashTplDel('+i+')">✕</button></div>';
+      +'<button class="dash-btn dash-btn-danger" onclick="dashTplDel('+i+')">✕</button></div>';
     }
     return '<div style="display:flex;gap:8px;margin-bottom:6px;align-items:center;background:#fff;border:1px solid #c4ccd4;border-radius:5px;padding:8px;flex-wrap:wrap;">'
       +mv(i)
@@ -16971,7 +17170,7 @@ async function dashTplEdit(kind){
       +'<input type="text" value="'+tplEsc(t.address)+'" placeholder="Address, ZIP" style="flex:1.4;min-width:200px;font-size:11px;" oninput="TPL_EDIT['+i+'].address=this.value">'
       +'<input type="text" value="'+tplEsc(t.phone)+'" placeholder="Phone" style="width:120px;font-size:11px;" oninput="TPL_EDIT['+i+'].phone=this.value">'
       +'<input type="text" value="'+tplEsc(t.email)+'" placeholder="Email (optional)" style="width:170px;font-size:11px;" oninput="TPL_EDIT['+i+'].email=this.value">'
-      +'<button class="dash-btn" style="background:#7a4038;" onclick="dashTplDel('+i+')">✕</button></div>';
+      +'<button class="dash-btn dash-btn-danger" onclick="dashTplDel('+i+')">✕</button></div>';
   }
   if(window.TPL_EDIT_KIND!==kind) CT_REPO_VIEW=ctRepoDefaultView();
   window.TPL_EDIT=arr; window.TPL_EDIT_KIND=kind;
@@ -16979,21 +17178,21 @@ async function dashTplEdit(kind){
   host.innerHTML='<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">'
     +'<h3 style="margin:0;color:#2b3440;font-size:15px;">'+(kind==='fac'?'🏢 Facility Templates (Blocks 6a / 6b / 6c, and the Item 17 certifier)':(kind==='perf'?'📍 Performance location / Sub-contractor Templates (Blocks 7 & 8)':(kind==='cert'?'✍ Certifier Templates — the official who certifies the DD-254 (Items 17a/b/c/e/f/g)':(kind==='ct'?'📝 DD-254 Template Language — Blocks 10 / 11 / 12 / 13 / 14 / 15 / 16 / 18 (insertable from the form side panel)':(kind==='b13'?'📄 Contract Type Templates — Blocks 10 / 11 / 12 / 13 / 14 / 15 / 16 / 18 (offered when a new DD-254 is created)':(kind==='sl'?'📑 Standard Language — recurring Block 13 text your organisation adds to its DD-254s':(kind==='req'?'👤 Requesters — the people DD-254s are prepared for':(kind==='sm'?'🛡 Security Manager Templates — name / e-mail / program':(kind==='scg'?'📘 Security Classification Guides — unclassified titles, dates and issuing offices cited in Item 13':'🏛 CSO Templates (Blocks 6c / 7c / 8c)')))))))))+'</h3>'
     +((kind==='fac'||kind==='perf'||kind==='b13'||kind==='ct'||kind==='sm'||kind==='sl'||kind==='scg'||kind==='req')?'<input type="search" id="tplFilter" placeholder="🔎 Search name, program, contract…" oninput="dashTplFilter(this.value)" style="font-size:11px;padding:3px 7px;width:190px;">':'')
-    +'<button class="dash-btn" style="background:#4a5866;" onclick="dashTplAdd()">'+(kind==='ct'?'＋ Add template':'＋ Add')+'</button>'
-    +'<button class="dash-btn" style="background:#46606f;" onclick="tplExport()">⬇ Export (.json)</button>'
-    +'<button class="dash-btn" style="background:#17427d;" title="Write the template library out as a searchable PDF or Word document" onclick="tplBookOpen(\''+kind+'\')">📚 PDF / Word</button>'
-    +'<button class="dash-btn" style="background:#46606f;" onclick="document.getElementById(\'tplImportFile\').click()">⬆ Import (.json)</button>'
-    +(TPL_IO[kind]?'<button class="dash-btn" style="background:#1f6f4a;" onclick="tplIoExport(\''+kind+'\')">⬇ Export (.csv)</button>'
-      +'<button class="dash-btn" style="background:#1f6f4a;" onclick="document.getElementById(\'tplUpFile\').click()">⬆ Upload (.csv/.xlsx)</button>'
+    +'<button class="dash-btn" onclick="dashTplAdd()">'+(kind==='ct'?'＋ Add template':'＋ Add')+'</button>'
+    +'<button class="dash-btn" onclick="tplExport()">⬇ Export (.json)</button>'
+    +'<button class="dash-btn" title="Write the template library out as a searchable PDF or Word document" onclick="tplBookOpen(\''+kind+'\')">📚 PDF / Word</button>'
+    +'<button class="dash-btn" onclick="document.getElementById(\'tplImportFile\').click()">⬆ Import (.json)</button>'
+    +(TPL_IO[kind]?'<button class="dash-btn" onclick="tplIoExport(\''+kind+'\')">⬇ Export (.csv)</button>'
+      +'<button class="dash-btn" onclick="document.getElementById(\'tplUpFile\').click()">⬆ Upload (.csv/.xlsx)</button>'
       +'<input type="file" id="tplUpFile" accept=".csv,.xlsx" style="display:none" onchange="tplIoUpload(event,\''+kind+'\')">':'')
-    +(kind==='ct'&&ioHasUndo('orders')?'<button class="dash-btn" style="background:#8a6a00;" onclick="tplIoUndo(\'orders\')">↩ Undo order import / restore</button>':'')
-    +(ioHasUndo(kind)?'<button class="dash-btn" style="background:#8a6a00;" onclick="tplIoUndo(\''+kind+'\')">↩ Undo last change</button>':'')
+    +(kind==='ct'&&ioHasUndo('orders')?'<button class="dash-btn" onclick="tplIoUndo(\'orders\')">↩ Undo order import / restore</button>':'')
+    +(ioHasUndo(kind)?'<button class="dash-btn" onclick="tplIoUndo(\''+kind+'\')">↩ Undo last change</button>':'')
     +'<input type="file" id="tplImportFile" accept=".json" style="display:none" onchange="tplImport(event)">'
-    +(kind==='ct'?'<button class="dash-btn" id="rcv254Btn" style="background:#2e5077;" title="Create a DD-254 Template Language entry from the Items 10–16 and 18 of a fillable DD Form 254 you received. Nothing else is created and the PDF is not kept." onclick="document.getElementById(\'rcv254File\').click()">⬆ Import received DD 254 (PDF)</button>'
+    +(kind==='ct'?'<button class="dash-btn" id="rcv254Btn" title="Create a DD-254 Template Language entry from the Items 10–16 and 18 of a fillable DD Form 254 you received. Nothing else is created and the PDF is not kept." onclick="document.getElementById(\'rcv254File\').click()">⬆ Import received DD 254 (PDF)</button>'
       +'<input type="file" id="rcv254File" accept=".pdf,application/pdf" style="display:none" onchange="rcv254Upload(event)">':'')
-    +'<button class="dash-btn" style="background:#46606f;" onclick="dashTplSaveNow()">💾 Save now</button>'
+    +'<button class="dash-btn" onclick="dashTplSaveNow()">💾 Save now</button>'
     +'<span id="tplSaveState" style="font-size:10.5px;font-weight:bold;margin-left:6px;align-self:center;"></span>'
-    +'<button class="dash-btn" style="background:#2b3440;" onclick="dashTplDone()">✓ Done</button></div>'
+    +'<button class="dash-btn" onclick="dashTplDone()">✓ Done</button></div>'
     +(kind==='scg'?'<div id="scgUnclassNote" style="background:#fdf3d8;border:1px solid #e8d49a;color:#5a3000;border-radius:4px;padding:6px 10px;margin-bottom:8px;font-size:11px;line-height:1.45;">Enter only <b>unclassified</b> titles and identifiers. The DD Form 254 instructions ask Item 13 to list the unclassified titles or identities of the guides, and every referenced guide must be attached or forwarded under separate cover. The guides themselves are never stored here.</div>':'')
     +((kind==='fac'||kind==='perf')?'<div id="tplDupWarn" style="display:none;background:#fdecea;border:1px solid #e6a6a0;color:#a03028;border-radius:4px;padding:6px 10px;margin-bottom:8px;font-size:11px;font-weight:bold;"></div>':'')
     +((kind==='ct'||kind==='b13')?'<datalist id="ctSmList">'+tplLoad(TPL_SM).map(function(x){return '<option value="'+tplEsc(x.name||'')+'" label="'+tplEsc([x.email,x.program].filter(Boolean).join(' · '))+'"></option>';}).join('')+'</datalist>':'')+((kind==='ct'||kind==='b13'||kind==='sl')?'<datalist id="ctProgramList">'+ctProgramOptions(arr).map(function(p){return '<option value="'+tplEsc(p)+'"></option>';}).join('')+'</datalist>':'')+(kind==='ct'?ctRepoToolbar():'')+'<div id="tplRows">'+(kind==='ct'?'':(arr.length?arr.map(function(t,i){return '<div class="tpl-row" data-index="'+i+'" data-lbl="'+tplEsc(dashTplSearchText(t))+'">'+row(t,i)+(kind==='ct'?'<div class="ct-dup-warning" role="status" style="display:none;background:#fdecea;border:1px solid #e6a6a0;color:#a03028;border-radius:4px;padding:6px 10px;margin:3px 0 8px;font-size:11px;"></div>':'')+'</div>';}).join(''):'<div style="color:#7a8aa0;padding:20px 0;">None yet — click ＋ Add.</div>'))+'</div>';
@@ -17901,7 +18100,8 @@ function updateNgcBtn(){
   const cb=document.getElementById('i2a_ngc'), b=document.getElementById('i2a_ngc_btn');
   if(!cb||!b) return;
   b.textContent='Non-Government Contract Override: '+(cb.checked?'ON':'OFF');
-  b.style.background=cb.checked?'#3a6a4a':'#8a94a0';
+  /* ON reads as the ok chip colours; the label already says ON or OFF. */
+  b.classList.toggle('ngc-on',cb.checked);
   const i=document.getElementById('i2a'); if(i&&typeof validatePIID==='function') validatePIID(i);
 }
 function toggleNgc(){
@@ -18746,6 +18946,20 @@ function settingsClose(){
     const el=document.getElementById(id); if(el) el.style.display='';
   });
   if(typeof dashRenderCards==='function') dashRenderCards();
+}
+/* The top bar's two buttons, as in SF-328. Each leaves the current view through
+   that view's own close function, so a template editor still saves on the way
+   out and the form still saves its draft, exactly as their own buttons do. */
+async function topNavDash(){
+  if(!document.body.classList.contains('dash-mode')){ showDashView(); return; }
+  const shown=function(id){ const el=document.getElementById(id); return !!(el&&el.style.display==='block'); };
+  if(shown('tplView')){ await dashTplDone(); return; }
+  if(shown('settingsView')){ settingsClose(); return; }
+  if(shown('dashRollupView')) dashRollupClose();
+}
+async function topNavSettings(){
+  if(!document.body.classList.contains('dash-mode')) showDashView();
+  await settingsOpen();
 }
 /* Theme is applied here rather than waiting for initWizard: the dashboard can
    be the first thing on screen and it must not paint light then flip. */

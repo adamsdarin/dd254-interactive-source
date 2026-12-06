@@ -311,12 +311,17 @@ await ta('card status border: leaf coloured, parent grey', async()=>{
     await draftPut({id:'C1',title:'Rev 1',parentId:'P1',rootId:'P1',status:'Blocked',stage:'rev',meta:{},todos:[],dist:[],holds:[],workspace:{}});\
     await draftPut({id:'S1',title:'Solo',status:'Blocked',stage:'orig',meta:{},todos:[],dist:[],holds:[],workspace:{}});\
     await dashRenderCards();})()");
+  /* Restated for the SF-328 redesign (owner request, December 2026): status is
+     now a 4px left edge set by a class (st-blocked, superseded) on the design
+     tokens instead of an inline 2px border, and nesting is data-depth. Same
+     property: the parent reads superseded, every leaf carries its own status. */
   const f=x=>cards().find(c=>c.textContent.includes(x));
-  return f('Root').getAttribute('style').includes('border:2px solid #b8c0c8')
+  const has=(x,k)=>f(x).classList.contains(k);
+  return has('Root','superseded') && !has('Root','st-blocked')
     && (f('Root').getAttribute('title')||'').includes('Superseded')
-    && f('Rev 1').getAttribute('style').includes('border:2px solid #9e1b32')
-    && f('Solo').getAttribute('style').includes('border:2px solid #9e1b32')
-    && f('Rev 1').getAttribute('style').includes('margin-left:28px');});
+    && has('Rev 1','st-blocked') && !has('Rev 1','superseded')
+    && has('Solo','st-blocked') && !has('Solo','superseded')
+    && f('Rev 1').getAttribute('data-depth')==='1' && f('Root').getAttribute('data-depth')==='0';});
 await ta('subcontractor CAGE shown, omitted when blank', async()=>{
   await wipe();
   await E("(async function(){\
@@ -346,9 +351,11 @@ await ta('Blocked demands a reason, refuses empty, records it', async()=>{
   d.querySelector('#hpSave').click(); await pr;
   const r=await E("draftGet('H1')");
   return titled && held && r.status==='Blocked' && r.holds.length===1 && r.holds[0].s==='Blocked' && r.holds[0].done===false;});
+/* Restated for the SF-328 redesign (owner request, December 2026): red and green
+   are the err and ok chip classes on the design tokens, not inline literals. */
 t('badge red when open, green when cleared, absent when none', ()=>
-  /1 open hold/.test(E("dashHoldBadge({holds:[{done:false}]})")) && /#9e1b32/.test(E("dashHoldBadge({holds:[{done:false}]})"))
-  && /holds cleared/.test(E("dashHoldBadge({holds:[{done:true}]})"))
+  /1 open hold/.test(E("dashHoldBadge({holds:[{done:false}]})")) && /class="dash-badge err"/.test(E("dashHoldBadge({holds:[{done:false}]})"))
+  && /holds cleared/.test(E("dashHoldBadge({holds:[{done:true}]})")) && /class="dash-badge ok"/.test(E("dashHoldBadge({holds:[{done:true}]})"))
   && E("dashHoldBadge({holds:[]})")==='' && E("dashHoldBadge({})")==='');
 await ta('hold renders on the card face', async()=>{ await E("dashRenderCards()");
   const c=cards()[0].innerHTML;
@@ -2630,9 +2637,12 @@ await ta('both chips sit on the title line', async()=>{
   const n=h3.querySelectorAll('.dash-badge').length;
   return n===2 ? true : (n+' badges in the title line'); });
 await ta('the stage chip is no longer in the badge row', async()=>{
+  /* Restated for the SF-328 redesign (owner request, December 2026): the badge
+     row is now the .dash-card-badges element rather than a div found by its
+     inline margin, which would have made this check pass on nothing. */
   const card=w.document.querySelector('#dashCards .dash-card');
-  const rows=Array.from(card.querySelectorAll('div')).filter(d=>/margin-top:8px/.test(d.getAttribute('style')||''));
-  return !rows.some(r=>/ORIGINAL|UNCLASSIFIED|CUI/.test(r.innerHTML)); });
+  const rows=Array.from(card.querySelectorAll('.dash-card-badges'));
+  return rows.length===1 && !rows.some(r=>/ORIGINAL|UNCLASSIFIED|CUI/.test(r.innerHTML)); });
 await ta('the title itself is still readable on its own', async()=>{
   return titles()[0]==='Acme widget' ? true : JSON.stringify(titles()[0]); });
 
@@ -5140,9 +5150,12 @@ await ta('leaving by any other route restores it too', async()=>{
   await E("dashTplLeave()");
   return !w.document.body.classList.contains('tpl-wide') ? true : 'still wide after leaving';
 });
+/* Restated for the SF-328 redesign (owner request, December 2026): the dashboard
+   markup carries no inline styles now, so the no-script fallback is the
+   stylesheet's own default width, which needs no script to apply. */
 t('the wrapper keeps its markup fallback for a browser that never runs the script', ()=>{
   const src=fs.readFileSync('dd254.htm','utf8');
-  return /id="dashWrap"[^>]*max-width:1100px/.test(src) ? true : 'fallback gone';
+  return /#dashWrap\{max-width:var\(--ws-max,1100px\)/.test(src) ? true : 'fallback gone';
 });
 t('Auto hands the width back to the stylesheet rather than pinning one', ()=>{
   /* Auto clears the inline width so the rule governs — reading measure
@@ -10637,7 +10650,10 @@ await ta('the dashboard shows the batch as one block with its requests inside, a
   const blocks=Array.from(w.document.querySelectorAll('#dashCards .dash-batch'));
   const inside=blocks[0]?Array.from(blocks[0].querySelectorAll('.dash-card')).map(c=>c.getAttribute('data-id')).sort():[];
   const head=blocks[0]?blocks[0].querySelector('.dash-batch-head').textContent:'';
-  const outside=Array.from(w.document.querySelectorAll('#dashCards > .dash-card')).map(c=>c.getAttribute('data-id')).sort();
+  /* Restated for the SF-328 redesign (owner request, December 2026): cards now
+     sit in a grid, so "outside" means not inside a batch rather than a direct
+     child of #dashCards. */
+  const outside=Array.from(w.document.querySelectorAll('#dashCards .dash-card')).filter(c=>!c.closest('.dash-batch')).map(c=>c.getAttribute('data-id')).sort();
   return (blocks.length===1&&JSON.stringify(inside)==='["BQ1","BQ2"]'&&/Rae Quinn · Batch 1 · received 3 Dec 2026/.test(head)
        && /2 requests · 2 Draft/.test(head)&&JSON.stringify(outside)==='["BQ3","BQ4","BQ5"]')
     ? true : JSON.stringify({n:blocks.length,inside,head,outside});
@@ -10737,13 +10753,19 @@ await ta('a copy and a Revision are new requests: neither joins the batch', asyn
   await BRESET();
   return (rev.id&&rev.parentId==='BQ1'&&!rev.batch&&cp.id&&!cp.batch) ? true : JSON.stringify({rev:{id:rev.id,b:rev.batch},cp:{id:cp.id,b:cp.batch}});
 });
-await ta('selection-bar buttons are white on a dark background, not on the browser’s grey', async()=>{
+/* Restated for the SF-328 redesign (owner request, December 2026). The defect
+   was buttons falling back to the browser's grey. Buttons are now SF-328's
+   outlined kind, so the property is: the shared button rule sets both a
+   background and a text colour from the design tokens, nothing gives the
+   selection bar's buttons a different background, and they carry no inline one. */
+await ta('selection-bar buttons are styled, not on the browser’s grey', async()=>{
   const css=Array.from(w.document.querySelectorAll('style')).map(s=>s.textContent).join('\n');
-  const base=(css.match(/(^|\})\s*\.dash-btn\{border:none[^}]*\}/m)||[''])[0];
+  const base=(css.match(/\.btn,\.dash-btn,\.pbtn[^{]*\{[^}]*\}/)||[''])[0];
   const bar=(css.match(/\.dash-sel-bar \.dash-btn\{[^}]*\}/)||[''])[0];
-  const btns=w.document.querySelectorAll('#dashSelBar .dash-btn').length;
-  const ok=/color:#fff/.test(base)&&/background:var\(--dcsa-slate/.test(base)&&/background:var\(--dcsa-slate[^;]*!important/.test(bar)&&btns>=4;
-  return ok ? true : JSON.stringify({base,bar,btns});
+  const btns=Array.from(w.document.querySelectorAll('#dashSelBar .dash-btn'));
+  const inline=btns.filter(b=>/background/.test(b.getAttribute('style')||'')).length;
+  const ok=/background:var\(--card\)/.test(base)&&/color:var\(--ink\)/.test(base)&&!/background/.test(bar)&&inline===0&&btns.length>=4;
+  return ok ? true : JSON.stringify({base,bar,n:btns.length,inline});
 });
 
 H('163. v2.27.0 the office’s own Item 13 rules, by stage');
