@@ -1,8 +1,47 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-12-05 by Claude
+Last updated: 2026-12-06 by Claude
 
-**Latest published release: v2.27.0 (Tool 2.179)**, build 0672a018 (demo
+**Latest published release: v2.28.0 (Tool 2.180)**, build 6432fd80 (demo
+cc30ef54), published 2026-12-06 on the owner's go-ahead ("go ahead and publish
+v2.28.0"). `verify` passed on 56494bc (branch `release/v2.28.0`), main
+fast-forwarded to it, SSH-signed tag v2.28.0 at 56494bc; the release workflow
+passed on its first run. Verified from a fresh download: 12/12 checksums; both
+HTML files byte-identical to the local build; the provenance attestation (ref
+refs/tags/v2.28.0, attested commit 56494bc) for both; the kit rebuilds the
+build byte-identically; both downloaded builds pass the native-browser smoke
+test. Live demo published as dd254-interactive e9c442a (staged blob checked
+against the release demo first) and served by Pages (sha256 cc30ef54...).
+
+At packaging: 1720 assertions, 0 failures (13 new in section 164, none
+restated). check_scripts, check_release_tools, check_documentation,
+check_manifest and verify_pdflib pass.
+
+What v2.28.0 changes.
+
+- **Batches.** Owner request 2026-12-05: "I want the ability to click a block
+  to 'batch' requests from a single person ... rather than renaming the
+  request B1 and B2." Owner chose: select the cards and press Batch; one
+  collapsible header per batch; auto name, editable; hold/release the batch
+  and move between batches (a batch report was offered and not chosen).
+  Design: `rec.batch={id,n,name,at}` on the ROOT record of each chain (spawn and copy
+delete it); `dashBatchSelected` (one requester per batch, roots resolved from
+any selected card), `dashBatchDialog` (new / move into / take out),
+`dashBatchRename`, `dashBatchHold` (one reason, an ordinary hold tagged
+`batch:id`, locked statuses skipped), `dashBatchRelease` (clears only holds
+tagged with that batch; Draft only when no other hold is open),
+`dashBatchHtml` (header + members; under "Recently edited" grouped by the
+batch's received date). Search text includes the batch label.
+- **Readable selection-bar buttons.** Owner report 2026-12-06 (screenshot):
+  Issue selected / Export selected / Clear selection were white text on the
+  browser's default light-grey button, because `.dash-btn` set `color:#fff`
+  but a background only inside `#dashCards` and `.rpanel`. The base rule now
+  carries `background:var(--dcsa-slate)` (every other dash-btn sets its colour
+  inline, which still wins), `.dash-sel-bar .dash-btn` is pinned with
+  `!important`, and `.dash-btn.dash-btn-danger` gets crimson everywhere. Last
+  test of section 164 guards it.
+
+Previous release: **v2.27.0 (Tool 2.179)**, build 0672a018 (demo
 00b6c201), published 2026-12-05 on the owner's go-ahead ("Commit, tag and
 publish"). `verify` passed on 22423fc (branch `release/v2.27.0`), main
 fast-forwarded to it, SSH-signed tag v2.27.0 at 22423fc; the release workflow
@@ -44,23 +83,6 @@ severity per rule, and all four stages.
   (Note: `slScenarioForForm` calls `DASH.stageOfCurrent`, which is defined
   nowhere, so that branch never runs and it always reads the form. Not
   changed here.)
-
-**In progress, not committed (2026-12-05): batches, the v2.28.0 candidate.**
-Owner request 2026-12-05: "I want the ability to click a block to 'batch'
-requests from a single person ... rather than renaming the request B1 and
-B2." Owner chose: select the cards and press Batch; one collapsible header per
-batch; auto name, editable; hold/release the batch and move between batches.
-Built in the working `01_TOOL/dd254.htm` (gitignored) with section 164 (12
-assertions) in `dd254_regression.js` on main's working tree; 1719 pass. The
-owner has seen screenshots but has NOT approved a release. Design:
-`rec.batch={id,n,name,at}` on the ROOT record of each chain (spawn and copy
-delete it); `dashBatchSelected` (one requester per batch, roots resolved from
-any selected card), `dashBatchDialog` (new / move into / take out),
-`dashBatchRename`, `dashBatchHold` (one reason, an ordinary hold tagged
-`batch:id`, locked statuses skipped), `dashBatchRelease` (clears only holds
-tagged with that batch; Draft only when no other hold is open),
-`dashBatchHtml` (header + members; under "Recently edited" grouped by the
-batch's received date). Search text includes the batch label.
 
 Previous release: **v2.26.0 (Tool 2.178)**, build 5cb15dc9 (demo
 209d0261), published 2026-12-02 on the owner's go-ahead ("go ahead and publish
