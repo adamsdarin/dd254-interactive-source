@@ -1,6 +1,6 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-11-16T14:00-06:00 by Claude (reference-guide agent)
+Last updated: 2026-12-07T13:49-06:00 by Claude (reference-guide agent)
 
 **Branch `feature/reference-pdf` only - the DD Form 254 Reference Guide.
 Version 2 is built and passes every check the generator can run. The owner
@@ -9,8 +9,9 @@ second (blocked boxes, advisor warnings) and of the third, which built in the
 rest of the logic: every dropdown offers only what may be chosen, a box
 another depends on is locked, and whatever an advisor would call a potential
 contradiction is blocked instead of warned about (last paragraphs of this
-entry). The branch is rebased onto `main` at a8b8d3e (v2.21.0) and the guide
-rebuilt from v2.21.0 passes every check; the tracked PDF is that build.
+entry). The branch is rebased onto `main` at a8813ab (v3.0.2, 2026-12-07) and
+the guide rebuilt from v3.0.2 passes every check with no change to the
+generator; the tracked PDF is that build ("Rebase, 2026-12-07" below).
 Nothing is owed on this branch; what is left is the owner's to decide (open
 questions at the end of this entry).** Not
 pushed, not merged, not part of a release, not wired into the
@@ -21,7 +22,7 @@ working on those on `main`. (The previous watermark here read 10:30 and was
 ahead of the clock; the commits give the true order.)
 
 What version 2 is: `01_TOOL/make_reference_pdf.js` builds
-`02_DOCS/DD254_Reference_Guide.pdf`, 25 pages, now from v2.21.0 (24 pages and v2.20.1, build 062dfcf9, when this paragraph was written).
+`02_DOCS/DD254_Reference_Guide.pdf`, 25 pages, now from v3.0.2 (24 pages and v2.20.1, build 062dfcf9, when this paragraph was written).
 Page 2 has tickable Block 10 and 11 boxes with Items 1a, 1b, 14 and 15; a
 change that breaks one of the tool's fourteen blocking cross-check rules is
 refused and put back, and the panel names the rule. Pages 3 to 5 are the
@@ -55,7 +56,9 @@ click in an interpreter-only Node; Acrobat's engine was not measured). The
 copy they tried was built from v2.20.1; the v2.21.0 rebuild carries the
 identical script (the two were taken out of the PDFs and compared byte for
 byte) and differs only in the printed pages, but that file has not itself
-been opened in Acrobat.
+been opened in Acrobat. The same holds for the v3.0.2 rebuild of 2026-12-07:
+its script object is byte for byte the v2.21.0 one, and it too has not been
+opened in Acrobat.
 
 Owner feedback on the first build, 2026-11-16, and what was done (brief,
 section 4.8). (1) "it would be cool though if the 10 and 11 tick and cross
@@ -121,10 +124,27 @@ sits unchanged under this entry. The guide was then rebuilt from
 `DD254_Interactive_v2.21.0.HTM` (build 7c7feadb) with the full checks: PASS,
 same counts as above, 25 pages, 251,259 bytes, SHA-256 42d10f40...d03d58.
 
+Rebase, 2026-12-07: `main` had moved 45 commits to a8813ab (v3.0.0 to v3.0.2
+published: the token stylesheet, the three-column layout, Unbatch), so the
+branch was rebased onto it (head 9bbf6fc before this note's commit; the old
+head was 479ed3f). Again `main` touched no guide file, and in `HANDOFF.md`
+its own text sits unchanged under this entry (the diff against `main` is
+this entry plus the watermark line). The guide was rebuilt from
+`DD254_Interactive_v3.0.2.HTM` (Tool 2.183, build 77f30ca3) with the full
+checks and NO change to the generator: PASS, the same counts as the third
+build above (2500 states, 4816 clicks and changes, 72 of 72 fixed advisor
+findings, 146 fields, 14 refusing rules, 16 stated requirements), 25 pages,
+251,270 bytes, SHA-256 7ad4971d...70db6c. So v3's redesign changed nothing
+the guide reads: the advisors, the rules and the questions are as they were.
+Compared object by object with the v2.21.0 build: 28 of 771 objects differ,
+the script (82,203 bytes) is not one of them, and the page text differs only
+in the version line on every page and the build line on page 25. The four
+Python gates were re-run with these files present and pass.
+
 State of the files: `01_TOOL/make_reference_pdf.js` is the third-build
 generator and the tracked `02_DOCS/DD254_Reference_Guide.pdf` is the third
-build from v2.21.0, SHA-256 42d10f40...d03d58 - the bytes the full checks
-passed on, hashed again after they were put in place. For a while the tracked
+build from v3.0.2, SHA-256 7ad4971d...70db6c - the bytes the full checks
+passed on, hashed again after the generator wrote them. For a while the tracked
 file lagged a build behind, because the owner had it open in Acrobat and
 Windows refused the overwrite (the generator fails with EBUSY then); the
 owner tried the third build from an untracked `_NEW` copy, since deleted.
@@ -132,8 +152,11 @@ The copy the owner opened in Acrobat was the v2.20.1 one; see above for why
 that carries over.
 
 Next: rebase and rebuild again whenever `main` moves (`01_TOOL/dd254.htm` is
-untracked - copy the newest official build there first; it is the v2.21.0
-build now). Close the guide in Acrobat before rebuilding.
+untracked - copy the newest official build there first; it is the v3.0.2
+build now). Close the guide in Acrobat before rebuilding. A second branch,
+`draft/ui-modernization`, holds an unreleased UI draft of the tool; if the
+owner adopts it into a release, that is one more move of `main` and the same
+rebase and rebuild, nothing else.
 
 Open questions for the owner: should the guide ship with releases (it would
 need the release workflow, manifest and gates); who is the audience (assumed:
