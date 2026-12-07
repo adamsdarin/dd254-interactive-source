@@ -2,7 +2,24 @@
 
 Last updated: 2026-12-07 by Claude
 
-**Latest published release: v3.0.0 (Tool 2.181), the SF-328 design**, build
+**Latest published release: v3.0.1 (Tool 2.182), stacked dashboard cards and
+larger new-draft buttons**, build 400100b4 (demo e61e5962), published
+2026-12-07 on the owner's go-ahead ("Yes, publish v3.0.1"). `verify` (run
+47839445160) passed on 53b058b (branch `release/v3.0.1`); main fast-forwarded
+from ce2e9f7 to it; SSH-signed tag v3.0.1 at 53b058b; the release workflow
+(run 47841198988) passed on its first run. Verified from a fresh download:
+12/12 checksums; both HTML files and the manual byte-identical to the local
+build; the attached fact sheet, ISSM brief, release assessment and
+implementation notes are v3.0.1's; the kit has no `__pycache__` and rebuilds
+the build byte-identically; the provenance attestation (subjects 400100b4 and
+e61e5962, ref refs/tags/v3.0.1, commit 53b058b) verifies for both; both
+downloaded builds pass the native-browser smoke test. Live demo published as
+dd254-interactive 24b8e71 (staged blob checked against the release demo
+first) and served by Pages (sha256 e61e5962...). The main checkout was
+fast-forwarded to 53b058b and its `01_TOOL/dd254.htm` is v3.0.1. Details are
+under the v3.0.1 heading below.
+
+**Previous release: v3.0.0 (Tool 2.181), the SF-328 design**, build
 0992f137 (demo d9aea91a), published 2026-12-07 on the owner's go-ahead ("go
 ahead and publish v3.0.0"). `verify` passed on 541892f (branch
 `release/v3.0.0`); main fast-forwarded from 416442f to it; SSH-signed tag
@@ -17,7 +34,7 @@ smoke test. Live demo published as dd254-interactive 908bfec (staged blob
 checked against the release demo first) and served by Pages (sha256
 d9aea91a...). Details of the work are under the v3.0.0 heading below.
 
-**Previous release: v2.28.0 (Tool 2.180)**, build 6432fd80 (demo
+**Release before that: v2.28.0 (Tool 2.180)**, build 6432fd80 (demo
 cc30ef54), published 2026-12-06 on the owner's go-ahead ("go ahead and publish
 v2.28.0"). `verify` passed on 56494bc (branch `release/v2.28.0`), main
 fast-forwarded to it, SSH-signed tag v2.28.0 at 56494bc; the release workflow
@@ -33,7 +50,8 @@ restated). check_scripts, check_release_tools, check_documentation,
 check_manifest and verify_pdflib pass.
 
 **v3.0.1 (Tool 2.182), stacked dashboard cards and larger new-draft buttons
-(branch `claude/sf328-design-redesign-88e1d1`, packaged 2026-12-07).** Owner
+(branch `claude/sf328-design-redesign-88e1d1`; published 2026-12-07, see
+above).** Owner
 requests after seeing v3.0.0: "these shouldn't appear side by side, they
 should be stacked on top of each other" and "The New Original and New
 solicitation buttons should also be larger"; then "Yes, publish v3.0.1".
