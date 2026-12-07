@@ -10,6 +10,7 @@
 | Form in three columns: section list, form, right panel | Errors per section are visible without opening the step | The list reads the same error list as before (`renderWpDots`, `showStep`) |
 | Right panel as three tabs: Cross-checks, Language, Guides & checklist | The language column no longer narrows the form; one tab at a time | The tab is not stored, so nothing new is kept in the browser |
 | "This DD-254" card replaces the dark header | The draft's versions, SAP flag and classification sit together at the head of the form | Same ids (`#toolVer`, `#releaseVer`, `#sapFlag`, `#clsSel`) and handlers |
+| Status counts as large, colour-coded tiles (kept from v2.28.0, on SF-328's card) | Where the work stands is read at a glance, by colour, before reading a card | Same `#dashStatusCounts`, the same counts and the same `dashSetStatusFilter` click and active state |
 | SF-328's findings, chips, cards and dialogs | Severity is read from the colour of a rule and a chip, the same as in SF-328 | Rule text, severity and the blocking count are unchanged |
 | Dark theme as a token swap | Dialogs and every panel follow the theme | The form itself stays on white, as before, so the screen matches print |
 | One stylesheet | Style attributes 1,251 to 303; `!important` 248 to 28, each commented | Computed styles compared element by element before and after |
@@ -27,6 +28,15 @@ tests and Settings text have held since v2.x that the form on screen matches
 what prints, so the dark theme stops at the form's edge. A comment in the
 stylesheet names the one selector to change if the owner wants SF-328's
 behaviour instead.
+
+**The status tiles stay large and colour-coded.** The first v3.0.0 package
+shrank them to SF-328's one-line filter chips. Owner feedback: "I did like the
+status's being larger and color coded." They are v2.28.0's tiles again, built
+from SF-328's card (1px line, 8px radius, its type scale) and coloured by the
+tokens: Draft muted, Blocked the error red, Ready to sign the success green,
+Issued the info blue, Total a filled navy tile. Cancelled takes a new token,
+`--cancelled` (v2.28.0's maroon in light, a dusty rose in dark), because
+cancelled work is closed and must not read as Blocked, which asks for action.
 
 **Save Draft Workspace and Load Draft moved into More exports.** They sat in
 a control strip above the form, beside the guide search. The guide search

@@ -42,7 +42,7 @@
    theme, because what is on screen has to match what prints; taking .fw out of
    this selector is the whole change if that decision is reversed. */
 :root,.fw{--navy:#2b3440;--navy2:#3a4552;--steel:#4a5866;--accent:#5a6b7c;--line:#d5dbe1;--bg:#f3f5f7;--card:#fff;--ink:#1d232a;--muted:#5d6a77;
-  --err:#b03a2e;--err-bg:#fdf0ef;--warn:#99600a;--warn-bg:#fef6e7;--ok:#1e7d47;--ok-bg:#eaf7ef;--info:#2d5f8b;--info-bg:#edf3f9;--blue:#2f5d8a;--focus:#2f6fb0;
+  --err:#b03a2e;--err-bg:#fdf0ef;--warn:#99600a;--warn-bg:#fef6e7;--ok:#1e7d47;--ok-bg:#eaf7ef;--info:#2d5f8b;--info-bg:#edf3f9;--blue:#2f5d8a;--focus:#2f6fb0;--cancelled:#7a4038;
   --mark-u:#1a6030;--mark-u-bg:#e7f3ea;--mark-cui:#5c1a8a;--mark-cui-bg:#f3e8fb;
 /* DD-254's earlier names, kept as aliases so every rule that still uses one
    moves with the palette. Declared here, not only on :root, because a custom
@@ -312,10 +312,27 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 .flabel{font-size:12px;font-weight:600;color:var(--muted)}
 #backupStatus{cursor:pointer}
 .dash-filters{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 12px}
-.dash-status-chip{display:inline-flex;align-items:center;gap:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
-.dash-status-chip:hover{border-color:var(--accent)}
-.dash-status-chip .n{font-weight:700;margin-right:5px}
-.dash-status-chip.active{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+/* Status tiles. Owner feedback on v3.0.0 (December 2026): "I did like the
+   status's being larger and color coded." v2.28.0's tiles, rebuilt from SF-328's
+   card (1px --line, 8px radius, the card ground and its type scale): the count
+   is large and takes the status colour, and a 4px left edge repeats it. The
+   tone is one custom property per status, so the dark theme stays a token swap.
+   Cancelled has its own --cancelled, a darker red than --err: cancelled work is
+   closed, and must not read as Blocked, which asks for action. */
+.dash-tile{--tone:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:82px;padding:10px 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--tone);border-radius:8px;font:inherit;text-align:center}
+.dash-tile .n{font-size:24px;font-weight:700;line-height:1.15;color:var(--tone)}
+.dash-tile .n small{font-size:12px;font-weight:400}
+.dash-tile .l{margin-top:3px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+button.dash-tile{cursor:pointer}
+button.dash-tile:hover{border-color:var(--tone)}
+button.dash-tile.active{box-shadow:inset 0 0 0 2px var(--tone)}
+.dash-tile.t-blocked{--tone:var(--err)}
+.dash-tile.t-ready{--tone:var(--ok)}
+.dash-tile.t-issued{--tone:var(--info)}
+.dash-tile.t-cancelled{--tone:var(--cancelled)}
+.dash-tile.t-total{--tone:#fff;background:var(--navy);border-color:var(--navy);color:#fff}
+.dash-tile.t-total .l{color:#fff;opacity:.78}
+.dash-tile.t-avg{--tone:var(--ink);border-left:1px solid var(--line)}
 .dash-filters .dash-filter-note{font-size:12px;color:var(--muted);margin-left:6px}
 .dash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;align-items:start}
 .dash-grid>.dash-daygroup,.dash-grid>.dash-batch,.dash-grid>.dash-empty{grid-column:1/-1}
@@ -357,8 +374,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 .dash-badge.mark-cui{color:var(--mark-cui);background:var(--mark-cui-bg);border-color:transparent}
 .dash-badge.stage-final{background:var(--navy2);color:#fff;border-color:transparent}
 .dash-manage{position:relative}
-.dash-filters #dashStatusCounts{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.dash-filters .chip{font-weight:400;color:var(--muted)}
+.dash-filters #dashStatusCounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;flex:1 1 100%;margin-bottom:8px}
 .dash-foot{margin:16px 0 0;font-size:12px;text-align:right}
 .dash-foot .chip{font-weight:400}
 .dash-welcome .dash-welcome-alt{margin-top:14px;font-size:12.5px}
@@ -904,7 +920,7 @@ table.sum td:first-child{width:30%;color:var(--muted)}
    token swap, not a patch per component. Severity stays severe: red, amber and
    green are lightened for contrast on a dark surface, never neutralised. */
 [data-theme="dark"]{--navy:#0f151b;--navy2:#26313c;--steel:#8fa1b3;--accent:#9fb0c2;--line:#34414d;--bg:#141a20;--card:#1c242d;--ink:#e3e8ed;--muted:#9aa7b4;
-  --err:#f08a7e;--err-bg:#3a2321;--warn:#f0b35a;--warn-bg:#382c1b;--ok:#73d39d;--ok-bg:#1b3226;--info:#8cc0ef;--info-bg:#1b2938;--blue:#4b82b8;--focus:#8cc0ef;
+  --err:#f08a7e;--err-bg:#3a2321;--warn:#f0b35a;--warn-bg:#382c1b;--ok:#73d39d;--ok-bg:#1b3226;--info:#8cc0ef;--info-bg:#1b2938;--blue:#4b82b8;--focus:#8cc0ef;--cancelled:#cf9d96;
   --mark-u:#73d39d;--mark-u-bg:#1b3226;--mark-cui:#d3a6f0;--mark-cui-bg:#2e2238}
 
 /* The dashboard, the template editors and the rollup. */
@@ -10108,20 +10124,24 @@ async function dashRenderCards(openId){
       if(st==='Skipped') st='Issued';
       if(counts[st]!==undefined) counts[st]++; });
     const sf0=DASH.statusFilter||'';
-    /* SF-328's filter buttons: the count, then the status, with no separator,
-       so "1 Issued" is what a screen reader says and what the tests read. */
+    /* Large status tiles (owner feedback on v3.0.0: "I did like the status's
+       being larger and color coded"). Each status tile is still the filter
+       button. The count and the status are written with no separator, as the
+       tests read them ("1Issued"), so the label says "1 Issued" for a screen
+       reader. Total and the average are facts, not filters, so not buttons. */
+    const tone={'Draft':'t-draft','Blocked':'t-blocked','Ready to sign':'t-ready','Issued':'t-issued','Cancelled':'t-cancelled'};
     sc.innerHTML=Object.keys(counts).map(function(k){
       const active=sf0===k;
-      return '<button class="dash-status-chip'+(active?' active':'')+'" aria-pressed="'+(active?'true':'false')+'" onclick="dashSetStatusFilter(\''+k+'\')">'
-        +'<span class="n">'+counts[k]+'</span>'+k+'</button>';
+      return '<button class="dash-tile '+tone[k]+(active?' active':'')+'" aria-pressed="'+(active?'true':'false')+'" aria-label="'+counts[k]+' '+k+'" onclick="dashSetStatusFilter(\''+k+'\')">'
+        +'<span class="n">'+counts[k]+'</span><span class="l">'+k+'</span></button>';
     }).join('')
-    +'<span class="chip dash-total" title="Every DD-254 in this browser">'+drafts.length+' total</span>'
+    +'<div class="dash-tile t-total" title="Every DD-254 in this browser"><span class="n">'+drafts.length+'</span><span class="l">Total</span></div>'
     +(function(){
       const iss=drafts.filter(function(r){return r.issuedAt&&r.createdAt;});
       if(!iss.length) return '';
       const avg=Math.round(iss.reduce(function(a,r){return a+Math.max(0,(new Date(r.issuedAt)-new Date(r.createdAt))/86400000);},0)/iss.length);
       const l90=iss.filter(function(r){return (Date.now()-new Date(r.issuedAt))<90*86400000;}).length;
-      return '<span class="chip dash-avg" title="Average days from draft creation to issuance">'+avg+' days avg draft→issued · '+l90+' issued/90d</span>';
+      return '<div class="dash-tile t-avg" title="Average days from draft creation to issuance"><span class="n">'+avg+'<small> days</small></span><span class="l">avg draft→issued · '+l90+' issued/90d</span></div>';
     })();
   }
   if(!drafts.length){ var _sc0=document.getElementById('dashStatusCounts'); if(_sc0) _sc0.innerHTML=''; host.innerHTML='<div class="card dash-welcome"><h2>No solicitations yet</h2><p>Start a new DD-254 workspace. A <strong>solicitation DD-254</strong> is issued before award; the original, revisions, and final all flow from it.</p><button class="pbtn dash-btn-primary" onclick="dashNewDraft(\'sol\')">＋ New Solicitation</button><div class="dash-welcome-alt"><a href="#" onclick="dashNewDraft(\'orig\');return false;">or start an Original (no solicitation on file)</a></div></div>'; return; }

@@ -7,7 +7,10 @@ and a draft saved by v2.28.0 opens unchanged.
 - **The top bar.** Dashboard and Settings are always in the top bar at the
   right; the drafting-aid and UNCLASSIFIED / CUI notice runs beneath it. The
   dashboard is SF-328's: a toolbar with the new-draft buttons and **Manage**,
-  filter chips with the status counts, and cards with coloured badges.
+  and cards with coloured badges. The status counts stay large, colour-coded
+  tiles, as in v2.28.0, rebuilt on SF-328's cards: the number in the status
+  colour with a matching left edge, Total filled navy, and each status tile
+  still a filter.
 - **The form in three columns.** On the left, the list of sections, each
   with a red count of its errors or a tick once it is clean. In the middle,
   the form. On the right, the guide search and three tabs: **Cross-checks**

@@ -88,7 +88,8 @@ tagged or published: publishing waits for the owner's go-ahead.
   export parity with v2.28.0 on one fixed record (official PDF, XFA, worksheet
   and CO HTML byte-identical; notes report and CO PDFs differ only in their
   timestamps). 1721/0, smoke passes on build and demo.
-- Release v3.0.0: build 8cd7f163 (1,894,159 bytes), demo 6e55d33c, Tool
+- Release v3.0.0, first packaged (6a184b6): build 8cd7f163 (1,894,159
+  bytes), demo 6e55d33c, Tool
   2.181; title and `RELEASE_VERSION` from one constant as before. The demo seed
   is unchanged (the demo banner keeps its one commented `!important` rule).
   1721 assertions, 0 failures (`TEST_RESULT.txt`); script blocks 21/21; smoke
@@ -104,12 +105,31 @@ tagged or published: publishing waits for the owner's go-ahead.
   check_scripts (every build), check_release_tools, check_documentation,
   check_manifest and verify_pdflib pass; the new build and demo parse (21 and
   22 script blocks). Committed bytes re-hashed: build 8cd7f163, demo
-  6e55d33c. Before and
-  after screenshots: `.work/redesign/after/` and `.work/redesign/compare/`
-  (git-ignored). Fifteen tests
-  restated across the phases, one added; each restatement is in its phase
-  commit. To publish: the owner's go-ahead, then the usual `release/v3.0.0`
-  branch, verify, tag and Pages update from the verified release.
+  6e55d33c. Before and after screenshots: `.work/redesign/after/` and
+  `.work/redesign/compare/` (git-ignored). Fifteen tests restated across the
+  phases, one added; each restatement is in its phase commit.
+- Status tiles restored (owner feedback on the package, 7 December 2026: "I
+  did like the status's being larger and color coded"). The dashboard's status
+  counts are large tiles again, as in v2.28.0, built from SF-328's card (1px
+  `--line`, 8px radius, its type scale): the count in the status colour and a
+  4px left edge in it, Draft `--muted`, Blocked `--err`, Ready to sign
+  `--ok`, Issued `--info`, Cancelled a new `--cancelled` token (v2.28.0's
+  maroon #7a4038 in light, #cf9d96 in dark, so closed work does not read as
+  Blocked), Total a filled `--navy` tile, the average a plain tile. Same
+  `#dashStatusCounts`, counts and `dashSetStatusFilter` click; the active tile
+  has an inset ring and `aria-pressed`, and each status tile an `aria-label`
+  ("1 Blocked"). No test pinned the chip markup, so none was restated. Still
+  v3.0.0 / Tool 2.181: build 0992f137 (1,895,919 bytes), demo d9aea91a. 1721
+  assertions, 0 failures (`TEST_RESULT.txt`); script blocks 21/21; smoke
+  passes on build and demo; check_scripts (every build), check_release_tools,
+  check_documentation, check_manifest and verify_pdflib pass. Facts,
+  manifest, rule catalog and
+  SBOM regenerated; CHANGELOG, RELEASE_ASSESSMENT and IMPLEMENTATION describe
+  the tiles; the manual already called them chips and was not changed.
+  Screenshots: `.work/redesign/after_tiles/`,
+  `.work/redesign/compare/*_01_dashboard_top_tiles.png`.
+- To publish: the owner's go-ahead, then the usual `release/v3.0.0` branch,
+  verify, tag and Pages update from the verified release.
 
 **After v2.28.0, not released (branch `fix/notices-and-smoke-diagnostics`).**
 Two defects found while building the SF-328 tool on this pattern, fixed at

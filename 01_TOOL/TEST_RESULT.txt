@@ -1,4 +1,4 @@
-BUILD_SHA256 8cd7f1635fac0bae781bf2d555d45560dac1366c280dc492e16fe22a39594244
+BUILD_SHA256 0992f1375302fbf9c38ece1ac26a2f354163e21d5da85315a3f0fa8212ce4d09
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
