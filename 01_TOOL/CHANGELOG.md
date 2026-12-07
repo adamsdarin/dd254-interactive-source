@@ -1,3 +1,22 @@
+## v3.0.1 — 7 December 2026
+
+Tool version 2.182. Two dashboard changes the owner asked for after v3.0.0.
+Design only: nothing stored, checked or exported changed, and a draft saved by
+v3.0.0 opens unchanged.
+
+- **One DD-254 per row.** The dashboard's cards are stacked one above the
+  other at full width again, as they were in v2.28.0, instead of side by side.
+  A revision still sits indented under the DD-254 it came from, and the day
+  headings still run across the list. With the extra width, a card's status,
+  contract type, template and requestor e-mail sit on one line.
+- **Larger New Solicitation and Original buttons.** The two new-draft buttons
+  in the dashboard toolbar are 15px semibold and 42px tall, up from the
+  standard 13px, 30px button. The search box starts slightly narrower so the
+  toolbar still fits on one line at 1280 pixels and wider.
+
+1721 assertions pass, none added or changed: no test pinned the card grid or
+the buttons' size. Both builds pass the native-browser smoke test.
+
 ## v3.0.0 — 7 December 2026
 
 Tool version 2.181. A new look: DD254 Interactive now looks and works like

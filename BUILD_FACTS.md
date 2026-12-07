@@ -5,10 +5,10 @@ The documents stream reads this instead of asking for numbers.
 
 | | |
 |---|---|
-| **File** | `DD254_Interactive_v3.0.0.HTM` |
-| **Tool version** | `2.181` |
-| **Size** | 1,895,919 bytes |
-| **SHA-256** | `0992f1375302fbf9c38ece1ac26a2f354163e21d5da85315a3f0fa8212ce4d09` |
+| **File** | `DD254_Interactive_v3.0.1.HTM` |
+| **Tool version** | `2.182` |
+| **Size** | 1,895,992 bytes |
+| **SHA-256** | `400100b4219b1461c5d235a19e558b5bae32b48d3a94079b0a4d9b153a5c626c` |
 | **Regression assertions** | 1721 |
 
 ## Component split
@@ -23,7 +23,7 @@ would download; both figures are given so neither is misleading.
 | DD Form 254, flat | 0 chars | 0 bytes | 0.0% |
 | DD Form 254, dynamic XFA | 76,004 chars | 57,002 bytes | 4.0% |
 | **Application code** | **1,091,389 UTF-8 bytes** | — | **57.6%** |
-| Markup and CSS | 202,859 UTF-8 bytes | — | 10.7% |
+| Markup and CSS | 202,932 UTF-8 bytes | — | 10.7% |
 
 Not the author's code: **31.7%** of the file.
 

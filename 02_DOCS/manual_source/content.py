@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
 TITLE="DD-254 Interactive — User Manual"
 SUB="Preparing, validating, issuing and tracking DD Form 254"
-VER="DD254 Interactive v3.0.0 (tool version 2.181)"
+VER="DD254 Interactive v3.0.1 (tool version 2.182)"
 
 DOC = [
-("h1","DD254 Interactive v3.0.0 changes"),
+("h1","DD254 Interactive v3.0.1 changes"),
+("p","Two changes to the dashboard. Nothing else has changed, and your drafts, templates and backups carry over untouched."),
+("b","<b>One DD-254 per row.</b> The cards on the dashboard are stacked one above the other at full width again, as they were before v3.0.0, instead of side by side."),
+("b","<b>Larger new-draft buttons.</b> <b>New Solicitation</b> and <b>Original (no solicitation)</b> at the top of the dashboard are bigger."),
+("h2","DD254 Interactive v3.0.0 changes"),
 ("p","A new look: the tool now looks and works like SF328 Interactive. Nothing it does has changed \u2014 the rules, what is stored and every export are those of v2.28.0, and your drafts, templates and backups carry over untouched."),
 ("b","<b>Top bar.</b> <b>Dashboard</b> and <b>Settings</b> are always at the top right. Settings is still under <b>Manage</b> as well."),
 ("b","<b>The form in three columns.</b> The sections are listed on the left, each with a red count of its errors or a tick once it is clean. The form is in the middle. On the right are the guide search and three tabs, <b>Cross-checks</b>, <b>Language</b> and <b>Guides &amp; checklist</b> (4.3). The language column that sat beside the form is now the Language tab."),

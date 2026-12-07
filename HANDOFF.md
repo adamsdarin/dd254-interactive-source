@@ -32,6 +32,29 @@ At packaging: 1720 assertions, 0 failures (13 new in section 164, none
 restated). check_scripts, check_release_tools, check_documentation,
 check_manifest and verify_pdflib pass.
 
+**v3.0.1 (Tool 2.182), stacked dashboard cards and larger new-draft buttons
+(branch `claude/sf328-design-redesign-88e1d1`, packaged 2026-12-07).** Owner
+requests after seeing v3.0.0: "these shouldn't appear side by side, they
+should be stacked on top of each other" and "The New Original and New
+solicitation buttons should also be larger"; then "Yes, publish v3.0.1".
+
+- `.dash-grid` is one flex column (12px gap), as v2.28.0 listed the cards;
+  v3.0.0's 360px auto-fill grid and its `grid-column:1/-1` span rule are gone.
+  Revisions stay indented under their parent; day headings span the list.
+- `.dashbar .dash-new` (15px, weight 600, padding 10px 16px) on New
+  Solicitation and Original (no solicitation): 42px tall, was about 30px. The
+  search box starts at 200px (was 220px) so the toolbar, Manage included,
+  stays on one line at 1280 and 1440 pixels; at 1024 Manage wraps.
+- Build 400100b4 (1,895,992 bytes), demo e61e5962. The diff from v3.0.0 is
+  those rules, one comment, the two buttons' class lists, the title and the
+  two version constants; no script changed. 1721 assertions, 0 failures (none
+  added or restated); script blocks 21/21; smoke passes on build and demo.
+  Screenshots: `.work/redesign/stacked/`.
+- Earlier the same day, at the owner's request that the HTML be "stored
+  locally too, like the DD-254 workflow", the main checkout
+  (`C:\Users\darin\src\dd254-interactive-source`) was fast-forwarded to main
+  and its working copy `01_TOOL/dd254.htm` set to the current release.
+
 **v3.0.0 (Tool 2.181), the SF-328 redesign (branch
 `claude/sf328-design-redesign-88e1d1`; published 2026-12-07, see above).** Owner request (December 2026):
 "Redesign DD-254 Interactive so it looks and works like SF328 Interactive" -
