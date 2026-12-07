@@ -1,4 +1,4 @@
-## v3.0.0 — 6 December 2026
+## v3.0.0 — 7 December 2026
 
 Tool version 2.181. A new look: DD254 Interactive now looks and works like
 SF328 Interactive. Design only: no behaviour, storage, rule or export changed,

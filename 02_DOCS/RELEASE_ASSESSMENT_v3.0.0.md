@@ -1,6 +1,6 @@
 # DD254 Interactive v3.0.0 - The SF-328 design
 
-6 December 2026. Internal Tool v2.181. Single HTML file; existing browser storage.
+7 December 2026. Internal Tool v2.181. Single HTML file; existing browser storage.
 
 ## Changes and user benefit
 
