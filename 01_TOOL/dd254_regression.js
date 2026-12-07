@@ -5127,8 +5127,12 @@ await ta('the address field can be dragged wider, not only taller', async()=>{
 });
 await ta('the row wraps rather than crushing a field', async()=>{
   await E("dashTplEdit('perf')");
+  /* Restated for the SF-328 redesign (owner request, December 2026): the
+     row's wrapping moved from its inline style to a class, so it is read as
+     computed. */
   const row=w.document.querySelector('#tplView textarea').parentNode;
-  return /flex-wrap:\s*wrap/.test(row.getAttribute('style')||'') ? true : row.getAttribute('style');
+  const wraps=w.getComputedStyle(row).flexWrap;
+  return wraps==='wrap' ? true : wraps;
 });
 await ta('every field in the row is still present and reachable', async()=>{
   await E("dashTplEdit('perf')");
@@ -11889,14 +11893,17 @@ await ta('ticking Contract closed on the template records the day; unticking cle
   const box=await waitFor(()=>w.document.getElementById('ctClosed_0'),'the Contract closed box');
   box.click();
   const on=E("({c:TPL_EDIT[0].closed,d:TPL_EDIT[0].closedOn,today:ctTodayIso()})");
-  const red=w.document.getElementById('ctClosedLbl_0').style.color;
+  /* Restated for the SF-328 redesign (owner request, December 2026): the
+     label turns red through the error-tone class on the design tokens, not an
+     inline colour. */
+  const red=w.document.getElementById('ctClosedLbl_0').className;
   await E("dashTplSaveNow()");
   const saved=E("(tplLoad(TPL_CT)[0]||{}).closed");
   /* the editor redraws its rows on saving, so the box is found again */
   w.document.getElementById('ctClosed_0').click();
   const off=E("({c:TPL_EDIT[0].closed,d:TPL_EDIT[0].closedOn})");
   await E("dashTplSaveNow()"); E("window.TPL_EDIT=null;window.TPL_EDIT_KIND='';showDashView();");
-  return (on.c===true&&on.d===on.today&&/160, 48, 40|#a03028/.test(red)&&saved===true&&off.c===false&&off.d==='')
+  return (on.c===true&&on.d===on.today&&/\bu-err\b/.test(red)&&saved===true&&off.c===false&&off.d==='')
     ? true : JSON.stringify({on,red,saved,off});
 });
 
@@ -12852,7 +12859,11 @@ await ta('a solicitation\u2019s fields are all there, the due date included', as
   await blkOpen(src);
   const sol=blkVal('cp_sol'), due=blkVal('cp_due');
   const shown=(w.document.getElementById('cpSolOnly')||{style:{}}).style.display;
-  const scrolls=/overflow:\s*auto/.test(w.document.getElementById('dashCopyDlg').getAttribute('style')||'');
+  /* Restated for the SF-328 redesign (owner request, December 2026): the
+     dialog's scrolling moved from its inline style to a class (.dlg-ov-top),
+     so it is read as computed. The class sets the overflow shorthand, which
+     jsdom reports as written rather than expanding it to overflow-y. */
+  const scrolls=w.getComputedStyle(w.document.getElementById('dashCopyDlg')).overflow==='auto';
   w.document.getElementById('cpCancel').click(); await E("window.__C");
   return (sol==='SOL-26-R-0007'&&due==='2026-11-20'&&shown==='block'&&scrolls)
     ? true : JSON.stringify({sol,due,shown,scrolls}); });

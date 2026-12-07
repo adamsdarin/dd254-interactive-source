@@ -58,9 +58,22 @@ or published.
   Restated tests: the settings-row count (`#settingsView .set-card`) and the
   CAV Apply button's state (`dash-btn-primary` and `.cav-tick`, not inline
   colours). 1721/0, smoke passes on build and demo.
-- Known, for phase 5: the inline styles that JavaScript writes into dialogs,
-  the template editor and the shell views still carry literal colours and
-  sizes; some inline-styled inputs inside the form keep light-theme literals.
+- Phase 5: inline styles to classes. Style attributes 1,251 (v2.28.0) to
+  305, `style.cssText` 62 to 16, inline colour and font writes 61 to 11 (the
+  marking banners' fixed colours and three token writes). What JavaScript
+  wrote inline is now SF-328 utility classes (`u-*`, on its tokens and
+  spacing scale; each selector repeats its class, `.u-x.u-x`, so it outranks
+  element-qualified rules such as `input[type=text]` the way the inline style
+  did) and dialog classes (`.dlg-ov`, `.dlg-box`); status lines take a tone
+  through `uTone(el,t)`, selected option cards `u-sel`, duplicate template
+  rows `u-dup`. Left inline: `display:none`/`block`, which scripts toggle and
+  tests read, per-element geometry, and the exported reports. In passing, the
+  "Copy Attachments" button's malformed style attribute (no opening quote,
+  shipped in v2.28.0) became `class="btn small"`. Dialogs are dark cards in
+  the dark theme now, not white boxes. Restated tests (the property moved
+  from an inline style to a class, read as computed or as a class): the copy
+  dialog scrolls, template rows wrap, a closed contract's label is red.
+  1721/0, smoke passes on build and demo.
 
 **After v2.28.0, not released (branch `fix/notices-and-smoke-diagnostics`).**
 Two defects found while building the SF-328 tool on this pattern, fixed at
