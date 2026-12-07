@@ -2,7 +2,65 @@
 
 Last updated: 2026-12-07 by Claude
 
-**Latest published release: v3.0.2 (Tool 2.183), Unbatch and stacked batch
+**Latest published release: v3.1.0 (Tool 2.184), the interface redrawn**,
+build c9aa9dcf (demo ffe710d3), published 2026-12-07 on the owner's go-ahead
+("Yes, build release", then "Yes, publish v3.1.0"). `verify` (run
+47915458303) passed on 6427bc6 (branch `release/v3.1.0`); main fast-forwarded
+from a8813ab to it; SSH-signed tag v3.1.0 at 6427bc6, shown as verified by
+GitHub; the release workflow (run 47917528629) passed on its first run, as
+did `verify` on main and on the tag. Verified from a fresh download: 12/12
+checksums; both HTML files and the manual byte-identical to the local build;
+the fact sheet, ISSM brief, release assessment and implementation notes are
+v3.1.0's; the provenance attestation (subjects c9aa9dcf and ffe710d3, ref
+refs/tags/v3.1.0, commit 6427bc6) verifies for both; the kit has no
+`__pycache__` and rebuilds the build byte-identically; both downloaded builds
+pass the native-browser smoke test. Live demo published as dd254-interactive
+007c1f7 (staged blob checked against the release demo first) and served by
+Pages (sha256 ffe710d3...). The main checkout was fast-forwarded to 6427bc6
+and its working copy `01_TOOL/dd254.htm` set to this release.
+
+At packaging: 1747 assertions, 0 failures (17 new in section 166, which all
+fail against v3.0.2; one restated, the layout-switch test, which now reads the
+button marked on). check_scripts, check_release_tools, check_documentation,
+check_manifest and verify_pdflib pass; the rule catalog differs from v3.0.2's
+only in its version line.
+
+What v3.1.0 changes: appearance and where controls sit, nothing stored,
+checked or exported. Owner's three decisions: navy and slate; the form stays
+on light paper in the dark theme with the grey frame removed; instruction
+panels start closed with one "Show all instructions" control.
+
+- Inline icon sprite (`#icoSprite`, `ic(name)`); `--paper*` tokens give the
+  form sheet its own light values (`:root,.fw`), dark values stay inside
+  `#themeSheet`'s single `@media screen`.
+- `#wizardProgress` moved into the section list; `#wizViewBtn` is a
+  two-button group marked with `aria-pressed`; `#instAllBtn`; `#stepBar`
+  under the form. `showStep` no longer opens instruction panels on a first
+  visit and `dd254_seen_steps` is no longer written.
+- `rpCountsSync()` puts the outstanding count on the Cross-checks tab;
+  below 1180px the right panel is a drawer (`rpDrawer`, `#rpDrawerBtn`).
+- Dashboard: `.dash-tiles` are the five filter buttons, `.dash-kpis` plain
+  figures; `select.dash-status` on the card; Delete is `.dash-menu-danger`,
+  last in `#cardMenu_<id>`. Template editor: `.tpl-head` with breadcrumb,
+  `#tplKindSel`, `#tplIoMenu`.
+- Kept only because tests or code read them: `toggleRpanel`,
+  `.rpanel-toggle`, `.panel-col.collapsed`, and four character marks (CUI
+  lock, attachment clip, backup warning, countersigned tick).
+
+Open, the owner's call (all listed under Limits in
+`02_DOCS/RELEASE_ASSESSMENT_v3.1.0.md`): the browser's Print of the working
+form is about 0.2% longer because the new field padding is not screen-only;
+the drawer does not trap focus; the quiet card pickers' border is below 3:1
+until pointed at; badges, dialogs and exported reports were not restyled.
+
+Not part of this release: branch `draft/ui-modernization` (d8bc2e3, local,
+never pushed) holds the draft's phase commits and its working copy under
+`01_TOOL/ui_draft_wip/`; the release was cut from main with the finished
+bytes, so that branch can be deleted. The manual
+PDF has carried two characters outside WinAnsi (U+2192, U+2715) since before
+this release; `manual_source/README.md` says to remove them.
+
+**Previous release: v3.0.2 (Tool 2.183), Unbatch and stacked batch
 cards**, build 77f30ca3 (demo aa8b8529), published 2026-12-07 on the owner's
 go-ahead ("yes, stack them and publish v3.0.2"). `verify` passed on 7f56dff
 (branch `release/v3.0.2`); main fast-forwarded from 8404188 to it; SSH-signed
@@ -33,7 +91,7 @@ as well as batch"; shown the result, "yes, stack them and publish v3.0.2".
 - `.dash-batch-cards` is a flex column (was a 360px auto-fill grid), so cards
   inside a batch stack like the main list.
 
-**Previous release: v3.0.1 (Tool 2.182), stacked dashboard cards and
+**Release before that: v3.0.1 (Tool 2.182), stacked dashboard cards and
 larger new-draft buttons**, build 400100b4 (demo e61e5962), published
 2026-12-07 on the owner's go-ahead ("Yes, publish v3.0.1"). `verify` (run
 47839445160) passed on 53b058b (branch `release/v3.0.1`); main fast-forwarded
@@ -49,7 +107,7 @@ dd254-interactive 24b8e71 (staged blob checked against the release demo
 first) and served by Pages (sha256 e61e5962...). Details are
 under the v3.0.1 heading below.
 
-**Release before that: v3.0.0 (Tool 2.181), the SF-328 design**, build
+**Earlier release: v3.0.0 (Tool 2.181), the SF-328 design**, build
 0992f137 (demo d9aea91a), published 2026-12-07 on the owner's go-ahead ("go
 ahead and publish v3.0.0"). `verify` passed on 541892f (branch
 `release/v3.0.0`); main fast-forwarded from 416442f to it; SSH-signed tag
