@@ -17,21 +17,21 @@ At packaging: 1720 assertions, 0 failures (13 new in section 164, none
 restated). check_scripts, check_release_tools, check_documentation,
 check_manifest and verify_pdflib pass.
 
-**In progress, not released: v3.0.0, the SF-328 redesign (branch
+**Packaged, not published: v3.0.0 (Tool 2.181), the SF-328 redesign (branch
 `claude/sf328-design-redesign-88e1d1`).** Owner request (December 2026):
 "Redesign DD-254 Interactive so it looks and works like SF328 Interactive" -
 design only, no behaviour, storage, rule or export changes. Owner's answers:
 the language column becomes a right-panel tab; a plain "This DD-254" card
 replaces the dark DoD header; the release is v3.0.0; no new behaviour. The
-work is in `01_TOOL/redesign_wip/dd254_redesign.htm`, outside the build glob,
-and becomes `DD254_Interactive_v3.0.0.HTM` at release. Nothing pushed, tagged
-or published.
+work was built in `01_TOOL/redesign_wip/dd254_redesign.htm`, outside the
+build glob, and is now `01_TOOL/DD254_Interactive_v3.0.0.HTM`. Nothing pushed,
+tagged or published: publishing waits for the owner's go-ahead.
 
 - Phase 1 (f83ab45): SF-328's tokens are the only palette; dark theme is a
   token swap; the form (`.fw`) keeps the light tokens so it stays white.
 - Phase 2 (a259d33): SF-328 shell (top bar, notice) and dashboard; 79 old
   rules retired. 1720/0, smoke passes on build and demo.
-- Phase 3: SF-328's form layout. Grid 210px / flexible / 340px, one column
+- Phase 3 (de21358): SF-328's form layout. Grid 210px / flexible / 340px, one column
   under 1180px (the panel's collapse toggle moved from 1080px to match).
   `#wpDots` is the section list (`renderWpDots` emits named buttons, same
   `showStep` handler and error counts); `#draftBar` is the formbar (title,
@@ -47,7 +47,7 @@ or published.
   (reads the card's form line, not the first h1, which is now the draft
   title); one test added (the tab swaps panes and stores nothing). 1721/0,
   smoke passes on build and demo.
-- Phase 4: SF-328's components. Findings (`.check-item`, `.alert`) are its
+- Phase 4 (59b1dc3): SF-328's components. Findings (`.check-item`, `.alert`) are its
   `.find` notes, a coloured rule on a tinted ground; Item 3's 3a/3b/3c state
   and the counts are chips with a progress bar; the guides, contract-type,
   email and attachment lists are cards on tokens; panel headings are
@@ -58,7 +58,7 @@ or published.
   Restated tests: the settings-row count (`#settingsView .set-card`) and the
   CAV Apply button's state (`dash-btn-primary` and `.cav-tick`, not inline
   colours). 1721/0, smoke passes on build and demo.
-- Phase 5: inline styles to classes. Style attributes 1,251 (v2.28.0) to
+- Phase 5 (aeab1c7): inline styles to classes. Style attributes 1,251 (v2.28.0) to
   305, `style.cssText` 62 to 16, inline colour and font writes 61 to 11 (the
   marking banners' fixed colours and three token writes). What JavaScript
   wrote inline is now SF-328 utility classes (`u-*`, on its tokens and
@@ -74,7 +74,7 @@ or published.
   from an inline style to a class, read as computed or as a class): the copy
   dialog scrolls, template rows wrap, a closed contract's label is red.
   1721/0, smoke passes on build and demo.
-- Stylesheet clean-up: the page's CSS is one sheet (`#sf328Design`) plus
+- Stylesheet clean-up (d49482c): the page's CSS is one sheet (`#sf328Design`) plus
   `#themeSheet`, which holds only the dark tokens (12 page `<style>` blocks in
   v2.28.0, 2 now). Rules no element or script uses were removed (`ebtn`,
   `tplcard*`, `clause-*`, `dash-actions-*`, `sigbox` and others); the inputs,
@@ -88,6 +88,26 @@ or published.
   export parity with v2.28.0 on one fixed record (official PDF, XFA, worksheet
   and CO HTML byte-identical; notes report and CO PDFs differ only in their
   timestamps). 1721/0, smoke passes on build and demo.
+- Release v3.0.0: build 8cd7f163 (1,894,159 bytes), demo 6e55d33c, Tool
+  2.181; title and `RELEASE_VERSION` from one constant as before. The demo seed
+  is unchanged (the demo banner keeps its one commented `!important` rule).
+  1721 assertions, 0 failures (`TEST_RESULT.txt`); script blocks 21/21; smoke
+  passes on build and demo. CHANGELOG, manual (`content.py`: v3.0.0 changes,
+  top bar, Settings, section list, the right panel's tabs replacing "4.3 The
+  right-hand validation panel", Live Validation, the backup chip, the Language
+  tab for the side panel; both PDF copies rebuilt and identical), fact sheet,
+  ISSM brief (still about 1.8 MB), rule catalog, SBOM, BUILD_FACTS, manifest,
+  `RELEASE_ASSESSMENT_v3.0.0.md` and `IMPLEMENTATION_v3.0.0.md`. Export
+  parity rerun on the v3.0.0 build: official PDF, XFA and worksheet
+  byte-identical to v2.28.0's; the CO package differs only in the release
+  name it prints, the notes report and CO PDFs in their timestamps.
+  check_release_tools, check_documentation, check_manifest and verify_pdflib
+  pass; the new build and demo parse (21 and 22 script blocks). Before and
+  after screenshots: `.work/redesign/after/` and `.work/redesign/compare/`
+  (git-ignored). Fifteen tests
+  restated across the phases, one added; each restatement is in its phase
+  commit. To publish: the owner's go-ahead, then the usual `release/v3.0.0`
+  branch, verify, tag and Pages update from the verified release.
 
 **After v2.28.0, not released (branch `fix/notices-and-smoke-diagnostics`).**
 Two defects found while building the SF-328 tool on this pattern, fixed at

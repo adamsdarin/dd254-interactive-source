@@ -1,4 +1,4 @@
-BUILD_SHA256 6432fd80037bb643042430a3b675793fa4e568e80d6afcb586bc686593eda67a
+BUILD_SHA256 8cd7f1635fac0bae781bf2d555d45560dac1366c280dc492e16fe22a39594244
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1715,8 +1715,9 @@ BUILD_SHA256 6432fd80037bb643042430a3b675793fa4e568e80d6afcb586bc686593eda67a
   PASS  the editor renders the selector from the same list
 
 ### 131. v2.12.0 the left language banner (REQ-04)
-  PASS  v2.14.0 there is no way to hide it, and no state pretending otherwise
-  PASS  it takes width from the page, never from the form
+  PASS  v2.14.0 no stored choice can hide it
+  PASS  it is the Language tab of the right panel, and the form keeps its column
+  PASS  the Language tab shows it and stores nothing
   PASS  it is not printed
   PASS  it lists the entries that fit, and says what it is showing
   PASS  an empty library still leaves a rail that says so
@@ -1806,7 +1807,7 @@ BUILD_SHA256 6432fd80037bb643042430a3b675793fa4e568e80d6afcb586bc686593eda67a
   PASS  the search box finds a request by its batch
   PASS  a batch folds away to its header and opens again
   PASS  a copy and a Revision are new requests: neither joins the batch
-  PASS  selection-bar buttons are white on a dark background, not on the browser’s grey
+  PASS  selection-bar buttons are styled, not on the browser’s grey
 
 ### 163. v2.27.0 the office’s own Item 13 rules, by stage
   PASS  a rule is cleaned on the way in, so storage only ever holds a rule this version can describe
@@ -2065,5 +2066,5 @@ BUILD_SHA256 6432fd80037bb643042430a3b675793fa4e568e80d6afcb586bc686593eda67a
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1720   FAIL 0
+  PASS 1721   FAIL 0
 ================================

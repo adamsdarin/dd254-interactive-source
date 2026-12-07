@@ -1,3 +1,55 @@
+## v3.0.0 — 6 December 2026
+
+Tool version 2.181. A new look: DD254 Interactive now looks and works like
+SF328 Interactive. Design only: no behaviour, storage, rule or export changed,
+and a draft saved by v2.28.0 opens unchanged.
+
+- **The top bar.** Dashboard and Settings are always in the top bar at the
+  right; the drafting-aid and UNCLASSIFIED / CUI notice runs beneath it. The
+  dashboard is SF-328's: a toolbar with the new-draft buttons and **Manage**,
+  filter chips with the status counts, and cards with coloured badges.
+- **The form in three columns.** On the left, the list of sections, each
+  with a red count of its errors or a tick once it is clean. In the middle,
+  the form. On the right, the guide search and three tabs: **Cross-checks**
+  (what the old right-hand validation panel held), **Language** (the
+  language column, moved in) and **Guides & checklist**. Below 1180 pixels
+  the columns stack.
+- **The form bar.** The draft's title, Rename, Previous and Next, **Export
+  Official DD-254 (PDF)** and **More exports**. Save Draft Workspace and Load
+  Draft moved into More exports; the strip they shared above the form went
+  when the guide search moved to the right panel. **Step by step** / **One
+  page** switches the layout, as before.
+- **"This DD-254" card.** A plain card at the head of the form replaces the
+  dark header. It carries the form line, the tool and release versions, the
+  SAP flag and the classification.
+- **Findings** are notes with a coloured rule on a tinted ground; Item 3's
+  state and the counts are chips with a progress bar; Settings is one card
+  per setting plus an "About this build" table; dialogs are SF-328's.
+- **Dark theme** is a change of colours throughout, dialogs included. The
+  DD-254 form itself stays on white in the dark theme, as before, so what is
+  on screen matches what prints.
+- **One stylesheet.** Inline styles in the file went from 1,251 to 303 and
+  `!important` in the stylesheets from 248 to 28, each with a comment saying
+  why. Unused rules were removed.
+- **Fixed in passing:** the Copy Attachments button's style attribute was
+  malformed in v2.28.0 (no opening quote). It now uses the ordinary
+  small-button style.
+- **Not taken from SF-328:** its toasts (DD-254 reports in place and has none,
+  and adding them would be new behaviour), its question cards and answer
+  buttons (DD-254's items keep their own controls, restyled), and its dark
+  form (see above). The pane headings in the right panel are visually hidden,
+  because the tabs label the panes; screen readers still read them.
+
+Exports were checked against v2.28.0 on one fixed record: the official PDF,
+the XFA data and the preparer's worksheet are byte-identical. The CO package,
+HTML and PDF, differs only in the release name it prints; the notes report and
+the CO package PDFs also record the time they were made.
+
+1721 assertions pass. One is new (the Language tab swaps the panes and stores
+nothing); fifteen were restated because what they pinned moved from inline
+markup to a class or a new place, each named in its phase commit. Both builds
+pass the native-browser smoke test.
+
 ## v2.28.0 — 6 December 2026
 
 Tool version 2.180. Batches: one person's requests, grouped by when they came in.
