@@ -2,7 +2,38 @@
 
 Last updated: 2026-12-07 by Claude
 
-**Latest published release: v3.0.1 (Tool 2.182), stacked dashboard cards and
+**Latest published release: v3.0.2 (Tool 2.183), Unbatch and stacked batch
+cards**, build 77f30ca3 (demo aa8b8529), published 2026-12-07 on the owner's
+go-ahead ("yes, stack them and publish v3.0.2"). `verify` passed on 7f56dff
+(branch `release/v3.0.2`); main fast-forwarded from 8404188 to it; SSH-signed
+tag v3.0.2 at 7f56dff; the release workflow passed on its first run. Verified
+from a fresh download: 12/12 checksums; both HTML files byte-identical to the
+local build; the provenance attestation (ref refs/tags/v3.0.2, commit 7f56dff)
+verifies for both; the kit has no `__pycache__` and rebuilds the build
+byte-identically; both downloaded builds pass the native-browser smoke test.
+Live demo published as dd254-interactive 3583c2a (staged blob checked against
+the release demo first) and served by Pages (sha256 aa8b8529...).
+
+At packaging: 1730 assertions, 0 failures (9 new in section 165, none
+restated). check_scripts, check_release_tools, check_documentation,
+check_manifest and verify_pdflib pass.
+
+What v3.0.2 changes. Owner, 2026-12-07: "There needs to be a way to 'unbatch',
+as well as batch"; shown the result, "yes, stack them and publish v3.0.2".
+
+- `dashBatchTakeOut(ids,why)` is the one path out of a batch (the Batch
+  dialog's "take out" now uses it too): it deletes `rec.batch` and strips the
+  `batch` tag from that batch's OPEN holds, so a held request stays Blocked
+  with the hold as its own; unbatching never releases a hold.
+- `dashBatchUnbatch(id)`: Unbatch on the batch header; confirm (with a note
+  pointing to Release batch when the batch is on hold), audit
+  `batch-unbatched`. `dashBatchUnbatchSelected()`: Unbatch in the selection
+  bar; any requestors; roots resolved from Revisions; says so when nothing
+  selected is batched.
+- `.dash-batch-cards` is a flex column (was a 360px auto-fill grid), so cards
+  inside a batch stack like the main list.
+
+**Previous release: v3.0.1 (Tool 2.182), stacked dashboard cards and
 larger new-draft buttons**, build 400100b4 (demo e61e5962), published
 2026-12-07 on the owner's go-ahead ("Yes, publish v3.0.1"). `verify` (run
 47839445160) passed on 53b058b (branch `release/v3.0.1`); main fast-forwarded
@@ -15,11 +46,10 @@ the build byte-identically; the provenance attestation (subjects 400100b4 and
 e61e5962, ref refs/tags/v3.0.1, commit 53b058b) verifies for both; both
 downloaded builds pass the native-browser smoke test. Live demo published as
 dd254-interactive 24b8e71 (staged blob checked against the release demo
-first) and served by Pages (sha256 e61e5962...). The main checkout was
-fast-forwarded to 53b058b and its `01_TOOL/dd254.htm` is v3.0.1. Details are
+first) and served by Pages (sha256 e61e5962...). Details are
 under the v3.0.1 heading below.
 
-**Previous release: v3.0.0 (Tool 2.181), the SF-328 design**, build
+**Release before that: v3.0.0 (Tool 2.181), the SF-328 design**, build
 0992f137 (demo d9aea91a), published 2026-12-07 on the owner's go-ahead ("go
 ahead and publish v3.0.0"). `verify` passed on 541892f (branch
 `release/v3.0.0`); main fast-forwarded from 416442f to it; SSH-signed tag
@@ -34,7 +64,7 @@ smoke test. Live demo published as dd254-interactive 908bfec (staged blob
 checked against the release demo first) and served by Pages (sha256
 d9aea91a...). Details of the work are under the v3.0.0 heading below.
 
-**Release before that: v2.28.0 (Tool 2.180)**, build 6432fd80 (demo
+**Earlier release: v2.28.0 (Tool 2.180)**, build 6432fd80 (demo
 cc30ef54), published 2026-12-06 on the owner's go-ahead ("go ahead and publish
 v2.28.0"). `verify` passed on 56494bc (branch `release/v2.28.0`), main
 fast-forwarded to it, SSH-signed tag v2.28.0 at 56494bc; the release workflow
