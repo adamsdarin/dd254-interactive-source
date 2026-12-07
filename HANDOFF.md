@@ -1,8 +1,23 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-12-06 by Claude
+Last updated: 2026-12-07 by Claude
 
-**Latest published release: v2.28.0 (Tool 2.180)**, build 6432fd80 (demo
+**Latest published release: v3.0.0 (Tool 2.181), the SF-328 design**, build
+0992f137 (demo d9aea91a), published 2026-12-07 on the owner's go-ahead ("go
+ahead and publish v3.0.0"). `verify` passed on 541892f (branch
+`release/v3.0.0`); main fast-forwarded from 416442f to it; SSH-signed tag
+v3.0.0 at 541892f; the release workflow (run 47824782466) passed on its first
+run. Verified from a fresh download: 12/12 checksums; both HTML files and the
+manual byte-identical to the local build; the attached fact sheet, ISSM brief,
+release assessment and implementation notes are v3.0.0's; the kit has no
+`__pycache__` and rebuilds the build byte-identically; the provenance
+attestation (subjects 0992f137 and d9aea91a, ref refs/tags/v3.0.0, commit
+541892f) verifies for both; both downloaded builds pass the native-browser
+smoke test. Live demo published as dd254-interactive 908bfec (staged blob
+checked against the release demo first) and served by Pages (sha256
+d9aea91a...). Details of the work are under the v3.0.0 heading below.
+
+**Previous release: v2.28.0 (Tool 2.180)**, build 6432fd80 (demo
 cc30ef54), published 2026-12-06 on the owner's go-ahead ("go ahead and publish
 v2.28.0"). `verify` passed on 56494bc (branch `release/v2.28.0`), main
 fast-forwarded to it, SSH-signed tag v2.28.0 at 56494bc; the release workflow
@@ -17,15 +32,14 @@ At packaging: 1720 assertions, 0 failures (13 new in section 164, none
 restated). check_scripts, check_release_tools, check_documentation,
 check_manifest and verify_pdflib pass.
 
-**Packaged, not published: v3.0.0 (Tool 2.181), the SF-328 redesign (branch
-`claude/sf328-design-redesign-88e1d1`).** Owner request (December 2026):
+**v3.0.0 (Tool 2.181), the SF-328 redesign (branch
+`claude/sf328-design-redesign-88e1d1`; published 2026-12-07, see above).** Owner request (December 2026):
 "Redesign DD-254 Interactive so it looks and works like SF328 Interactive" -
 design only, no behaviour, storage, rule or export changes. Owner's answers:
 the language column becomes a right-panel tab; a plain "This DD-254" card
 replaces the dark DoD header; the release is v3.0.0; no new behaviour. The
 work was built in `01_TOOL/redesign_wip/dd254_redesign.htm`, outside the
-build glob, and is now `01_TOOL/DD254_Interactive_v3.0.0.HTM`. Nothing pushed,
-tagged or published: publishing waits for the owner's go-ahead.
+build glob, and is now `01_TOOL/DD254_Interactive_v3.0.0.HTM`.
 
 - Phase 1 (f83ab45): SF-328's tokens are the only palette; dark theme is a
   token swap; the form (`.fw`) keeps the light tokens so it stays white.
@@ -128,8 +142,8 @@ tagged or published: publishing waits for the owner's go-ahead.
   the tiles; the manual already called them chips and was not changed.
   Screenshots: `.work/redesign/after_tiles/`,
   `.work/redesign/compare/*_01_dashboard_top_tiles.png`.
-- To publish: the owner's go-ahead, then the usual `release/v3.0.0` branch,
-  verify, tag and Pages update from the verified release.
+- Published 2026-12-07 on the owner's go-ahead; the release documents were
+  dated 7 December first (541892f). See the top of this file.
 
 **After v2.28.0, not released (branch `fix/notices-and-smoke-diagnostics`).**
 Two defects found while building the SF-328 tool on this pattern, fixed at
