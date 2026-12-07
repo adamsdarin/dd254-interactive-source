@@ -47,9 +47,20 @@ or published.
   (reads the card's form line, not the first h1, which is now the draft
   title); one test added (the tab swaps panes and stores nothing). 1721/0,
   smoke passes on build and demo.
-- Known, for phases 4-5: in the dark theme the panel's findings and guide
-  cards, and some inline-styled inputs inside the form, keep light-theme
-  literals (they predate the redesign).
+- Phase 4: SF-328's components. Findings (`.check-item`, `.alert`) are its
+  `.find` notes, a coloured rule on a tinted ground; Item 3's 3a/3b/3c state
+  and the counts are chips with a progress bar; the guides, contract-type,
+  email and attachment lists are cards on tokens; panel headings are
+  sentence case; Settings is one card per setting plus an "About this build"
+  table (release from `releaseLabel()`); `uiModal`, `uiChoice` and the batch
+  and terms dialogs are its `.modal`, other dialogs take its backdrop. The
+  old per-component dark overrides and their `!important` pair retired.
+  Restated tests: the settings-row count (`#settingsView .set-card`) and the
+  CAV Apply button's state (`dash-btn-primary` and `.cav-tick`, not inline
+  colours). 1721/0, smoke passes on build and demo.
+- Known, for phase 5: the inline styles that JavaScript writes into dialogs,
+  the template editor and the shell views still carry literal colours and
+  sizes; some inline-styled inputs inside the form keep light-theme literals.
 
 **After v2.28.0, not released (branch `fix/notices-and-smoke-diagnostics`).**
 Two defects found while building the SF-328 tool on this pattern, fixed at

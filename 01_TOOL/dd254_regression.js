@@ -3221,7 +3221,11 @@ t('writing a setting its own current value changes nothing', ()=>{
 await ta('the panel renders one row per registered setting, not a fixed list', async()=>{
   await E("settingsOpen()");
   const n=E("SETTINGS_DEFS.length");
-  const rows=w.document.querySelectorAll('#settingsView > div > div[style*="border-radius:6px"]');
+  /* Restated for the SF-328 redesign (owner request, December 2026): each
+     setting is an SF-328 card, .set-card, instead of a div found by its
+     inline border radius. "About this build" is a card of its own and not a
+     setting, so it is not counted. */
+  const rows=w.document.querySelectorAll('#settingsView .set-card');
   return rows.length===n ? true : rows.length+' rows for '+n+' settings';
 });
 await ta('every registered setting is reachable from the panel', async()=>{
@@ -12875,7 +12879,7 @@ const CAVBTN=()=>{
     return /Apply to this DD-254|Applied|Nothing to apply/.test(x.textContent||''); })[0];
   /* the tick is a span inside the button, so the mark-up is read too */
   return b?{text:(b.textContent||'').replace(/\s+/g,' ').trim(),disabled:!!b.disabled,
-            style:String(b.getAttribute('style')||''),html:String(b.innerHTML||'')}:null;
+            style:String(b.getAttribute('style')||''),cls:String(b.className||''),html:String(b.innerHTML||'')}:null;
 };
 
 await ta('the Apply button is live before it is pressed, and ticked after', async()=>{
@@ -12888,9 +12892,14 @@ await ta('the Apply button is live before it is pressed, and ticked after', asyn
   E("cavEngineApply();lbApply();");
   const after=CAVBTN();
   E("cavEngineSet('off');resetFormFields();lbApply();");
-  return (before&&!before.disabled&&/Apply to this DD-254/.test(before.text)&&/#2e5077/.test(before.style)
+  /* Restated for the SF-328 redesign (owner request, December 2026): live
+     means the primary button (.dash-btn-primary, SF-328's blue) rather than
+     an inline #2e5077, and the tick is the .cav-tick span rather than an
+     inline #8ff0a4. What is asserted is unchanged: live before, ticked and
+     still live after. */
+  return (before&&!before.disabled&&/Apply to this DD-254/.test(before.text)&&/\bdash-btn-primary\b/.test(before.cls)
        && after&&!after.disabled&&/Applied/.test(after.text)
-       && /#8ff0a4/.test(after.html)&&/#2e5077/.test(after.style))
+       && /class="cav-tick"/.test(after.html)&&/\bdash-btn-primary\b/.test(after.cls))
     ? true : JSON.stringify({before,after}); });
 
 await ta('grey is kept for the case where there is nothing to apply', async()=>{
