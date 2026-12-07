@@ -21,7 +21,17 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DD254 Interactive v2.28.0</title>
-<style>
+<style id="sf328Design">
+/* ── THE STYLESHEET ── v3.0.0
+   Every rule the page uses, in one place: SF-328's tokens, the base and form
+   rules, the components, and last the utility classes that replaced the
+   inline styles. It was thirteen <style> blocks, one per design pass; they
+   are kept here in the order they had, because the cascade depends on it,
+   with the rules nothing uses removed. The one other sheet is #themeSheet,
+   after this one: the dark theme, which has to sit wholly inside @media
+   screen. The two <style> blocks inside the export templates belong to the
+   exported documents, not to this page. */
+
 /* ── DESIGN TOKENS ─────────────────────────────────────────────────────────
    SF328 Interactive's palette, value for value, so the two tools read as one
    product family. It is the only palette: every colour in the chrome is one of
@@ -44,137 +54,67 @@
   --dcsa-blue:var(--blue);--dcsa-blue-dk:var(--blue);--dcsa-crimson:var(--err);--dcsa-slate:var(--navy2)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:14px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-.ebtn{background:#46606f;color:#fff;border:none;padding:7px 18px;border-radius:4px;font-size:11px;font-weight:bold;cursor:pointer;letter-spacing:.4px;text-transform:uppercase}.ebtn:hover{background:#38505e}.ebtn:disabled{background:#5a7a8a;cursor:wait}.sec-row{display:flex;gap:10px;flex-wrap:wrap}.sc{flex:1;min-width:180px}.sc2{flex:2}.sc3{flex:3}.inst-box summary{cursor:pointer;font-weight:bold;color:var(--info);list-style:none;display:flex;align-items:center;gap:5px;user-select:none}.inst-box summary::before{content:'▶';font-size:9px;transition:transform .15s}details[open]>summary::before{content:'▼'}.inst-box p{margin:3px 0;line-height:1.5}.inst-box ul{padding-left:14px;margin:3px 0}.inst-box li{margin-bottom:2px}input[type=text],textarea,select{width:100%;border:1px solid var(--border);padding:5px 7px;font-size:11.5px;font-family:Arial,sans-serif;color:var(--text);background:#f9fafc;border-radius:3px;transition:border-color .15s}input[type=text]:focus,textarea:focus,select:focus{border-color:var(--steel);background:#fff;box-shadow:0 0 0 2px rgba(46,80,119,.15)}input.dis,textarea.dis{background:var(--disabled-bg);color:var(--disabled);cursor:not-allowed}textarea{resize:vertical;min-height:55px}input.df{font-family:monospace;width:120px}.hint{font-size:12px;color:var(--muted);margin-top:2px}.req{color:var(--req-red)}.sub-lbl{font-size:11px;font-weight:bold;color:var(--label);margin:6px 0 2px;display:flex;align-items:center;gap:4px}.sub-ltr{background:var(--light);border:1px solid var(--border);padding:1px 4px;border-radius:2px;font-size:10px;color:var(--navy);font-weight:bold}.alert.show{display:block}.alert strong{display:block;margin-bottom:1px}.yn input[type=radio]{accent-color:var(--navy);width:13px;height:13px}.crev{margin-top:7px;padding:8px 10px;border:1px dashed var(--steel);border-radius:4px;background:#eef3fa;display:none}.crev.show{display:block}.cbgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;align-items:start}.cbgrid.one{grid-template-columns:1fr}.cbcol{display:flex;flex-direction:column;gap:5px;min-width:0}.cbi:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(43,52,64,.18)}.cbi.dis{opacity:.4;cursor:not-allowed;pointer-events:none;background:var(--disabled-bg)}.cbi.conflict{background:var(--req-bg);border-color:var(--req-red)}.cbi input[type=checkbox]{accent-color:var(--navy);margin-top:2px;flex-shrink:0;pointer-events:none}.cbl .cd{color:var(--label)}.cbi-rules{font-size:9.5px;margin-top:3px;display:none}.cbi.on .cbi-rules{display:block}.cbi-rules .rr{color:var(--rule-red);background:var(--rule-bg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rw{color:var(--rule-amber);background:var(--rule-abg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rn{color:#4a4a5a;background:#f0f0f4;border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.sigbox{border:1px solid var(--border);min-height:38px;background:#fff;border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--disabled);font-size:11px;font-style:italic}.distrow{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px dotted var(--border);font-size:11.5px}.distrow:last-child{border:none}.distrow input[type=checkbox]{accent-color:var(--navy);width:13px;height:13px}.bparea{margin-top:6px}@media print{body{background:#fff}.layout{display:block;max-width:100%}.panel-col,.top-bar{display:none!important}.fw{box-shadow:none}.inst-box{display:none!important}.crev,.alert{display:block!important}.cbi.dis{opacity:1}}.tplcard{border:1px solid #d0d8e8;border-radius:5px;margin-bottom:6px;background:#f7f9fb;overflow:hidden}.tplcard-hdr{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;background:#edf1f7;gap:4px}.tplcard-label{font-size:10.5px;font-weight:bold;color:var(--navy);flex:1}
+.sec-row{display:flex;gap:10px;flex-wrap:wrap}.sc{flex:1;min-width:180px}.sc2{flex:2}.sc3{flex:3}.inst-box summary{cursor:pointer;font-weight:bold;color:var(--info);list-style:none;display:flex;align-items:center;gap:5px;user-select:none}.inst-box summary::before{content:'▶';font-size:9px;transition:transform .15s}details[open]>summary::before{content:'▼'}.inst-box p{margin:3px 0;line-height:1.5}.inst-box ul{padding-left:14px;margin:3px 0}.inst-box li{margin-bottom:2px}input[type=text],textarea,select{width:100%;border:1px solid var(--border);padding:5px 7px;font-size:11.5px;font-family:Arial,sans-serif;color:var(--text);background:var(--card);border-radius:3px;transition:border-color .15s}input[type=text]:focus,textarea:focus,select:focus{border-color:var(--steel);background:var(--card);box-shadow:0 0 0 2px rgba(46,80,119,.15)}input.dis,textarea.dis{background:var(--disabled-bg);color:var(--disabled);cursor:not-allowed}textarea{resize:vertical;min-height:55px}input.df{font-family:monospace;width:120px}.hint{font-size:12px;color:var(--muted);margin-top:2px}.req{color:var(--req-red)}.sub-lbl{font-size:11px;font-weight:bold;color:var(--label);margin:6px 0 2px;display:flex;align-items:center;gap:4px}.sub-ltr{background:var(--light);border:1px solid var(--border);padding:1px 4px;border-radius:2px;font-size:10px;color:var(--navy);font-weight:bold}.alert.show{display:block}.alert strong{display:block;margin-bottom:1px}.yn input[type=radio]{accent-color:var(--navy);width:13px;height:13px}.crev{margin-top:7px;padding:8px 10px;border:1px dashed var(--steel);border-radius:4px;background:var(--info-bg);display:none}.crev.show{display:block}.cbgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;align-items:start}.cbgrid.one{grid-template-columns:1fr}.cbcol{display:flex;flex-direction:column;gap:5px;min-width:0}.cbi:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(43,52,64,.18)}.cbi.dis{opacity:.4;cursor:not-allowed;pointer-events:none;background:var(--disabled-bg)}.cbi.conflict{background:var(--req-bg);border-color:var(--req-red)}.cbi input[type=checkbox]{accent-color:var(--navy);margin-top:2px;flex-shrink:0;pointer-events:none}.cbl .cd{color:var(--label)}.cbi-rules{font-size:9.5px;margin-top:3px;display:none}.cbi.on .cbi-rules{display:block}.cbi-rules .rr{color:var(--rule-red);background:var(--rule-bg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rw{color:var(--rule-amber);background:var(--rule-abg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rn{color:var(--muted);background:var(--bg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.distrow{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px dotted var(--border);font-size:11.5px}.distrow:last-child{border:none}.distrow input[type=checkbox]{accent-color:var(--navy);width:13px;height:13px}.bparea{margin-top:6px}
+/* Print is the form alone. !important where scripts write display inline
+   (the panel column, the review notes, the alerts) or a screen rule could
+   otherwise show what paper must not carry (the instructions). */
+@media print{body{background:#fff}.layout{display:block;max-width:100%}.panel-col,.top-bar{display:none!important}.fw{box-shadow:none}.inst-box{display:none!important}.crev,.alert{display:block!important}.cbi.dis{opacity:1}}
 
 /* ── WIZARD STYLES ── */
 .wizard-step { display: none; padding-bottom: 20px;}
     /* Scrolling view: every step on one page. The step-by-step walk is right the
        first few times; once you know the form, paging through eight cards to
        change one field is friction. Both views are the same DOM. */
-    body.wiz-scroll .wizard-step { display: block !important; animation: none; border-top: 2px solid var(--accent2); margin-top: 10px; }
+    /* !important: the scrolling view must show every step whatever the step
+       view last left on it. */
+body.wiz-scroll .wizard-step { display: block !important; animation: none; border-top: 2px solid var(--accent2); margin-top: 10px; }
     body.wiz-scroll .wizard-step:first-of-type { border-top: none; margin-top: 0; }
     body.wiz-scroll #wizardNav { display: none; }
     body.wiz-scroll .wp-bar, body.wiz-scroll #wpDots { display: none; }
 .wizard-step.active { display: block; animation: fadeIn 0.3s ease-in-out; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-
+/* Print carries every step and no step navigation: !important, so no view
+   state or screen rule can drop a step from paper. */
 @media print {
     .wizard-step { display: block !important; }
     .wizard-nav, .wizard-progress { display: none !important; }
 }
 
 /* ── CLAUSE TAGS ── */
-.inst-box .clause-tag,.inst-box a.clause-tag{display:inline-block;background:#1a4a7a;color:#fff;font-size:9px;font-weight:bold;padding:1px 5px;border-radius:3px;letter-spacing:.3px;margin:2px 2px 0 0;white-space:nowrap;text-decoration:none}
-.inst-box .clause-tag.far,.inst-box a.clause-tag.far{background:#2e6b3a}
+.inst-box .clause-tag,.inst-box a.clause-tag{display:inline-block;background:var(--navy);color:#fff;font-size:9px;font-weight:bold;padding:1px 5px;border-radius:3px;letter-spacing:.3px;margin:2px 2px 0 0;white-space:nowrap;text-decoration:none}
+.inst-box .clause-tag.far,.inst-box a.clause-tag.far{background:var(--steel)}
 .inst-box a.clause-tag:hover{opacity:.82;text-decoration:underline}
 /* ── SOURCE DOC LINKS ── */
 .src-link{color:inherit;text-decoration:underline dotted;font-weight:inherit}
 .src-link:hover{opacity:.8}
 /* ── CLAUSE PANEL (right sidebar) ── */
-.clause-row{display:flex;align-items:flex-start;gap:6px;padding:5px 0;border-bottom:1px dotted #dde4f0;font-family:Arial,sans-serif;font-size:10px}
-.clause-row:last-child{border:none}
-.clause-num{font-size:9px;font-weight:bold;padding:2px 5px;border-radius:3px;white-space:nowrap;flex-shrink:0;letter-spacing:.3px}
-.clause-num.far{background:#2e6b3a;color:#fff}
-.clause-num.dfars{background:#1a4a7a;color:#fff}
-.clause-num a{color:#fff;text-decoration:none;display:block}
-.clause-num a:hover{text-decoration:underline;opacity:.88}
-.clause-body{flex:1;line-height:1.4}
-.clause-title{font-weight:bold;color:var(--navy)}
-.clause-blocks{display:inline-block;font-size:8.5px;background:#e8f0fa;color:#1a3a6a;border-radius:3px;padding:1px 4px;margin-left:4px}
-.clause-note{font-size:9px;color:var(--muted);margin-top:1px;font-style:italic}
-.clause-flowdown{font-size:9px;color:#c0392b;background:#fde8e6;border-radius:2px;padding:1px 4px;margin-top:2px;display:inline-block}
-.clause-section-hdr{font-size:9.5px;font-weight:bold;color:var(--navy);text-transform:uppercase;letter-spacing:.4px;padding:5px 0 3px;border-bottom:1px solid var(--border);margin-bottom:4px}
-.tplcard-preview{padding:5px 8px 2px;font-size:9.5px;color:#5a6a7a;font-family:Arial,sans-serif;line-height:1.4;white-space:pre-wrap;word-break:break-word;max-height:52px;overflow:hidden}.tplcard-editor{padding:5px 8px 8px;display:none}.tplcard-editor.open{display:block}.tplcard-editor textarea{width:100%;min-height:80px;font-size:9.5px;font-family:Arial,sans-serif;border:1px solid #b0bac6;border-radius:3px;padding:4px;resize:vertical;color:#1a1e26}.tpl-empty{font-size:10px;color:#888;font-family:Arial,sans-serif;padding:4px 0}</style>
-<style id="design-pass-1">
-/* Round 1: typography, button hierarchy, clause-panel legibility, alert differentiation, responsive sidebar */
-.clause-row{font-size:12px!important}
-.clause-num{font-size:10.5px!important}
-.clause-blocks{font-size:10px!important}
-.clause-note,.clause-flowdown{font-size:10.5px!important}
-.clause-section-hdr{font-size:11px!important}
-.tplcard-preview,.tplcard-editor textarea{font-size:11px!important}
-.tpl-empty{font-size:11.5px!important}
-
-
-
-
-
-
-
-
-/* Dashboard action groups */
-.dash-actions-group{display:flex;gap:8px;align-items:center;padding-right:14px;margin-right:6px;border-right:1px solid #d0d8e2}
-.dash-actions-group:last-of-type{border-right:none}
-.dash-actions-label{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#000;font-family:Arial,sans-serif;margin-right:2px;white-space:nowrap}
-
-
-/* Round 3 */
-
-
-.clause-num.far,.inst-box .clause-tag.far{background:#4a5866!important}
-.clause-num.dfars,.inst-box .clause-tag{background:#2b3440!important}
-
-
-</style>
-<style id="design-pass-2">
-
-
 
 .dash-card-more{position:relative;display:inline-block;}
 
-
-.dash-card-menu{display:none;position:absolute;top:calc(100% + 4px);right:0;background:#fff;border:1px solid #c4ccd4;border-radius:8px;box-shadow:0 8px 24px rgba(20,30,45,.18);padding:6px 0;z-index:40;min-width:210px;}
+.dash-card-menu{display:none;position:absolute;top:calc(100% + 4px);right:0;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(20,30,45,.18);padding:6px 0;z-index:40;min-width:210px;}
 .dash-card-menu .dash-menu-item{white-space:nowrap;}
 
-
-
-
-
-
-
-
-
-
-
-
-.guide-search-results{display:none;position:absolute;top:calc(100% + 4px);right:0;left:0;background:#fff;border:1px solid #c0d0e0;border-radius:6px;box-shadow:0 8px 24px rgba(20,30,45,.18);z-index:60;max-height:340px;overflow:auto;}
-.guide-result{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid #eef1f4;padding:8px 12px;cursor:pointer;font-family:Arial,sans-serif;}
+.guide-search-results{display:none;position:absolute;top:calc(100% + 4px);right:0;left:0;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px rgba(20,30,45,.18);z-index:60;max-height:340px;overflow:auto;}
+.guide-result{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:8px 12px;cursor:pointer;font-family:Arial,sans-serif;}
 .guide-result:last-child{border-bottom:none;}
-.guide-result:hover,.guide-result:focus{background:#eef3fa;}
+.guide-result:hover,.guide-result:focus{background:var(--info-bg);}
 .guide-result .gr-item{font-weight:bold;font-size:11.5px;color:var(--dcsa-blue);}
-.guide-result .gr-title{font-size:11.5px;color:#2b3440;margin-left:4px;}
-.guide-result .gr-snip{display:block;font-size:10.5px;color:#5a6a80;margin-top:2px;}
-.guide-result .gr-snip mark{background:#fdf3d8;color:#2b3440;padding:0 1px;}
-.guide-search-empty{padding:12px;text-align:center;font-size:11.5px;color:#8a94a0;}
+.guide-result .gr-title{font-size:11.5px;color:var(--ink);margin-left:4px;}
+.guide-result .gr-snip{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;}
+.guide-result .gr-snip mark{background:var(--warn-bg);color:var(--ink);padding:0 1px;}
+.guide-search-empty{padding:12px;text-align:center;font-size:11.5px;color:var(--muted);}
 .inst-box.guide-flash{animation:guideFlash 1.6s ease-out;}
-@keyframes guideFlash{0%{background:#fdf3d8;}100%{background:transparent;}}
-[data-theme="dark"] .guide-search-results{background:var(--sh-surface)!important;border-color:var(--sh-line)!important;}
-[data-theme="dark"] .guide-result{border-color:var(--sh-line)!important;}
-[data-theme="dark"] .guide-result:hover,[data-theme="dark"] .guide-result:focus{background:var(--sh-surface-2)!important;}
-[data-theme="dark"] .guide-result .gr-title{color:var(--sh-ink)!important;}
+@keyframes guideFlash{0%{background:var(--warn-bg);}100%{background:transparent;}}
 
-
-
-
-
-
-
-
-
-</style>
-<style id="design-pass-3">
 /* ── DCSA palette alignment + design pass 3 ── */
 /* Primary actions → DCSA Security Blue with a gold hairline */
-
-
 
 a{color:var(--dcsa-blue)}a:hover{color:var(--dcsa-blue-dk)}
 /* One focus ring for every control, SF-328's. Not !important: the :focus rules
    that used to set outline:none (inputs, Item 10/11 tiles, the menu filter) no
    longer do, so nothing outranks it. */
 :focus-visible{outline:2px solid var(--focus);outline-offset:1px}
-
 
 /* A rule without its basis is difficult to review and easy to misread as
    local preference. Keep the authority visibly attached to every conditional
@@ -185,189 +125,59 @@ a{color:var(--dcsa-blue)}a:hover{color:var(--dcsa-blue-dk)}
 .rpanel-toggle{display:none}
 @media (max-width:1180px){
   .rpanel-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;background:var(--dcsa-blue);color:#fff;border:1px solid var(--blue);border-radius:6px;padding:12px 16px;font-weight:600;font-size:13px;font-family:inherit;cursor:pointer;margin-bottom:8px;min-height:44px}
-  .panel-col.collapsed .rpanel{display:none!important}
+  /* !important: a collapsed panel stays hidden at this width even where a
+     panel rule further down would display it. */
+.panel-col.collapsed .rpanel{display:none!important}
 }
-/* FIX 8 — card overflow menu rows */
 
-.dash-menu-row{display:flex;align-items:center;gap:6px;padding:5px 8px;font-size:11px;color:#3a4552;font-family:Arial,sans-serif}
-.dash-menu-row input[type="email"],.dash-menu-row select{flex:1;font-size:11px;padding:4px 6px;border:1px solid #c4ccd4;border-radius:4px;min-width:0}
-
-
-
-
-
-
-</style>
-<style>
 /* Dashboard view switching */
+/* !important: scripts show #draftBar and the form's banners by writing
+   style.display, which only !important outranks; the dashboard hides them
+   whatever their last inline state was. */
 body.dash-mode .layout, body.dash-mode #batchBox, body.dash-mode #clsBanner, body.dash-mode #clsBannerBottomWrap, body.dash-mode #draftBar { display:none !important; }
 body:not(.dash-mode) #dashView { display:none !important; }
 
-
-
-
-
-
-
-
 /* v2.26.0: the template list in the create and copy dialogs (dashTplChooser).
-   Light colours on purpose: the dialogs it sits in are white in both themes. */
+   v3.0.0: on the tokens, like the dialogs it sits in, so it follows the theme. */
 .tplpick{font-family:Arial,sans-serif;}
-.tplpick-btn{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;box-sizing:border-box;text-align:left;font-size:12px;line-height:1.4;padding:5px 7px;border:1px solid #c4ccd4;border-radius:4px;background:#fff;color:#2b3440;cursor:pointer;}
-.tplpick-pop{border:1px solid #c4ccd4;border-radius:4px;margin-top:3px;background:#fff;}
-.tplpick-q{display:block;width:100%;box-sizing:border-box;font-size:11.5px;padding:5px 7px;border:none;border-bottom:1px solid #d8dee5;border-radius:4px 4px 0 0;background:#fff;color:#2b3440;}
+.tplpick-btn{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;box-sizing:border-box;text-align:left;font-size:12px;line-height:1.4;padding:5px 7px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer;}
+.tplpick-pop{border:1px solid var(--line);border-radius:4px;margin-top:3px;background:var(--card);}
+.tplpick-q{display:block;width:100%;box-sizing:border-box;font-size:11.5px;padding:5px 7px;border:none;border-bottom:1px solid var(--line);border-radius:4px 4px 0 0;background:var(--card);color:var(--ink);}
 .tplpick-list{max-height:340px;overflow-y:auto;}
-.tplpick-head{padding:5px 8px 3px;font-size:10.5px;font-weight:bold;color:#4a5866;background:#eef1f4;border-bottom:1px solid #e0e5ea;}
+.tplpick-head{padding:5px 8px 3px;font-size:10.5px;font-weight:bold;color:var(--muted);background:var(--bg);border-bottom:1px solid var(--line);}
 .tplpick-num{font-family:Consolas,"Courier New",monospace;font-size:11px;}
-.tplpick-sub{padding:4px 8px 2px 18px;font-size:10px;font-weight:bold;color:#5a6a80;border-bottom:1px solid #e6eaee;}
-.tplpick-opt{padding:4px 8px;font-size:11.5px;line-height:1.45;color:#2b3440;border-bottom:1px solid #e6eaee;cursor:pointer;}
-.tplpick-opt:hover{background:#f3f6fa;}
+.tplpick-sub{padding:4px 8px 2px 18px;font-size:10px;font-weight:bold;color:var(--muted);border-bottom:1px solid var(--line);}
+.tplpick-opt{padding:4px 8px;font-size:11.5px;line-height:1.45;color:var(--ink);border-bottom:1px solid var(--line);cursor:pointer;}
+.tplpick-opt:hover{background:var(--bg);}
 .tplpick-prime,.tplpick-own,.tplpick-flat{padding-left:18px;}
-.tplpick-follow{padding-left:36px;color:#4a5866;}
-.tplpick-none{color:#5a6a80;}
-.tplpick-opt.tplpick-act{background:#eef3fa;outline:1px solid #17427d;outline-offset:-1px;}
-.tplpick-opt[aria-selected="true"]{background:#dfeaf8;color:#17427d;font-weight:bold;}
-.tplpick-opt[aria-disabled="true"]{color:#8a94a0;cursor:default;background:#fff;}
+.tplpick-follow{padding-left:36px;color:var(--muted);}
+.tplpick-none{color:var(--muted);}
+.tplpick-opt.tplpick-act{background:var(--info-bg);outline:1px solid var(--info);outline-offset:-1px;}
+.tplpick-opt[aria-selected="true"]{background:var(--info-bg);color:var(--info);font-weight:bold;}
+.tplpick-opt[aria-disabled="true"]{color:var(--muted);cursor:default;background:var(--card);}
 .tplpick-tag{display:inline-block;font-size:9.5px;font-weight:normal;border-radius:8px;padding:0 6px;margin-left:5px;white-space:nowrap;}
-.tplpick-tag-ver{background:#ece8fb;color:#3c3489;}
-.tplpick-tag-match{background:#dfeaf8;color:#17427d;}
-.tplpick-tag-closed{background:#fbe3e0;color:#a03028;}
-.tplpick-tag-warn{background:#fdf3d8;color:#7a4a00;}
-.tplpick-tag-note{background:#e6eaee;color:#4a5866;}
-.tplpick-hint,.tplpick-empty{font-size:9.5px;color:#5a6a80;padding:3px 8px;}
+.tplpick-tag-ver{background:var(--bg);color:var(--ink);}
+.tplpick-tag-match{background:var(--info-bg);color:var(--info);}
+.tplpick-tag-closed{background:var(--err-bg);color:var(--err);}
+.tplpick-tag-warn{background:var(--warn-bg);color:var(--warn);}
+.tplpick-tag-note{background:var(--bg);color:var(--muted);}
+.tplpick-hint,.tplpick-empty{font-size:9.5px;color:var(--muted);padding:3px 8px;}
 .tplpick-empty{font-size:11px;padding:8px;}
 
-
-
-</style>
-
-<style id="themeSheet">
-/* ------------------------------------------------------------------ *
- * Application-chrome dark theme.
- *
- * Scope is deliberate: the chrome around the form goes dark, the DD-254
- * facsimile itself does not. The form is a reproduction of a government
- * form and an FSO reads it as paper — what is on screen has to match what
- * comes out of the printer, or the tool is lying about its own output.
- *
- * The whole sheet sits inside @media screen. That is the guarantee that no
- * theme can reach print or a generated export: the rules do not exist in
- * those media. The regression suite asserts this wrapper is present, because
- * a theme leaking into an exported DD-254 is the one failure the PDF byte
- * tests cannot see.
- *
- * The [style*="..."] rules exist because roughly two thirds of this tool's
- * colour decisions are string-concatenated inside JS that builds the
- * dashboard, template editors and rollup. Re-authoring ~500 generated
- * literals would put a break in a template string on every one of them, in
- * a file heading for security review. Matching the emitted declaration
- * instead keeps the entire theme additive and reversible: delete this block
- * and the tool is byte-equivalent in behaviour. The suite derives the list
- * of emitted literals from the source and fails if one has no mapping here,
- * so the sheet cannot silently drift from the markup it themes.
- * ------------------------------------------------------------------ */
+/* Dialog sizing (moved from the theme sheet in v3.0.0; screen only, as it was there). */
 @media screen{
-/* The dark theme is SF328 Interactive's dark values for the same tokens: a
-   token swap, not a patch per component. Severity stays severe: red, amber and
-   green are lightened for contrast on a dark surface, never neutralised. */
-[data-theme="dark"]{--navy:#0f151b;--navy2:#26313c;--steel:#8fa1b3;--accent:#9fb0c2;--line:#34414d;--bg:#141a20;--card:#1c242d;--ink:#e3e8ed;--muted:#9aa7b4;
-  --err:#f08a7e;--err-bg:#3a2321;--warn:#f0b35a;--warn-bg:#382c1b;--ok:#73d39d;--ok-bg:#1b3226;--info:#8cc0ef;--info-bg:#1b2938;--blue:#4b82b8;--focus:#8cc0ef;
-  --mark-u:#73d39d;--mark-u-bg:#1b3226;--mark-cui:#d3a6f0;--mark-cui-bg:#2e2238}
-/* The shell theme's earlier names, now aliases of the tokens. Each goes when
-   the last rule that uses it is restyled. */
-:root{
-  --sh-canvas:var(--bg);  --sh-surface:var(--card); --sh-surface-2:var(--card); --sh-surface-3:var(--bg);
-  --sh-ink:var(--ink);    --sh-ink-2:var(--muted);  --sh-ink-3:var(--muted);    --sh-line:var(--line);
-  --sh-bar:var(--navy);   --sh-bar-2:var(--navy2);  --sh-accent:var(--blue);    --sh-on-bar:#fff;
-  --sh-good:var(--ok);    --sh-bad:var(--err);      --sh-warn:var(--warn);      --sh-info:var(--info);
-}
-
-/* ---- dashboard, template editors, rollup, audit ---- */
-[data-theme="dark"] #dashView,
-[data-theme="dark"] #tplView,
-[data-theme="dark"] #dashRollupView{background:var(--sh-canvas);color:var(--sh-ink);}
-
-
-
-
-
-[data-theme="dark"] .tplcard{background:var(--sh-surface-2)!important;border-color:var(--sh-line)!important;}
-[data-theme="dark"] .tplcard-hdr{background:var(--sh-surface-3)!important;}
-[data-theme="dark"] .tplcard-label{color:var(--sh-ink)!important;}
-[data-theme="dark"] .tplcard-preview{background:var(--sh-surface)!important;color:var(--sh-ink-2)!important;border-color:var(--sh-line)!important;}
-[data-theme="dark"] .tpl-empty{color:var(--sh-ink-3)!important;}
-
-/* ---- menus and modals ---- */
-
-
-
-
-
 /* Every dialog fits the window. A long message (the Item 13 language review can
    run to pages) scrolls inside the dialog, so OK, Cancel and Escape stay within
    reach; before v1.15.5 the buttons were pushed below the screen. */
 .ui-modal-box{max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;display:flex;flex-direction:column;}
 .ui-modal-box>*{flex-shrink:0;}
 .ui-modal-box>.ui-modal-msg{flex:0 1 auto;min-height:0;overflow:auto;}
-
-/* ---- the validation panel ---- */
-
-/* ---- shell inputs ---- */
-[data-theme="dark"] #dashView input,[data-theme="dark"] #dashView select,
-[data-theme="dark"] #dashView textarea,[data-theme="dark"] #tplView input,
-[data-theme="dark"] #tplView select,[data-theme="dark"] #tplView textarea{
-  background:var(--sh-surface-2)!important;color:var(--sh-ink)!important;border-color:var(--sh-line)!important;}
-[data-theme="dark"] #dashView ::placeholder,[data-theme="dark"] #tplView ::placeholder{color:var(--sh-ink-3)!important;}
-
-/* ---- generated inline literals, mapped by emitted declaration ----
-   Ordered as: text inks, then surfaces. Each entry corresponds to a literal
-   the shell JS actually writes; the suite proves the correspondence. */
-[data-theme="dark"] [style*="color:#2b3440"],
-[data-theme="dark"] [style*="color:#3a4552"],
-[data-theme="dark"] [style*="color:#1a1e26"]{color:var(--sh-ink)!important;}
-[data-theme="dark"] [style*="color:#5a6a80"],
-[data-theme="dark"] [style*="color:#4a5866"],
-[data-theme="dark"] [style*="color:#566573"]{color:var(--sh-ink-2)!important;}
-[data-theme="dark"] [style*="color:#8a94a0"],
-[data-theme="dark"] [style*="color:#6a7888"],
-[data-theme="dark"] [style*="color:#7a8aa0"],
-[data-theme="dark"] [style*="color:#8a9ab0"],
-[data-theme="dark"] [style*="color:#9ab"]{color:var(--sh-ink-3)!important;}
-[data-theme="dark"] [style*="color:#1a6a2a"]{color:var(--sh-good)!important;}
-[data-theme="dark"] [style*="color:#a03028"],
-[data-theme="dark"] [style*="color:#7a1008"],
-[data-theme="dark"] [style*="color:#a02010"],
-[data-theme="dark"] [style*="color:#9e1b32"],
-[data-theme="dark"] [style*="color:#c0392b"]{color:var(--sh-bad)!important;}
-[data-theme="dark"] [style*="color:#8a6a00"],
-[data-theme="dark"] [style*="color:#a55f00"],
-[data-theme="dark"] [style*="color:#5a4038"],
-[data-theme="dark"] [style*="color:#5a3000"],
-[data-theme="dark"] [style*="color:#7a4038"]{color:var(--sh-warn)!important;}
-[data-theme="dark"] [style*="color:#46606f"],
-[data-theme="dark"] [style*="color:#2e5077"],
-[data-theme="dark"] [style*="color:#9ab8d8"]{color:var(--sh-info)!important;}
-[data-theme="dark"] #dashView [style*="background:#fff"],
-[data-theme="dark"] #tplView [style*="background:#fff"],
-[data-theme="dark"] #dashRollupView [style*="background:#fff"]{background:var(--sh-surface)!important;}
-[data-theme="dark"] [style*="background:#eef1f4"],
-[data-theme="dark"] [style*="background:#e8ecf0"],
-[data-theme="dark"] [style*="background:#e4e8ec"]{background:var(--sh-surface-3)!important;}
-/* Tinted status blocks: keep the hue, drop the luminance so light text reads. */
-[data-theme="dark"] [style*="background:#fbe3e0"],
-[data-theme="dark"] [style*="background:#fdecea"],
-[data-theme="dark"] [style*="background:#fbf1ef"]{background:#3a2320!important;}
-[data-theme="dark"] [style*="background:#fdf3d8"]{background:#3a3220!important;}
-[data-theme="dark"] [style*="background:#e0f2e2"]{background:#1e3326!important;}
-[data-theme="dark"] [style*="background:#eef3fa"]{background:#1e2a3a!important;}
 }
-</style>
-<style id="left-banner">
+
 /* The language rail is the right panel's Language tab (owner, December
    2026). It is never printed: it is working material, not the form. */
 @media print{ .left-col{display:none!important} }
-</style>
-<style>
+
 /* Two stacked scrollers. The column stops scrolling as a whole and becomes the
    frame; each panel scrolls inside its own share of it, so reaching the bottom
    of one never moves the other. Validation output and the things an operator
@@ -387,8 +197,7 @@ body:not(.dash-mode) #dashView { display:none !important; }
    form sheet, so it takes the light warning tokens. */
 div.terms-note{background:var(--warn-bg);color:var(--warn);border:1px solid var(--line);border-radius:6px;padding:4px 8px;margin:4px 0;font-size:12px}
 @media print{.terms-note{display:none!important}}
-</style>
-<style>
+
 /* Workspace size. The width comes from --ws-max, which the presets and the drag
    handle both write through one setter, so there is one answer to how wide the
    workspace is. The inline 1100px on #dashWrap stays as the fallback for a
@@ -411,16 +220,18 @@ body.ws-auto.tpl-wide #dashWrap{max-width:none!important;}
 #wsDrag{position:absolute;top:0;right:0;width:14px;height:100%;cursor:col-resize;
   display:flex;align-items:flex-start;justify-content:center;padding-top:26px;opacity:.35;}
 #wsDrag:hover,body.ws-dragging #wsDrag{opacity:1;}
-#wsDrag::before{content:'';width:4px;height:44px;border-radius:2px;background:#8a94a0;}
+#wsDrag::before{content:'';width:4px;height:44px;border-radius:2px;background:var(--muted);}
 #wsDragLabel{position:absolute;top:74px;left:50%;transform:translateX(-50%) rotate(90deg);
-  transform-origin:center;font-size:9px;color:#8a94a0;font-family:Arial,sans-serif;white-space:nowrap;}
+  transform-origin:center;font-size:9px;color:var(--muted);font-family:Arial,sans-serif;white-space:nowrap;}
 body.ws-dragging{user-select:none;}
 @media print{#wsDrag{display:none!important;}}
-</style>
-<style>
-</style>
-<style>.completion-tools{padding:9px;margin:8px 0;border-left:3px solid #2d6592;background:#eef4fa;font:12px/1.5 Arial;color:#173b58}.completion-tools button{margin:4px}.completion-inline{font:11px/1.5 Arial;color:#8b1a0a;white-space:pre-line;margin:3px 0 8px}.completion-jump{margin-left:6px}.completion-target{outline:3px solid #2674b5!important;outline-offset:3px}#completionPromptHint{color:#8b1a0a;font-weight:bold}@media print{.completion-tools,.completion-inline,.completion-jump,#completionNext{display:none!important}.completion-target{outline:none!important}}</style>
-<style id="sf328Design">
+.completion-tools{padding:9px;margin:8px 0;border-left:3px solid var(--info);background:var(--info-bg);font:12px/1.5 Arial;color:var(--ink)}.completion-tools button{margin:4px}.completion-inline{font:11px/1.5 Arial;color:var(--err);white-space:pre-line;margin:3px 0 8px}.completion-jump{margin-left:6px}
+/* The field the completion helper jumps to. !important: it can be Item 13,
+   whose #item13:focus outline outranks a class. The helper is on-screen
+   help, so print hides it with the same force. */
+
+.completion-target{outline:3px solid var(--focus)!important;outline-offset:3px}#completionPromptHint{color:var(--err);font-weight:bold}@media print{.completion-tools,.completion-inline,.completion-jump,#completionNext{display:none!important}.completion-target{outline:none!important}}
+
 /* ── SF-328 DESIGN SYSTEM ───────────────────────────────────────────────────
    SF328 Interactive's components, applied to DD-254's own elements so the two
    tools read as one product family. It comes after the earlier style blocks so
@@ -1048,7 +859,61 @@ table.sum td:first-child{width:30%;color:var(--muted)}
    page's reset zeroes it and the inline styles never set it. */
 .dlg-box th,.dlg-box td{padding:4px 10px 4px 0;vertical-align:top}
 #tplRows input.u-dup{background:var(--err-bg);border:1.5px solid var(--err)}
+#item13{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;}/* Wrapping, everywhere text is typed. pre-wrap breaks at spaces, which is
+   not enough for what goes in a DD-254: an SCG number, a long contract
+   number or a pasted URL is one unbroken token and ran off the side of the
+   box with a horizontal scrollbar, in Item 13 and in every template
+   repository editor. */
+#tplRows textarea,#tplRows input[type="text"],#b13Compose textarea{overflow-wrap:anywhere;word-break:break-word;}
+#tplRows textarea{resize:vertical;}.cage-up{text-transform:uppercase;}
+.req-missing{border-color:var(--req-red)!important;background:var(--req-bg)!important;}/* Without pre-wrap the browser collapses newlines when rendering, and the
+   value getter returns innerText — i.e. RENDERED text — so every line break
+   written programmatically (template insertion, contract-type text, draft
+   restore) was silently lost. Item 13 became one run-on line and the
+   cross-reference scanner, which anchors headings to start-of-line, only
+   ever saw the first reference. */
+#item13:empty:before{content:attr(data-ph);color:#9aa6b2;white-space:pre-wrap;pointer-events:none;}#item13:focus{outline:2px solid var(--steel);}
 </style>
+<style id="themeSheet">
+/* ------------------------------------------------------------------ *
+ * Application-chrome dark theme.
+ *
+ * Scope is deliberate: the chrome around the form goes dark, the DD-254
+ * facsimile itself does not. The form is a reproduction of a government
+ * form and an FSO reads it as paper — what is on screen has to match what
+ * comes out of the printer, or the tool is lying about its own output. The
+ * form sheet (.fw) re-declares the light tokens for itself (see the top of
+ * the design sheet), so nothing here reaches it.
+ *
+ * The whole sheet sits inside @media screen. That is the guarantee that no
+ * theme can reach print or a generated export: the rules do not exist in
+ * those media. The regression suite asserts this wrapper is present, because
+ * a theme leaking into an exported DD-254 is the one failure the PDF byte
+ * tests cannot see.
+ *
+ * v3.0.0: the theme is a token swap and nothing else. Every colour in the
+ * chrome is one of SF-328's tokens, written as a class or a stylesheet rule,
+ * so redefining the tokens is the whole theme. The per-component patches and
+ * the [style*="..."] rules that matched colours written inline went with the
+ * inline colours. The suite still derives the list of inline colours from
+ * the shell source and fails if one appears without a mapping here, so a new
+ * one cannot slip in unthemed.
+ * ------------------------------------------------------------------ */
+@media screen{
+/* The dark theme is SF328 Interactive's dark values for the same tokens: a
+   token swap, not a patch per component. Severity stays severe: red, amber and
+   green are lightened for contrast on a dark surface, never neutralised. */
+[data-theme="dark"]{--navy:#0f151b;--navy2:#26313c;--steel:#8fa1b3;--accent:#9fb0c2;--line:#34414d;--bg:#141a20;--card:#1c242d;--ink:#e3e8ed;--muted:#9aa7b4;
+  --err:#f08a7e;--err-bg:#3a2321;--warn:#f0b35a;--warn-bg:#382c1b;--ok:#73d39d;--ok-bg:#1b3226;--info:#8cc0ef;--info-bg:#1b2938;--blue:#4b82b8;--focus:#8cc0ef;
+  --mark-u:#73d39d;--mark-u-bg:#1b3226;--mark-cui:#d3a6f0;--mark-cui-bg:#2e2238}
+
+/* The dashboard, the template editors and the rollup. */
+[data-theme="dark"] #dashView,
+[data-theme="dark"] #tplView,
+[data-theme="dark"] #dashRollupView{background:var(--bg);color:var(--ink);}
+}
+</style>
+
 </head>
 <body>
 <a href="#mainFormContent" class="btn primary" style="position:absolute;left:-9999px;top:0;z-index:9999;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to form content</a>
@@ -1953,20 +1818,7 @@ Item 11 Performance Advisor <span class="u-ib u-ml6 u-py2 u-px6 u-pill u-fill-mu
 <p>Up to 6 internal reviewers may digitally sign here (contracting officer's representative, program manager, GCA security officer, contractor security officer).</p>
 </details>
 
-<style>#item13{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;}/* Wrapping, everywhere text is typed. pre-wrap breaks at spaces, which is
-   not enough for what goes in a DD-254: an SCG number, a long contract
-   number or a pasted URL is one unbroken token and ran off the side of the
-   box with a horizontal scrollbar, in Item 13 and in every template
-   repository editor. */
-#tplRows textarea,#tplRows input[type="text"],#b13Compose textarea{overflow-wrap:anywhere;word-break:break-word;}
-#tplRows textarea{resize:vertical;}.cage-up{text-transform:uppercase;}
-.req-missing{border-color:var(--req-red)!important;background:var(--req-bg)!important;}/* Without pre-wrap the browser collapses newlines when rendering, and the
-   value getter returns innerText — i.e. RENDERED text — so every line break
-   written programmatically (template insertion, contract-type text, draft
-   restore) was silently lost. Item 13 became one run-on line and the
-   cross-reference scanner, which anchors headings to start-of-line, only
-   ever saw the first reference. */
-#item13:empty:before{content:attr(data-ph);color:#9aa6b2;white-space:pre-wrap;pointer-events:none;}#item13:focus{outline:2px solid var(--steel);}</style><div id="rsumBar" class="u-g6 u-mb4 u-ac u-wrap u-fs115" style="display:none;"><b>Revision summary:</b> <span id="rsumState"></span><button type="button" id="rsumRedraftBtn" onclick="rsumRedraft()" class="btn small" style="height:24px;">Redraft</button><button type="button" id="rsumRemoveBtn" onclick="rsumRemoveCmd()" class="btn small" style="height:24px;">Remove</button></div><input type="text" id="cavEngine" value="" style="display:none;" tabindex="-1" aria-hidden="true">
+<div id="rsumBar" class="u-g6 u-mb4 u-ac u-wrap u-fs115" style="display:none;"><b>Revision summary:</b> <span id="rsumState"></span><button type="button" id="rsumRedraftBtn" onclick="rsumRedraft()" class="btn small" style="height:24px;">Redraft</button><button type="button" id="rsumRemoveBtn" onclick="rsumRemoveCmd()" class="btn small" style="height:24px;">Remove</button></div><input type="text" id="cavEngine" value="" style="display:none;" tabindex="-1" aria-hidden="true">
 <div id="cavNotice" role="status" class="u-fs115 u-warn u-bg-warn u-bd u-r u-py6 u-px10 u-mb6" style="display:none;"></div>
 <div id="b13Compose" class="u-bd-dash u-r u-py8 u-px10 u-mb6" style="display:none;"></div><div id="b13RawNote" class="hint u-mb4" style="display:none;">Full Item 13 — this is what prints. Edit it directly at any time; the sections above follow it.</div><div id="item13" contenteditable="true" data-ph="Reference each applicable item. Example:&#10;&#10;Ref. 10a: Access to classified COMSEC information requires a final U.S. Government clearance at the appropriate level. Further disclosure, including subcontracting, requires prior GCA approval...&#10;&#10;Ref. 11c: Contractor will reference [SCG Title/Number] when generating or deriving classified material. All classified information received or generated is the property of the U.S. Government..." class="u-prewrap u-bd u-r u-py6 u-px8 u-fs125 u-lh u-bg-card u-ovauto" style="min-height:110px;" oninput="run();b13SyncFromRaw()" onpaste="i13PastePlain(event)"></div><script>
 /* Item 13 is plain text. The rich-text toolbar was retired (owner decision,
@@ -2894,8 +2746,8 @@ function buildAccessAdvisor(){
   const head=document.createElement('div');
   head.classList.add('u-flex','u-g6','u-wrap','u-ac','u-mb8','u-fs11','u-muted');
   const htxt=document.createElement('strong'); htxt.textContent='Advisory summary — '+findings.length+' finding'+(findings.length===1?'':'s'); head.appendChild(htxt);
-  [['conflict','Potential contradiction','#a93226'],['hold','Access hold','#9a5b00'],['evidence','Evidence / clarification','#315a75'],['info','Information','#436b53']].forEach(function(d){
-    if(!counts[d[0]]) return; const chip=document.createElement('span'); chip.textContent=d[1]+': '+counts[d[0]]; chip.style.cssText='padding:2px 6px;border:1px solid '+d[2]+';border-radius:10px;color:'+d[2]+';background:#fff;'; head.appendChild(chip);
+  [['conflict','Potential contradiction','err'],['hold','Access hold','warn'],['evidence','Evidence / clarification','info'],['info','Information','ok']].forEach(function(d){
+    if(!counts[d[0]]) return; const chip=document.createElement('span'); chip.textContent=d[1]+': '+counts[d[0]]; chip.className='chip '+d[2]; head.appendChild(chip);
   });
   const nonblock=document.createElement('span'); nonblock.textContent='Advisory only — never blocks'; nonblock.classList.add('u-mlauto','u-b','u-info'); head.appendChild(nonblock);
   out.appendChild(head);
@@ -3004,7 +2856,7 @@ function buildItem11Advisor(){
   const counts={conflict:0,hold:0,evidence:0,info:0};findings.forEach(function(f){counts[f.kind]=(counts[f.kind]||0)+1;});
   const head=document.createElement('div');head.classList.add('u-flex','u-g6','u-wrap','u-ac','u-mb8','u-fs11','u-muted');
   const title=document.createElement('strong');title.textContent='Item 11 advisory — '+findings.length+' finding'+(findings.length===1?'':'s');head.appendChild(title);
-  [['conflict','Potential contradiction','#a93226'],['hold','Access hold','#9a5b00'],['evidence','Evidence / clarification','#315a75'],['info','Information','#436b53']].forEach(function(d){if(!counts[d[0]])return;const chip=document.createElement('span');chip.textContent=d[1]+': '+counts[d[0]];chip.style.cssText='padding:2px 6px;border:1px solid '+d[2]+';border-radius:10px;color:'+d[2]+';background:#fff;';head.appendChild(chip);});
+  [['conflict','Potential contradiction','err'],['hold','Access hold','warn'],['evidence','Evidence / clarification','info'],['info','Information','ok']].forEach(function(d){if(!counts[d[0]])return;const chip=document.createElement('span');chip.textContent=d[1]+': '+counts[d[0]];chip.className='chip '+d[2];head.appendChild(chip);});
   const nb=document.createElement('span');nb.textContent='Advisory only — never blocks';nb.classList.add('u-mlauto','u-b','u-muted');head.appendChild(nb);out.appendChild(head);
   const colors={conflict:['#fceceb','#a93226'],hold:['#fff4df','#b36b00'],evidence:['#eef5fb','#46606f'],info:['#edf7f0','#4f765e']};
   const labels={conflict:'POTENTIAL CONTRADICTION',hold:'ACCESS / WORK-START HOLD',evidence:'EVIDENCE OR CLARIFICATION',info:'INFORMATION'};
@@ -18986,7 +18838,7 @@ function i13RulesHtml(){
   const a=i13RulesGet();
   /* Explicit widths: the page styles stretch every select and text box to the
      full row, which would put each part of a one-line rule on its own line. */
-  const sel='width:auto;display:inline-block;flex:0 0 auto;font-size:11.5px;padding:4px 6px;border:1px solid #c4ccd4;border-radius:4px;background:#fff;color:#2b3440;';
+  const sel='u-wauto u-ib u-fnone u-fs115 u-py4 u-px6 u-bd u-r';
   let h='';
   if(!a.length) h+='<div class="u-fs12 u-muted u-mb8">No rules yet. Item 13 is checked only by the tool’s own findings.</div>';
   a.forEach(function(r,i){
@@ -18999,7 +18851,7 @@ function i13RulesHtml(){
       +'</div>'
       +'<div class="u-flex u-g6 u-wrap u-ac u-mb6">'
       +'<span class="u-fs12 u-ink">Item 13</span>'
-      +'<select id="i13rKind_'+i+'" aria-label="Rule '+(i+1)+' check" onchange="i13RuleEdit('+i+',\'kind\',this.value)" style="'+sel+'">'
+      +'<select id="i13rKind_'+i+'" aria-label="Rule '+(i+1)+' check" onchange="i13RuleEdit('+i+',\'kind\',this.value)" class="'+sel+'">'
       +'<option value="must"'+(r.kind==='must'?' selected':'')+'>must contain</option>'
       +'<option value="mustnot"'+(r.kind==='mustnot'?' selected':'')+'>must not contain</option></select>'
       +'<input type="text" id="i13rText_'+i+'" value="'+settingsEsc(r.text)+'" placeholder="wording, e.g. for solicitation purposes only"'
@@ -19014,14 +18866,14 @@ function i13RulesHtml(){
         +' onchange="i13RuleEdit('+i+',\'stage\',\''+p[0]+'\')" style="width:13px;height:13px;">'+settingsEsc(p[1])+'</label>';
     });
     h+='<span class="u-f1"></span>'
-      +'<select id="i13rSev_'+i+'" aria-label="Rule '+(i+1)+' severity" onchange="i13RuleEdit('+i+',\'severity\',this.value)" style="'+sel+'">'
+      +'<select id="i13rSev_'+i+'" aria-label="Rule '+(i+1)+' severity" onchange="i13RuleEdit('+i+',\'severity\',this.value)" class="'+sel+'">'
       +'<option value="warn"'+(r.severity==='warn'?' selected':'')+'>Warning</option>'
       +'<option value="block"'+(r.severity==='block'?' selected':'')+'>Blocking</option></select>'
       +'</div>'
       +'<div id="i13rSt_'+i+'" class="u-fs115 u-lh">'+i13RuleStatusHtml(r)+'</div>'
       +'</div>';
   });
-  h+='<button type="button" onclick="i13RuleAdd()" class="u-fs12 u-py6 u-px12">+ Add rule</button>';
+  h+='<button type="button" onclick="i13RuleAdd()" class="btn">+ Add rule</button>';
   return h;
 }
 const SETTINGS_DEFS=[

@@ -74,6 +74,20 @@ or published.
   from an inline style to a class, read as computed or as a class): the copy
   dialog scrolls, template rows wrap, a closed contract's label is red.
   1721/0, smoke passes on build and demo.
+- Stylesheet clean-up: the page's CSS is one sheet (`#sf328Design`) plus
+  `#themeSheet`, which holds only the dark tokens (12 page `<style>` blocks in
+  v2.28.0, 2 now). Rules no element or script uses were removed (`ebtn`,
+  `tplcard*`, `clause-*`, `dash-actions-*`, `sigbox` and others); the inputs,
+  guide, template-picker, completion and clause-tag rules read tokens.
+  `!important` in the sheets 248 to 28, each with a comment saying why (print
+  and dark-mode hiding, the collapsed panel, the dashboard mode switch).
+  Advisory chips use SF-328's toned `.chip`; "+ Add rule" is a `btn`. Style
+  attributes 303, `cssText` 14. Checked by a lockstep computed-style diff of
+  every element before and after in both themes and print (only the intended
+  token changes), a dark-theme audit (no light ground left in the chrome), and
+  export parity with v2.28.0 on one fixed record (official PDF, XFA, worksheet
+  and CO HTML byte-identical; notes report and CO PDFs differ only in their
+  timestamps). 1721/0, smoke passes on build and demo.
 
 **After v2.28.0, not released (branch `fix/notices-and-smoke-diagnostics`).**
 Two defects found while building the SF-328 tool on this pattern, fixed at
