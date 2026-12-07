@@ -101,8 +101,10 @@ tagged or published: publishing waits for the owner's go-ahead.
   parity rerun on the v3.0.0 build: official PDF, XFA and worksheet
   byte-identical to v2.28.0's; the CO package differs only in the release
   name it prints, the notes report and CO PDFs in their timestamps.
-  check_release_tools, check_documentation, check_manifest and verify_pdflib
-  pass; the new build and demo parse (21 and 22 script blocks). Before and
+  check_scripts (every build), check_release_tools, check_documentation,
+  check_manifest and verify_pdflib pass; the new build and demo parse (21 and
+  22 script blocks). Committed bytes re-hashed: build 8cd7f163, demo
+  6e55d33c. Before and
   after screenshots: `.work/redesign/after/` and `.work/redesign/compare/`
   (git-ignored). Fifteen tests
   restated across the phases, one added; each restatement is in its phase
