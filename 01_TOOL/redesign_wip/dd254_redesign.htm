@@ -44,7 +44,7 @@
   --dcsa-blue:var(--blue);--dcsa-blue-dk:var(--blue);--dcsa-crimson:var(--err);--dcsa-slate:var(--navy2)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:14px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-.layout{display:flex;gap:0;max-width:1280px;margin:16px auto}.form-col{flex:1;min-width:0}.panel-col{width:320px;flex-shrink:0;position:sticky;top:16px;align-self:flex-start;height:calc(100vh - 32px);max-height:calc(100vh - 32px);overflow-y:auto}.fw{background:var(--white);box-shadow:0 4px 20px rgba(0,0,0,.3)}.fh{background:var(--navy);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.fh h1{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;line-height:1.4}.fh .omb{font-size:9.5px;color:#7a9fc0;text-align:right;white-space:nowrap}.cls-banner{background:#1a6030;color:#fff;text-align:center;padding:6px;font-size:10.5px;font-weight:bold;letter-spacing:2px;display:block}.top-bar{background:var(--navy2);padding:7px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.top-bar select,.top-bar input{background:var(--steel);color:#fff;border:1px solid #6a7a8a;padding:3px 7px;font-size:11px;border-radius:3px}.top-bar label{font-size:11px;color:#b0bcc4}.print-bar{background:var(--steel2);padding:8px 18px;display:flex;justify-content:space-between;align-items:center}.print-bar span{font-size:10.5px;color:#c0d8f0}.ebtn{background:#46606f;color:#fff;border:none;padding:7px 18px;border-radius:4px;font-size:11px;font-weight:bold;cursor:pointer;letter-spacing:.4px;text-transform:uppercase}.ebtn:hover{background:#38505e}.ebtn:disabled{background:#5a7a8a;cursor:wait}.sec{border-bottom:2px solid var(--navy);padding:10px 16px}.sec:last-child{border-bottom:none}.sec-hdr{background:var(--navy);color:#fff;padding:5px 16px;font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px}.sec-row{display:flex;gap:10px;flex-wrap:wrap}.sc{flex:1;min-width:180px}.sc2{flex:2}.sc3{flex:3}.ilabel{display:flex;align-items:flex-start;gap:5px;margin-bottom:5px}.inum{background:var(--navy);color:#fff;font-size:10.5px;font-weight:bold;padding:2px 6px;border-radius:3px;min-width:26px;text-align:center;flex-shrink:0}.ititle{font-size:11px;font-weight:bold;color:var(--navy);text-transform:uppercase;letter-spacing:.3px;line-height:1.3}.inst-box{background:var(--info-bg);border-left:3px solid var(--info);border-radius:0 4px 4px 0;padding:7px 10px;margin:4px 0 6px 0;font-size:10.5px;color:#3a4552;font-family:Arial,sans-serif}.inst-box summary{cursor:pointer;font-weight:bold;color:var(--info);list-style:none;display:flex;align-items:center;gap:5px;user-select:none}.inst-box summary::before{content:'▶';font-size:9px;transition:transform .15s}details[open]>summary::before{content:'▼'}.inst-box .rule-r{background:var(--rule-bg);border:1px solid #e8a09a;border-radius:3px;padding:4px 7px;margin:4px 0;font-size:10px}.inst-box .rule-r::before{content:'🔴 REQUIRED:';font-weight:bold;color:var(--rule-red)}.inst-box .rule-w{background:var(--rule-abg);border:1px solid #e8c880;border-radius:3px;padding:4px 7px;margin:4px 0;font-size:10px}.inst-box .rule-w::before{content:'🟡 RECOMMENDED:';font-weight:bold;color:var(--rule-amber)}.inst-box .rule-n{background:#f0f0f4;border:1px solid #c0a0e0;border-radius:3px;padding:4px 7px;margin:4px 0;font-size:10px}.inst-box .rule-n::before{content:'⛔ DO NOT:';font-weight:bold;color:#4a4a5a}.inst-box p{margin:3px 0;line-height:1.5}.inst-box ul{padding-left:14px;margin:3px 0}.inst-box li{margin-bottom:2px}input[type=text],textarea,select{width:100%;border:1px solid var(--border);padding:5px 7px;font-size:11.5px;font-family:Arial,sans-serif;color:var(--text);background:#f9fafc;border-radius:3px;transition:border-color .15s}input[type=text]:focus,textarea:focus,select:focus{border-color:var(--steel);background:#fff;box-shadow:0 0 0 2px rgba(46,80,119,.15)}input.dis,textarea.dis{background:var(--disabled-bg);color:var(--disabled);cursor:not-allowed}textarea{resize:vertical;min-height:55px}input.df{font-family:monospace;width:120px}.hint{font-size:10px;color:var(--muted);margin-top:2px;font-style:italic;font-family:Arial,sans-serif}.req{color:var(--req-red)}.sub-lbl{font-size:11px;font-weight:bold;color:var(--label);margin:6px 0 2px;display:flex;align-items:center;gap:4px}.sub-ltr{background:var(--light);border:1px solid var(--border);padding:1px 4px;border-radius:2px;font-size:10px;color:var(--navy);font-weight:bold}.alert{padding:7px 10px;border-radius:4px;font-size:10.5px;margin-top:6px;display:none;font-family:Arial,sans-serif;line-height:1.5}.alert.show{display:block}.alert-tpl{font-size:9.5px!important;line-height:1.35!important;padding:5px 7px!important;margin-top:4px!important;word-break:normal;overflow-wrap:anywhere}.alert-r{background:var(--req-bg);border-left:3px solid var(--req-red);color:#7a1008}.alert-w{background:var(--warn-bg);border-left:3px solid var(--warn-amber);color:#5a3000}.alert-ok{background:var(--ok-bg);border-left:3px solid var(--ok);color:#0a4020}.alert-i{background:var(--info-bg);border-left:3px solid var(--info);color:#0a2a50}.alert strong{display:block;margin-bottom:1px}.yn{display:flex;gap:16px;align-items:center;margin:4px 0}.yn label{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:bold;cursor:pointer}.yn input[type=radio]{accent-color:var(--navy);width:13px;height:13px}.crev{margin-top:7px;padding:8px 10px;border:1px dashed var(--steel);border-radius:4px;background:#eef3fa;display:none}.crev.show{display:block}.cbgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;align-items:start}.cbgrid.one{grid-template-columns:1fr}.cbcol{display:flex;flex-direction:column;gap:5px;min-width:0}.cbi{display:flex;align-items:flex-start;gap:6px;padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--light);cursor:pointer;transition:background .1s,border-color .1s,box-shadow .1s}.cbi:hover{background:var(--accent2);border-color:var(--navy)}.cbi:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(43,52,64,.18)}.cbi.on{background:#e4ecf8;border-color:var(--steel)}.cbi.dis{opacity:.4;cursor:not-allowed;pointer-events:none;background:var(--disabled-bg)}.cbi.conflict{background:var(--req-bg);border-color:var(--req-red)}.cbi input[type=checkbox]{accent-color:var(--navy);margin-top:2px;flex-shrink:0;pointer-events:none}.cbl{flex:1;font-size:10.5px;line-height:1.3}.cbl .ck{font-weight:bold;color:var(--navy)}.cbl .cd{color:var(--label)}.cbi-rules{font-size:9.5px;margin-top:3px;display:none}.cbi.on .cbi-rules{display:block}.cbi-rules .rr{color:var(--rule-red);background:var(--rule-bg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rw{color:var(--rule-amber);background:var(--rule-abg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rn{color:#4a4a5a;background:#f0f0f4;border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.sigbox{border:1px solid var(--border);min-height:38px;background:#fff;border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--disabled);font-size:11px;font-style:italic}.distrow{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px dotted var(--border);font-size:11.5px}.distrow:last-child{border:none}.distrow input[type=checkbox]{accent-color:var(--navy);width:13px;height:13px}.bpbtn{background:var(--navy2);color:#fff;border:none;padding:4px 10px;border-radius:3px;font-size:10.5px;cursor:pointer;margin:3px 3px 0 0}.bpbtn:hover{background:var(--steel)}.bparea{margin-top:6px}.rpanel{background:var(--white);box-shadow:-2px 0 12px rgba(0,0,0,.15);border-radius:0 6px 6px 0}.rp-hdr{background:var(--navy);color:#fff;padding:10px 14px;font-size:11.5px;font-weight:bold;text-transform:uppercase;letter-spacing:.4px;border-radius:0 6px 0 0}.rp-section{padding:10px 12px;border-bottom:1px solid #e0e6f0}.rp-section h4{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--navy);font-weight:bold;margin-bottom:6px}.check-item{display:flex;align-items:flex-start;gap:6px;padding:4px 0;border-bottom:1px dotted #e0e8f0;font-size:10px;font-family:Arial,sans-serif;color:var(--label)}.check-item:last-child{border:none}.ci-icon{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:bold}.ci-pending{background:#e8eaed;color:#888}.ci-warn{background:#ffeaa7;color:#d4840a}.ci-error{background:#fde8e6;color:#c0392b}.ci-ok{background:#edfaf3;color:#27ae60}.ci-text{flex:1;line-height:1.4}.ci-text.error{color:#c0392b;font-weight:bold}.ci-text.warn{color:#d4840a}.ci-text.ok{color:#27ae60}.item13-needed{background:var(--warn-bg);border-radius:4px;padding:8px 10px;font-size:10px;font-family:Arial,sans-serif;margin-top:5px}.item13-needed h5{color:var(--rule-amber);font-size:10px;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px}.i13tag{display:inline-block;background:#fde8c0;border:1px solid #e8c080;border-radius:3px;padding:2px 5px;font-size:9.5px;color:#7a4000;margin:2px 2px 0 0}.ffoot{background:var(--navy);color:#6090b0;padding:7px 18px;font-size:9.5px;display:flex;justify-content:space-between}@media print{body{background:#fff}.layout{display:block;max-width:100%}.panel-col,.print-bar,.top-bar{display:none!important}.fw{box-shadow:none}.inst-box{display:none!important}.crev,.alert{display:block!important}.cbi.dis{opacity:1}}.tplcard{border:1px solid #d0d8e8;border-radius:5px;margin-bottom:6px;background:#f7f9fb;overflow:hidden}.tplcard-hdr{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;background:#edf1f7;gap:4px}.tplcard-label{font-size:10.5px;font-weight:bold;color:var(--navy);flex:1}
+.ebtn{background:#46606f;color:#fff;border:none;padding:7px 18px;border-radius:4px;font-size:11px;font-weight:bold;cursor:pointer;letter-spacing:.4px;text-transform:uppercase}.ebtn:hover{background:#38505e}.ebtn:disabled{background:#5a7a8a;cursor:wait}.sec-row{display:flex;gap:10px;flex-wrap:wrap}.sc{flex:1;min-width:180px}.sc2{flex:2}.sc3{flex:3}.inst-box summary{cursor:pointer;font-weight:bold;color:var(--info);list-style:none;display:flex;align-items:center;gap:5px;user-select:none}.inst-box summary::before{content:'▶';font-size:9px;transition:transform .15s}details[open]>summary::before{content:'▼'}.inst-box p{margin:3px 0;line-height:1.5}.inst-box ul{padding-left:14px;margin:3px 0}.inst-box li{margin-bottom:2px}input[type=text],textarea,select{width:100%;border:1px solid var(--border);padding:5px 7px;font-size:11.5px;font-family:Arial,sans-serif;color:var(--text);background:#f9fafc;border-radius:3px;transition:border-color .15s}input[type=text]:focus,textarea:focus,select:focus{border-color:var(--steel);background:#fff;box-shadow:0 0 0 2px rgba(46,80,119,.15)}input.dis,textarea.dis{background:var(--disabled-bg);color:var(--disabled);cursor:not-allowed}textarea{resize:vertical;min-height:55px}input.df{font-family:monospace;width:120px}.hint{font-size:10px;color:var(--muted);margin-top:2px;font-style:italic;font-family:Arial,sans-serif}.req{color:var(--req-red)}.sub-lbl{font-size:11px;font-weight:bold;color:var(--label);margin:6px 0 2px;display:flex;align-items:center;gap:4px}.sub-ltr{background:var(--light);border:1px solid var(--border);padding:1px 4px;border-radius:2px;font-size:10px;color:var(--navy);font-weight:bold}.alert{padding:7px 10px;border-radius:4px;font-size:10.5px;margin-top:6px;display:none;font-family:Arial,sans-serif;line-height:1.5}.alert.show{display:block}.alert-tpl{font-size:9.5px!important;line-height:1.35!important;padding:5px 7px!important;margin-top:4px!important;word-break:normal;overflow-wrap:anywhere}.alert-r{background:var(--req-bg);border-left:3px solid var(--req-red);color:#7a1008}.alert-w{background:var(--warn-bg);border-left:3px solid var(--warn-amber);color:#5a3000}.alert-ok{background:var(--ok-bg);border-left:3px solid var(--ok);color:#0a4020}.alert-i{background:var(--info-bg);border-left:3px solid var(--info);color:#0a2a50}.alert strong{display:block;margin-bottom:1px}.yn input[type=radio]{accent-color:var(--navy);width:13px;height:13px}.crev{margin-top:7px;padding:8px 10px;border:1px dashed var(--steel);border-radius:4px;background:#eef3fa;display:none}.crev.show{display:block}.cbgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;align-items:start}.cbgrid.one{grid-template-columns:1fr}.cbcol{display:flex;flex-direction:column;gap:5px;min-width:0}.cbi:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(43,52,64,.18)}.cbi.dis{opacity:.4;cursor:not-allowed;pointer-events:none;background:var(--disabled-bg)}.cbi.conflict{background:var(--req-bg);border-color:var(--req-red)}.cbi input[type=checkbox]{accent-color:var(--navy);margin-top:2px;flex-shrink:0;pointer-events:none}.cbl .cd{color:var(--label)}.cbi-rules{font-size:9.5px;margin-top:3px;display:none}.cbi.on .cbi-rules{display:block}.cbi-rules .rr{color:var(--rule-red);background:var(--rule-bg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rw{color:var(--rule-amber);background:var(--rule-abg);border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.cbi-rules .rn{color:#4a4a5a;background:#f0f0f4;border-radius:2px;padding:1px 4px;margin:1px 0;display:block}.sigbox{border:1px solid var(--border);min-height:38px;background:#fff;border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--disabled);font-size:11px;font-style:italic}.distrow{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px dotted var(--border);font-size:11.5px}.distrow:last-child{border:none}.distrow input[type=checkbox]{accent-color:var(--navy);width:13px;height:13px}.bparea{margin-top:6px}.rp-section h4{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--navy);font-weight:bold;margin-bottom:6px}.check-item{display:flex;align-items:flex-start;gap:6px;padding:4px 0;border-bottom:1px dotted #e0e8f0;font-size:10px;font-family:Arial,sans-serif;color:var(--label)}.check-item:last-child{border:none}.ci-icon{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:bold}.ci-pending{background:#e8eaed;color:#888}.ci-warn{background:#ffeaa7;color:#d4840a}.ci-error{background:#fde8e6;color:#c0392b}.ci-ok{background:#edfaf3;color:#27ae60}.ci-text{flex:1;line-height:1.4}.ci-text.error{color:#c0392b;font-weight:bold}.ci-text.warn{color:#d4840a}.ci-text.ok{color:#27ae60}.item13-needed{background:var(--warn-bg);border-radius:4px;padding:8px 10px;font-size:10px;font-family:Arial,sans-serif;margin-top:5px}.item13-needed h5{color:var(--rule-amber);font-size:10px;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px}.i13tag{display:inline-block;background:#fde8c0;border:1px solid #e8c080;border-radius:3px;padding:2px 5px;font-size:9.5px;color:#7a4000;margin:2px 2px 0 0}@media print{body{background:#fff}.layout{display:block;max-width:100%}.panel-col,.top-bar{display:none!important}.fw{box-shadow:none}.inst-box{display:none!important}.crev,.alert{display:block!important}.cbi.dis{opacity:1}}.tplcard{border:1px solid #d0d8e8;border-radius:5px;margin-bottom:6px;background:#f7f9fb;overflow:hidden}.tplcard-hdr{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;background:#edf1f7;gap:4px}.tplcard-label{font-size:10.5px;font-weight:bold;color:var(--navy);flex:1}
 
 /* ── WIZARD STYLES ── */
 .wizard-step { display: none; padding-bottom: 20px;}
@@ -58,56 +58,7 @@ body{font:14px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;backgrou
 .wizard-step.active { display: block; animation: fadeIn 0.3s ease-in-out; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-.wizard-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--light);
-    border-top: 2px solid var(--navy);
-    padding: 12px 18px;
-}
-.wizard-nav button {
-    background: var(--navy);
-    color: #fff;
-    border: none;
-    padding: 8px 24px;
-    border-radius: 4px;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-}
-.wizard-nav button:hover { background: var(--steel); }
-.wizard-nav button:disabled { background: var(--disabled); cursor: not-allowed; }
-.btn-prev { background: var(--steel2) !important; }
 
-.wizard-progress {
-    display: flex;
-    background: #edf2f7;
-    padding: 10px 18px;
-    align-items: center;
-    border-bottom: 1px solid var(--border);
-}
-.wp-bar {
-    flex: 1;
-    height: 8px;
-    background: #d0d8e8;
-    border-radius: 4px;
-    margin: 0 15px;
-    overflow: hidden;
-}
-.wp-fill {
-    height: 100%;
-    background: var(--accent);
-    width: 0%;
-    transition: width 0.3s ease;
-}
-.wp-text {
-    font-size: 12px;
-    font-weight: bold;
-    color: var(--navy);
-}
 @media print {
     .wizard-step { display: block !important; }
     .wizard-nav, .wizard-progress { display: none !important; }
@@ -137,8 +88,6 @@ body{font:14px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;backgrou
 .tplcard-preview{padding:5px 8px 2px;font-size:9.5px;color:#5a6a7a;font-family:Arial,sans-serif;line-height:1.4;white-space:pre-wrap;word-break:break-word;max-height:52px;overflow:hidden}.tplcard-editor{padding:5px 8px 8px;display:none}.tplcard-editor.open{display:block}.tplcard-editor textarea{width:100%;min-height:80px;font-size:9.5px;font-family:Arial,sans-serif;border:1px solid #b0bac6;border-radius:3px;padding:4px;resize:vertical;color:#1a1e26}.tplbtn{border:none;padding:3px 8px;border-radius:3px;font-size:9.5px;cursor:pointer;font-weight:bold}.tplbtn-insert{background:var(--navy);color:#fff}.tplbtn-insert:hover{background:var(--steel)}.tplbtn-edit{background:#e8eef8;color:var(--navy)}.tplbtn-edit:hover{background:#d0d8ee}.tplbtn-reset{background:#fde8e6;color:#c0392b;font-size:9px;padding:2px 6px}.tplbtn-reset:hover{background:#f8c8c4}.tpl-empty{font-size:10px;color:#888;font-family:Arial,sans-serif;padding:4px 0}</style>
 <style id="design-pass-1">
 /* Round 1: typography, button hierarchy, clause-panel legibility, alert differentiation, responsive sidebar */
-.fh h1{font-size:13px!important}
-.top-bar,.print-bar,.wizard-progress,.top-controls{padding-top:8px!important;padding-bottom:8px!important}
 .clause-row{font-size:12px!important}
 .clause-num{font-size:10.5px!important}
 .clause-blocks{font-size:10px!important}
@@ -146,7 +95,6 @@ body{font:14px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;backgrou
 .clause-section-hdr{font-size:11px!important}
 .tplcard-preview,.tplcard-editor textarea,.tplbtn{font-size:11px!important}
 .tpl-empty{font-size:11.5px!important}
-.inst-box{font-size:12.5px!important}
 
 
 
@@ -162,33 +110,15 @@ body{font:14px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;backgrou
 .dash-actions-group{display:flex;gap:8px;align-items:center;padding-right:14px;margin-right:6px;border-right:1px solid #d0d8e2}
 .dash-actions-group:last-of-type{border-right:none}
 .dash-actions-label{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#000;font-family:Arial,sans-serif;margin-right:2px;white-space:nowrap}
-/* Responsive sidebar */
-@media (max-width:1080px){
-  .layout{flex-direction:column!important;max-width:760px!important}
-  .panel-col{width:100%!important;position:static!important;max-height:none!important}
-}
-/* Round 2: fix toolbar wrapping/contrast, tighten stacked header bars */
-.print-bar{background:#3f4c58!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important}
-.print-bar>span{margin:0!important}
-.print-bar>div{width:100%!important;justify-content:flex-start!important;flex-wrap:wrap!important}
 
 
-.top-bar,.print-bar,.wizard-progress,.top-controls{margin-bottom:0!important}
 /* Round 3 */
 
 
 .clause-num.far,.inst-box .clause-tag.far{background:#4a5866!important}
 .clause-num.dfars,.inst-box .clause-tag{background:#2b3440!important}
-.cls-banner{padding:3px!important;font-size:9px!important;letter-spacing:.8px!important;font-weight:600!important;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)!important}
 
 
-.wizard-nav{padding-right:24px!important}
-.wizard-nav #btnNext{margin-left:8px!important}
-.wizard-progress{flex-wrap:wrap!important}
-#wpDots{width:100%;display:flex;gap:6px;margin-top:2px;flex-wrap:wrap}
-.wp-dot{width:22px;height:22px;border-radius:50%;border:1px solid #b0bac6;background:#fff;color:#3a4552;font-size:10px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.wp-dot.wp-done{background:var(--navy);color:#fff;border-color:var(--navy)}
-.wp-dot.wp-current{background:#1d5fa8;color:#fff;border-color:#1d5fa8}
 </style>
 <style id="design-pass-2">
 
@@ -247,21 +177,11 @@ a{color:var(--dcsa-blue)}a:hover{color:var(--dcsa-blue-dk)}
    that used to set outline:none (inputs, Item 10/11 tiles, the menu filter) no
    longer do, so nothing outranks it. */
 :focus-visible{outline:2px solid var(--focus);outline-offset:1px}
-.wp-dot.wp-current{background:var(--dcsa-blue)!important;border-color:var(--dcsa-blue)!important}
-.wp-dot.wp-done{background:var(--dcsa-slate)!important;border-color:var(--dcsa-slate)!important}
-.wp-fill{background:var(--blue)!important}
-/* FIX 3 — drop the redundant thin progress bar, keep step text + dots */
-.wp-bar{display:none!important}
-.wizard-progress{gap:14px}
-/* FIX 4 — lighten the repetitive per-item headers across the long form */
-.ilabel .inum{background:#fff!important;color:var(--dcsa-blue)!important;border:1.5px solid var(--dcsa-blue)!important;font-weight:700!important}
-.ilabel .ititle{font-weight:600!important;text-transform:none!important;letter-spacing:0!important}
 /* FIX 2 — one consistent, severity-tied header system in the validation panel */
 .rpanel h4{padding:4px 0 4px 10px!important;border-left:3px solid var(--dcsa-blue)!important;text-transform:uppercase;letter-spacing:.4px;font-size:11px!important;color:var(--dcsa-slate)!important}
 .rpanel h4.sev-error{border-left-color:var(--dcsa-crimson)!important}
 .rpanel h4.sev-warn{border-left-color:var(--warn)!important}
 .rpanel h4.sev-ok{border-left-color:#1a6a2a!important}
-.rp-hdr{background:var(--dcsa-blue)!important}
 
 
 /* FIX 6 — severity row-markers + uniform dots in the validation panel */
@@ -276,13 +196,14 @@ a{color:var(--dcsa-blue)}a:hover{color:var(--dcsa-blue-dk)}
    local preference. Keep the authority visibly attached to every conditional
    alert, using the same quiet footer treatment as the advisory findings. */
 .alert-authority{display:block;margin-top:4px;padding-top:3px;border-top:1px solid currentColor;opacity:.78;font-size:9px;line-height:1.35;font-weight:400}
-/* FIX 7 — collapsible validation sidebar on small screens */
+/* FIX 7 — collapsible validation sidebar on small screens, at the width
+   where the layout drops to one column */
 .rpanel-toggle{display:none}
-@media (max-width:1080px){
+@media (max-width:1180px){
   .rpanel-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;background:var(--dcsa-blue);color:#fff;border:1px solid var(--blue);border-radius:6px;padding:12px 16px;font-weight:600;font-size:13px;font-family:inherit;cursor:pointer;margin-bottom:8px;min-height:44px}
   .panel-col.collapsed .rpanel{display:none!important}
 }
-/* FIX 8 — card overflow menu, unified button grays, wizard nav to DCSA blue */
+/* FIX 8 — card overflow menu rows */
 
 .dash-menu-row{display:flex;align-items:center;gap:6px;padding:5px 8px;font-size:11px;color:#3a4552;font-family:Arial,sans-serif}
 .dash-menu-row input[type="email"],.dash-menu-row select{flex:1;font-size:11px;padding:4px 6px;border:1px solid #c4ccd4;border-radius:4px;min-width:0}
@@ -292,22 +213,14 @@ a{color:var(--dcsa-blue)}a:hover{color:var(--dcsa-blue-dk)}
 
 
 
-.wizard-nav button:not(.btn-prev){background:var(--dcsa-blue)!important}
-.wizard-nav button:not(.btn-prev):hover{background:var(--dcsa-blue-dk)!important}
-.wizard-nav button:disabled{background:var(--disabled)!important}
 </style>
 <style>
 /* Dashboard view switching */
-body.dash-mode .layout, body.dash-mode #batchBox, body.dash-mode #clsBannerBottomWrap, body.dash-mode #draftBar { display:none !important; }
+body.dash-mode .layout, body.dash-mode #batchBox, body.dash-mode #clsBanner, body.dash-mode #clsBannerBottomWrap, body.dash-mode #draftBar { display:none !important; }
 body:not(.dash-mode) #dashView { display:none !important; }
 
 
 
-.wp-dot{position:relative;}
-.wp-mark{position:absolute;top:-5px;right:-5px;min-width:13px;height:13px;line-height:13px;border-radius:7px;font-size:9px;font-weight:bold;text-align:center;padding:0 2px;}
-.wp-mark-bad{background:#c0392b;color:#fff;}
-.wp-mark-ok{background:#1a6a2a;color:#fff;}
-.wp-dot.wp-bad{border-color:#c0392b;}
 
 
 
@@ -385,14 +298,6 @@ body:not(.dash-mode) #dashView { display:none !important; }
   --sh-good:var(--ok);    --sh-bad:var(--err);      --sh-warn:var(--warn);      --sh-info:var(--info);
 }
 
-/* ---- canvas and the chrome bars ---- */
-[data-theme="dark"] .top-bar{background:var(--sh-bar)!important;}
-[data-theme="dark"] .print-bar{background:var(--sh-bar-2)!important;}
-[data-theme="dark"] .wizard-progress,
-[data-theme="dark"] .wizard-nav{background:var(--sh-bar)!important;color:var(--sh-on-bar)!important;}
-[data-theme="dark"] .wp-dot{background:var(--sh-surface-2);color:var(--sh-ink);border-color:var(--sh-line);}
-[data-theme="dark"] #wizViewBtn{background:var(--sh-surface-3)!important;color:var(--sh-ink)!important;border-color:var(--sh-line)!important;}
-
 /* ---- dashboard, template editors, rollup, audit ---- */
 [data-theme="dark"] #dashView,
 [data-theme="dark"] #tplView,
@@ -425,8 +330,6 @@ body:not(.dash-mode) #dashView { display:none !important; }
 [data-theme="dark"] .ui-modal-box input[type=text]{background:var(--sh-surface-2)!important;color:var(--sh-ink)!important;border-color:var(--sh-line)!important;}
 
 /* ---- the validation panel ---- */
-[data-theme="dark"] .rpanel{background:var(--sh-surface)!important;color:var(--sh-ink);}
-[data-theme="dark"] .rp-section{border-bottom-color:var(--sh-line)!important;}
 [data-theme="dark"] .rpanel h4{color:var(--sh-ink-2)!important;}
 [data-theme="dark"] .check-item{color:var(--sh-ink-2)!important;border-bottom-color:var(--sh-line)!important;}
 [data-theme="dark"] .ci-text.error{color:var(--sh-bad)!important;}
@@ -484,24 +387,9 @@ body:not(.dash-mode) #dashView { display:none !important; }
 }
 </style>
 <style id="left-banner">
-/* The banner is a rail, not a third column of equal weight, and it is part of
-   the form rather than a drawer on it: no tab, nothing stored, nothing to
-   reopen. An operator who closed it once would go on issuing DD-254s without
-   ever seeing the language their own templates hold, and nothing would tell
-   them what they were missing. It borrows width from the page, never from the
-   facsimile, which has a fixed shape and must not be squeezed to 640px. */
-.left-col{width:300px;flex-shrink:0;position:sticky;top:16px;align-self:flex-start;
-  height:calc(100vh - 32px);overflow-y:auto;margin-right:12px}
-.layout{max-width:1640px}
-.lb-card{background:#fff;border:1px solid #c4ccd4;border-radius:6px;padding:9px 10px;margin-bottom:8px}
-.lb-hdr{background:var(--dcsa-blue,#17427d);color:#fff;padding:9px 11px;border-radius:6px 6px 0 0;
-  font:bold 11.5px Arial,sans-serif;letter-spacing:.3px}
-/* Narrower screens give the rail less room rather than none: it is narrowed,
-   never hidden, because hiding it is the thing this stopped doing. */
-@media (max-width:1240px){ .left-col{width:220px} }
+/* The language rail is the right panel's Language tab (owner, December
+   2026). It is never printed: it is working material, not the form. */
 @media print{ .left-col{display:none!important} }
-@media screen{
-}
 </style>
 <style>
 /* Two stacked scrollers. The column stops scrolling as a whole and becomes the
@@ -580,8 +468,6 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
    changed at release, these !important rules are the only way to give the
    banner SF-328's look and to stop it sitting sticky over the top bar. */
 #demoBanner{position:static!important;background:#7a3e00!important;font:700 12.5px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif!important;letter-spacing:0!important;padding:4px 10px!important}
-/* The form's sticky columns start below the sticky top bar. */
-.panel-col{top:60px;height:calc(100vh - 72px);max-height:calc(100vh - 72px)}
 
 /* buttons. .dash-btn and .pbtn are DD-254's names for the same control. */
 .btn,.dash-btn,.pbtn,.dash-card-more-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:6px 12px;font:inherit;font-size:13px;font-weight:400;line-height:1.3;cursor:pointer;text-decoration:none;text-transform:none;letter-spacing:0;box-shadow:none;white-space:nowrap}
@@ -735,6 +621,135 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 .dash-welcome{max-width:520px;margin:30px auto;text-align:center;padding:36px 32px}
 .dash-welcome h2{margin:0 0 8px}
 .dash-welcome p{color:var(--muted);margin:0 0 20px}
+
+/* ── form layout ────────────────────────────────────────────────────────────
+   SF-328's three columns: the section list, the form, and the panel, under a
+   formbar that carries the draft's title, Previous/Next and the exports. The
+   form keeps the light tokens in both themes (they are declared on .fw), so
+   the DD-254 reads on screen as the paper it prints as. */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+#draftBar{max-width:1520px;margin:16px auto 0;padding:0 18px}
+.formbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.formbar h1{font-size:18px;line-height:1.3}
+.formbar .wizard-nav{display:flex;align-items:center;gap:8px}
+#stepErrorText{font-size:12px;font-weight:600;color:var(--muted)}
+#stepErrorText:empty{display:none}
+#tplChangedBanner{margin:0 0 12px}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr) 340px;gap:14px;align-items:start;max-width:1520px;margin:0 auto;padding:0 18px 24px}
+.form-col{min-width:0}
+/* The scrolling view shows every section at once, so the list beside it has
+   nothing to switch between and goes (#wpDots hides, above). What is left of
+   the column, the "next incomplete field" jump, sits over the form. */
+body.wiz-scroll .layout{grid-template-columns:minmax(0,1fr) 340px}
+body.wiz-scroll .stepnav{grid-column:1;grid-row:1;position:static}
+body.wiz-scroll .form-col{grid-column:1;grid-row:2}
+body.wiz-scroll .panel-col{grid-column:2;grid-row:1 / span 2}
+
+/* section list */
+.stepnav{position:sticky;top:62px}
+#wpDots{display:flex;flex-direction:column;gap:4px}
+.wp-dot{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:7px 10px;font:inherit;font-size:13px;line-height:1.3;cursor:pointer}
+.wp-dot:hover{border-color:var(--accent)}
+.wp-dot small{display:block;font-size:11.5px;font-weight:400;color:var(--muted)}
+.wp-dot.wp-current{border-color:var(--blue);box-shadow:inset 3px 0 0 var(--blue);font-weight:600}
+.wp-mark{flex:none;min-width:20px;height:20px;border-radius:10px;padding:0 6px;display:grid;place-items:center;font-size:11.5px;font-weight:600}
+.wp-mark-bad{color:var(--err);background:var(--err-bg)}
+.wp-mark-ok{color:var(--ok)}
+/* .bpbtn: the completion tools' buttons (the next-incomplete-field jump below
+   the list, and the helpers inside the form), as SF-328's small button. */
+.bpbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:3px 9px;margin:3px 3px 0 0;background:var(--card);color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
+.bpbtn:hover{border-color:var(--accent)}
+.bpbtn:disabled{opacity:.6;cursor:default}
+.stepnav #completionNext{width:100%;margin:8px 0 0}
+
+/* the form column */
+.fw{background:var(--bg);color:var(--ink);border-radius:8px}
+/* The marking bars run the full width, like the demo banner: they are
+   markings, not decoration. updateBanner sets the colour for CUI. */
+.cls-banner{display:block;text-align:center;background:var(--mark-u);color:#fff;padding:3px 8px;font-size:12px;font-weight:700;letter-spacing:.8px}
+.wizard-progress{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:0 4px}
+.wp-text{flex:1;font-size:13px;font-weight:600;color:var(--ink)}
+.wp-bar{display:none}
+.ffoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:4px 4px 10px;font-size:12px;color:var(--muted)}
+
+/* "This DD-254": the form's identity and the settings that apply to all of
+   it, as a plain card at the top of the first section. */
+.dd-card h2{margin-bottom:4px}
+.dd-card p{margin:2px 0}
+.dd-card .top-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 8px}
+.dd-card .top-bar select{width:auto;min-width:260px}
+.dd-cls-lbl{font-size:12px;font-weight:600;color:var(--muted)}
+.dd-sap{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--mark-cui);border-radius:6px;padding:4px 10px;background:var(--mark-cui-bg);color:var(--mark-cui);font-size:13px;font-weight:600;cursor:pointer}
+.dd-sap input{accent-color:var(--mark-cui)}
+.dd-card .dd-card-note{border-left:3px solid var(--warn);border-radius:0 5px 5px 0;background:var(--warn-bg);padding:6px 8px;margin:8px 0 6px}
+
+/* item cards */
+.fw .sec{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.fw .sec-hdr{font-size:17px;font-weight:600;line-height:1.25;color:var(--ink);margin:4px 4px 10px}
+.sec-row{gap:14px}
+.ilabel{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.inum{flex:none;min-width:30px;height:30px;border-radius:15px;padding:0 6px;display:grid;place-items:center;background:var(--navy2);color:#fff;font-size:13px;font-weight:700}
+.ititle{padding-top:5px;font-size:14px;font-weight:600;line-height:1.35;color:var(--ink)}
+/* Instructions read as SF-328's help text: muted, no box. The rules inside
+   them are its .find notes, red for what is required or forbidden, amber
+   for what is recommended. */
+.inst-box{margin:4px 0 8px;font-size:12.5px;color:var(--muted)}
+.inst-box summary{color:var(--info);font-weight:600}
+.inst-box .rule-r,.inst-box .rule-w,.inst-box .rule-n{border-left:3px solid var(--err);border-radius:0 5px 5px 0;background:var(--err-bg);color:var(--ink);padding:6px 8px;margin:6px 0;font-size:12.5px}
+.inst-box .rule-w{border-left-color:var(--warn);background:var(--warn-bg)}
+.inst-box .rule-r::before,.inst-box .rule-w::before,.inst-box .rule-n::before{font-weight:600}
+.inst-box .rule-r::before{content:'Required: ';color:var(--err)}
+.inst-box .rule-w::before{content:'Recommended: ';color:var(--warn)}
+.inst-box .rule-n::before{content:'Do not: ';color:var(--err)}
+.yn{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.yn label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:4px 12px;background:var(--card);font-size:13px;cursor:pointer;user-select:none}
+.yn label:has(input:checked){border-color:var(--blue);background:var(--info-bg);font-weight:600}
+.cbi{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);cursor:pointer}
+.cbi:hover{border-color:var(--accent)}
+.cbi.on,.cbi:has(input:checked){border-color:var(--blue);background:var(--info-bg)}
+.cbl{flex:1;font-size:12.5px;line-height:1.4}
+.cbl .ck{font-weight:600;color:var(--ink)}
+
+/* the panel: search, then Cross-checks, Language and Guides & checklist as
+   tabs. Each pane keeps its heading for screen readers; the tab shows it. */
+.panel-col{position:sticky;top:62px;align-self:start;height:calc(100vh - 74px);max-height:calc(100vh - 74px);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.panel-col .rpanel{background:none;box-shadow:none;border-radius:0}
+.panel-col .left-col{flex:1 1 0;min-height:120px;overflow-y:auto}
+.panel-col .rp-hdr,.panel-col .lb-hdr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.panel-col .guide-search-wrap{position:relative}
+.rp-tabs{display:flex;flex-wrap:wrap;gap:4px}
+.rp-tabs [role=tab]{border:1px solid var(--line);border-radius:6px;padding:3px 9px;background:var(--card);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer}
+.rp-tabs [role=tab]:hover{border-color:var(--accent)}
+/* Blue, not SF-328's navy2: in the dark theme navy2 barely separates the
+   chosen tab from the others, and Language is only reached through its tab. */
+.rp-tabs [aria-selected=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.rp-section{padding:10px 2px;border-bottom:1px solid var(--line)}
+.rp-section:last-child{border-bottom:0}
+.panel-col.collapsed .rp-tabs,.panel-col.collapsed .left-col,.panel-col.collapsed .guide-search-wrap{display:none}
+.lb-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+
+/* page footer */
+.app-foot{max-width:1520px;margin:0 auto;padding:10px 18px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}
+.app-foot a{color:var(--muted)}
+
+/* One column below SF-328's breakpoint: the list wraps into a row above the
+   form and the panel follows it, keeping its height so each pane scrolls. */
+@media (max-width:1180px){
+  .layout,body.wiz-scroll .layout{grid-template-columns:minmax(0,1fr)}
+  body.wiz-scroll .stepnav,body.wiz-scroll .form-col,body.wiz-scroll .panel-col{grid-column:auto;grid-row:auto}
+  .stepnav,.panel-col{position:static}
+  .panel-col{max-height:none}
+  #wpDots{flex-direction:row;flex-wrap:wrap}
+  .wp-dot{width:auto}
+}
+/* Print is the form alone. !important because #draftBar's display is set
+   inline by showFormView. */
+@media print{
+  .topbar,.notice,#draftBar,.stepnav,.dd-card .dd-card-hint,.dd-card .dd-card-note,.app-foot{display:none!important}
+  .layout{display:block;max-width:none;padding:0}
+  .fw{background:#fff}
+  .fw .sec{break-inside:avoid-page}
+}
 </style>
 </head>
 <body>
@@ -840,77 +855,71 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 </div>
 </div>
 <div id="dashDiff" style="display:none;position:fixed;inset:0;background:rgba(20,26,34,.55);z-index:1000;overflow:auto;" role="dialog" aria-modal="true" aria-label="Compare two DD-254 revisions" onclick="if(event.target===this)this.style.display='none'"></div>
-<div id="draftBar" style="display:none;max-width:1280px;margin:6px auto;padding:6px 14px;background:#e4e8ec;border:1px solid #b8c0c8;border-radius:5px;font-family:Arial,sans-serif;font-size:11.5px;color:#3a4552;">
-  <button class="pbtn" style="font-size:11px;padding:4px 12px;margin-right:12px;" onclick="showDashView()">← Dashboard</button>
-  <strong id="draftBarTitle">Untitled draft</strong> <button title="Rename" onclick="dashRename(DASH.current)" style="background:none;border:none;cursor:pointer;font-size:12px;color:#6a7888;">✏</button>
-  <span id="draftBarSaved" style="color:#6a7888;margin-left:10px;"></span>
-  <div id="tplChangedBanner" role="alert" style="display:none;margin-top:6px;padding:6px 10px;background:#fdf3d8;border:1px solid #e0b860;border-radius:4px;color:#6b4300;font-size:11.5px;line-height:1.6;"></div>
+<div class="cls-banner" id="clsBanner">UNCLASSIFIED</div>
+<div id="draftBar" style="display:none;">
+<div class="formbar">
+  <h1 id="draftBarTitle">Untitled draft</h1>
+  <button type="button" class="btn small" title="Rename this draft" onclick="dashRename(DASH.current)">Rename</button>
+  <span id="draftBarSaved" class="muted small"></span>
+  <div class="sp"></div>
+  <div class="wizard-nav" id="wizardNav">
+    <div id="stepErrorText" role="status"></div>
+    <button type="button" class="btn btn-prev" onclick="prevStep()" id="btnPrev">◀ Previous</button>
+    <button type="button" class="btn btn-next" onclick="nextStep()" id="btnNext">Next</button>
+  </div>
+  <button type="button" class="btn primary" onclick="exportOfficialXFA(this)">Export Official DD-254 (PDF)</button>
+  <div class="dash-manage">
+    <button type="button" class="btn" aria-haspopup="true" onclick="exportMenuToggle(event)">More exports ▾</button>
+    <div id="exportMenu" class="dash-manage-menu" style="display:none;">
+      <div class="dash-menu-section">
+        <div class="dash-menu-hdr">Worksheets</div>
+        <button class="dash-menu-item" onclick="exportPrep254()">📋 DD-254 Preparer's Worksheet</button>
+        <button class="dash-menu-item" onclick="coPackageExport()">✍️ Contracting Officer Review Package</button>
+      </div>
+      <div class="dash-menu-section">
+        <div class="dash-menu-hdr">Draft file</div>
+        <button class="dash-menu-item" onclick="saveWorkspace()">💾 Save Draft Workspace (.json)</button>
+        <button class="dash-menu-item" onclick="document.getElementById('loadJson').click()">📂 Load Draft…</button>
+      </div>
+      <div class="dash-menu-section">
+        <div class="dash-menu-hdr">Other</div>
+        <button class="dash-menu-item" onclick="window.print()">🖨 Print</button>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="loadJson" accept=".json" style="display:none;" onchange="loadWorkspace(event)">
+</div>
+<div id="tplChangedBanner" role="alert" class="dash-note warn" style="display:none;"></div>
 </div>
 
 <div class="layout">
-<aside class="left-col" id="workflowLeftBanner" role="complementary" aria-label="Standard and contract language for this DD-254"></aside>
+<nav class="stepnav" aria-label="Form sections"><div id="wpDots"></div></nav>
 <div class="form-col" role="main" id="mainFormContent">
 <div class="fw">
-<div class="cls-banner" id="clsBanner">UNCLASSIFIED</div>
-<div class="fh">
-<h1>Department of Defense<br>Contract Security Classification Specification<br><span style="font-size:10px;font-weight:normal;color:#7090b0;">DD Form 254 · APR 2018 · OMB 0704-0567 (Exp. Aug 31, 2028) · <span id="toolVer">Tool</span> · <span id="releaseVer">DD254 Interactive</span></span></h1>
-<div class="omb">The requirements of the National Industrial<br>Security Program (NISP) apply to all security<br>aspects of this effort involving classified information.</div>
+<div class="wizard-progress" id="wizardProgress">
+    <div class="wp-text" id="wpText">Step 1 of 8</div>
+    <div class="wp-bar"><div class="wp-fill" id="wpFill"></div></div>
+    <button type="button" id="wizViewBtn" class="btn small" onclick="wizToggleView()" title="Switch between stepping through one section at a time and showing the whole form on one scrolling page">&#9637; Step by step</button>
 </div>
 
-<div class="top-controls" style="display:flex;gap:10px;margin-bottom:15px;align-items:center;flex-wrap:wrap;background:#edf2f7;padding:10px;border-radius:6px;border:1px solid #c0d0e0;">
-    <button class="pbtn pbtn-secondary" onclick="saveWorkspace()" style="font-size:12px;padding:6px 14px;">Save Draft Workspace (.json)</button>
-    <button class="pbtn pbtn-tertiary" onclick="document.getElementById('loadJson').click()" style="font-size:12px;padding:6px 14px;">Load Draft</button>
-    <input type="file" id="loadJson" accept=".json" style="display:none;" onchange="loadWorkspace(event)">
-    <div style="flex-grow:1;"></div>
-    <div class="guide-search-wrap" style="position:relative;min-width:220px;">
-      <input type="search" id="guideSearchBox" placeholder="🔎 Search field guidance…" autocomplete="off"
-        oninput="guideSearch(this.value)" onkeydown="if(event.key==='Escape'){this.value='';guideSearch('');this.blur();}"
-        style="width:100%;font-size:12px;padding:6px 10px;border:1px solid #c0d0e0;border-radius:5px;">
-      <div id="guideSearchResults" class="guide-search-results" style="display:none;"></div>
-    </div>
-</div>
-
-
-
+<div class="wizard-step" id="step0">
+<section class="card dd-card" aria-labelledby="ddCardTitle">
+<h2 id="ddCardTitle">This DD-254</h2>
+<p class="muted small dd-card-form">Department of Defense · Contract Security Classification Specification · DD Form 254 · APR 2018 · OMB 0704-0567 (Exp. Aug 31, 2028) · <span id="toolVer">Tool</span> · <span id="releaseVer">DD254 Interactive</span></p>
+<p class="muted small">The requirements of the National Industrial Security Program (NISP) apply to all security aspects of this effort involving classified information.</p>
 <div class="top-bar">
-<label style="display:inline-flex;align-items:center;gap:5px;background:#5c1a8a;color:#fff;padding:3px 9px;border-radius:4px;font-weight:bold;" title="Flag this DD-254 as administered under a Special Access Program. SAP-specific rules and DoDM 5205.07 references only apply when this is set.">
-<input type="checkbox" id="sapFlag" onchange="if(typeof run==='function')run()" style="accent-color:#fff;"> SAP DD-254</label>
-<label>Classification when filled in:</label>
+<label class="dd-sap" title="Flag this DD-254 as administered under a Special Access Program. SAP-specific rules and DoDM 5205.07 references only apply when this is set.">
+<input type="checkbox" id="sapFlag" onchange="if(typeof run==='function')run()"> SAP DD-254</label>
+<label for="clsSel" class="dd-cls-lbl">Classification when filled in</label>
 <select id="clsSel" onchange="updateBanner()">
 <option value="">UNCLASSIFIED</option>
 <option value="CUI">CUI — Controlled Unclassified Information</option>
 </select>
-<span style="font-size:10px;color:#9aa8b4;margin-left:8px;">This tool supports UNCLASSIFIED or CUI entries only. Never enter classified content or upload classified attachments. A classified DD Form 254 must be prepared on an approved system.</span>
 </div>
-<div class="print-bar">
-<span>Expand the <strong>▶ Instructions</strong> panels in each field for detailed conditional rules · Right panel shows live validation</span>
-<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-<button class="pbtn pbtn-primary" onclick="exportOfficialXFA(this)" style="font-size:12px;padding:8px 22px;">Export Official DD-254 (PDF)</button>
-<div style="position:relative;">
-<button class="pbtn pbtn-secondary" onclick="exportMenuToggle(event)" style="font-size:12px;padding:8px 18px;">More exports ▾</button>
-<div id="exportMenu" class="dash-manage-menu" style="display:none;right:0;left:auto;transform:none;">
-<div class="dash-menu-section">
-<div class="dash-menu-hdr">Worksheets</div>
-<button class="dash-menu-item" onclick="exportPrep254()">📋 DD-254 Preparer's Worksheet</button>
-<button class="dash-menu-item" onclick="coPackageExport()">✍️ Contracting Officer Review Package</button>
-</div>
-<div class="dash-menu-section">
-<div class="dash-menu-hdr">Other</div>
-<button class="dash-menu-item" onclick="window.print()">🖨 Print</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-
-<div class="wizard-progress" id="wizardProgress" role="navigation" aria-label="Form step navigation">
-    <button type="button" id="wizViewBtn" onclick="wizToggleView()" title="Switch between stepping through one section at a time and showing the whole form on one scrolling page" style="float:right;background:#eef1f4;border:1px solid #b0bac6;border-radius:4px;cursor:pointer;font-size:10.5px;padding:3px 9px;font-family:Arial,sans-serif;color:#2b3440;">&#9637; Step by step</button>
-    <div class="wp-text" id="wpText">Step 1 of 8</div>
-    <div class="wp-bar"><div class="wp-fill" id="wpFill"></div></div>
-    <div id="wpDots"></div>
-</div>
-
-<div class="wizard-step" id="step0"><div class="sec">
+<p class="small dd-card-note">This tool supports UNCLASSIFIED or CUI entries only. Never enter classified content or upload classified attachments. A classified DD Form 254 must be prepared on an approved system.</p>
+<p class="muted small dd-card-hint">Expand the <strong>▶ Instructions</strong> panels in each field for detailed conditional rules · The Cross-checks tab shows live validation</p>
+</section>
+<div class="sec">
 <div class="sec-row">
 <div class="sc sc2">
 <div class="ilabel"><span class="inum">1a</span><span class="ititle">FCL Level Required <span class="req">*</span></span></div>
@@ -1863,21 +1872,27 @@ function sanitizePdfText(t){return String(t==null?'':t).replace(/[\u2018\u2019\u
 <div class="alert alert-r" id="a18bReq" style="display:none;">⚠️ <strong>REQUIRED (Subcontract):</strong> Item 18b (Subcontractor FSO) must be checked — distribution to the subcontractor FSO is required when this is a subcontract DD Form 254.</div>
 </div>
 
-</div><!-- /step7 --><div class="wizard-nav" id="wizardNav">
-    <button class="btn-prev" onclick="prevStep()" id="btnPrev">Previous</button>
-    <div style="font-size:11px;color:var(--muted);font-weight:bold;" id="stepErrorText"></div>
-    <button class="btn-next" onclick="nextStep()" id="btnNext">Next</button>
-</div>
+</div><!-- /step7 -->
 
 <div class="ffoot">
 <span>DD FORM 254, APR 2018 · Interactive Guided Edition · <a class="src-link" href="https://www.acquisition.gov/far/4.402" target="_blank" rel="noopener">FAR 4.402(d)(1)</a></span>
 <span><a class="src-link" href="https://www.ecfr.gov/current/title-32/part-117" target="_blank" rel="noopener">NISPOM: 32 CFR Part 117</a></span></div>
 </div><!-- /fw -->
 </div><!-- /form-col -->
-<div class="panel-col" role="complementary" aria-label="Live validation, checklist and templates">
-<button type="button" class="rpanel-toggle" aria-expanded="true" onclick="toggleRpanel(this)"><span>Validation &amp; Checklist</span><span class="rpanel-toggle-caret">▾</span></button>
-<div class="rpanel" id="rpanelValidation">
-<div class="rp-hdr">Live Validation</div>
+<div class="panel-col" role="complementary" aria-label="Cross-checks, language, guides and checklist">
+<button type="button" class="rpanel-toggle" aria-expanded="true" onclick="toggleRpanel(this)"><span>Cross-checks, language &amp; checklist</span><span class="rpanel-toggle-caret">▾</span></button>
+<div class="guide-search-wrap">
+  <input type="search" id="guideSearchBox" placeholder="🔎 Search field guidance…" aria-label="Search field guidance" autocomplete="off"
+    oninput="guideSearch(this.value)" onkeydown="if(event.key==='Escape'){this.value='';guideSearch('');this.blur();}">
+  <div id="guideSearchResults" class="guide-search-results" style="display:none;"></div>
+</div>
+<div class="rp-tabs" role="tablist" aria-label="Panel" onkeydown="rpTabKey(event)">
+  <button type="button" role="tab" id="rpTabChecks" aria-controls="rpanelValidation" aria-selected="true" onclick="rpTab(this)">Cross-checks</button>
+  <button type="button" role="tab" id="rpTabLang" aria-controls="workflowLeftBanner" aria-selected="false" tabindex="-1" onclick="rpTab(this)">Language</button>
+  <button type="button" role="tab" id="rpTabGuides" aria-controls="rpanelChecklist" aria-selected="false" tabindex="-1" onclick="rpTab(this)">Guides &amp; checklist</button>
+</div>
+<div class="rpanel" id="rpanelValidation" role="tabpanel" aria-labelledby="rpTabChecks">
+<div class="rp-hdr" role="heading" aria-level="2">Cross-checks</div>
 <div class="rp-section">
 <h4 class="sev-error">Errors &amp; Required Actions</h4>
 <div id="errorsPanel" role="alert" aria-live="assertive"><div class="check-item"><span class="ci-icon ci-pending">—</span><span class="ci-text">Complete form fields to see validation</span></div></div>
@@ -1906,12 +1921,14 @@ function sanitizePdfText(t){return String(t==null?'':t).replace(/[\u2018\u2019\u
 <!-- The panel is two scrollers rather than one. Validation findings stay in
      their own window while the operator's checklist and the single DD-254
      template feature remain independently reachable. -->
-<div class="rpanel" id="rpanelChecklist">
-<div class="rp-hdr">Checklist &amp; Templates</div>
-<!-- Standard Language and Contract Templates That Fit were here. Both are on
-     the permanent left rail now, where they can actually insert: two lists of
-     the same library, one of which could only look, taught operators to
-     distrust whichever one they happened to be reading. -->
+<aside class="left-col" id="workflowLeftBanner" role="tabpanel" aria-labelledby="rpTabLang" hidden></aside>
+
+<div class="rpanel" id="rpanelChecklist" role="tabpanel" aria-labelledby="rpTabGuides" hidden>
+<div class="rp-hdr" role="heading" aria-level="2">Guides &amp; checklist</div>
+<!-- Standard Language and Contract Templates That Fit were here. Both are in
+     the Language tab now, where they can actually insert: two lists of the
+     same library, one of which could only look, taught operators to distrust
+     whichever one they happened to be reading. -->
 <div class="rp-section">
 <h4>Security Classification Guides</h4>
 <div id="scgPanel" style="font-family:Arial,sans-serif;">No classification guides saved.</div>
@@ -1980,8 +1997,27 @@ function sanitizePdfText(t){return String(t==null?'':t).replace(/[\u2018\u2019\u
 </div><!-- /panel-col -->
 </div><!-- /layout -->
 <script>
+/* The right panel's three panes are tabs (owner, December 2026). The choice
+   is not stored: every page load opens on Cross-checks, so no choice made
+   once can keep the Language tab out of sight from then on. */
+function rpTab(btn){
+  document.querySelectorAll('.rp-tabs [role="tab"]').forEach(function(t){
+    const on=(t===btn);
+    t.setAttribute('aria-selected',on?'true':'false');
+    t.tabIndex=on?0:-1;
+    const p=document.getElementById(t.getAttribute('aria-controls'));
+    if(p) p.hidden=!on;
+  });
+}
+function rpTabKey(ev){
+  const tabs=Array.from(document.querySelectorAll('.rp-tabs [role="tab"]'));
+  const i=tabs.indexOf(document.activeElement); if(i<0) return;
+  const j={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i-1+tabs.length)%tabs.length,Home:0,End:tabs.length-1}[ev.key];
+  if(j===undefined) return;
+  ev.preventDefault(); rpTab(tabs[j]); tabs[j].focus();
+}
 function toggleRpanel(btn){ var pc=document.querySelector('.panel-col'); if(!pc) return; var c=pc.classList.toggle('collapsed'); if(btn){ btn.setAttribute('aria-expanded',String(!c)); var car=btn.querySelector('.rpanel-toggle-caret'); if(car) car.textContent=c?'\u25B8':'\u25BE'; } }
-(function(){ try{ if(window.matchMedia&&window.matchMedia('(max-width:1080px)').matches){ var pc=document.querySelector('.panel-col'); if(pc){ pc.classList.add('collapsed'); var b=pc.querySelector('.rpanel-toggle'); if(b){ b.setAttribute('aria-expanded','false'); var car=b.querySelector('.rpanel-toggle-caret'); if(car) car.textContent='\u25B8'; } } } }catch(e){} })();
+(function(){ try{ if(window.matchMedia&&window.matchMedia('(max-width:1180px)').matches){ var pc=document.querySelector('.panel-col'); if(pc){ pc.classList.add('collapsed'); var b=pc.querySelector('.rpanel-toggle'); if(b){ b.setAttribute('aria-expanded','false'); var car=b.querySelector('.rpanel-toggle-caret'); if(car) car.textContent='\u25B8'; } } } }catch(e){} })();
 </script>
 <script>
 // ── STATE ──────────────────────────────────────────────────────
@@ -3599,11 +3635,11 @@ function attachCopy(btn){
 
 
 <!-- Classification banner — sits between document and attribution block -->
-<div id="clsBannerBottomWrap"><div class="cls-banner" id="clsBannerBottom" style="max-width:1280px;margin:0 auto;letter-spacing:2px;">UNCLASSIFIED</div></div>
+<div id="clsBannerBottomWrap"><div class="cls-banner" id="clsBannerBottom">UNCLASSIFIED</div></div>
 
-<div style="background:#2b3440;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:Arial,sans-serif;font-size:10.5px;max-width:1280px;margin:0 auto;width:1060px;height:35px;position:static;text-align:center;">
-  <span style="color:#c8d0d8;font-weight:bold;">Built by Darin Adams</span>
-  <a id="_attr_pers" style="color:#9ab4c8;text-decoration:none;font-weight:bold;"></a>
+<div class="app-foot">
+  <span>Built by Darin Adams</span>
+  <a id="_attr_pers"></a>
 </div>
 <script>(function(){var p=['darinadams','@','darinadams','.org'].join('');var ap=document.getElementById('_attr_pers');if(ap){ap.href='mailto:'+p;ap.textContent=p;}})();</script>
 
@@ -14006,10 +14042,10 @@ function tplChangeRender(i){
   const host=document.getElementById('tplChangedBanner'); if(!host) return;
   if(!i||!(window.DASH&&DASH.current)){ host.style.display='none'; host.innerHTML=''; return; }
   host.style.display='block';
-  host.innerHTML='<span style="font-weight:bold;">⚠ '+htmlEsc(tplChangeText(i))+'</span>'
-    +'<span style="display:inline-flex;gap:6px;margin-left:10px;">'
-    +(i.missing?'':'<button type="button" id="tplChangeUpdate" onclick="tplChangeUpdate()" style="background:#17427d;color:#fff;border:none;border-radius:4px;padding:3px 10px;font-size:11px;font-weight:bold;cursor:pointer;">Update to new template</button>')
-    +'<button type="button" id="tplChangeKeep" onclick="tplChangeKeep()" style="background:#fff;color:#7a4a00;border:1px solid #c9a24a;border-radius:4px;padding:3px 10px;font-size:11px;cursor:pointer;">Keep this version</button></span>';
+  host.innerHTML='<b>⚠ '+htmlEsc(tplChangeText(i))+'</b>'
+    +'<span class="row">'
+    +(i.missing?'':'<button type="button" id="tplChangeUpdate" class="btn primary small" onclick="tplChangeUpdate()">Update to new template</button>')
+    +'<button type="button" id="tplChangeKeep" class="btn small" onclick="tplChangeKeep()">Keep this version</button></span>';
 }
 async function tplChangeUpdate(){
   const i=tplChangeInfo(); if(!i||i.missing||!DASH.current) return false;
@@ -15245,8 +15281,8 @@ function lbRender(){
   let ctCount=0;
   try{ const cs=ctPanelState(); ctCount=cs.match.length; }catch(e){}
   host.innerHTML=
-     '<div class="lb-hdr">Language for this DD-254</div>'
-    +'<div class="lb-card" id="lbStandard" style="border-radius:0 0 6px 6px;border-top:none;">'
+     '<div class="lb-hdr" role="heading" aria-level="2">Language for this DD-254</div>'
+    +'<div class="lb-card" id="lbStandard">'
       +'<div style="font-size:10.5px;color:#5a6a80;line-height:1.45;margin-bottom:6px;">'
         +'Showing <b>'+lbEsc(scenName)+'</b> wording, because of what this DD-254 is. '
         +'Entries marked <i>Either</i> always appear.</div>'
@@ -18266,6 +18302,10 @@ function wizStepErrors(){
   });
   return out;
 }
+/* Section names for the list beside the form, in wizard order. */
+const WP_NAMES=[['Clearance and type','Items 1\u20135'],['Contractors','Items 6\u20138'],['Procurement','Item 9'],
+  ['Access','Item 10'],['Performance','Item 11'],['Release and guidance','Items 12\u201315'],
+  ['Certification','Items 16\u201317'],['Distribution','Item 18']];
 function renderWpDots(){
   const host=document.getElementById('wpDots'); if(!host) return;
   const errs=wizStepErrors();
@@ -18273,10 +18313,15 @@ function renderWpDots(){
   for(let i=0;i<WIZ_TOTAL;i++){
     const bad=errs[i]>0;
     const cls=(i===WIZ_STEP?'wp-current':(i<WIZ_STEP?'wp-done':''))+(bad?' wp-bad':'');
+    /* The visible name is the accessible name; the state follows it in text
+       a screen reader reads and the eye does not need. */
     const mark=bad?('<span class="wp-mark wp-mark-bad" aria-hidden="true">'+errs[i]+'</span>')
                   :(i<WIZ_STEP?'<span class="wp-mark wp-mark-ok" aria-hidden="true">\u2713</span>':'');
     const state=bad?(', '+errs[i]+' outstanding'):(i<WIZ_STEP?', complete':'');
-    html+='<button type="button" class="wp-dot '+cls+'" title="Go to step '+(i+1)+(bad?' \u2014 '+errs[i]+' outstanding':'')+'" aria-label="Go to step '+(i+1)+(i===WIZ_STEP?' (current)':'')+state+'" onclick="showStep('+i+')">'+(i+1)+mark+'</button>';
+    const nm=WP_NAMES[i]||['Step '+(i+1),''];
+    html+='<button type="button" class="wp-dot '+cls+'"'+(i===WIZ_STEP?' aria-current="step"':'')
+      +' title="Go to step '+(i+1)+(bad?' \u2014 '+errs[i]+' outstanding':'')+'" onclick="showStep('+i+')">'
+      +'<span class="wp-name">'+(i+1)+'. '+nm[0]+'<small>'+nm[1]+'</small><span class="vh">'+state+'</span></span>'+mark+'</button>';
   }
   host.innerHTML=html;
 }

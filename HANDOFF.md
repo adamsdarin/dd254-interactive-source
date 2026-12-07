@@ -17,6 +17,40 @@ At packaging: 1720 assertions, 0 failures (13 new in section 164, none
 restated). check_scripts, check_release_tools, check_documentation,
 check_manifest and verify_pdflib pass.
 
+**In progress, not released: v3.0.0, the SF-328 redesign (branch
+`claude/sf328-design-redesign-88e1d1`).** Owner request (December 2026):
+"Redesign DD-254 Interactive so it looks and works like SF328 Interactive" -
+design only, no behaviour, storage, rule or export changes. Owner's answers:
+the language column becomes a right-panel tab; a plain "This DD-254" card
+replaces the dark DoD header; the release is v3.0.0; no new behaviour. The
+work is in `01_TOOL/redesign_wip/dd254_redesign.htm`, outside the build glob,
+and becomes `DD254_Interactive_v3.0.0.HTM` at release. Nothing pushed, tagged
+or published.
+
+- Phase 1 (f83ab45): SF-328's tokens are the only palette; dark theme is a
+  token swap; the form (`.fw`) keeps the light tokens so it stays white.
+- Phase 2 (a259d33): SF-328 shell (top bar, notice) and dashboard; 79 old
+  rules retired. 1720/0, smoke passes on build and demo.
+- Phase 3: SF-328's form layout. Grid 210px / flexible / 340px, one column
+  under 1180px (the panel's collapse toggle moved from 1080px to match).
+  `#wpDots` is the section list (`renderWpDots` emits named buttons, same
+  `showStep` handler and error counts); `#draftBar` is the formbar (title,
+  Rename, Previous/Next inside `#wizardNav`, Export, More exports, which now
+  also holds Save/Load Draft Workspace); the "This DD-254" card opens step 1
+  and holds `#toolVer`, `#releaseVer`, `#sapFlag`, `#clsSel`. The panel holds
+  the guide search and three tabs (`rpTab`, not stored): Cross-checks
+  (`#rpanelValidation`), Language (`#workflowLeftBanner`, moved in), Guides &
+  checklist (`#rpanelChecklist`). Marking bars run the full width;
+  instructions read as SF-328's help text with sentence-case rule notes.
+  Restated tests: section 68's heading text, section 131's rail-width test
+  (now: the rail is a tab of the panel) and title, and the OMB-line test
+  (reads the card's form line, not the first h1, which is now the draft
+  title); one test added (the tab swaps panes and stores nothing). 1721/0,
+  smoke passes on build and demo.
+- Known, for phases 4-5: in the dark theme the panel's findings and guide
+  cards, and some inline-styled inputs inside the form, keep light-theme
+  literals (they predate the redesign).
+
 **After v2.28.0, not released (branch `fix/notices-and-smoke-diagnostics`).**
 Two defects found while building the SF-328 tool on this pattern, fixed at
 the owner's request ("fix the DD-254 defects too"). Neither touches a build.

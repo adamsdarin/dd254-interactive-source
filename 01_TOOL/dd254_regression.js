@@ -4330,7 +4330,10 @@ t('each panel is named for what it holds', ()=>{
   if(!v||!c) return {v:!!v,c:!!c};
   const vh=v.querySelector('.rp-hdr').textContent.trim();
   const ch=c.querySelector('.rp-hdr').textContent.trim();
-  return (vh==='Live Validation' && /Checklist/.test(ch)) ? true : {vh,ch};
+  /* Restated for the SF-328 redesign (owner request, December 2026): the
+     panes are tabs named as SF-328 names them, and each heading says what its
+     tab says. Was 'Live Validation' and /Checklist/. */
+  return (vh==='Cross-checks' && /checklist/i.test(ch)) ? true : {vh,ch};
 });
 t('validation output lives in the validation panel', ()=>{
   const v=w.document.getElementById('rpanelValidation');
@@ -6232,7 +6235,12 @@ t('the header release name renders from RELEASE_VERSION and agrees with the titl
       && lits.length===1 && lits[0]==='DD254 Interactive v'+rv;
 });
 t('the OMB expiry sits with the OMB number, not with the release name', ()=>{
-  const h=w.document.querySelector('h1').textContent.replace(/\s+/g,' ');
+  /* Restated for the SF-328 redesign (owner request, December 2026: "use the
+     plain card for the form header"). The form's identity line moved from the
+     dark header's h1 into the "This DD-254" card; the page's h1 is now the
+     draft's title, so the line is read from the card. */
+  const el=w.document.querySelector('.dd-card .dd-card-form');
+  const h=(el?el.textContent:'').replace(/\s+/g,' ');
   return /OMB 0704-0567 \(Exp\. Aug 31, 2028\)/.test(h) && !/DD254 Interactive v[\d.]+ \(Exp/.test(h);
 });
 t('the worksheet and the CO package name Items 14 and 15 the way the form does', ()=>{
@@ -9866,9 +9874,13 @@ H('131. v2.12.0 the left language banner (REQ-04)');
 /* The language this DD-254 may use, beside the form instead of two clicks away
    in a repository screen, carrying only what fits the stage. */
 
-t('v2.14.0 there is no way to hide it, and no state pretending otherwise', ()=>{
+t('v2.14.0 no stored choice can hide it', ()=>{
   /* The point of item 1. A tab, a stored choice and a toggle were machinery
-     whose only use was hiding the language an operator most needs to see. */
+     whose only use was hiding the language an operator most needs to see.
+     Restated for the SF-328 redesign (owner request, December 2026: "move
+     the language column into a right-panel tab"). It is a tab again, by the
+     owner's choice, but the choice is still never stored: these names stay
+     gone, and the next test proves the tab writes nothing. */
   const src=fs.readFileSync('dd254.htm','utf8');
   return E("typeof lbToggle")==='undefined'
       && E("typeof lbOpenGet")==='undefined'
@@ -9879,14 +9891,35 @@ t('v2.14.0 there is no way to hide it, and no state pretending otherwise', ()=>{
       ? true : 'the rail can still be hidden';
 });
 
-t('it takes width from the page, never from the form', ()=>{
+t('it is the Language tab of the right panel, and the form keeps its column', ()=>{
+  /* Restated for the SF-328 redesign (owner request, December 2026: "move
+     the language column into a right-panel tab"). Was: the rail is its own
+     300px column that widens the page. Now it is a pane of the panel, and the
+     form keeps SF-328's flexible middle column between the section list and
+     the panel. */
+  const D=w.document, host=D.getElementById('workflowLeftBanner');
+  const tab=D.querySelector('.rp-tabs [role="tab"][aria-controls="workflowLeftBanner"]');
   const src=fs.readFileSync('dd254.htm','utf8');
-  /* The facsimile has a fixed shape. The rail widens the page instead of
-     narrowing the form, and at 1240px it narrows rather than disappears. */
-  return /\.left-col\{width:300px/.test(src)
-      && /\.layout\{max-width:1640px\}/.test(src)
-      && /@media \(max-width:1240px\)\{ \.left-col\{width:220px\} \}/.test(src)
-      ? true : 'rail takes column width';
+  const r={inPanel:!!(host&&host.closest('.panel-col')),
+    tab:!!tab&&/Language/.test(tab.textContent),
+    grid:/\.layout\{display:grid;grid-template-columns:210px minmax\(0,1fr\) 340px/.test(src)};
+  return (r.inPanel&&r.tab&&r.grid) ? true : r;
+});
+
+t('the Language tab shows it and stores nothing', ()=>{
+  /* Added with the tab (owner request, December 2026). Choosing a tab swaps
+     the panes; nothing about the choice is written anywhere. */
+  const D=w.document, lang=()=>D.getElementById('workflowLeftBanner'), checks=()=>D.getElementById('rpanelValidation');
+  E("rpTab(document.getElementById('rpTabLang'))");
+  const shown=!lang().hidden && checks().hidden
+    && D.getElementById('rpTabLang').getAttribute('aria-selected')==='true';
+  E("rpTab(document.getElementById('rpTabChecks'))");
+  const back=lang().hidden && !checks().hidden;
+  const src=fs.readFileSync('dd254.htm','utf8');
+  const i=src.indexOf('function rpTab(');
+  const body=i<0?'':src.slice(i, src.indexOf('function toggleRpanel(', i));
+  const stores=/localStorage|sessionStorage|draftPut|dashTouch|indexedDB/.test(body);
+  return (i>=0 && shown && back && !stores) ? true : {found:i>=0,shown,back,stores};
 });
 
 t('it is not printed', ()=>{
