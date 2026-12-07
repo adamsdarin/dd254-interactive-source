@@ -1,4 +1,4 @@
-BUILD_SHA256 77f30ca38dc6cdd02a24a94df83b5c4cb1524bbd6ff2612c8c0654a4843b19ce
+BUILD_SHA256 c9aa9dcf163e3bcf0cfb19c853832d1489916e6f8b95546395f3efedac4bc48c
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1794,6 +1794,25 @@ BUILD_SHA256 77f30ca38dc6cdd02a24a94df83b5c4cb1524bbd6ff2612c8c0654a4843b19ce
   PASS  assigning a manager with one programme fills it in
   PASS  a manager with several leaves the choice to the operator
 
+### 166. v3.1.0 the modernized workspace: what the new controls say and do
+  PASS  every icon the page asks for is drawn in the page’s own sprite
+  PASS  an icon is decoration: hidden from a screen reader and out of the tab order
+  PASS  the top bar says which page is current, and stops saying it on leaving
+  PASS  a template library names itself in a switcher, and its Import / Export menu opens and closes
+  PASS  the layout switch marks exactly one layout as on, and it is the one in use
+  PASS  no instruction panel opens by itself on a first visit to a section
+  PASS  “Show all instructions” opens every panel, and pressing it again closes them
+  PASS  the bar under the form steps exactly as the bar above it does
+  PASS  the progress line counts sections with nothing outstanding, and the bar is that fraction
+  PASS  the Cross-checks tab and the Checks button carry the count of what is outstanding, in words as well
+  PASS  the Checks drawer says whether it is open, and Escape closes it
+  PASS  Item 3’s rules are open while Item 3 is being filled in and folded after, until the preparer says otherwise
+  PASS  the status tiles are the five filters; the total and the average are figures, not buttons
+  PASS  Delete is the last thing in a card’s menu, never a button on the card itself
+  PASS  a card’s status is a picker showing the status the record has
+  PASS  the filters wait until a first DD-254 exists
+  PASS  the form sheet keeps light paper in the dark theme, and muted text on it stays readable
+
 ### 165. unbatching: a whole batch from its header, or the selected requests from the selection bar
   PASS  the requests inside a batch are stacked one above the other, like the main list
   PASS  the batch header and the selection bar both offer Unbatch
@@ -2077,5 +2096,5 @@ BUILD_SHA256 77f30ca38dc6cdd02a24a94df83b5c4cb1524bbd6ff2612c8c0654a4843b19ce
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1730   FAIL 0
+  PASS 1747   FAIL 0
 ================================

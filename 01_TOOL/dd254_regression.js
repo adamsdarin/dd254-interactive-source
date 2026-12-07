@@ -3269,12 +3269,13 @@ t('the layout choice survives as a stored preference', ()=>{
 });
 await ta('the floating form button and the Settings row cannot disagree', async()=>{
   E("settingsSet('wizView','scroll')");
-  const btn=w.document.getElementById('wizViewBtn').textContent;
+  /* v3.1.0: the switch holds both layouts' names; read the one marked on. */
+  const btn=Array.from(w.document.querySelectorAll('#wizViewBtn [aria-pressed="true"]')).map(b=>b.textContent.trim()).join('|');
   await E("settingsOpen()");
   const checked=Array.from(w.document.querySelectorAll('#settingsView button[role="radio"]'))
     .filter(b=>b.getAttribute('aria-checked')==='true').map(b=>b.textContent);
   E("settingsSet('wizView','step')");
-  return /One page/.test(btn) && checked.some(x=>/One page/.test(x)) ? true : {btn,checked};
+  return btn==='One page' && checked.some(x=>/One page/.test(x)) ? true : {btn,checked};
 });
 await ta('only one layout is ever selected at a time', async()=>{
   await E("settingsOpen()");
@@ -10633,6 +10634,219 @@ await ta('a manager with several leaves the choice to the operator', async()=>{
   E("window.TPL_EDIT=[];tplSave(TPL_SM,[]);");
   return (blank===''&&kept==='BIRCH'&&dropped==='')
       ? true : JSON.stringify({blank,kept,dropped}); });
+
+H('166. v3.1.0 the modernized workspace: what the new controls say and do');
+/* v3.1.0 redrew the interface and moved several controls: the layout switch is
+   two buttons, instruction panels wait to be asked for, Delete went into the
+   card's menu, and below 1180px the right panel is a drawer. Appearance is
+   checked in a browser; what is asserted here is what a preparer or a screen
+   reader depends on: which control is current, what a count says, where a
+   destructive action lives. */
+const MWR=(id,extra)=>Object.assign({id:id,title:'Request '+id,status:'Draft',stage:'orig',createdAt:'2026-12-02T10:00:00.000Z',updatedAt:'2026-12-02T10:00:00.000Z',
+  meta:{},todos:[],dist:[],holds:[],notes:'',workspace:{texts:{},checks:{},radios:{},selects:{},perf:[]}},extra||{});
+/* Earlier sections leave Settings, a template library or the rollup showing:
+   they set the views aside rather than close them. These tests are about
+   which view is showing, so they start from the dashboard alone. */
+const MWRESET=()=>E("window.TPL_EDIT=null;window.TPL_EDIT_KIND='';clearTimeout(DASH.timer);DASH.current=null;DASH.selected.clear();DASH.filterPerson='';DASH.statusFilter='';DASH.search='';DASH.sort='edited';"
+  +"['settingsView','tplView','dashRollupView'].forEach(function(id){document.getElementById(id).style.display='none';});['dashCards','dashStatusCounts'].forEach(function(id){document.getElementById(id).style.display='';});"
+  +"document.body.classList.remove('rp-open','tpl-wide');showDashView();resetFormFields();");
+const MWSRC=fs.readFileSync('dd254.htm','utf8');
+MWRESET(); await wipe();
+
+t('every icon the page asks for is drawn in the page’s own sprite', ()=>{
+  /* A <use> whose symbol is missing draws nothing and fails silently: the
+     button keeps its text but loses its mark. */
+  const have=new Set((MWSRC.match(/<symbol id="i-[a-z0-9-]+"/g)||[]).map(x=>x.slice(14,-1)));
+  const want=new Set((MWSRC.match(/<use href="#i-[a-z0-9-]+"/g)||[]).map(x=>x.slice(14,-1))
+    .concat((MWSRC.match(/\bic\('[a-z0-9-]+'\)/g)||[]).map(x=>x.slice(4,-2))));
+  const missing=Array.from(want).filter(x=>!have.has(x));
+  const outside=(MWSRC.match(/<use [^>]*href="[^#][^"]*"/g)||[]).length;
+  return (have.size>20&&want.size>20&&!missing.length&&!outside) ? true : JSON.stringify({have:have.size,want:want.size,missing,outside});
+});
+t('an icon is decoration: hidden from a screen reader and out of the tab order', ()=>{
+  const h=E("ic('trash')");
+  const stat=Array.from(w.document.querySelectorAll('svg.ico')).filter(s=>s.getAttribute('aria-hidden')!=='true').length;
+  return (/aria-hidden="true"/.test(h)&&/focusable="false"/.test(h)&&/href="#i-trash"/.test(h)&&stat===0) ? true : JSON.stringify({h,stat});
+});
+await ta('the top bar says which page is current, and stops saying it on leaving', async()=>{
+  const cur=id=>w.document.getElementById(id).getAttribute('aria-current');
+  const wrap=w.document.getElementById('dashWrap');
+  await waitFor(()=>cur('navDash')==='page','Dashboard marked current');
+  const a=[cur('navDash'),cur('navSettings'),wrap.getAttribute('data-sub')];
+  await E("settingsOpen()");
+  await waitFor(()=>cur('navSettings')==='page','Settings marked current');
+  const b=[cur('navDash'),cur('navSettings'),wrap.getAttribute('data-sub')];
+  E("settingsClose()");
+  await waitFor(()=>cur('navDash')==='page','Dashboard marked current again');
+  const c=[cur('navDash'),cur('navSettings'),wrap.getAttribute('data-sub')];
+  E("showFormView()");
+  await waitFor(()=>cur('navDash')===null,'neither marked on the form');
+  const d=[cur('navDash'),cur('navSettings')];
+  E("showDashView()");
+  const want=JSON.stringify([['page',null,null],[null,'page','settings'],['page',null,null],[null,null]]);
+  return JSON.stringify([a,b,c,d])===want ? true : JSON.stringify([a,b,c,d]);
+});
+await ta('a template library names itself in a switcher, and its Import / Export menu opens and closes', async()=>{
+  await E("dashTplEdit('fac')");
+  const sel=w.document.getElementById('tplKindSel'), wrap=w.document.getElementById('dashWrap');
+  await waitFor(()=>wrap.getAttribute('data-sub')==='tpl','the template view marked');
+  const first=sel?sel.value:'', kinds=sel?sel.options.length:0, named=sel?sel.getAttribute('aria-label'):'';
+  const menu=w.document.getElementById('tplIoMenu');
+  const shut0=menu.style.display;
+  E("tplIoMenuToggle()"); const open=menu.style.display;
+  w.document.body.click(); const shut1=menu.style.display;
+  const io=Array.from(menu.querySelectorAll('.dash-menu-item')).map(b=>b.textContent.trim());
+  await E("dashTplEdit('cso')");
+  const second=w.document.getElementById('tplKindSel').value;
+  const save=/dashTplSaveNow\(\)/.test(w.document.getElementById('tplView').innerHTML);
+  await E("dashTplDone()");
+  await waitFor(()=>!wrap.hasAttribute('data-sub'),'the template view unmarked');
+  return (first==='fac'&&second==='cso'&&kinds>=8&&named==='Template library'&&shut0==='none'&&open==='block'&&shut1==='none'
+    &&io.some(x=>/^Export/.test(x))&&io.some(x=>/^Import/.test(x))&&save) ? true : JSON.stringify({first,second,kinds,named,shut0,open,shut1,io,save});
+});
+t('the layout switch marks exactly one layout as on, and it is the one in use', ()=>{
+  const on=()=>Array.from(w.document.querySelectorAll('#wizViewBtn button')).filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent.trim());
+  F();
+  E("wizSetView('scroll')"); const a=on(), ac=w.document.body.classList.contains('wiz-scroll');
+  E("wizSetView('step')");   const b=on(), bc=w.document.body.classList.contains('wiz-scroll');
+  return (a.length===1&&a[0]==='One page'&&ac&&b.length===1&&b[0]==='Step by step'&&!bc) ? true : JSON.stringify({a,ac,b,bc});
+});
+t('no instruction panel opens by itself on a first visit to a section', ()=>{
+  /* Owner’s decision, December 2026: collapsed, with one control to open them
+     all. Before v3.1.0 the first visit to each section opened its panels and
+     recorded the visit in dd254_seen_steps. */
+  F(); E("wizSetView('step');localStorage.removeItem('dd254_seen_steps');");
+  w.document.querySelectorAll('.fw details.inst-box').forEach(d=>{ d.open=false; });
+  let opened=0;
+  for(let n=0;n<8;n++){ E("showStep("+n+")"); opened+=w.document.querySelectorAll('.fw details.inst-box[open]').length; }
+  E("showStep(0)");
+  const stored=E("localStorage.getItem('dd254_seen_steps')");
+  return (opened===0&&stored===null&&w.document.querySelectorAll('.fw details.inst-box').length>10) ? true : JSON.stringify({opened,stored});
+});
+t('“Show all instructions” opens every panel, and pressing it again closes them', ()=>{
+  const b=w.document.getElementById('instAllBtn');
+  const all=()=>w.document.querySelectorAll('.fw details.inst-box').length, open=()=>w.document.querySelectorAll('.fw details.inst-box[open]').length;
+  const s0=[b.getAttribute('aria-pressed'),b.textContent,open()];
+  b.click(); const s1=[b.getAttribute('aria-pressed'),b.textContent,open()===all()];
+  b.click(); const s2=[b.getAttribute('aria-pressed'),b.textContent,open()];
+  const want=JSON.stringify([['false','Show all instructions',0],['true','Hide all instructions',true],['false','Show all instructions',0]]);
+  return JSON.stringify([s0,s1,s2])===want ? true : JSON.stringify([s0,s1,s2]);
+});
+t('the bar under the form steps exactly as the bar above it does', ()=>{
+  F(); E("wizSetView('step');showStep(0)");
+  const g=id=>w.document.getElementById(id), txt=id=>g(id).textContent.trim();
+  const a={prev:g('btnPrev2').disabled&&g('btnPrev').disabled, next:[txt('btnNext'),txt('btnNext2')], lbl:txt('stepBarLbl')};
+  g('btnNext2').click();
+  const b={step:E("WIZ_STEP"), lbl:txt('stepBarLbl'), top:txt('wpStepLbl'), sr:txt('wpText'), prev:g('btnPrev2').disabled};
+  E("showStep(7)");
+  const c={next:[txt('btnNext'),txt('btnNext2')]};
+  g('btnPrev2').click();
+  const d=E("WIZ_STEP");
+  E("showStep(0)");
+  return (a.prev&&a.next.join('|')==='Next|Next'&&/^Step 1 of 8/.test(a.lbl)&&b.step===1&&/^Step 2 of 8/.test(b.lbl)&&b.top==='Step 2 of 8'&&/Step 2 of 8/.test(b.sr)&&!b.prev
+    &&c.next.every(x=>/^Done/.test(x))&&d===6) ? true : JSON.stringify({a,b,c,d});
+});
+t('the progress line counts sections with nothing outstanding, and the bar is that fraction', ()=>{
+  F(); RUN(); E("showStep(0)");
+  const m=/^(\d) of 8 clear$/.exec(w.document.getElementById('wpClearLbl').textContent.trim());
+  const width=w.document.getElementById('wpFill').style.width;
+  return (m&&width===Math.round(Number(m[1])/8*100)+'%') ? true : JSON.stringify({lbl:w.document.getElementById('wpClearLbl').textContent,width});
+});
+t('the Cross-checks tab and the Checks button carry the count of what is outstanding, in words as well', ()=>{
+  F(); RUN();
+  const tab=w.document.getElementById('rpTabChecks'), btn=w.document.getElementById('rpDrawerBtn'), desc=w.document.getElementById('rpCountDesc');
+  const read=()=>[tab.getAttribute('data-count'),tab.getAttribute('data-tone'),btn.getAttribute('data-count'),btn.getAttribute('data-tone'),desc.textContent];
+  const e=ERRS().length, wn=WARNS().length;
+  const live=read();
+  const liveOk=e>0&&live[0]===String(e)&&live[1]==='err'&&live[2]===String(e)&&live[4]===e+' outstanding, '+wn+(wn===1?' recommendation':' recommendations');
+  /* A recommendation alone is counted in the warning tone; nothing at all
+     leaves no badge to read. */
+  E("window.__E=window.DD254_ERRORS;window.__W=window.DD254_WARNS;window.DD254_ERRORS=[];window.DD254_WARNS=['one'];rpCountsSync();");
+  const warnOnly=read();
+  E("window.DD254_WARNS=[];rpCountsSync();");
+  const none=read();
+  E("window.DD254_ERRORS=window.__E;window.DD254_WARNS=window.__W;rpCountsSync();");
+  const described=btn.getAttribute('aria-describedby')==='rpCountDesc';
+  return (liveOk&&JSON.stringify(warnOnly)===JSON.stringify(['1','warn','1','warn','0 outstanding, 1 recommendation'])
+    &&JSON.stringify(none)===JSON.stringify([null,null,null,null,'0 outstanding, 0 recommendations'])&&described) ? true : JSON.stringify({e,wn,live,warnOnly,none,described});
+});
+t('the Checks drawer says whether it is open, and Escape closes it', ()=>{
+  const b=w.document.getElementById('rpDrawerBtn'), open=()=>w.document.body.classList.contains('rp-open');
+  const s0=[open(),b.getAttribute('aria-expanded')];
+  b.click(); const s1=[open(),b.getAttribute('aria-expanded')];
+  w.document.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  const s2=[open(),b.getAttribute('aria-expanded')];
+  E("rpDrawer(true)"); w.document.querySelector('.rp-scrim').click();
+  const s3=[open(),b.getAttribute('aria-expanded')];
+  const want=JSON.stringify([[false,'false'],[true,'true'],[false,'false'],[false,'false']]);
+  return JSON.stringify([s0,s1,s2,s3])===want ? true : JSON.stringify([s0,s1,s2,s3]);
+});
+t('Item 3’s rules are open while Item 3 is being filled in and folded after, until the preparer says otherwise', ()=>{
+  F(); E("wizSetView('step');showStep(0)"); R('spec','3c'); RUN();
+  const det=()=>w.document.querySelector('#item3Panel details.i3-notes');
+  const a=det()?det().open:null, n=det()?det().querySelectorAll('.check-item').length:0;
+  const marks=det()?Array.from(det().querySelectorAll('.ci-icon.ci-rule')).length:0;
+  E("showStep(1)"); RUN(); const b=det()?det().open:null;
+  E("I3_OPEN=true"); RUN(); const c=det()?det().open:null;
+  E("showStep(2)"); RUN(); const d=det()?det().open:null;
+  E("wizSetView('scroll')"); RUN(); const e=det()?det().open:null;
+  E("wizSetView('step');showStep(0)"); F();
+  return (a===true&&n>2&&marks>0&&b===false&&c===true&&d===false&&e===true) ? true : JSON.stringify({a,n,marks,b,c,d,e});
+});
+await ta('the status tiles are the five filters; the total and the average are figures, not buttons', async()=>{
+  MWRESET(); await wipe();
+  for(const r of [MWR('MW1'),MWR('MW2',{status:'Issued',issuedAt:'2026-12-05T10:00:00.000Z'}),MWR('MW3',{status:'Blocked'})]) await E("draftPut("+JSON.stringify(r)+")");
+  await E("dashRenderCards()");
+  const sc=w.document.getElementById('dashStatusCounts');
+  const tiles=Array.from(sc.querySelectorAll('.dash-tiles button')), all=sc.querySelectorAll('button').length;
+  const kpis=sc.querySelector('.dash-kpis'), kb=kpis?kpis.querySelectorAll('button,[onclick],[tabindex]').length:-1;
+  const total=kpis?(kpis.querySelector('.t-total .n')||{}).textContent:'';
+  E("dashSetStatusFilter('Issued')");
+  await E("dashRenderCards()");
+  const pressed=Array.from(w.document.querySelectorAll('#dashStatusCounts .dash-tiles button')).filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent);
+  E("DASH.statusFilter=''"); await E("dashRenderCards()");
+  return (tiles.length===5&&all===5&&tiles.every(b=>b.hasAttribute('aria-pressed')&&/^\d+ /.test(b.getAttribute('aria-label')||''))&&kb===0&&total==='3'
+    &&pressed.length===1&&pressed[0]==='1Issued') ? true : JSON.stringify({tiles:tiles.length,all,kb,total,pressed});
+});
+t('Delete is the last thing in a card’s menu, never a button on the card itself', ()=>{
+  const card=cards().find(c=>c.querySelector('#cardMenu_MW1'));
+  if(!card) return 'no card for MW1';
+  const menu=card.querySelector('#cardMenu_MW1'), del=menu.querySelector('.dash-menu-danger');
+  const stray=Array.from(card.querySelectorAll('button')).filter(b=>/dashDelete\(/.test(b.getAttribute('onclick')||'')&&!menu.contains(b)).length;
+  const last=menu.lastElementChild===del;
+  return (del&&/^Delete$/.test(del.textContent.trim())&&/dashDelete\('MW1'\)/.test(del.getAttribute('onclick'))&&last&&stray===0) ? true : JSON.stringify({del:!!del,last,stray});
+});
+t('a card’s status is a picker showing the status the record has', ()=>{
+  const sel=id=>{ const c=cards().find(c=>c.querySelector('#cardMenu_'+id)); return c?c.querySelector('select.dash-status'):null; };
+  const a=sel('MW1'), b=sel('MW3');
+  return (a&&b&&a.value==='Draft'&&b.value==='Blocked'&&/dashSetStatus\('MW1'/.test(a.getAttribute('onchange'))) ? true : JSON.stringify({a:a&&a.value,b:b&&b.value});
+});
+await ta('the filters wait until a first DD-254 exists', async()=>{
+  const wrap=w.document.getElementById('dashWrap');
+  const some=wrap.classList.contains('dash-zero');
+  await wipe(); await E("dashRenderCards()");
+  const none=wrap.classList.contains('dash-zero');
+  const rule=/#dashWrap\.dash-zero \.dash-filters[^{]*\{display:none\}/.test(MWSRC);
+  return (!some&&none&&rule) ? true : JSON.stringify({some,none,rule});
+});
+t('the form sheet keeps light paper in the dark theme, and muted text on it stays readable', ()=>{
+  /* Owner’s decision, December 2026: the form stays light in the dark theme.
+     The sheet re-declares the light tokens for itself; the dark theme only
+     softens the paper, and the muted ink was darkened with it because
+     #5d6a77 on the softened tint measured 4.33:1. */
+  const lum=h=>{ const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)); return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]; };
+  const ratio=(a,b)=>{ const x=lum(a),y=lum(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); };
+  const tok=(css,n)=>{ const m=new RegExp('--'+n+':#([0-9a-f]{6}|[0-9a-f]{3})[;}]','i').exec(css); if(!m) return ''; return '#'+(m[1].length===3?m[1].replace(/./g,'$&$&'):m[1]); };
+  const root=(/:root\{color-scheme:light;[^}]*\}/.exec(MWSRC)||[''])[0];
+  const dark=w.document.getElementById('themeSheet').textContent;
+  const names=['paper','paper-bg','paper-muted'];
+  const L=names.map(n=>tok(root,n)), D=names.map(n=>tok(dark,n));
+  if(L.concat(D).some(x=>!x)) return JSON.stringify({L,D});
+  const r=[ratio(L[2],L[0]),ratio(L[2],L[1]),ratio(D[2],D[0]),ratio(D[2],D[1])];
+  const own=/:root,\.fw\{/.test(MWSRC);
+  return (own&&r.every(x=>x>=4.5)&&lum(D[0])>0.8) ? true : JSON.stringify({L,D,r,own});
+});
+MWRESET(); await wipe();
 
 H('165. unbatching: a whole batch from its header, or the selected requests from the selection bar');
 /* The owner, 7 December 2026: "There needs to be a way to 'unbatch', as well

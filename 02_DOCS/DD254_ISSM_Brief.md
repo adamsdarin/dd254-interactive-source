@@ -1,6 +1,6 @@
 # DD254 Interactive — brief for the ISSM
 
-DD254 Interactive v3.0.2 / Tool v2.183. Two pages, for the officer deciding
+DD254 Interactive v3.1.0 / Tool v2.184. Two pages, for the officer deciding
 whether this file may be opened on a managed workstation.
 
 The longer [security fact sheet](DD254_Tool_Security_Fact_Sheet.md) is written
@@ -11,7 +11,7 @@ asked before that.
 
 ## 1. What is it?
 
-One HTML file, about 1.8 MB, opened from the local filesystem in a browser the
+One HTML file, about 1.9 MB, opened from the local filesystem in a browser the
 workstation already has. It helps a Facility Security Officer prepare, validate
 and track DD Form 254 security classification specifications.
 

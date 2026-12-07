@@ -1,3 +1,46 @@
+## v3.1.0 — 7 December 2026
+
+Tool version 2.184. The interface redrawn: calmer, clearer, and the same tool
+underneath. Nothing stored, checked or exported changed, and a draft saved by
+v3.0.2 opens unchanged.
+
+- **A new look.** Navy and slate, one set of spacing and type sizes, drawn
+  icons in place of emoji on buttons and menus, and one focus ring everywhere.
+  The icons are part of the file: still one offline HTML file, no network.
+- **Dark theme.** The workspace goes dark; the DD-254 form stays on light
+  paper, a shade softer than white, and the grey frame round it is gone.
+- **The section list holds the form's controls.** The **Step by step / One
+  page** switch is two buttons at the top of it. Beneath them: the step you
+  are on, how many of the eight sections are clear, and **Show all
+  instructions**.
+- **Instruction panels wait to be opened.** They no longer open by themselves
+  the first time a section is visited. **Show all instructions** opens or
+  closes every panel at once.
+- **Previous and Next under the form** as well as above it.
+- **Counts on the right panel.** The Cross-checks tab shows how many items are
+  outstanding, or how many recommendations when nothing is.
+- **Item 3's rules fold away** after the first section, under a line saying
+  how many apply. Rule reminders carry a neutral mark; red and amber are kept
+  for findings.
+- **Narrow windows.** Below 1180 pixels the right panel is a drawer: **Checks**
+  in the bar above the form opens it; Escape, or a click beside it, closes it.
+- **Dashboard.** The five status tiles are the filters; Total and the average
+  are plain figures beside them. A card's status is a coloured picker.
+  **Delete** has moved into the card's menu, last, apart from the rest. An
+  empty dashboard shows the welcome card without filters that have nothing to
+  filter.
+- **Template libraries.** A breadcrumb leads back to the dashboard and its
+  picker switches library. Exports and imports are in one **Import / Export**
+  menu. Libraries whose rows fit on one line have column names.
+- **Top bar.** Dashboard and Settings show which one you are on.
+- Required wording is unchanged: the drafting-aid notice, the UNCLASSIFIED or
+  CUI warning, the classification bars and the demonstration banner.
+- The browser's **Print** of the working form is about 0.2% longer than in
+  v3.0.2 because fields have slightly more padding. **Export Official DD-254
+  (PDF)** is not affected: it is built from the form's data, not the screen.
+
+1747 assertions pass; both builds pass the native-browser smoke test.
+
 ## v3.0.2 — 7 December 2026
 
 Tool version 2.183. Unbatch, and the cards inside a batch stacked like the rest.
