@@ -5,11 +5,11 @@ The documents stream reads this instead of asking for numbers.
 
 | | |
 |---|---|
-| **File** | `DD254_Interactive_v3.0.1.HTM` |
-| **Tool version** | `2.182` |
-| **Size** | 1,895,992 bytes |
-| **SHA-256** | `400100b4219b1461c5d235a19e558b5bae32b48d3a94079b0a4d9b153a5c626c` |
-| **Regression assertions** | 1721 |
+| **File** | `DD254_Interactive_v3.0.2.HTM` |
+| **Tool version** | `2.183` |
+| **Size** | 1,900,454 bytes |
+| **SHA-256** | `77f30ca38dc6cdd02a24a94df83b5c4cb1524bbd6ff2612c8c0654a4843b19ce` |
+| **Regression assertions** | 1730 |
 
 ## Component split
 
@@ -22,8 +22,8 @@ would download; both figures are given so neither is misleading.
 | pdf-lib (MIT) | 525,667 UTF-8 bytes | — | 27.7% |
 | DD Form 254, flat | 0 chars | 0 bytes | 0.0% |
 | DD Form 254, dynamic XFA | 76,004 chars | 57,002 bytes | 4.0% |
-| **Application code** | **1,091,389 UTF-8 bytes** | — | **57.6%** |
-| Markup and CSS | 202,932 UTF-8 bytes | — | 10.7% |
+| **Application code** | **1,095,727 UTF-8 bytes** | — | **57.7%** |
+| Markup and CSS | 203,056 UTF-8 bytes | — | 10.7% |
 
 Not the author's code: **31.7%** of the file.
 

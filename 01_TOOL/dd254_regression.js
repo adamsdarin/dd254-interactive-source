@@ -10634,6 +10634,110 @@ await ta('a manager with several leaves the choice to the operator', async()=>{
   return (blank===''&&kept==='BIRCH'&&dropped==='')
       ? true : JSON.stringify({blank,kept,dropped}); });
 
+H('165. unbatching: a whole batch from its header, or the selected requests from the selection bar');
+/* The owner, 7 December 2026: "There needs to be a way to 'unbatch', as well
+   as batch." Taking requests out was only an option inside the Batch dialog.
+   Now the batch header has Unbatch (the batch goes, its requests stay) and the
+   selection bar has Unbatch (the ticked requests leave their batches). A batch
+   hold is never released by unbatching: it stays on each request as its own. */
+const UBB={id:'bU1',n:1,name:'',at:'2026-12-02'};
+const UBR=(id,extra)=>Object.assign({id:id,title:'Request '+id,status:'Draft',stage:'orig',createdAt:'2026-12-02T10:00:00.000Z',updatedAt:'2026-12-02T10:00:00.000Z',
+  requestedBy:'rae.quinn@example.test',requestedByName:'Rae Quinn',meta:{},todos:[],dist:[],holds:[],notes:'',
+  workspace:{texts:{},checks:{},radios:{},selects:{},perf:[]}},extra||{});
+const UBSEED=async(held)=>{
+  E("window.TPL_EDIT=null;window.TPL_EDIT_KIND='';clearTimeout(DASH.timer);DASH.current=null;DASH.selected.clear();DASH.batchClosed=new Set();DASH.filterPerson='';DASH.statusFilter='';DASH.search='';DASH.sort='edited';showDashView();resetFormFields();");
+  await wipe();
+  const hold=()=>held?{status:'Blocked',holds:[{t:'Waiting on the SCG for the set',s:'Blocked',d:'2026-12-03',ts:'x',done:false,batch:'bU1'}]}:{};
+  for(const r of [UBR('UB1',Object.assign({batch:UBB},hold())),UBR('UB2',Object.assign({batch:UBB},hold())),UBR('UB3',Object.assign({batch:UBB},hold())),
+                  UBR('UB4'),UBR('UB2R',{parentId:'UB2',rootId:'UB2',stage:'rev',createdAt:'2026-12-04T10:00:00.000Z'})])
+    await E("draftPut("+JSON.stringify(r)+")");
+  E("AUD_CACHE=[];window.__A='';window.__C='';window.uiAlert=async function(m){window.__A=m;};window.uiConfirm=async function(m){window.__C=m;return true;};");
+  await E("dashRenderCards()");
+};
+const UBGET=async id=>await E("draftGet('"+id+"')");
+await UBSEED(false);
+/* The owner, 7 December 2026, of the cards inside a batch, which still sat two
+   across after v3.0.1 stacked the main list: "yes, stack them". */
+t('the requests inside a batch are stacked one above the other, like the main list', ()=>{
+  const css=Array.from(w.document.querySelectorAll('style')).map(s=>s.textContent).join('\n');
+  const rule=(css.match(/\.dash-batch-cards\{[^}]*\}/)||[''])[0];
+  return (/display:flex/.test(rule)&&/flex-direction:column/.test(rule)&&!/grid/.test(rule)) ? true : rule;
+});
+t('the batch header and the selection bar both offer Unbatch', ()=>{
+  const head=w.document.querySelector('.dash-batch[data-batch="bU1"] .dash-batch-head');
+  const hb=head?Array.from(head.querySelectorAll('button')).filter(b=>/^Unbatch$/.test(b.textContent.trim())&&/dashBatchUnbatch\('bU1'\)/.test(b.getAttribute('onclick')||'')).length:0;
+  const sb=Array.from(w.document.querySelectorAll('#dashSelBar button')).filter(b=>/Unbatch/.test(b.textContent)&&/dashBatchUnbatchSelected\(\)/.test(b.getAttribute('onclick')||'')).length;
+  return (hb===1&&sb===1) ? true : JSON.stringify({hb,sb});
+});
+await ta('Unbatch on the header asks first; Cancel changes nothing', async()=>{
+  E("window.uiConfirm=async function(m){window.__C=m;return false;};");
+  await E("dashBatchUnbatch('bU1')");
+  const a=await UBGET('UB1');
+  E("window.uiConfirm=async function(m){window.__C=m;return true;};");
+  return (a.batch&&a.batch.id==='bU1'&&/^Unbatch Rae Quinn · Batch 1/.test(String(E("window.__C")))&&/3 requests go back/.test(String(E("window.__C"))))
+    ? true : JSON.stringify({b:a.batch,c:E("window.__C")});
+});
+await ta('Unbatch on the header breaks up the batch: every request stays, on its own, and it is logged', async()=>{
+  await E("dashBatchUnbatch('bU1')");
+  const rs=[await UBGET('UB1'),await UBGET('UB2'),await UBGET('UB3')];
+  const blocks=w.document.querySelectorAll('#dashCards .dash-batch').length;
+  const cards=Array.from(w.document.querySelectorAll('#dashCards .dash-card')).map(c=>c.getAttribute('data-id')).sort();
+  const log=E("audAll()");
+  const per=log.filter(x=>x.action==='batch'&&/^taken out of Rae Quinn · Batch 1 .*\(batch unbatched\)$/.test(x.detail)).map(x=>x.id).sort();
+  const one=log.filter(x=>x.action==='batch-unbatched'&&/: 3 requests$/.test(x.detail)).length;
+  return (rs.every(r=>!r.batch&&r.status==='Draft')&&blocks===0&&JSON.stringify(cards)==='["UB1","UB2","UB2R","UB3","UB4"]'
+       && JSON.stringify(per)==='["UB1","UB2","UB3"]'&&one===1)
+    ? true : JSON.stringify({b:rs.map(r=>r.batch),blocks,cards,per,one});
+});
+await ta('unbatching a batch on hold keeps the hold on each request as its own: nothing is released', async()=>{
+  await UBSEED(true);
+  await E("dashBatchUnbatch('bU1')");
+  const c=String(E("window.__C"));
+  const a=await UBGET('UB1');
+  const h=(a.holds||[])[0]||{};
+  const log=E("audAll()").filter(x=>x.id==='UB1'&&x.action==='batch').map(x=>x.detail);
+  return (/The batch is on hold/.test(c)&&/Release batch first/.test(c)&&!a.batch&&a.status==='Blocked'
+       && h.t==='Waiting on the SCG for the set'&&h.done===false&&!('batch' in h)&&log.some(t=>/its batch hold stays on it$/.test(t)))
+    ? true : JSON.stringify({c,b:a.batch,s:a.status,h,log});
+});
+await ta('Unbatch on the selection bar takes out only the ticked requests; the batch keeps the rest', async()=>{
+  await UBSEED(false);
+  E("DASH.selected.clear();DASH.selected.add('UB1');DASH.selected.add('UB4');");
+  await E("dashBatchUnbatchSelected()");
+  const c=String(E("window.__C"));
+  const a=await UBGET('UB1'), b=await UBGET('UB2'), d=await UBGET('UB3');
+  const left=Array.from(w.document.querySelectorAll('.dash-batch[data-batch="bU1"] .dash-card')).map(x=>x.getAttribute('data-id')).sort();
+  return (/^Take this request out of Rae Quinn · Batch 1/.test(c)&&!a.batch&&b.batch&&d.batch&&E("DASH.selected.size")===0
+       && JSON.stringify(left)==='["UB2","UB2R","UB3"]')
+    ? true : JSON.stringify({c,a:a.batch,b:!!b.batch,d:!!d.batch,sel:E("DASH.selected.size"),left});
+});
+await ta('ticking a Revision unbatches the request it belongs to', async()=>{
+  E("DASH.selected.clear();DASH.selected.add('UB2R');");
+  await E("dashBatchUnbatchSelected()");
+  const root=await UBGET('UB2'), kid=await UBGET('UB2R'), other=await UBGET('UB3');
+  return (!root.batch&&!kid.batch&&other.batch&&other.batch.id==='bU1') ? true : JSON.stringify({root:root.batch,kid:kid.batch,other:other.batch});
+});
+await ta('Unbatch on the selection bar says so when nothing selected is in a batch, and changes nothing', async()=>{
+  E("window.__A='';window.__C='';DASH.selected.clear();DASH.selected.add('UB4');");
+  await E("dashBatchUnbatchSelected()");
+  const a=String(E("window.__A")), c=String(E("window.__C"));
+  const d=await UBGET('UB3');
+  E("DASH.selected.clear();");
+  return (/None of the selected requests is in a batch/.test(a)&&c===''&&d.batch&&d.batch.id==='bU1') ? true : JSON.stringify({a,c,d:d.batch});
+});
+await ta('the Batch dialog’s “take out” keeps a batch hold on the request too', async()=>{
+  await UBSEED(true);
+  E("DASH.selected.clear();DASH.selected.add('UB3');window.__B=dashBatchSelected();");
+  const dl=await waitFor(()=>w.document.getElementById('dashBatchDlg'),'the batch dialog');
+  dl.querySelector('#btOut').click(); dl.querySelector('#btOk').click();
+  await E("window.__B");
+  const a=await UBGET('UB3'), h=(a.holds||[])[0]||{}, b=await UBGET('UB1');
+  E("window.TPL_EDIT=null;DASH.selected.clear();DASH.batchClosed=new Set();");
+  await wipe();
+  return (!a.batch&&a.status==='Blocked'&&h.done===false&&!('batch' in h)&&b.batch&&b.batch.id==='bU1')
+    ? true : JSON.stringify({a:a.batch,s:a.status,h,b:b.batch});
+});
+
 H('164. v2.28.0 one person’s requests are batched, held and released together');
 /* The owner, 5 December 2026: "I want the ability to click a block to 'batch'
    requests from a single person. Often one person will submit a bunch of

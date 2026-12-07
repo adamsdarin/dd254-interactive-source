@@ -1,4 +1,4 @@
-BUILD_SHA256 400100b4219b1461c5d235a19e558b5bae32b48d3a94079b0a4d9b153a5c626c
+BUILD_SHA256 77f30ca38dc6cdd02a24a94df83b5c4cb1524bbd6ff2612c8c0654a4843b19ce
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1794,6 +1794,17 @@ BUILD_SHA256 400100b4219b1461c5d235a19e558b5bae32b48d3a94079b0a4d9b153a5c626c
   PASS  assigning a manager with one programme fills it in
   PASS  a manager with several leaves the choice to the operator
 
+### 165. unbatching: a whole batch from its header, or the selected requests from the selection bar
+  PASS  the requests inside a batch are stacked one above the other, like the main list
+  PASS  the batch header and the selection bar both offer Unbatch
+  PASS  Unbatch on the header asks first; Cancel changes nothing
+  PASS  Unbatch on the header breaks up the batch: every request stays, on its own, and it is logged
+  PASS  unbatching a batch on hold keeps the hold on each request as its own: nothing is released
+  PASS  Unbatch on the selection bar takes out only the ticked requests; the batch keeps the rest
+  PASS  ticking a Revision unbatches the request it belongs to
+  PASS  Unbatch on the selection bar says so when nothing selected is in a batch, and changes nothing
+  PASS  the Batch dialog’s “take out” keeps a batch hold on the request too
+
 ### 164. v2.28.0 one person’s requests are batched, held and released together
   PASS  one person only: a selection from two requesters, or with no requester, is refused
   PASS  Batch makes Batch 1, received the day the first request came in, and logs it
@@ -2066,5 +2077,5 @@ BUILD_SHA256 400100b4219b1461c5d235a19e558b5bae32b48d3a94079b0a4d9b153a5c626c
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1721   FAIL 0
+  PASS 1730   FAIL 0
 ================================

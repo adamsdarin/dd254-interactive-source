@@ -1,3 +1,25 @@
+## v3.0.2 — 7 December 2026
+
+Tool version 2.183. Unbatch, and the cards inside a batch stacked like the rest.
+
+- **New: Unbatch on the batch header.** Breaks up the batch: its requests go
+  back to the dashboard on their own, and nothing else about them changes.
+  It asks first.
+- **New: Unbatch in the selection bar.** Takes the ticked requests out of
+  whatever batch they are in; the batches keep their other requests. Ticking
+  a Revision takes out the request it belongs to. Requests from different
+  requestors can be unbatched together.
+- **A batch hold is never released by unbatching.** A request taken out of a
+  batch that is on hold keeps the hold as its own and stays Blocked until it
+  is cleared on its card. The confirmation says so and points to **Release
+  batch** for clearing them all at once. The Batch dialog's "Take out of their
+  batch" now works the same way.
+- **The cards inside a batch are stacked** one above the other at full width,
+  like the main list since v3.0.1, instead of two across.
+- Every unbatch is written to the audit log of each request it touches.
+
+1730 assertions pass; both builds pass the native-browser smoke test.
+
 ## v3.0.1 — 7 December 2026
 
 Tool version 2.182. Two dashboard changes the owner asked for after v3.0.0.

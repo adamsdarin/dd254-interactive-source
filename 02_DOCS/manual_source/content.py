@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
 TITLE="DD-254 Interactive — User Manual"
 SUB="Preparing, validating, issuing and tracking DD Form 254"
-VER="DD254 Interactive v3.0.1 (tool version 2.182)"
+VER="DD254 Interactive v3.0.2 (tool version 2.183)"
 
 DOC = [
-("h1","DD254 Interactive v3.0.1 changes"),
+("h1","DD254 Interactive v3.0.2 changes"),
+("b","<b>New: Unbatch.</b> <b>Unbatch</b> on a batch header breaks up the batch; its requests go back to the dashboard on their own. <b>Unbatch</b> in the selection bar takes only the ticked requests out of their batches. Both ask first."),
+("b","<b>Holds stay.</b> A request taken out of a batch on hold keeps the hold as its own and stays Blocked until it is cleared on its card. To clear the hold on every request at once, press <b>Release batch</b> before unbatching."),
+("b","<b>Stacked batches.</b> The requests inside a batch are listed one above the other, like the rest of the dashboard."),
+("h2","DD254 Interactive v3.0.1 changes"),
 ("p","Two changes to the dashboard. Nothing else has changed, and your drafts, templates and backups carry over untouched."),
 ("b","<b>One DD-254 per row.</b> The cards on the dashboard are stacked one above the other at full width again, as they were before v3.0.0, instead of side by side."),
 ("b","<b>Larger new-draft buttons.</b> <b>New Solicitation</b> and <b>Original (no solicitation)</b> at the top of the dashboard are bigger."),
