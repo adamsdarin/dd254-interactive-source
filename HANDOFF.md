@@ -1,8 +1,68 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-12-07 by Claude
+Last updated: 2026-12-08 by Claude
 
-**Latest published release: v3.2.0 (Tool 2.185): issuance e-mail wording,
+**Latest published release: v3.2.1 (Tool 2.186): contract numbers in the
+issuance e-mail, template groups, copies without 18f, usability fixes**,
+build 76e55c92 (demo d299dcc4), published 2026-12-08 on the owner's word
+("push the new update ... name is 3.2.1"). Suite 1805/0 on the unstamped
+build, then 1805/0 on the stamped build (TEST_RESULT.txt). All five gates and
+verify_pdflib pass; the kit round-trips byte-identically; both builds pass
+the native-browser smoke test; axe shows 0 WCAG violations in 40 states of
+the demo. `verify` (run 48112960351) passed on 9f8e94b (branch
+`release/v3.2.1`); main fast-forwarded from 2314946; SSH-signed tag v3.2.1 at
+9f8e94b, verified by GitHub. The release workflow (run 48115093562) failed
+its first attempt in the smoke test and passed when re-run on the same
+commit; `verify` passed on the tag and timed out on main (CI notes below).
+From a fresh download: 12/12 checksums; both HTML files and the manual
+byte-identical to the local build; the provenance attestation (subjects
+76e55c92 and d299dcc4, ref refs/tags/v3.2.1, commit 9f8e94b) verifies for
+both; the kit has no `__pycache__` and rebuilds the build byte-identically.
+Live demo published as dd254-interactive 6859bf4 and served by Pages
+(sha256 d299dcc4...). The rule catalog differs from v3.2.0's only in its
+version line. The working copy `01_TOOL/dd254.htm` is this release.
+
+What v3.2.1 changes (detail in the CHANGELOG,
+`02_DOCS/RELEASE_ASSESSMENT_v3.2.1.md` and `UX-BACKLOG.md`):
+
+- Owner requests, 8 Dec. `{contract}` in the issuance e-mail wording is
+  "2a - 2b" (2c when there is no 2b), several joined with " AND "; new
+  `{order}` field; built-in wording unchanged. Template Language screen:
+  each prime group headed by its contract number alone with a rule between
+  groups; a new task-order template is named "<order type> <number> -
+  <prime number>". A copy never carries Item 18f, even when rebuilt from a
+  template that names one (supersedes that part of v2.26.0). Owner decided:
+  existing templates are not renamed, the 2a field stays in each row, the
+  built-in e-mail wording is left alone.
+- UX loop (owner's goal: faster, clearer, more responsive), ten items, tests
+  in sections 169 to 179: dialog capped at the window (UX-1); step change
+  announced (UX-2); `uiNotice()` for four success messages (UX-3); top bar on
+  one row (UX-4); check counts announced once through `#checkAnnounce`
+  (UX-5); `uiAlert` defined, it never had been (UX-7, owner approved);
+  dashboard returns to the draft just left (UX-8); dismissing a notice
+  returns the focus (UX-9); template text areas and labels (UX-12); Facility
+  row wraps below 1000px (UX-13).
+- The suite stubs `uiAlert` at boot; section 175 uses the real one
+  (`REAL_UI_ALERT`). Three tests restated: the recount result is a notice,
+  a copy rebuilt from a template has no 18f, `{contract}` is the pair.
+- Need the owner: UX-6 (route about ninety native alerts to the themed
+  dialog), UX-10 (Undo instead of a confirm on hold and distribution
+  deletes), UX-11 (backup counter counts an open-and-leave as a change).
+
+CI notes, open:
+
+- Smoke test, one failure: release run 48115093562, first attempt,
+  `browser_smoke.js` line 470, no order "0021" after `dashTplEdit('ct')`
+  ("Cannot read properties of undefined (reading 'ioId')"). The same commit
+  passed on the branch run, the tag run, the re-run and eight local runs.
+  Cause not found. `dashTplEdit` does not await `ctOrderMigrate`, but
+  `tplSave` updates the cache at once, so that alone does not explain it.
+- The `verify` workflow caps the regression suite at 10 minutes and the
+  suite takes 7.5 to 9.6 minutes on hosted runners. It timed out on main for
+  9f8e94b and, the night before, for 2314946. The cap is in
+  `.github/workflows/verify.yml`; raising it is the owner's call.
+
+**Previous release: v3.2.0 (Tool 2.185): issuance e-mail wording,
 spawned DD-254s dated, Section 508 and HTML reports**, build 36dbb5b5 (demo
 1ec555a4), published 2026-12-07 on the owner's go-ahead ("rerun the suite and
 publish v3.2.0"). Pre-release suite 1778/0 on the unstamped build, then
