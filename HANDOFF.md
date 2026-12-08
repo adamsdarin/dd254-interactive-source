@@ -1,6 +1,6 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-12-07T13:49-06:00 by Claude (reference-guide agent)
+Last updated: 2026-12-08T10:12-06:00 by Claude (reference-guide agent)
 
 **Branch `feature/reference-pdf` only - the DD Form 254 Reference Guide.
 Version 2 is built and passes every check the generator can run. The owner
@@ -9,9 +9,11 @@ second (blocked boxes, advisor warnings) and of the third, which built in the
 rest of the logic: every dropdown offers only what may be chosen, a box
 another depends on is locked, and whatever an advisor would call a potential
 contradiction is blocked instead of warned about (last paragraphs of this
-entry). The branch is rebased onto `main` at a8813ab (v3.0.2, 2026-12-07) and
-the guide rebuilt from v3.0.2 passes every check with no change to the
-generator; the tracked PDF is that build ("Rebase, 2026-12-07" below).
+entry). The owner opened the v3.0.2 rebuild too and said "Works in Acrobat"
+(2026-12-08). The branch is now rebased onto `main` at 2314946 (v3.2.0) and
+the guide rebuilt from v3.2.0 passes every check; the tracked PDF is that
+build. The generator's check needed one change for it, a pause in its loops
+("Rebase, 2026-12-08" below); what goes into the PDF did not change.
 Nothing is owed on this branch; what is left is the owner's to decide (open
 questions at the end of this entry).** Not
 pushed, not merged, not part of a release, not wired into the
@@ -22,7 +24,7 @@ working on those on `main`. (The previous watermark here read 10:30 and was
 ahead of the clock; the commits give the true order.)
 
 What version 2 is: `01_TOOL/make_reference_pdf.js` builds
-`02_DOCS/DD254_Reference_Guide.pdf`, 25 pages, now from v3.0.2 (24 pages and v2.20.1, build 062dfcf9, when this paragraph was written).
+`02_DOCS/DD254_Reference_Guide.pdf`, 25 pages, now from v3.2.0 (24 pages and v2.20.1, build 062dfcf9, when this paragraph was written).
 Page 2 has tickable Block 10 and 11 boxes with Items 1a, 1b, 14 and 15; a
 change that breaks one of the tool's fourteen blocking cross-check rules is
 refused and put back, and the panel names the rule. Pages 3 to 5 are the
@@ -56,9 +58,11 @@ click in an interpreter-only Node; Acrobat's engine was not measured). The
 copy they tried was built from v2.20.1; the v2.21.0 rebuild carries the
 identical script (the two were taken out of the PDFs and compared byte for
 byte) and differs only in the printed pages, but that file has not itself
-been opened in Acrobat. The same holds for the v3.0.2 rebuild of 2026-12-07:
-its script object is byte for byte the v2.21.0 one, and it too has not been
-opened in Acrobat.
+been opened in Acrobat. The v3.0.2 rebuild of 2026-12-07, whose script
+object is byte for byte the v2.21.0 one, the owner did open: "Works in
+Acrobat", 2026-12-08, said of that file with no question put to them. The
+v3.2.0 rebuild of 2026-12-08 again carries the identical script and has not
+itself been opened in Acrobat.
 
 Owner feedback on the first build, 2026-11-16, and what was done (brief,
 section 4.8). (1) "it would be cool though if the 10 and 11 tick and cross
@@ -141,10 +145,38 @@ the script (82,203 bytes) is not one of them, and the page text differs only
 in the version line on every page and the build line on page 25. The four
 Python gates were re-run with these files present and pass.
 
+Rebase, 2026-12-08: `main` had moved four more commits to 2314946 (v3.1.0,
+the adopted UI modernization, and v3.2.0, Tool 2.185), so the branch was
+rebased onto it (head a27c2c6 before this note's commits; the old head was
+c850531). `main` touched no guide file. The quick run passed at once against
+`DD254_Interactive_v3.2.0.HTM` (build 36dbb5b5), but the full run died in
+Node: "JavaScript heap out of memory" at 4 GB, part-way through the 2500
+states, with nothing written. Cause, measured with a throwaway probe: from
+v3.1.0 the tool watches its own page with MutationObservers (v3.0.2 has
+none), and their records are handed over only when the running script lets
+go. A browser does that after every click; the check's loops never did, so
+each `buildPanel()` left about 500 KB waiting (5 KB against v3.0.2), all of
+it released the moment the loop paused. That is not a fault in the tool.
+The fix is in the generator's `check()` only: `await breathe()` (a resolved
+promise) once per random state and once per step of a sequence. It lets the
+observers run and none of the tool's timers, so the tool is driven as
+before, and the counts say so: the full run on Node's default heap passes
+with exactly the third build's figures (2357 of 2500 states holding a
+contradiction, 4816 clicks and changes, 829 blocked, 93 refused, 21
+notices, 72 of 72 findings, 146 fields). The quick run also passes with the
+heap capped at 700 MB. 25 pages, 251,257 bytes, SHA-256 dfd225e8...cf0a06.
+Compared object by object with the v3.0.2 build the owner opened: 28 of 771
+objects differ, the script (82,203 bytes) is not one of them, and the page
+text differs only in the version and build lines. The full run now takes
+about five minutes. The four Python gates pass with these files present.
+If a later build makes the check slow or hungry again, look first at what
+the tool leaves for the next turn of the event loop.
+
 State of the files: `01_TOOL/make_reference_pdf.js` is the third-build
-generator and the tracked `02_DOCS/DD254_Reference_Guide.pdf` is the third
-build from v3.0.2, SHA-256 7ad4971d...70db6c - the bytes the full checks
-passed on, hashed again after the generator wrote them. For a while the tracked
+generator plus the pause in its check, and the tracked
+`02_DOCS/DD254_Reference_Guide.pdf` is the third build from v3.2.0, SHA-256
+dfd225e8...cf0a06 - the bytes the full checks passed on, hashed again after
+the generator wrote them. For a while the tracked
 file lagged a build behind, because the owner had it open in Acrobat and
 Windows refused the overwrite (the generator fails with EBUSY then); the
 owner tried the third build from an untracked `_NEW` copy, since deleted.
@@ -152,11 +184,9 @@ The copy the owner opened in Acrobat was the v2.20.1 one; see above for why
 that carries over.
 
 Next: rebase and rebuild again whenever `main` moves (`01_TOOL/dd254.htm` is
-untracked - copy the newest official build there first; it is the v3.0.2
-build now). Close the guide in Acrobat before rebuilding. A second branch,
-`draft/ui-modernization`, holds an unreleased UI draft of the tool; if the
-owner adopts it into a release, that is one more move of `main` and the same
-rebase and rebuild, nothing else.
+untracked - copy the newest official build there first; it is the v3.2.0
+build now). Close the guide in Acrobat before rebuilding. (The UI draft
+branch mentioned here on 2026-12-07 shipped as v3.1.0 and is gone.)
 
 Open questions for the owner: should the guide ship with releases (it would
 need the release workflow, manifest and gates); who is the audience (assumed:

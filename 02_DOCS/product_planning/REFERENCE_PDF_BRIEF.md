@@ -9,7 +9,7 @@ to the design below and passes every check the generator can run; section 4.7
 says what was built. The owner has opened two builds in Adobe Acrobat and said
 "Works in Acrobat" of the second and of the third (section 4.9: everything
 that may not be selected is blocked, advisor contradictions included). The
-branch is rebased onto `main` at v3.0.2 (2026-12-07) and the guide rebuilt
+branch is rebased onto `main` at v3.2.0 (2026-12-08) and the guide rebuilt
 from it passes every check; the tracked PDF is that build.** Nothing
 here is released, pushed, or wired into the release workflow.
 
@@ -71,9 +71,9 @@ drops it unless the owner asks for it back.
 
 | File | What it is |
 | --- | --- |
-| `01_TOOL/make_reference_pdf.js` | Version 2 generator. Run from `01_TOOL`: `node make_reference_pdf.js` builds, checks and - only if every check passes - writes the PDF (about four minutes). `--quick` runs fewer random states and never writes. The write fails with EBUSY while the PDF is open in Acrobat: close it first. |
+| `01_TOOL/make_reference_pdf.js` | Version 2 generator. Run from `01_TOOL`: `node make_reference_pdf.js` builds, checks and - only if every check passes - writes the PDF (about five minutes). `--quick` runs fewer random states and never writes. The write fails with EBUSY while the PDF is open in Acrobat: close it first. |
 | `02_DOCS/reference_authority.json` | Part "DCSA's authority": ten points quoted verbatim from library release `doha-new-20261103`, each with its 32 CFR 117 paragraph and library page. Keep. |
-| `02_DOCS/DD254_Reference_Guide.pdf` | Version 2 output, third build, 25 pages, from v3.0.2. Version 1 (14 pages, the file the owner rejected) is the first commit of this branch's history ("Reference guide PDF: version 1 and the brief for version 2"). |
+| `02_DOCS/DD254_Reference_Guide.pdf` | Version 2 output, third build, 25 pages, from v3.2.0. Version 1 (14 pages, the file the owner rejected) is the first commit of this branch's history ("Reference guide PDF: version 1 and the brief for version 2"). |
 | `HANDOFF.md` | Entry for this work (on this branch only; `main` has no pointer to it). |
 
 `node_modules` is not tracked. From a worktree, point Node at the main
@@ -505,7 +505,20 @@ to the generator, the full checks pass with the same counts, and the script
 in the PDF is byte for byte the one in the v2.21.0 build (25 pages, 251,270
 bytes, SHA-256 7ad4971d...70db6c). Only the version line on each page and
 the build line on page 25 differ. The line numbers in section 3 are now two
-major versions old: find the advisors and rules by name, not by line.
+major versions old: find the advisors and rules by name, not by line. The
+owner opened this build and said "Works in Acrobat" (2026-12-08).
+
+Rebuilt from v3.2.0 (Tool 2.185, build 36dbb5b5) after the rebase of
+2026-12-08. This time the check needed a change, though the PDF did not:
+from v3.1.0 the tool watches its own page with MutationObservers, whose
+records are handed over only when the running script lets go. The check's
+loops never let go, so each `buildPanel()` left about 500 KB waiting and the
+full run ran Node out of its 4 GB heap. `check()` now pauses on a resolved
+promise once per random state and once per sequence step (`breathe`); no
+timer of the tool runs in that pause, and the full run passes on the default
+heap with exactly the same counts as before (25 pages, 251,257 bytes,
+SHA-256 dfd225e8...cf0a06, script byte for byte the one the owner tested).
+The full run takes about five minutes now.
 
 ## 5. Traps already hit
 
