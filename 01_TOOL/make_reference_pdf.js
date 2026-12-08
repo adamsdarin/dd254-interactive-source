@@ -1271,6 +1271,14 @@ async function build(){
    and alerts work there; the shortened lists are new since. */
 async function check(L,bytes,T,F,built){
   const N=L.PDFName, R=mulberry(20261116);
+  /* From v3.1.0 the tool watches its own page with MutationObservers. Their
+     records are handed over only when the running script lets go, which a
+     browser does after every click and these loops never did: against v3.2.0
+     each buildPanel() left about 500 KB waiting and the full run took Node
+     past its 4 GB heap. One pause per state or step hands them over. A
+     resolved promise is enough, and it lets none of the tool's timers run,
+     so the tool is driven exactly as it was before. */
+  const breathe=function(){ return Promise.resolve(); };
   let nbad=0; const seen={};
   const bad=function(m){ nbad++; const k=m.slice(0,60); seen[k]=(seen[k]||0)+1; if(seen[k]<=3) console.log('  FAIL '+m); };
   const same=function(a,b){ return JSON.stringify(a)===JSON.stringify(b); };
@@ -1399,6 +1407,7 @@ async function check(L,bytes,T,F,built){
   let nconf=0;
   const lineFits=function(p,line){ const g=A.sb.DD.P[p]; return F.r.widthOfTextAtSize(line,g.s)<=g.w+.6||line.replace(/^ +/,'').indexOf(' ')<0; };
   for(let i=0;i<N_STATES;i++){
+    await breathe();
     const st=random(pick([.08,.2,.35,.6])), X=(i%5===4)?OLD:A;
     put(X,st);
     const back=read(X);
@@ -1588,6 +1597,7 @@ async function check(L,bytes,T,F,built){
     lookOk(X,read(X),'after Start again',guideWhy(X));
     const deep=Math.floor(R()*N_STEPS);
     for(let i=0;i<N_STEPS;i++){
+      await breathe();
       const u=R(); let r, what; steps++;
       /* half the sequences begin as a preparer would, with Items 1a and 1b */
       if(s%2===0&&i<2){ const id=i?'sfg1b':'fcl1a', code=pick(['C','S','TS']); r=choose(X,id,code); what='setting '+id+' to "'+code+'"'; }
