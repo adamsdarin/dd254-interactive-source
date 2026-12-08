@@ -1,3 +1,42 @@
+## v3.2.0 — 7 December 2026
+
+Tool version 2.185. Your own issuance e-mail wording, spawned DD-254s dated
+the day they are made, and a Section 508 pass with HTML editions of the
+reports.
+
+- **New: Issuance e-mail wording in Settings.** The subject and message of
+  **Open e-mail** can be edited, with fields filled from the DD-254s being
+  issued: {template}, {stage}, {type}, {title}, {contract}, {requestor},
+  {contractor}, {count} and {attachments}. Issuing several DD-254s lists each
+  different value once. Leave a box blank for the built-in wording. The
+  (CUI)(CUI)(CUI) subject marking is still added automatically, and a custom
+  message without {attachments} still gets the attachment list. Changes are
+  written to the audit log and carried in a Full Backup.
+- **A spawned DD-254 is dated the day it was made.** An Original, Revision or
+  Final spawned on the dashboard shows "created" with today's date and "from
+  the <stage> issued" with its parent's date, and its chain is grouped and
+  sorted by its newest member.
+- **Section 508 (WCAG 2.0 A and AA).**
+  - Items 10 and 11: each tile's own checkbox is what the keyboard reaches;
+    Space and Enter tick it once, and it is named and described by the
+    tile's text. Unavailable tiles are announced as unavailable.
+  - Badges and chips that open something (NISS, distribution, backup status)
+    can be reached with Tab and opened with Enter or Space.
+  - Every dialog is announced as a dialog with its title, takes focus when it
+    opens, keeps Tab inside it, and returns focus to what opened it.
+  - Names added where they were missing: the organisation picker, the number
+    and text settings, and each row of the distribution dialogs.
+  - The dashboard is a main landmark and the skip link goes to whichever main
+    area is showing; side-panel headings are levelled; the calendar buttons
+    are at least 24 pixels; the Settings e-mail preview reads in dark mode.
+- **HTML editions of the three reports.** The revision change report, the
+  template library and the review package can each be saved as an HTML file
+  built for screen readers: real headings, tables with row and column
+  headers, and the marking at top and bottom. The PDFs are unchanged and
+  still offered.
+
+1778 assertions pass; both builds pass the native-browser smoke test.
+
 ## v3.1.0 — 7 December 2026
 
 Tool version 2.184. The interface redrawn: calmer, clearer, and the same tool

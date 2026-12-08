@@ -1140,9 +1140,10 @@ await ta('Skipped is refused on a non-solicitation', async()=>{
   return r.status!=='Skipped';});
 await ta('Skipped counts under the Issued chip', async()=>{
   await E("dashRenderCards()");
-  /* each chip renders as count then label with no separator, e.g. "1Issued" */
+  /* each chip renders as count, a space, then label, e.g. "1 Issued" (v3.2.0:
+     the visible text is the accessible name, so it reads as words) */
   const chips=Array.from(w.document.querySelectorAll('#dashStatusCounts button')).map(b=>b.textContent.trim());
-  return chips.includes('1Issued') && chips.includes('0Cancelled') && chips.includes('1Draft');});
+  return chips.includes('1 Issued') && chips.includes('0 Cancelled') && chips.includes('1 Draft');});
 await ta('the Issued filter shows the skipped solicitation', async()=>{
   E("dashSetStatusFilter('Issued')"); await E("dashRenderCards()");
   const t2=titles(); E("dashSetStatusFilter('Issued')"); await E("dashRenderCards()");
@@ -5703,17 +5704,18 @@ t('Open and the ⋯ trigger both stayed directly on the card, not tucked inside 
 });
 
 H('84. Item 10/11 tile checkbox click accuracy');
-t('every Item 10/11 (and Item 3) tile checkbox is out of the click and tab paths, so only the tile toggles it', ()=>{
+t('every Item 10/11 (and Item 3) tile checkbox is out of the click path, so only the tile toggles it', ()=>{
   /* jsdom has no layout engine, so it cannot reproduce the actual native
      double-toggle (that needs a real, trusted OS-level click landing on the
      checkbox's own pixel box — see browser_smoke.js). What jsdom can confirm
      is that the fix is actually in force: the checkbox cannot receive a
-     pointer event at all, and cannot receive keyboard focus of its own, so
-     every interaction is forced through the tile's own handler exactly once. */
+     pointer event at all, and (since v3.2.0, for screen readers) it is the
+     keyboard target but its Space/Enter are cancelled and sent to the tile
+     (section 168), so every interaction runs the tile's handler exactly once. */
   const boxes=Array.from(w.document.querySelectorAll('.cbi input[type="checkbox"]'));
   if(!boxes.length) return 'no .cbi checkboxes found';
   const bad=boxes.filter(function(cb){
-    return w.getComputedStyle(cb).pointerEvents!=='none' || cb.tabIndex!==-1;
+    return w.getComputedStyle(cb).pointerEvents!=='none' || cb.getAttribute('data-a11y')!=='1';
   }).map(function(cb){ return cb.id; });
   return bad.length===0 ? true : {count:boxes.length,bad:bad};
 });
@@ -6273,7 +6275,7 @@ t('a SAP subcontract named only in Item 7a gets the signature requirement and na
   CLEAN(); V('i7a','Beta Corp'); RUN();
   grabWindow(); E("exportCOPrep();"); const plain=grabbed;
   return (sap.match(/5205\.07 §10\.1\.d/g)||[]).length>=3
-      && /Subcontractor \(7a\)<\/td><td>Beta Corp/.test(sap) && !/Subcontractor[^<]*<\/td><td>Acme Corp/.test(sap)
+      && /Subcontractor \(7a\)<\/th><td>Beta Corp/.test(sap) && !/Subcontractor[^<]*<\/th><td>Acme Corp/.test(sap)
       && !/Prime form/.test(sap) && /Item 7a names a subcontractor/.test(sap)
       && !/10\.1\.d/.test(plain);
 });
@@ -7372,7 +7374,7 @@ await ta('the menu offers both audiences with the automatic one first, and each 
     E("window.__cpPick=null;"); grabWindow(); const r2=await E("coPackageExport()"); const none=grabbed;
     return !!btn && r1==='gov' && /Government Contracting Officer \/ GCA Review Package/.test(viewed)
         && prim==='prime:view' && /Item 2b names a subcontract, so the prime subcontract review is selected/.test(ask.m)
-        && ask.c.map(x=>x.value).join()==='gov:view,gov:pdf,prime:view,prime:pdf,' && r2===null && !none ? true : {btn:!!btn,r1,prim,m:ask&&ask.m};
+        && ask.c.map(x=>x.value).join()==='gov:view,gov:html,gov:pdf,prime:view,prime:html,prime:pdf,' && r2===null && !none ? true : {btn:!!btn,r1,prim,m:ask&&ask.m};
   } finally { E("window.uiChoice=window.__cpOrig;delete window.__cpOrig;"); }
 });
 E("showDashView();resetFormFields();run();");
@@ -10635,6 +10637,283 @@ await ta('a manager with several leaves the choice to the operator', async()=>{
   return (blank===''&&kept==='BIRCH'&&dropped==='')
       ? true : JSON.stringify({blank,kept,dropped}); });
 
+H('168. Section 508: keyboard, dialogs, tiles, labels, and HTML editions of the reports');
+/* The owner, 7 December 2026, after the 508 review: "yes, fix them and use HTML
+   versions for the PDFs". The Revised 508 Standards adopt WCAG 2.0 A/AA. */
+const KD=(el,key,o)=>el.dispatchEvent(new w.KeyboardEvent('keydown',Object.assign({key:key,bubbles:true,cancelable:true},o||{})));
+const tick=()=>new Promise(r=>setTimeout(r,90));
+t('no Item 3/10/11 tile is a tab stop; its own checkbox or radio is, named by the tile title', ()=>{
+  const tiles=Array.from(w.document.querySelectorAll('.cbi'));
+  const bad=tiles.filter(function(tile){
+    const inp=tile.querySelector(':scope>input');
+    const lbl=inp&&w.document.getElementById(inp.getAttribute('aria-labelledby')||'');
+    const ck=tile.querySelector('.ck');
+    return tile.hasAttribute('tabindex')||tile.hasAttribute('onkeydown')||!inp||inp.getAttribute('data-a11y')!=='1'||!lbl||lbl!==ck;
+  }).map(x=>x.id);
+  return (tiles.length===28&&bad.length===0) ? true : JSON.stringify({n:tiles.length,bad});
+});
+t('Space and Enter on a tile checkbox toggle it once each, through the tile', ()=>{
+  E("showFormView();resetFormFields();run();");
+  const cb=w.document.getElementById('c10j');
+  KD(cb,' '); const a=cb.checked&&E("S.c['10j']")===true&&w.document.getElementById('cb10j').classList.contains('on');
+  KD(cb,'Enter'); const b=!cb.checked&&E("S.c['10j']")===false;
+  return (a&&b) ? true : JSON.stringify({a,b});
+});
+t('Space on an Item 3 radio selects that tile', ()=>{
+  const r=w.document.getElementById('r3b');
+  KD(r,' ');
+  const ok=r.checked&&w.document.getElementById('cb3b').classList.contains('on');
+  E("resetFormFields();run();");
+  return ok ? true : 'not selected';
+});
+t('typing a space in a field inside a tile no longer toggles the tile', ()=>{
+  const f=w.document.getElementById('i3b_rev'), r=w.document.getElementById('r3b');
+  r.checked=false;
+  const ev=new w.KeyboardEvent('keydown',{key:' ',bubbles:true,cancelable:true}); f.dispatchEvent(ev);
+  return (!ev.defaultPrevented&&!r.checked) ? true : JSON.stringify({prevented:ev.defaultPrevented,checked:r.checked});
+});
+await ta('a greyed-out tile drops out of the tab order and says it is unavailable', async()=>{
+  const tile=w.document.getElementById('cb11b'), cb=w.document.getElementById('c11b');
+  tile.classList.add('dis'); await tick();
+  const off=cb.tabIndex===-1&&cb.getAttribute('aria-disabled')==='true';
+  KD(cb,' '); const stayed=!cb.checked;
+  tile.classList.remove('dis'); await tick();
+  const on=cb.tabIndex===0&&!cb.hasAttribute('aria-disabled');
+  return (off&&stayed&&on) ? true : JSON.stringify({off,stayed,on});
+});
+t('jumping to a tile from the completion list focuses its checkbox', ()=>{
+  E("completionGo('cb10j')");
+  const a=w.document.activeElement;
+  return (a&&a.id==='c10j') ? true : (a&&a.id);
+});
+await ta('the NISS and distribution badges and the backup chip are buttons a keyboard reaches', async()=>{
+  E("window.TPL_EDIT=null;window.TPL_EDIT_KIND='';clearTimeout(DASH.timer);DASH.current=null;DASH.selected.clear();DASH.batchClosed=new Set();DASH.filterPerson='';DASH.statusFilter='';DASH.search='';DASH.sort='edited';showDashView();resetFormFields();");
+  await wipe();
+  const base={requestedBy:'req@gov.mil',requestedByName:'Rae Quinn',meta:{},todos:[],dist:[],holds:[],notes:'',workspace:{texts:{},checks:{},radios:{},selects:{},perf:[]}};
+  await E("draftPut("+JSON.stringify(Object.assign({},base,{id:'A11',title:'Keyboard — Original',stage:'orig',status:'Issued',createdAt:'2026-12-01T10:00:00.000Z',updatedAt:'2026-12-01T10:00:00.000Z',issuedAt:'2026-12-01T10:00:00.000Z'}))+")");
+  await E("dashRenderCards()"); await tick();
+  const card=w.document.querySelector('.dash-card[data-id="A11"]');
+  const niss=Array.from(card.querySelectorAll('.dash-badge')).filter(b=>/NISS/.test(b.textContent))[0];
+  const dist=card.querySelector('.dash-badge-btn');
+  const chip=w.document.getElementById('backupStatus');
+  const isBtn=el=>!!el&&el.getAttribute('role')==='button'&&el.tabIndex===0;
+  let hit=0; const keep=w.dashNissToggle; w.dashNissToggle=function(){ hit++; };
+  KD(niss,'Enter'); KD(niss,' ');
+  w.dashNissToggle=keep;
+  return (isBtn(niss)&&isBtn(dist)&&isBtn(chip)&&hit===2) ? true : JSON.stringify({niss:isBtn(niss),dist:isBtn(dist),chip:isBtn(chip),hit});
+});
+await ta('a dialog is announced as a named modal dialog, takes focus, keeps Tab inside, and hands focus back', async()=>{
+  const opener=w.document.querySelector('.dash-card[data-id="A11"] .dash-card-more-btn');
+  opener.focus();
+  E("window.__cp=dashCancelPrompt('Keyboard — Original')"); await tick();
+  const ov=w.document.getElementById('dashCancelDlg');
+  const box=ov&&ov.querySelector('[role="dialog"]');
+  const name=box&&(w.document.getElementById(box.getAttribute('aria-labelledby')||'')||{}).textContent;
+  const inside=!!ov&&ov.contains(w.document.activeElement);
+  const f=E("a11yFocusables(document.querySelector('#dashCancelDlg [role=dialog]'))");
+  const last=f[f.length-1]; last.focus(); KD(last,'Tab');
+  const wrapped=w.document.activeElement===f[0];
+  f[0].focus(); KD(f[0],'Tab',{shiftKey:true});
+  const back=w.document.activeElement===last;
+  KD(ov,'Escape'); await tick(); await tick();
+  const gone=!w.document.getElementById('dashCancelDlg');
+  const returned=w.document.activeElement===opener;
+  return (box&&box.getAttribute('aria-modal')==='true'&&/Cancel this DD-254/.test(name||'')&&inside&&wrapped&&back&&gone&&returned)
+    ? true : JSON.stringify({box:!!box,name,inside,wrapped,back,gone,returned});
+});
+t('a dialog that already names itself keeps its own name', ()=>{
+  const d=w.document.getElementById('dashDiff');
+  return (d.getAttribute('aria-label')==='Compare two DD-254 revisions'&&!d.hasAttribute('aria-labelledby')) ? true : 'renamed';
+});
+await ta('the unlabelled controls have names: the organisation picker and the Settings number box', async()=>{
+  const org=w.document.getElementById('perfOrgSel').getAttribute('aria-label');
+  await E("settingsOpen()");
+  const nums=Array.from(w.document.querySelectorAll('#settingsView input.set-num,#settingsView input.set-text'));
+  const unnamed=nums.filter(i=>!(i.getAttribute('aria-label')||'').trim()&&!(i.id&&w.document.querySelector('label[for="'+i.id+'"]'))).length;
+  E("settingsClose()");
+  return (org==='Add every facility in an organisation'&&nums.length>0&&unnamed===0) ? true : JSON.stringify({org,n:nums.length,unnamed});
+});
+t('the dashboard is a main landmark and the panel headings follow its level-2 heading', ()=>{
+  const main=w.document.getElementById('dashView').getAttribute('role');
+  const h4=Array.from(w.document.querySelectorAll('.rpanel h4')), h5=Array.from(w.document.querySelectorAll('.rpanel h5'));
+  return (main==='main'&&h4.length&&h4.every(h=>h.getAttribute('aria-level')==='3')&&h5.every(h=>h.getAttribute('aria-level')==='4'))
+    ? true : JSON.stringify({main,h4:h4.map(h=>h.getAttribute('aria-level'))});
+});
+t('the calendar buttons are at least 24 by 24 pixels', ()=>{
+  const css=fs.readFileSync('dd254.htm','utf8');
+  const btns=Array.from(w.document.querySelectorAll('button[title="Pick from calendar"]'));
+  return (/\.cal-btn\{min-width:28px;min-height:24px\}/.test(css)&&btns.length>0&&btns.every(b=>b.classList.contains('cal-btn'))) ? true : btns.length;
+});
+const htmlOk=(h)=>/^<!DOCTYPE html><html lang="en">/.test(h)&&/<title>[^<]+<\/title>/.test(h)&&/<main>/.test(h)&&!/<script/i.test(h)&&/Content-Security-Policy/.test(h);
+t('the revision change report has an HTML edition: a table per step with column and row headers', ()=>{
+  const model={record:{id:'R1',title:'Prime A — Revision 1'},chain:[{title:'Prime A — Original'},{title:'Prime A — Revision 1'}],
+    edges:[{from:{title:'Prime A — Original'},to:{title:'Prime A — Revision 1'},rows:[{field:'Item 1a Facility clearance',was:'Secret',now:'Top Secret'}]}],total:1};
+  const h=E("dashCompareHtml("+JSON.stringify(model)+")");
+  return (htmlOk(h)&&/<h1>DD Form 254 revision change report<\/h1>/.test(h)&&/<th scope="col">Previous<\/th>/.test(h)
+       &&/<th scope="row">Item 1a Facility clearance<\/th><td class="was pre">Secret<\/td><td class="now pre">Top Secret<\/td>/.test(h)
+       &&/Prime A — Original → Prime A — Revision 1/.test(h)) ? true : h.slice(0,600);
+});
+t('the change report dialog offers the HTML edition beside the PDF', ()=>{
+  const src=fs.readFileSync('dd254.htm','utf8');
+  return (/id="dashHtmlBtn"[^>]*>Export HTML change report \(accessible\)/.test(src)&&/htmlBtn\.onclick=function\(\)\{dashCompareHtmlSave\(id\);\}/.test(src)) ? true : 'missing';
+});
+t('the template library has an HTML edition: headings by repository and template, a contents list, the marking top and bottom', ()=>{
+  const h=E("tplBookHtml(tplBookModel(TPLBOOK_REPOS.map(function(r){return r.kind;})))");
+  const m=E("tplBookModel(TPLBOOK_REPOS.map(function(r){return r.kind;}))");
+  const sections=(h.match(/<h2 id="tb-s\d+">/g)||[]).length;
+  const marks=h.split('<div class="marking">'+m.marking+'</div>').length-1;
+  return (htmlOk(h)&&/<h1>DD-254 Template Library<\/h1>/.test(h)&&/<nav aria-label="Contents">/.test(h)&&sections===m.sections.length&&marks===2)
+    ? true : JSON.stringify({sections,want:m.sections.length,marks,head:h.slice(0,300)});
+});
+await ta('the template export dialog offers HTML, and the file it writes is the HTML edition', async()=>{
+  E("tplBookOpen()");
+  const btn=w.document.getElementById('tbHtml');
+  const r=await E("tplBookExport('html',TPLBOOK_REPOS.map(function(r){return r.kind;}))");
+  const txt=r&&new w.TextDecoder().decode(r.bytes);
+  const d=w.document.getElementById('tplBookDlg'); if(d) d.remove();
+  return (btn&&/HTML/.test(btn.textContent)&&txt&&htmlOk(txt)) ? true : JSON.stringify({btn:!!btn,len:txt&&txt.length});
+});
+t('the review package HTML uses row headers and a main landmark, and the menu offers it as a file', ()=>{
+  E("showFormView();resetFormFields();run();");
+  const h=E("coPackageHtml(coPackageModel('gov'))");
+  const src=fs.readFileSync('dd254.htm','utf8');
+  const ok=/<main>/.test(h)&&/<th scope="row">Issuance stage<\/th>/.test(h)&&!/<tr><td>/.test(h)&&!/color:#888/.test(h)
+    &&/value:'gov:html'/.test(src)&&/value:'prime:html'/.test(src)&&/if\(parts\[1\]==='html'\) return coPackageHtmlSave\(parts\[0\]\);/.test(src);
+  const saved=E("coPackageHtmlSave('prime')");
+  E("showDashView();");
+  return (ok&&/<main>/.test(saved)) ? true : JSON.stringify({main:/<main>/.test(h),th:/scope="row"/.test(h),td:/<tr><td>/.test(h)});
+});
+/* Found by a full axe-core pass in Chrome: every row of the distribution
+   dialogs had an unnamed checkbox and select. Each now carries the party's name. */
+t('every control in a distribution row is named after its party, in both distribution dialogs', ()=>{
+  const src=fs.readFileSync('dd254.htm','utf8');
+  const one=/<label for="ddSent_'\+i\+'"[^>]*>'\+dashEsc\(p\.label\)\+'<\/label>/.test(src)
+    &&/id="ddTo_'\+i\+'"[^>]*aria-label="Sent to, '\+dashEsc\(p\.label\)\+'"/.test(src)
+    &&/id="ddM_'\+i\+'" aria-label="How sent, '\+dashEsc\(p\.label\)\+'"/.test(src);
+  const bulk=/<label for="bddSent_'\+ri\+'_'\+pi\+'"[^>]*>'\+dashEsc\(p\.label\)\+'<\/label>/.test(src)
+    &&/id="bddTo_'\+ri\+'_'\+pi\+'"[^>]*aria-label="Sent to, '\+dashEsc\(p\.label\)\+'"/.test(src)
+    &&/id="bddM_'\+ri\+'_'\+pi\+'" aria-label="How sent, '\+dashEsc\(p\.label\)\+'"/.test(src);
+  return (one&&bulk) ? true : JSON.stringify({one,bulk});
+});
+t('the Language tab panel is a div, since an aside may not take the tabpanel role', ()=>{
+  const el=w.document.getElementById('workflowLeftBanner');
+  return (el&&el.tagName==='DIV'&&el.getAttribute('role')==='tabpanel') ? true : el&&el.tagName;
+});
+t('the e-mail preview in Settings takes the theme surface and ink, so it reads in dark mode', ()=>{
+  const src=fs.readFileSync('dd254.htm','utf8');
+  return (/\.set-mail-preview\{[^}]*background:var\(--bg,#f6f8fa\);color:var\(--ink\);/.test(src)&&!/--surface-2/.test(src)) ? true : 'preview still hard-codes a light surface';
+});
+await wipe();
+
+H('167. issuance e-mail wording from Settings; a spawned DD-254 dated the day it was made');
+/* The owner, 7 December 2026: "When I click the open e-mail button, text
+   appears in the outlook window. I want that text and the subject line of the
+   e-mail to be editable within the settings. I also want the option to make
+   that subject line based on the DD-254's being issued ... EX, subject like
+   should always say XYZ AND from the workflow Prime A - Solicitation (or
+   Subcontract B)". And: "when spawning a original from a solicitation or a
+   final or revision from an original the 'date' reflected on the dashboard
+   should be the current date ... It could be - Current Date -
+   Original/Solicitation date". */
+const MRQ=(title,stage,tpl,extra)=>Object.assign({title:title,stage:stage,requestedBy:'req@gov.mil',requestedByName:'Rae Quinn',meta:{contractor:'Example Corporation'},
+  workspace:{checks:{},selects:{},radios:{},texts:{ctLangSrc:JSON.stringify({srcLabel:tpl}),i2c:'RFP-24-R-0033',i2a:'N00178-24-D-1234'},perf:[]}},extra||{});
+const MSET=(subject,body)=>E("mailTplSet("+JSON.stringify({subject:subject,body:body})+")");
+MSET('','');
+t('with the setting blank, the subject and message are the built-in wording, unchanged', ()=>{
+  const m=E("dashIssueMail("+JSON.stringify(MRQ('Prime A — Solicitation','sol','Prime A'))+")");
+  return (m.subject==='Issued DD Form 254 — Prime A — Solicitation'&&/^The issued DD Form 254 is attached\./.test(m.body)&&/Please confirm receipt|No further attachments/.test(m.body))
+    ? true : JSON.stringify({s:m.subject,b:m.body});
+});
+t('a subject of “XYZ — {template} - {stage}” reads “XYZ — Prime A - Solicitation”', ()=>{
+  MSET('XYZ — {template} - {stage}','');
+  const sol=E("dashIssueMail("+JSON.stringify(MRQ('Anything','sol','Prime A'))+")").subject;
+  const orig=E("dashIssueMail("+JSON.stringify(MRQ('Anything','orig','Subcontract B'))+")").subject;
+  const rev=E("dashIssueMail("+JSON.stringify(MRQ('Anything','rev','Prime A',{revN:2}))+")").subject;
+  const fin=E("dashIssueMail("+JSON.stringify(MRQ('Anything','final','Prime A'))+")").subject;
+  return (sol==='XYZ — Prime A - Solicitation'&&orig==='XYZ — Subcontract B - Original'&&rev==='XYZ — Prime A - Revision 2'&&fin==='XYZ — Prime A - Final')
+    ? true : JSON.stringify({sol,orig,rev,fin});
+});
+t('one e-mail for several DD-254s lists each different value once', ()=>{
+  const m=E("dashIssueMailMany("+JSON.stringify([MRQ('A','sol','Prime A'),MRQ('B','sol','Subcontract B'),MRQ('C','sol','Prime A')])+")");
+  return m.subject==='XYZ — Prime A, Subcontract B - Solicitation' ? true : m.subject;
+});
+t('the (CUI) marking is still added to a custom subject', ()=>{
+  const m=E("dashIssueMail("+JSON.stringify(MRQ('A','sol','Prime A',{workspace:{checks:{},selects:{clsSel:'CUI'},radios:{},texts:{ctLangSrc:JSON.stringify({srcLabel:'Prime A'})},perf:[]}}))+")");
+  return (m.cui&&m.subject==='(CUI)(CUI)(CUI) XYZ — Prime A - Solicitation'&&decodeURIComponent(m.href).includes('subject=(CUI)(CUI)(CUI) XYZ — Prime A - Solicitation')) ? true : m.subject;
+});
+t('the other fields fill in, and an unknown one is left as typed', ()=>{
+  MSET('{title} | {type} | {contract} | {requestor} | {contractor} | {count} | {nosuch}','');
+  const s=E("dashIssueMail("+JSON.stringify(MRQ('Prime A — Original','orig','Prime A',{ctType:'Engineering services'}))+")").subject;
+  const sol=E("dashIssueMail("+JSON.stringify(MRQ('X','sol','Prime A'))+")").subject;
+  return (s==='Prime A — Original | Engineering services | N00178-24-D-1234 | Rae Quinn | Example Corporation | 1 | {nosuch}'&&/\| RFP-24-R-0033 \|/.test(sol))
+    ? true : JSON.stringify({s,sol});
+});
+t('a custom message fills its fields and places the attachment list at {attachments}', ()=>{
+  MSET('','Hello,\n\nAttached is the {stage} DD-254 for {template}.\n\n{attachments}\n\nV/r');
+  const r=MRQ('A','sol','Prime A'); r.workspace.texts.attachNotes='Security Classification Guide';
+  const b=E("dashIssueMail("+JSON.stringify(r)+")").body;
+  return (/^Hello,\n\nAttached is the Solicitation DD-254 for Prime A\.\n\nThe following must travel with it:\n(.|\n)*Security Classification Guide(.|\n)*\n\nV\/r$/.test(b)) ? true : b;
+});
+t('a custom message that leaves out {attachments} still lists the required attachments, at the end', ()=>{
+  MSET('','Attached. V/r');
+  const r=MRQ('A','sol','Prime A'); r.workspace.texts.attachNotes='Security Classification Guide';
+  const b=E("dashIssueMail("+JSON.stringify(r)+")").body;
+  const none=E("dashIssueMail("+JSON.stringify(MRQ('A','sol','Prime A'))+")").body;
+  return (/^Attached\. V\/r\n\nThe following must travel with it:\n(.|\n)*Security Classification Guide/.test(b)&&none==='Attached. V/r') ? true : JSON.stringify({b,none});
+});
+t('the wording is a setting: audited, in a Full Backup, and blank goes back to the built-in', ()=>{
+  E("AUD_CACHE=[];");
+  MSET('XYZ — {template}','Body {stage}');
+  const ex=E("settingsExport()").issueMail||{};
+  const log=E("audAll()").filter(x=>x.action==='setting-changed'&&/^Issue e-mail (subject|body)/.test(x.detail)).length;
+  MSET('','');
+  const n=E("settingsImport("+JSON.stringify({issueMail:ex})+")");
+  const back=E("mailTplGet()");
+  MSET('','');
+  const blank=E("dashIssueMail("+JSON.stringify(MRQ('T','sol','Prime A'))+")").subject;
+  return (ex.subject==='XYZ — {template}'&&ex.body==='Body {stage}'&&log===2&&n>=1&&back.subject==='XYZ — {template}'&&blank==='Issued DD Form 254 — T')
+    ? true : JSON.stringify({ex,log,n,back,blank});
+});
+await ta('Settings shows the subject, the message, the fields and an example', async()=>{
+  MSET('XYZ — {template} - {stage}','');
+  await E("settingsOpen()");
+  const subj=w.document.getElementById('mailSubj'), body=w.document.getElementById('mailBody');
+  const pv=(w.document.getElementById('mailPreview')||{}).textContent||'';
+  const fields=Array.from(w.document.querySelectorAll('.set-mail-fields code')).map(c=>c.textContent).join(' ');
+  E("settingsClose()");
+  MSET('','');
+  return (subj&&subj.value==='XYZ — {template} - {stage}'&&body&&body.tagName==='TEXTAREA'&&/Subject: XYZ — Prime A - Solicitation/.test(pv)
+       && /\{template\}/.test(fields)&&/\{stage\}/.test(fields)&&/\{attachments\}/.test(fields))
+    ? true : JSON.stringify({subj:subj&&subj.value,pv,fields});
+});
+await ta('an Original spawned today from last month’s Solicitation sits under today, and says where it came from', async()=>{
+  E("window.TPL_EDIT=null;window.TPL_EDIT_KIND='';clearTimeout(DASH.timer);DASH.current=null;DASH.selected.clear();DASH.batchClosed=new Set();DASH.filterPerson='';DASH.statusFilter='';DASH.search='';DASH.sort='edited';showDashView();resetFormFields();");
+  await wipe();
+  const today=new Date().toISOString().slice(0,10);
+  const base={requestedBy:'req@gov.mil',requestedByName:'Rae Quinn',meta:{},todos:[],dist:[],holds:[],notes:'',workspace:{texts:{},checks:{},radios:{},selects:{},perf:[]}};
+  await E("draftPut("+JSON.stringify(Object.assign({},base,{id:'SP1',title:'Prime A — Solicitation',stage:'sol',status:'Issued',createdAt:'2026-11-02T10:00:00.000Z',updatedAt:'2026-11-03T10:00:00.000Z',issuedAt:'2026-11-03T10:00:00.000Z'}))+")");
+  await E("draftPut("+JSON.stringify(Object.assign({},base,{id:'SP2',title:'Prime A — Original',stage:'orig',parentId:'SP1',rootId:'SP1',status:'Draft',createdAt:today+'T09:00:00.000Z',updatedAt:today+'T09:00:00.000Z'}))+")");
+  await E("draftPut("+JSON.stringify(Object.assign({},base,{id:'SP3',title:'Other — Solicitation',stage:'sol',status:'Draft',createdAt:'2026-11-20T10:00:00.000Z',updatedAt:'2026-11-20T10:00:00.000Z'}))+")");
+  await E("dashRenderCards()");
+  const grid=w.document.querySelector('#dashCards .dash-grid');
+  const seq=Array.from(grid.querySelectorAll('.dash-daygroup, .dash-card')).map(e=>e.classList.contains('dash-daygroup')?'H:'+e.textContent.replace(/\s*\(\d+\)\s*$/,'').trim():e.getAttribute('data-id'));
+  const todayHead=E("dashDayLabel('"+today+"')").replace(/<[^>]*>/g,'').trim();
+  const kid=w.document.querySelector('.dash-card[data-id="SP2"] .dash-card-made');
+  const root=w.document.querySelector('.dash-card[data-id="SP1"] .dash-card-made');
+  const made=kid?kid.textContent:'';
+  const want='created '+E("dashBatchDate('"+today+"')")+' · from the Solicitation issued 3 Nov 2026 · ';
+  return (seq[0]==='H:'+todayHead&&seq[1]==='SP1'&&seq[2]==='SP2'&&seq.indexOf('SP3')>2&&made===want&&!root)
+    ? true : JSON.stringify({seq,todayHead,made,want,root:!!root});
+});
+await ta('sorted by date created, the chain with today’s Original comes first', async()=>{
+  E("DASH.sort='created';");
+  await E("dashRenderCards()");
+  const ids=Array.from(w.document.querySelectorAll('#dashCards .dash-card')).map(e=>e.getAttribute('data-id'));
+  E("DASH.sort='edited';");
+  await wipe();
+  return (ids[0]==='SP1'&&ids[1]==='SP2'&&ids[2]==='SP3') ? true : JSON.stringify(ids);
+});
+
 H('166. v3.1.0 the modernized workspace: what the new controls say and do');
 /* v3.1.0 redrew the interface and moved several controls: the layout switch is
    two buttons, instruction panels wait to be asked for, Delete went into the
@@ -10805,8 +11084,8 @@ await ta('the status tiles are the five filters; the total and the average are f
   await E("dashRenderCards()");
   const pressed=Array.from(w.document.querySelectorAll('#dashStatusCounts .dash-tiles button')).filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent);
   E("DASH.statusFilter=''"); await E("dashRenderCards()");
-  return (tiles.length===5&&all===5&&tiles.every(b=>b.hasAttribute('aria-pressed')&&/^\d+ /.test(b.getAttribute('aria-label')||''))&&kb===0&&total==='3'
-    &&pressed.length===1&&pressed[0]==='1Issued') ? true : JSON.stringify({tiles:tiles.length,all,kb,total,pressed});
+  return (tiles.length===5&&all===5&&tiles.every(b=>b.hasAttribute('aria-pressed')&&!b.hasAttribute('aria-label')&&/^\d+ \S/.test(b.textContent))&&kb===0&&total==='3'
+    &&pressed.length===1&&pressed[0]==='1 Issued') ? true : JSON.stringify({tiles:tiles.length,all,kb,total,pressed});
 });
 t('Delete is the last thing in a card’s menu, never a button on the card itself', ()=>{
   const card=cards().find(c=>c.querySelector('#cardMenu_MW1'));

@@ -1,4 +1,4 @@
-BUILD_SHA256 c9aa9dcf163e3bcf0cfb19c853832d1489916e6f8b95546395f3efedac4bc48c
+BUILD_SHA256 36dbb5b50e5dcb075d652dbedff18e60b63a9efea88bded61867bb826e4660ab
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1082,7 +1082,7 @@ BUILD_SHA256 c9aa9dcf163e3bcf0cfb19c853832d1489916e6f8b95546395f3efedac4bc48c
   PASS  Open and the ⋯ trigger both stayed directly on the card, not tucked inside the menu
 
 ### 84. Item 10/11 tile checkbox click accuracy
-  PASS  every Item 10/11 (and Item 3) tile checkbox is out of the click and tab paths, so only the tile toggles it
+  PASS  every Item 10/11 (and Item 3) tile checkbox is out of the click path, so only the tile toggles it
 
 ### 87. A cleared compliance hold stays cleared
   PASS  ticking a trigger raises a compliance hold
@@ -1794,6 +1794,41 @@ BUILD_SHA256 c9aa9dcf163e3bcf0cfb19c853832d1489916e6f8b95546395f3efedac4bc48c
   PASS  assigning a manager with one programme fills it in
   PASS  a manager with several leaves the choice to the operator
 
+### 168. Section 508: keyboard, dialogs, tiles, labels, and HTML editions of the reports
+  PASS  no Item 3/10/11 tile is a tab stop; its own checkbox or radio is, named by the tile title
+  PASS  Space and Enter on a tile checkbox toggle it once each, through the tile
+  PASS  Space on an Item 3 radio selects that tile
+  PASS  typing a space in a field inside a tile no longer toggles the tile
+  PASS  a greyed-out tile drops out of the tab order and says it is unavailable
+  PASS  jumping to a tile from the completion list focuses its checkbox
+  PASS  the NISS and distribution badges and the backup chip are buttons a keyboard reaches
+  PASS  a dialog is announced as a named modal dialog, takes focus, keeps Tab inside, and hands focus back
+  PASS  a dialog that already names itself keeps its own name
+  PASS  the unlabelled controls have names: the organisation picker and the Settings number box
+  PASS  the dashboard is a main landmark and the panel headings follow its level-2 heading
+  PASS  the calendar buttons are at least 24 by 24 pixels
+  PASS  the revision change report has an HTML edition: a table per step with column and row headers
+  PASS  the change report dialog offers the HTML edition beside the PDF
+  PASS  the template library has an HTML edition: headings by repository and template, a contents list, the marking top and bottom
+  PASS  the template export dialog offers HTML, and the file it writes is the HTML edition
+  PASS  the review package HTML uses row headers and a main landmark, and the menu offers it as a file
+  PASS  every control in a distribution row is named after its party, in both distribution dialogs
+  PASS  the Language tab panel is a div, since an aside may not take the tabpanel role
+  PASS  the e-mail preview in Settings takes the theme surface and ink, so it reads in dark mode
+
+### 167. issuance e-mail wording from Settings; a spawned DD-254 dated the day it was made
+  PASS  with the setting blank, the subject and message are the built-in wording, unchanged
+  PASS  a subject of “XYZ — {template} - {stage}” reads “XYZ — Prime A - Solicitation”
+  PASS  one e-mail for several DD-254s lists each different value once
+  PASS  the (CUI) marking is still added to a custom subject
+  PASS  the other fields fill in, and an unknown one is left as typed
+  PASS  a custom message fills its fields and places the attachment list at {attachments}
+  PASS  a custom message that leaves out {attachments} still lists the required attachments, at the end
+  PASS  the wording is a setting: audited, in a Full Backup, and blank goes back to the built-in
+  PASS  Settings shows the subject, the message, the fields and an example
+  PASS  an Original spawned today from last month’s Solicitation sits under today, and says where it came from
+  PASS  sorted by date created, the chain with today’s Original comes first
+
 ### 166. v3.1.0 the modernized workspace: what the new controls say and do
   PASS  every icon the page asks for is drawn in the page’s own sprite
   PASS  an icon is decoration: hidden from a screen reader and out of the tab order
@@ -2096,5 +2131,5 @@ BUILD_SHA256 c9aa9dcf163e3bcf0cfb19c853832d1489916e6f8b95546395f3efedac4bc48c
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1747   FAIL 0
+  PASS 1778   FAIL 0
 ================================

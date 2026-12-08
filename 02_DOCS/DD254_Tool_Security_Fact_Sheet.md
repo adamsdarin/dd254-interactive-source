@@ -1,6 +1,6 @@
 # DD254 Interactive — security fact sheet
 
-DD254 Interactive v3.1.0 / Tool v2.184, 7 December 2026.
+DD254 Interactive v3.2.0 / Tool v2.185, 7 December 2026.
 
 This is an offline, single-user drafting aid. The official HTML embeds its
 JavaScript, PDF library and form assets. It uses local browser storage and

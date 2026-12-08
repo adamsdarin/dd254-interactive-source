@@ -1,6 +1,6 @@
 # DD254 Interactive — brief for the ISSM
 
-DD254 Interactive v3.1.0 / Tool v2.184. Two pages, for the officer deciding
+DD254 Interactive v3.2.0 / Tool v2.185. Two pages, for the officer deciding
 whether this file may be opened on a managed workstation.
 
 The longer [security fact sheet](DD254_Tool_Security_Fact_Sheet.md) is written
@@ -94,10 +94,14 @@ the Government form.
 
 ## Limits this brief does not cover
 
-- **Section 508.** No conformance report from an audit exists. The application
-  assigns accessible names to its controls and its selection tiles are keyboard
-  operable, but that is a developer's statement about the code, not an
-  accessibility conformance report, and it should not be read as one.
+- **Section 508.** No accessibility conformance report (VPAT/ACR) exists. For
+  v3.2.0 the developer ran the axe-core automated rules for WCAG 2.0 and 2.1
+  A and AA in Chrome over the dashboard, Settings, every form step in both
+  themes and twenty dialogs, with no violations left, and checked keyboard
+  operation by hand. Automated rules cover only part of WCAG, and no
+  screen-reader test was made, so this is a developer's statement about the
+  code, not a conformance report. The PDF reports are untagged; each has an
+  HTML edition for assistive technology.
 - **Classified handling.** The tool supports UNCLASSIFIED and CUI entries only.
   A classified DD Form 254 must be prepared on an approved system. The tool says
   so on the form itself and cannot enforce it.

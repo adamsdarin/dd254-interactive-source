@@ -1,10 +1,15 @@
 # -*- coding: utf-8 -*-
 TITLE="DD-254 Interactive — User Manual"
 SUB="Preparing, validating, issuing and tracking DD Form 254"
-VER="DD254 Interactive v3.1.0 (tool version 2.184)"
+VER="DD254 Interactive v3.2.0 (tool version 2.185)"
 
 DOC = [
-("h1","DD254 Interactive v3.1.0 changes"),
+("h1","DD254 Interactive v3.2.0 changes"),
+("b","<b>Your own issuance e-mail.</b> <b>Settings</b> has an <b>Issuance e-mail wording</b> card: edit the subject and message that <b>Open e-mail</b> prepares, using fields such as {template}, {stage}, {contract} and {attachments}. Leave a box blank for the built-in wording. The (CUI)(CUI)(CUI) marking is still added for you."),
+("b","<b>Spawned DD-254s carry today's date.</b> An Original, Revision or Final spawned on the dashboard shows the day it was made, and the date its parent was issued."),
+("b","<b>Keyboard and screen reader.</b> The Item 10 and 11 tiles are reached and ticked from the keyboard, every dialog takes and returns focus, and badges that open something work with Enter or Space."),
+("b","<b>HTML reports.</b> The revision change report, the template library and the review package can each be saved as an accessible HTML file as well as a PDF."),
+("h2","DD254 Interactive v3.1.0 changes"),
 ("p","The interface has been redrawn. Nothing the tool does has changed \u2014 the rules, what is stored and every export are those of v3.0.2, and your drafts, templates and backups carry over untouched. The screens pictured or described in older guidance may look different; the controls below are the ones that moved."),
 ("b","<b>A calmer look.</b> Navy and slate, drawn icons instead of emoji on buttons and menus, and one focus outline everywhere. The tool is still one offline file."),
 ("b","<b>Dark theme.</b> The workspace goes dark. The DD-254 form stays on light paper, a shade softer than white, and the grey frame round it is gone. Printing and every export are the same in either theme."),
@@ -837,7 +842,7 @@ DOC = [
 ("n","<b>Data stays on the machine</b>, in browser IndexedDB with localStorage as a fallback. There is no account, no licence check and no telemetry."),
 ("p","Reference hyperlinks to public government sites \u2014 acquisition.gov, dcsa.mil, esd.whs.mil and others \u2014 open only when you click them. The page itself never contacts them."),
 ("note","The file embeds an unmodified open-source PDF library, the official dynamic DD Form 254 PDF and a flattened derivative used by internal verification. The flat derivative is not the original Government download. BUILD_FACTS.md and the security fact sheet provide current sizes, hashes and provenance; the rebuild kit verifies reconstruction from the extracted parts."),
-("p","<b>Accessibility.</b> Every form control carries an accessible name, and the Item 10, 11 and 18 names are read from the form at runtime so a screen reader hears exactly what is printed beside the box. Interactive elements are keyboard operable."),
+("p","<b>Accessibility.</b> Every form control carries an accessible name, and the Item 10, 11 and 18 names are read from the form at runtime so a screen reader hears exactly what is printed beside the box. Interactive elements are keyboard operable: the Item 10 and 11 tiles through their own checkboxes, and every dialog takes focus when it opens, keeps Tab inside it and returns focus when it closes. The revision change report, the template library and the review package each have an HTML edition with headings and table headers for screen readers; the PDF editions are not tagged."),
 ("h1","11. Notes and limitations"),
 ("h2","11.1 On cited rules and advisory findings"),
 ("p","The validation alerts and the two advisors identify the source used for each comparison. SAP-specific requirements attributed to DoDM 5205.07 appear only when the SAP DD-254 flag is on. The citations make a finding reviewable; they do not make the tool a substitute for the contract, the GCA, NISS, the responsible Government security authority, or the current text of the cited source."),
