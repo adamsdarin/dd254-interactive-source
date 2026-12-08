@@ -2,7 +2,26 @@
 
 Last updated: 2026-12-07 by Claude
 
-**Latest published release: v3.1.0 (Tool 2.184), the interface redrawn**,
+**Latest published release: v3.2.0 (Tool 2.185): issuance e-mail wording,
+spawned DD-254s dated, Section 508 and HTML reports**, build 36dbb5b5 (demo
+1ec555a4), published 2026-12-07 on the owner's go-ahead ("rerun the suite and
+publish v3.2.0"). Pre-release suite 1778/0 on the unstamped build, then
+1778/0 on the stamped build (TEST_RESULT.txt). All five gates and
+verify_pdflib pass; the kit round-trips byte-identically; both builds pass
+the native-browser smoke test. `verify` (run 47971550564) passed on 695b3d7
+(branch `release/v3.2.0`); main fast-forwarded from b4f30b7; SSH-signed tag
+v3.2.0 at 695b3d7, verified by GitHub; the release workflow (run
+47972892130) and `verify` on main and on the tag passed first time. From a
+fresh download: 12/12 checksums; both HTML files and the manual
+byte-identical to the local build; the provenance attestation (subjects
+36dbb5b5 and 1ec555a4, ref refs/tags/v3.2.0, commit 695b3d7) verifies for
+both; the kit has no `__pycache__` and rebuilds the build byte-identically.
+Live demo published as dd254-interactive 46d7626 and served by Pages
+(sha256 1ec555a4...). The rule catalog differs from v3.1.0's only in its
+version line. The ISSM brief's Section 508 limit now describes the axe
+audit and still says no VPAT/ACR or screen-reader test exists.
+
+**Previous release: v3.1.0 (Tool 2.184), the interface redrawn**,
 build c9aa9dcf (demo ffe710d3), published 2026-12-07 on the owner's go-ahead
 ("Yes, build release", then "Yes, publish v3.1.0"). `verify` (run
 47915458303) passed on 6427bc6 (branch `release/v3.1.0`); main fast-forwarded
@@ -59,6 +78,73 @@ never pushed) holds the draft's phase commits and its working copy under
 bytes, so that branch can be deleted. The manual
 PDF has carried two characters outside WinAnsi (U+2192, U+2715) since before
 this release; `manual_source/README.md` says to remove them.
+
+**What v3.2.0 changes (released 2026-12-07; built on v3.1.0): issuance
+e-mail wording and spawned-DD-254 dates.** Owner asked: subject and message of Open e-mail
+editable in Settings, a subject built from the DD-254s being issued ("XYZ AND
+from the workflow Prime A - Solicitation (or Subcontract B)"), and a spawned
+Original/Revision/Final dated today on the dashboard ("Current Date -
+Original/Solicitation date"). Section 167 (11 tests; 1758 pass):
+- Settings `issueMail` (type `mail`): localStorage `dd254_mail_subject` /
+  `dd254_mail_body`, blank = built-in wording; fields {template} (via
+  `dashCopyTplLabel`), {stage}, {type} (`ctType`), {title}, {contract},
+  {requestor}, {contractor}, {count}, {attachments}; several DD-254s list
+  each distinct value once; unknown fields left as typed. (CUI)(CUI)(CUI)
+  stays automatic; a custom body without {attachments} gets the list
+  appended. Changes audited `setting-changed`; rides in Full Backup.
+  `mailSubjectFor` feeds `dashIssueMailMany`; `dashMailBody` honours the body.
+- Dashboard: a chain is grouped (and "Date created" sorted) by its NEWEST
+  member's `createdAt` (`newest()` in `dashRenderCards`); batches still sit
+  under `batch.at`. A spawned card shows "created D · from the <Stage> issued
+  D" (parent `issuedAt`, else "of" its `createdAt`).
+- Section 508 (owner: "yes, fix them and use HTML versions for the PDFs";
+  WCAG 2.0 A/AA). Section 168 (17 tests); suite 1775 pass, 0 fail.
+  - Tiles (4.1.2): the 28 `.cbi` tiles lost `tabindex`/`onkeydown`; each
+    tile's own checkbox/radio is the keyboard target (`cbiA11y`, named by
+    `.ck` via aria-labelledby, described by `.cd`). Space/Enter on it are
+    cancelled and sent to `tile.click()`, so the tile handler still toggles
+    exactly once; pointer-events:none stays. `.dis` tiles: tabIndex -1 and
+    aria-disabled (`cbiSyncDis`, from a MutationObserver). Section 84's
+    test updated (it asserted tabIndex -1). `completionGo` focuses the
+    tile's input. A role on the tile was rejected: it would hide the nested
+    date fields and links from assistive technology.
+  - Keyboard (2.1.1): `a11yClickables` gives span[onclick] badges/chips
+    (NISS, distribution, #backupStatus) role=button + tabindex 0; one
+    document keydown handler clicks them on Enter/Space.
+  - Dialogs (2.4.3, 4.1.2): every `.dlg-ov`/`.ui-modal-ov` gets role=dialog,
+    aria-modal, a name from its first bold title, initial focus (text field,
+    else the box), a Tab trap on the topmost one, and focus return to the
+    opener (re-found by id/onclick if the card list re-rendered). Never
+    overrides an existing role/name or a handled Tab.
+  - Labels: `#perfOrgSel`, Settings `.set-num`/`.set-text`. Minor: status
+    tiles drop the mismatched aria-label (text now "1 Draft"; two older tests
+    updated), `.cal-btn` min 28x24, `.rpanel` h4/h5 get aria-level 3/4,
+    `#dashView` role=main, skip link goes to whichever main is showing.
+  - HTML editions of the three pdf-lib reports (untagged PDFs): shared
+    `a11yReportDoc`/`a11yReportSave`; `dashCompareHtml` + "Export HTML change
+    report (accessible)" beside the PDF; `tplBookHtml` + `tplBookExport('html')`
+    + "HTML (accessible)" button; `coPackageHtmlSave` + gov:html/prime:html in
+    the review-package menu. `coPackageHtml` label cells are now
+    `<th scope="row">`, it has `<main>`, footer #888 -> #5f6670. PDFs kept.
+  - Lighthouse snapshot accessibility 100 on dashboard, form (Item 11),
+    Settings and all three HTML reports (was failing heading-order,
+    label-content-name-mismatch, unlabelled select/number). Native-browser
+    smoke passes every functional assertion on the working build
+    (`releaseOk` false only because `dd254.htm` has no version in its name).
+  - Full axe-core 4.10 pass (WCAG 2.0/2.1 A+AA + best-practice) in headless
+    Chrome on the demo: 40 states (dashboard, Settings, steps 0-7 in light
+    and dark, 20 dialogs), plus a manual contrast measurement of every node
+    axe could not resolve, placeholders and pseudo-element badges. It found
+    three real failures, now fixed: the distribution dialogs' unnamed
+    checkbox/select per row (`<label for>` + "Sent to, …"/"How sent, …"
+    aria-labels), `<aside role=tabpanel>` (now a div), and the Settings
+    e-mail preview at 1.15:1 in dark mode (undefined `--surface-2` fell back
+    to a light surface; now `var(--bg)`/`var(--ink)`). Result: 0 WCAG
+    violations; left are best-practice only (`region`, `page-has-heading-one`,
+    `label-title-only` on title-named card controls). The three HTML reports:
+    0 WCAG violations. Section 168 gained 3 tests. Early "4.4:1" contrast hits
+    were the step fade-in, not the colours (4.95:1 settled). Not done: a
+    screen-reader pass (NVDA/JAWS) and a formal VPAT/ACR.
 
 **Previous release: v3.0.2 (Tool 2.183), Unbatch and stacked batch
 cards**, build 77f30ca3 (demo aa8b8529), published 2026-12-07 on the owner's
