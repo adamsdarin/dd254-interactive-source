@@ -1,10 +1,17 @@
 # -*- coding: utf-8 -*-
 TITLE="DD-254 Interactive — User Manual"
 SUB="Preparing, validating, issuing and tracking DD Form 254"
-VER="DD254 Interactive v3.2.0 (tool version 2.185)"
+VER="DD254 Interactive v3.2.1 (tool version 2.186)"
 
 DOC = [
-("h1","DD254 Interactive v3.2.0 changes"),
+("h1","DD254 Interactive v3.2.1 changes"),
+("b","<b>Changed: {contract} in your issuance e-mail wording.</b> It now gives the Item 2a number, then the 2b number (2c when there is no 2b), as 1234 - 5678. One e-mail for several DD-254s joins them with AND: 1234 - 5678 AND 2345 - 6789. The task order has its own new field, {order}, and is no longer part of {contract}. The built-in wording is unchanged."),
+("b","<b>Template Language screen.</b> Each prime contract’s group is headed by its contract number alone, with a rule between one group and the next. A new task-order template is named by its order type, order number and prime contract number. Templates you already have keep their names."),
+("b","<b>Changed: a copy never carries Item 18f</b>, even when it is rebuilt from a template that names an 18f addressee. A Revision, a Final and a new DD-254 made from a template are unchanged. See 3.4."),
+("b","<b>Fixed: messages that never appeared.</b> Several messages were silent, among them the one on <b>Done</b> saying what is still outstanding. Issuing a SAP subcontract with the subcontractor signature outstanding now warns, issues and writes the audit entry instead of stopping."),
+("b","<b>Success messages no longer stop the work.</b> The results of a restore, a recount, an import and an upload appear as a notice at the bottom right that stays until you dismiss it, with its close button or Escape. Errors and refusals still wait for OK."),
+("b","<b>Smaller changes.</b> Back on the dashboard, the DD-254 you just left is in view with <b>Open</b> focused. A dialog taller than the window scrolls inside itself. The top bar and the template libraries fit a narrow window. A screen reader hears each step change, and hears the error and recommendation counts once after they settle."),
+("h2","DD254 Interactive v3.2.0 changes"),
 ("b","<b>Your own issuance e-mail.</b> <b>Settings</b> has an <b>Issuance e-mail wording</b> card: edit the subject and message that <b>Open e-mail</b> prepares, using fields such as {template}, {stage}, {contract} and {attachments}. Leave a box blank for the built-in wording. The (CUI)(CUI)(CUI) marking is still added for you."),
 ("b","<b>Spawned DD-254s carry today's date.</b> An Original, Revision or Final spawned on the dashboard shows the day it was made, and the date its parent was issued."),
 ("b","<b>Keyboard and screen reader.</b> The Item 10 and 11 tiles are reached and ticked from the keyboard, every dialog takes and returns focus, and badges that open something work with Enter or Space."),
@@ -332,7 +339,7 @@ DOC = [
         ["Copy the form only","The form and the NISS verification. The notes and to-dos stay on the original, because they are the record of work already done on it."]]),
 ("note","Either way the copy starts at <b>Draft</b> with no workflow history: status, holds, distribution record, countersignature, issue date, review date and the validation override stay with the original. Those are things that happened to that DD-254, and a copy they did not happen to must not claim them. Copying uses the same routine a spawned revision uses, so this means the same thing everywhere."),
 ("p","<b>Blocks 10 to 16 of the copy.</b> The copy dialog asks the question the create dialog asks. <b>Keep as copied</b> carries the original’s Item 10 and 11 selections and its Block 13 across, and is the default. <b>DD-254 template</b> or <b>Contract Type</b> rebuilds Blocks 10 to 16 from the one you pick, and the dialog names it before the copy is made. A copy of a DD-254 that was built from a contract’s own template is not offered <b>Keep as copied</b>: its language belongs to one contract, so the copy is rebuilt from the template for the contract you name."),
-("n","<b>Not copied: the task order and Item 18f.</b> The task order box starts empty — enter the order this copy is for, if it has one — and Item 18f starts unticked with no address, because sending a copy to somebody else was an instruction about the original. A template that names an 18f addressee supplies its own. Items 18a to 18e stay as they were."),
+("n","<b>Not copied: the task order and Item 18f.</b> The task order box starts empty — enter the order this copy is for, if it has one — and Item 18f starts unticked with no address, because sending a copy to somebody else was an instruction about the original. This holds even when the copy is rebuilt from a template that names an 18f addressee. Items 18a to 18e stay as they were."),
 ("n","<b>The copy’s name</b> is shown at the bottom of the dialog and follows the fields as you change them: give the copy another contract number and it is named for that contract. With nothing changed it is <i>Copy of</i> the original, so the two can be told apart. Type in the box to call it something else."),
 ("p","<b>Resetting a DD-254 in place.</b> A card carrying workflow history shows a <b>Reset workflow</b> button, so a DD-254 you have worked on can be put back to a clean run without copying it and losing everything done since. It is the same reset a copy performs, with a confirmation listing exactly what will go."),
 ("n","Kept: the form, your notes, to-dos and NISS verification."),

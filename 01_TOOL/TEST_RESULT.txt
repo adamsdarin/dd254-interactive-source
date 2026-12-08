@@ -1,4 +1,4 @@
-BUILD_SHA256 36dbb5b50e5dcb075d652dbedff18e60b63a9efea88bded61867bb826e4660ab
+BUILD_SHA256 76e55c92985efd92b407ffc494dcc41635314afc99b1f2ef23d2b10591009955
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1794,6 +1794,55 @@ BUILD_SHA256 36dbb5b50e5dcb075d652dbedff18e60b63a9efea88bded61867bb826e4660ab
   PASS  assigning a manager with one programme fills it in
   PASS  a manager with several leaves the choice to the operator
 
+### 179. Back on the dashboard, the draft you left is in view with its Open button focused
+  PASS  returning from a draft puts the focus on the Open button of that draft
+  PASS  nothing moves when another view has taken over, or the draft is filtered out
+
+### 178. The Facility library fits a narrow window: its row wraps instead of squeezing the address
+  PASS  a Facility row is marked to wrap below 1000px, with a floor under the address box
+
+### 177. Owner, 8 December 2026: contract numbers in the issuance e-mail, and prime contracts told apart on the template screen
+  PASS  {contract} reads the 2a number then the 2b number, and several DD-254s are joined with AND
+  PASS  with no 2b the 2c number follows 2a; 2b wins over 2c; a lone number stands alone; the same pair is listed once
+  PASS  the task order has its own field, {order}, and the built-in wording is unchanged
+  PASS  each prime contract on the template screen is headed by its number alone, with a rule between one contract and the next
+
+### 176. Template libraries: a three-line address fits its box and the label column is not cut off
+  PASS  every template text area is at least three lines tall, with the 64px floor kept for older browsers
+  PASS  the Facility, Performance, CSO and Certifier label fields take the shared width, not a fixed one
+
+### 175. The OK-only dialog exists, so a SAP subcontract issued before its signature is back warns and carries on
+  PASS  uiAlert is defined by the page and opens the OK-only dialog
+  PASS  issuing a SAP subcontract with the signature owed shows the warning, then issues it and logs the owed signature
+
+### 174. Dismissing a notice puts the focus back where the work was
+  PASS  the close button returns the focus to the control that had it when the notice appeared
+  PASS  Escape inside the notice dismisses it the same way
+  PASS  a notice dismissed by something else does not pull the focus
+
+### 173. Cross-check counts are spoken when they change, not the whole panel on every keystroke
+  PASS  the errors and recommendations panels are no longer live regions
+  PASS  a change in the counts is announced once typing pauses; the same counts are not repeated
+  PASS  typing that changes the counts and changes them back before the pause says nothing new
+
+### 172. The top bar stays on one row at tablet widths: the subtitle gives way first
+  PASS  the subtitle shrinks from nothing and ends in an ellipsis, so it never pushes the buttons to a second row
+  PASS  below 640px the subtitle is dropped, and its full text stays in a tooltip above that
+
+### 171. Success messages appear as a notice that does not stop the work
+  PASS  the notice region is in the page from the start, polite, and empty
+  PASS  a notice shows its text, can be dismissed, and the next one replaces it
+  PASS  the four success messages use the notice; refusals and failures still use a dialog
+  PASS  the notice is kept out of print and its entrance motion respects reduced motion
+
+### 170. Previous and Next tell a screen reader which section it is now in
+  PASS  a hidden polite status line announces the new step, its name and its items
+  PASS  showing the step already shown announces nothing new
+
+### 169. A dialog taller than the window scrolls inside itself instead of running off it
+  PASS  every dialog box in an overlay is capped at the window height and scrolls
+  PASS  the create-workspace dialog is a box directly inside its overlay, so the cap applies to it
+
 ### 168. Section 508: keyboard, dialogs, tiles, labels, and HTML editions of the reports
   PASS  no Item 3/10/11 tile is a tab stop; its own checkbox or radio is, named by the tile title
   PASS  Space and Enter on a tile checkbox toggle it once each, through the tile
@@ -1890,7 +1939,7 @@ BUILD_SHA256 36dbb5b50e5dcb075d652dbedff18e60b63a9efea88bded61867bb826e4660ab
   PASS  the copy dialog does not start with the original’s task order, and the copy has none
   PASS  an order typed for the copy is the copy’s order, on the form and in Item 13
   PASS  a copy kept as copied leaves Item 18f behind and keeps the rest of Item 18
-  PASS  a copy rebuilt from a template takes Item 18f from the template: blank stays blank, an addressee is used
+  PASS  a copy rebuilt from a template has no Item 18f, whether the template leaves it blank or names an addressee
   PASS  a Revision is not a copy: it keeps the task order and Item 18f
 
 ### 161. v2.26.0 the template list is racked and stacked under its prime contract
@@ -2131,5 +2180,5 @@ BUILD_SHA256 36dbb5b50e5dcb075d652dbedff18e60b63a9efea88bded61867bb826e4660ab
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1778   FAIL 0
+  PASS 1805   FAIL 0
 ================================

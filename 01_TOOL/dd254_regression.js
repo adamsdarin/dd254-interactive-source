@@ -90,8 +90,13 @@ const titles=()=>cards().map(c=>{
   return h.textContent.replace(/[└✏]/g,'').trim();
 });
 setTimeout(async()=>{
+/* The page's own OK-only dialog, kept before any test stubs it. */
+const REAL_UI_ALERT=w.uiAlert;
 try{ Object.defineProperty(w,'crypto',{value:require('crypto').webcrypto,configurable:true}); }catch(e){}
 E("window.uiConfirm=async function(){return true;};window.alert=function(m){window.__A=m;};");
+/* uiAlert is the page's own OK-only dialog since UX-7. Tests read its message
+   the way they read alert's; section 175 drives the real one (REAL_UI_ALERT). */
+E("window.uiAlert=function(m){window.__A=m;return Promise.resolve(true);};");
 
 H('1. Block 18 in the language template');
 t('CT_18 constant and labels', ()=> JSON.stringify(E('CT_18'))==='["18a","18b","18c","18d","18e","18f"]'
@@ -2003,7 +2008,7 @@ await ta('recount refreshes stale counts and leaves everything else alone', asyn
       && r.status==='Ready to sign' && r.notes==='keep me' && r.title==='Stale'
       && r.meta.contract==='W-RC';});
 t('recount reports what it changed and logs it', ()=>
-  /Recount complete/.test(E("window.__A||''")) && E("audAll()").some(x=>x.action==='recount'));
+  /Recount complete/.test(E("(document.getElementById('uiNotice')||{}).textContent||''")) && E("audAll()").some(x=>x.action==='recount'));
 await ta('recount puts back the draft you had open', async()=>{
   await E("draftPut({id:'RC2',title:'Open one',stage:'orig',status:'Draft',todos:[],dist:[],holds:[],meta:{},workspace:{texts:{i6a:'Open Co'},checks:{},radios:{},selects:{},perf:[]}})");
   await E("dashOpen('RC2')");
@@ -10637,6 +10642,253 @@ await ta('a manager with several leaves the choice to the operator', async()=>{
   return (blank===''&&kept==='BIRCH'&&dropped==='')
       ? true : JSON.stringify({blank,kept,dropped}); });
 
+H('179. Back on the dashboard, the draft you left is in view with its Open button focused');
+await ta('returning from a draft puts the focus on the Open button of that draft', async()=>{
+  /* An earlier section can leave Settings or a template library open, which
+     hides the card list; this test is about the plain dashboard. */
+  E("window.TPL_EDIT=null;window.TPL_EDIT_KIND='';if(typeof settingsClose==='function')settingsClose();['tplView','dashRollupView'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='none';});");
+  await E("(async function(){dashClearFilters();await draftPut({id:'UXR1',title:'Return one',status:'Draft',stage:'orig',meta:{},todos:[],dist:[],holds:[],workspace:{}});await draftPut({id:'UXR2',title:'Return two',status:'Draft',stage:'orig',meta:{},todos:[],dist:[],holds:[],workspace:{}});})()");
+  await E("dashOpen('UXR2')");
+  const cur=E("DASH.current");
+  E("showDashView()");
+  const focused=()=>{ const a=w.document.activeElement, c=a&&a.closest&&a.closest('.dash-card'); return !!c&&c.dataset.id==='UXR2'&&a.textContent==='Open'; };
+  try{ await waitFor(focused,'the Open button to take the focus',8000); }catch(e){}
+  if(focused()) return true;
+  const host=w.document.getElementById('dashCards'), a=w.document.activeElement;
+  return JSON.stringify({cur,now:E("DASH.current"),dash:E("document.body.classList.contains('dash-mode')"),disp:host.style.display,card:!!Array.from(host.querySelectorAll('.dash-card')).find(c=>c.dataset.id==='UXR2'),n:host.querySelectorAll('.dash-card').length,act:a&&(a.id||a.className||a.tagName)});
+});
+await ta('nothing moves when another view has taken over, or the draft is filtered out', async()=>{
+  E("document.activeElement&&document.activeElement.blur()");
+  E("dashReturnTo('UXR1')");
+  const other=w.document.activeElement&&w.document.activeElement.closest&&w.document.activeElement.closest('.dash-card');
+  E("DASH.current='UXR2';document.getElementById('dashCards').style.display='none';dashReturnTo('UXR2');");
+  const hidden=w.document.activeElement&&w.document.activeElement.closest&&w.document.activeElement.closest('.dash-card');
+  E("document.getElementById('dashCards').style.display='';DASH.search='no such draft anywhere';");
+  await E("dashRenderCards()");
+  E("dashReturnTo('UXR2')");
+  const filtered=w.document.activeElement&&w.document.activeElement.closest&&w.document.activeElement.closest('.dash-card');
+  E("DASH.search='';DASH.current=null;");
+  await E("(async function(){await draftDel('UXR1');await draftDel('UXR2');await dashRenderCards();})()");
+  return (!other&&!hidden&&!filtered) ? true : JSON.stringify({other:!!other,hidden:!!hidden,filtered:!!filtered});
+});
+H('178. The Facility library fits a narrow window: its row wraps instead of squeezing the address');
+await ta('a Facility row is marked to wrap below 1000px, with a floor under the address box', async()=>{
+  const src=fs.readFileSync('dd254.htm','utf8');
+  const rule=src.indexOf('@media (max-width:1000px){#tplRows .tpl-fac-row{flex-wrap:wrap}#tplRows .tpl-fac-row>textarea{flex:1 1 240px;min-width:220px}}')>0;
+  E("tplSave(TPL_FAC,[{label:'Aurora Dynamics (7AUR1)',text:'Aurora Dynamics',cage:'7AUR1'}]);");
+  await E("dashTplEdit('fac')");
+  const row=w.document.querySelector('#tplRows .tpl-row>.tpl-fac-row');
+  const ok=rule&&!!row&&row.querySelector('textarea')&&row.querySelector('textarea').parentElement===row;
+  E("tplSave(TPL_FAC,[]);"); await E("dashTplDone()");
+  return ok ? true : JSON.stringify({rule,row:!!row});
+});
+H('177. Owner, 8 December 2026: contract numbers in the issuance e-mail, and prime contracts told apart on the template screen');
+/* Section 167's MSET is declared further down the file, so this section has its own. */
+const NSET=(subject,body)=>E("mailTplSet("+JSON.stringify({subject:subject,body:body})+")");
+const NUMREC=(a,b,c,order)=>({title:'T',stage:'orig',requestedBy:'req@gov.mil',meta:{},workspace:{checks:{},selects:{},radios:{},texts:{i2a:a||'',i2b:b||'',i2c:c||'',iEffort:order||''},perf:[]}});
+t('{contract} reads the 2a number then the 2b number, and several DD-254s are joined with AND', ()=>{
+  NSET('{contract}','');
+  const one=E("dashIssueMail("+JSON.stringify(NUMREC('1234','5678'))+")").subject;
+  const two=E("dashIssueMailMany("+JSON.stringify([NUMREC('1234','5678'),NUMREC('2345','6789')])+")").subject;
+  NSET('','');
+  return (one==='1234 - 5678'&&two==='1234 - 5678 AND 2345 - 6789') ? true : JSON.stringify({one,two});
+});
+t('with no 2b the 2c number follows 2a; 2b wins over 2c; a lone number stands alone; the same pair is listed once', ()=>{
+  NSET('{contract}','');
+  const s=x=>E("dashIssueMailMany("+JSON.stringify(x)+")").subject;
+  const c=s([NUMREC('1234','','RFP-9')]), both=s([NUMREC('1234','5678','RFP-9')]), onlyA=s([NUMREC('1234')]), onlyC=s([NUMREC('','','RFP-9')]);
+  const dup=s([NUMREC('1234','5678'),NUMREC('1234','5678'),NUMREC('2345','','RFP-2')]);
+  NSET('','');
+  return (c==='1234 - RFP-9'&&both==='1234 - 5678'&&onlyA==='1234'&&onlyC==='RFP-9'&&dup==='1234 - 5678 AND 2345 - RFP-2')
+    ? true : JSON.stringify({c,both,onlyA,onlyC,dup});
+});
+t('the task order has its own field, {order}, and the built-in wording is unchanged', ()=>{
+  NSET('{contract} | {order}','');
+  const o=E("dashIssueMail("+JSON.stringify(NUMREC('1234','5678','','0042'))+")").subject;
+  NSET('','');
+  const builtin=E("dashIssueMailMany("+JSON.stringify([NUMREC('1234','5678'),NUMREC('2345','6789')])+")").subject;
+  const listed=E("MAIL_FIELDS.map(function(f){return f[0];}).join(',')");
+  return (o==='1234 - 5678 | 0042'&&builtin==='Issued DD Forms 254 — 2 selected records'&&/contract,order/.test(listed)) ? true : JSON.stringify({o,builtin,listed});
+});
+await ta('each prime contract on the template screen is headed by its number alone, with a rule between one contract and the next', async()=>{
+  E("window.TPL_EDIT=null;window.TPL_EDIT_KIND='';CT_REPO_VIEW.open={};");
+  await E("tplSave(TPL_ORDERS,[])");
+  await E("tplSave(TPL_CT,[{ioId:'h1',label:'P-ONE main template',data:Object.assign(ctBlankData(),{primeContract:'P-ONE'})},{ioId:'h2',label:'Second name',data:Object.assign(ctBlankData(),{primeContract:'P-TWO'})}])");
+  await E("dashTplEdit('ct')");
+  const heads=Array.from(w.document.querySelectorAll('#tplRows .ct-group-heading>button:first-child')).map(b=>b.textContent.replace(/^[▼▶] /,''));
+  const src=fs.readFileSync('dd254.htm','utf8');
+  const rule=src.indexOf('#tplRows .ct-prime-group+.ct-prime-group{border-top:3px solid var(--steel);margin-top:28px;padding-top:16px}')>0;
+  const seeded=E("ctOrderSeedFromPrime({orderType:'Task Order',number:'0042',primeContract:'P-ONE',ioId:'o1'},TPL_EDIT)");
+  const name=seeded&&seeded.label;
+  await E("dashTplDone()"); await E("tplSave(TPL_CT,[])");
+  return (heads.join('|')==='P-ONE|P-TWO'&&rule&&name==='Task Order 0042 — P-ONE') ? true : JSON.stringify({heads,rule,name});
+});
+H('176. Template libraries: a three-line address fits its box and the label column is not cut off');
+t('every template text area is at least three lines tall, with the 64px floor kept for older browsers', ()=>{
+  const src=fs.readFileSync('dd254.htm','utf8');
+  const i=src.indexOf('#tplView textarea{min-height:64px!important;line-height:1.45}'), j=src.indexOf('#tplView textarea{min-height:calc(3lh + 16px)!important}');
+  return (i>0&&j>i) ? true : JSON.stringify({i,j});
+});
+await ta('the Facility, Performance, CSO and Certifier label fields take the shared width, not a fixed one', async()=>{
+  const src=fs.readFileSync('dd254.htm','utf8');
+  const rule=src.indexOf('#tplRows input.tpl-lbl{width:clamp(150px,17vw,240px)}')>0;
+  const seen={};
+  for(const k of ['fac','perf','cso','cert']){
+    E("tplSave(tplKeyOf('"+k+"'),[{label:'Aurora Dynamics (7AUR1)',text:'Aurora Dynamics',name:'A',cage:'7AUR1'}]);");
+    await E("dashTplEdit('"+k+"')");
+    const l=w.document.querySelector('#tplRows input.tpl-lbl');
+    seen[k]=!!l&&!l.style.width&&l.value==='Aurora Dynamics (7AUR1)';
+    E("tplSave(tplKeyOf('"+k+"'),[]);");
+  }
+  await E("dashTplDone()");
+  const ok=rule&&seen.fac&&seen.perf&&seen.cso&&seen.cert;
+  return ok ? true : JSON.stringify({rule,seen});
+});
+H('175. The OK-only dialog exists, so a SAP subcontract issued before its signature is back warns and carries on');
+t('uiAlert is defined by the page and opens the OK-only dialog', ()=>{
+  const src=fs.readFileSync('dd254.htm','utf8');
+  return (typeof REAL_UI_ALERT==='function'&&/function uiAlert\(msg\)\{ return uiModal\('alert',msg\); \}/.test(src)) ? true : typeof REAL_UI_ALERT;
+});
+await ta('issuing a SAP subcontract with the signature owed shows the warning, then issues it and logs the owed signature', async()=>{
+  const keepAlert=w.uiAlert, keepConfirm=w.uiConfirm;
+  w.uiAlert=REAL_UI_ALERT;
+  /* Recipients are another test's subject: this one is about the SAP warning. */
+  E("window.__realDD=dashDistDialog; dashDistDialog=function(){return Promise.resolve([]);}; window.__realDR=dashDistRequired; dashDistRequired=function(){return {rows:[],applies:[],missing:[]};}; window.uiConfirm=async function(){return true;};");
+  await E("draftPut({id:'SAPI1',title:'SAP sub issue',status:'Ready to sign',stage:'orig',todos:[],holds:[],dist:[],meta:{},niss:{on:true,date:'2026-12-01',by:'T'},workspace:{texts:{i7a:'Beta Corp'},checks:{sapFlag:true},radios:{},selects:{},perf:[]}})");
+  let threw='';
+  const pr=E("dashSetStatus('SAPI1','Issued')").catch(e=>{threw=String(e&&e.message||e);});
+  let ov=null;
+  try{ ov=await waitFor(()=>Array.from(w.document.querySelectorAll('.ui-modal-ov')).find(o=>/subcontractor signature outstanding/.test(o.textContent)),'the SAP signature warning',8000); }catch(e){}
+  const okOnly=!!ov&&ov.querySelectorAll('button').length===1;
+  if(ov) ov.querySelector('button').click();
+  await pr;
+  const r=await E("draftGet('SAPI1')");
+  const logged=E("audAll()").some(a=>a.action==='issued-sap-signature-owed');
+  E("dashDistDialog=window.__realDD; dashDistRequired=window.__realDR;");
+  w.uiAlert=keepAlert; w.uiConfirm=keepConfirm;
+  await E("draftDel('SAPI1')");
+  const ok=!!ov&&okOnly&&!threw&&r&&r.status==='Issued'&&logged;
+  return ok ? true : JSON.stringify({warned:!!ov,okOnly,threw,status:r&&r.status,logged,left:w.document.querySelectorAll('.ui-modal-ov').length});
+});
+H('174. Dismissing a notice puts the focus back where the work was');
+t('the close button returns the focus to the control that had it when the notice appeared', ()=>{
+  const b=w.document.getElementById('navSettings'); b.focus();
+  E("uiNotice('Recount complete: 0 of 1 draft(s) had stale counts.')");
+  const x=w.document.querySelector('#uiNotice .ui-notice-x'); x.focus(); x.click();
+  const ok=w.document.activeElement===b&&w.document.getElementById('uiNotice').textContent==='';
+  return ok ? true : JSON.stringify({active:w.document.activeElement.id||w.document.activeElement.tagName});
+});
+t('Escape inside the notice dismisses it the same way', ()=>{
+  const b=w.document.getElementById('navDash'); b.focus();
+  E("uiNotice('Upload applied: 1 updated, 0 added.')");
+  const x=w.document.querySelector('#uiNotice .ui-notice-x'); x.focus();
+  x.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  const ok=w.document.activeElement===b&&w.document.getElementById('uiNotice').textContent==='';
+  return ok ? true : JSON.stringify({active:w.document.activeElement.id||w.document.activeElement.tagName,left:w.document.getElementById('uiNotice').textContent});
+});
+t('a notice dismissed by something else does not pull the focus', ()=>{
+  const b=w.document.getElementById('navDash'); b.focus();
+  E("uiNotice('Restore complete.')");
+  const s=w.document.getElementById('navSettings'); s.focus();
+  w.document.querySelector('#uiNotice .ui-notice-x').onclick();
+  return w.document.activeElement===s ? true : (w.document.activeElement.id||w.document.activeElement.tagName);
+});
+H('173. Cross-check counts are spoken when they change, not the whole panel on every keystroke');
+t('the errors and recommendations panels are no longer live regions', ()=>{
+  const ep=w.document.getElementById('errorsPanel'), wp=w.document.getElementById('warnsPanel');
+  const ok=!ep.hasAttribute('role')&&!ep.hasAttribute('aria-live')&&!wp.hasAttribute('role')&&!wp.hasAttribute('aria-live');
+  return ok ? true : JSON.stringify({ep:ep.getAttribute('role'),wp:wp.getAttribute('role')});
+});
+await ta('a change in the counts is announced once typing pauses; the same counts are not repeated', async()=>{
+  const a=w.document.getElementById('checkAnnounce');
+  const okRegion=a&&a.parentElement===w.document.body&&a.classList.contains('vh')&&a.getAttribute('role')==='status'&&a.getAttribute('aria-live')==='polite';
+  E("window.DD254_ERRORS=['x','y'];window.DD254_WARNS=['z'];rpCountsSync();");
+  await new Promise(r=>setTimeout(r,1000));
+  const two=a.textContent;
+  a.textContent='';
+  E("rpCountsSync();");
+  await new Promise(r=>setTimeout(r,1000));
+  const repeat=a.textContent;
+  E("window.DD254_ERRORS=[];window.DD254_WARNS=[];rpCountsSync();");
+  await new Promise(r=>setTimeout(r,1000));
+  const none=a.textContent;
+  const ok=okRegion&&two==='2 errors, 1 recommendation'&&repeat===''&&none==='No errors, no recommendations';
+  return ok ? true : JSON.stringify({okRegion,two,repeat,none});
+});
+t('typing that changes the counts and changes them back before the pause says nothing new', ()=>{
+  const src=fs.readFileSync('dd254.htm','utf8');
+  return /clearTimeout\(window\.__checkAnnT\);/.test(src)&&/,900\);/.test(src) ? true : 'no debounce';
+});
+H('172. The top bar stays on one row at tablet widths: the subtitle gives way first');
+t('the subtitle shrinks from nothing and ends in an ellipsis, so it never pushes the buttons to a second row', ()=>{
+  const src=fs.readFileSync('dd254.htm','utf8');
+  return /\.topbar \.sub\{font-size:12px;opacity:\.8;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\}/.test(src) ? true : 'rule missing';
+});
+t('below 640px the subtitle is dropped, and its full text stays in a tooltip above that', ()=>{
+  const src=fs.readFileSync('dd254.htm','utf8');
+  const sub=w.document.querySelector('#topBar .sub');
+  return (/@media \(max-width:640px\)\{\.topbar \.sub\{display:none\}\}/.test(src)&&sub&&sub.title===sub.textContent) ? true : 'missing';
+});
+H('171. Success messages appear as a notice that does not stop the work');
+t('the notice region is in the page from the start, polite, and empty', ()=>{
+  const n=w.document.getElementById('uiNotice');
+  return (n&&n.getAttribute('role')==='status'&&n.getAttribute('aria-live')==='polite'&&n.parentElement===w.document.body) ? true : 'region missing';
+});
+t('a notice shows its text, can be dismissed, and the next one replaces it', ()=>{
+  E("uiNotice('Recount complete: 2 of 3 draft(s) had stale counts.')");
+  const n=w.document.getElementById('uiNotice');
+  const first=n.textContent, cards1=n.querySelectorAll('.ui-notice-card').length;
+  E("uiNotice('Upload applied: 1 updated, 0 added.')");
+  const second=n.textContent, cards2=n.querySelectorAll('.ui-notice-card').length;
+  const x=n.querySelector('button.ui-notice-x');
+  const named=x&&x.getAttribute('aria-label')==='Dismiss this message';
+  x.click();
+  const ok=/^Recount complete/.test(first)&&cards1===1&&/^Upload applied/.test(second)&&cards2===1&&named&&n.textContent==='';
+  return ok ? true : JSON.stringify({first,second,cards1,cards2,named,after:n.textContent});
+});
+t('the four success messages use the notice; refusals and failures still use a dialog', ()=>{
+  const src=fs.readFileSync('dd254.htm','utf8');
+  const notices=["uiNotice('✓ Imported '","uiNotice('Restore complete.","uiNotice('Recount complete: '","uiNotice('Upload applied: '"].every(x=>src.includes(x));
+  const noAlert=!/alert\('(✓ Imported |Restore complete\.|Recount complete: |Upload applied: )/.test(src);
+  const kept=src.includes("alert('Restore failed: '")&&src.includes("alert('The upload was not confirmed saved.')");
+  return (notices&&noAlert&&kept) ? true : JSON.stringify({notices,noAlert,kept});
+});
+t('the notice is kept out of print and its entrance motion respects reduced motion', ()=>{
+  const src=fs.readFileSync('dd254.htm','utf8');
+  return (/@media print\{\.ui-notice\{display:none\}\}/.test(src)&&/@media \(prefers-reduced-motion:no-preference\)\{\.ui-notice-card\{animation:uiNoticeIn/.test(src)) ? true : 'missing';
+});
+H('170. Previous and Next tell a screen reader which section it is now in');
+t('a hidden polite status line announces the new step, its name and its items', ()=>{
+  E("showFormView();resetFormFields();showStep(0);");
+  const a=w.document.getElementById('stepAnnounce');
+  E("showStep(2)"); const t2=a.textContent;
+  E("nextStep()"); const t3=a.textContent;
+  E("showStep(0)"); const t0=a.textContent;
+  const ok=a.classList.contains('vh')&&a.getAttribute('role')==='status'&&a.getAttribute('aria-live')==='polite'
+    &&t2==='Step 3 of 8: Procurement, Item 9'&&t3==='Step 4 of 8: Access, Item 10'&&t0==='Step 1 of 8: Clearance and type, Items 1 to 5';
+  return ok ? true : JSON.stringify({t2,t3,t0});
+});
+t('showing the step already shown announces nothing new', ()=>{
+  const a=w.document.getElementById('stepAnnounce');
+  a.textContent='';
+  E("showStep(WIZ_STEP)");
+  const same=a.textContent;
+  E("showDashView();");
+  return same==='' ? true : same;
+});
+H('169. A dialog taller than the window scrolls inside itself instead of running off it');
+t('every dialog box in an overlay is capped at the window height and scrolls', ()=>{
+  const css=fs.readFileSync('dd254.htm','utf8');
+  return /\.dlg-ov>\.dlg-box\{max-height:calc\(100vh - 32px\);overflow:auto;box-sizing:border-box\}/.test(css) ? true : 'rule missing';
+});
+t('the create-workspace dialog is a box directly inside its overlay, so the cap applies to it', ()=>{
+  E("dashPartyPrompt({})");
+  const box=w.document.querySelector('.dlg-ov>.dlg-box');
+  const ok=!!box&&box.parentElement.id==='dashPartyDlg'&&/Create DD-254 Workspace/.test(box.textContent);
+  const cancel=w.document.getElementById('np_cancel'); if(cancel) cancel.click();
+  const left=w.document.getElementById('dashPartyDlg'); if(left) left.remove();
+  return ok ? true : (box?box.textContent.slice(0,80):'no box');
+});
 H('168. Section 508: keyboard, dialogs, tiles, labels, and HTML editions of the reports');
 /* The owner, 7 December 2026, after the 508 review: "yes, fix them and use HTML
    versions for the PDFs". The Revised 508 Standards adopt WCAG 2.0 A/AA. */
@@ -10845,7 +11097,7 @@ t('the other fields fill in, and an unknown one is left as typed', ()=>{
   MSET('{title} | {type} | {contract} | {requestor} | {contractor} | {count} | {nosuch}','');
   const s=E("dashIssueMail("+JSON.stringify(MRQ('Prime A — Original','orig','Prime A',{ctType:'Engineering services'}))+")").subject;
   const sol=E("dashIssueMail("+JSON.stringify(MRQ('X','sol','Prime A'))+")").subject;
-  return (s==='Prime A — Original | Engineering services | N00178-24-D-1234 | Rae Quinn | Example Corporation | 1 | {nosuch}'&&/\| RFP-24-R-0033 \|/.test(sol))
+  return (s==='Prime A — Original | Engineering services | N00178-24-D-1234 - RFP-24-R-0033 | Rae Quinn | Example Corporation | 1 | {nosuch}'&&/\| N00178-24-D-1234 - RFP-24-R-0033 \|/.test(sol))
     ? true : JSON.stringify({s,sol});
 });
 t('a custom message fills its fields and places the attachment list at {attachments}', ()=>{
@@ -11591,7 +11843,9 @@ await ta('a copy kept as copied leaves Item 18f behind and keeps the rest of Ite
        && och.dist18f===true && otx.dist18fOther==='other.office@example.test')
     ? true : JSON.stringify({f:ch.dist18f,other:tx.dist18fOther,a:ch.dist18a,orig:och.dist18f});
 });
-await ta('a copy rebuilt from a template takes Item 18f from the template: blank stays blank, an addressee is used', async()=>{
+/* Owner, 8 December 2026: "stop 18f from copying when a contract is copied in
+   the workflow". The template's own 18f no longer reaches a copy either. */
+await ta('a copy rebuilt from a template has no Item 18f, whether the template leaves it blank or names an addressee', async()=>{
   await E("tplSave(TPL_CT,[{ioId:'cx-blank',label:'Blank 18f',data:Object.assign(ctBlankData(),{primeContract:'CX-BLANK',i13:'BLANK WORDING.'})},"
     +"{ioId:'cx-18f',label:'With 18f',data:Object.assign(ctBlankData(),{primeContract:'CX-18F',i13:'WITH WORDING.',c18:{'18f':true},t18f:'template.office@example.test'})}])");
   const src=CXSRC(); src.workspace.selects={ctTplSel:'cx-blank'};
@@ -11604,7 +11858,7 @@ await ta('a copy rebuilt from a template takes Item 18f from the template: blank
   const bw=b.copy.workspace||{};
   await cxReset(); await E("tplSave(TPL_CT,[])");
   return (a.out==='' && !(aw.checks||{}).dist18f && String((aw.texts||{}).dist18fOther||'')==='' && /BLANK WORDING\./.test((aw.texts||{}).item13||'') && (aw.texts||{}).iEffort===''
-       && (bw.checks||{}).dist18f===true && (bw.texts||{}).dist18fOther==='template.office@example.test' && /WITH WORDING\./.test((bw.texts||{}).item13||''))
+       && !(bw.checks||{}).dist18f && String((bw.texts||{}).dist18fOther||'')==='' && /WITH WORDING\./.test((bw.texts||{}).item13||''))
     ? true : JSON.stringify({a:{f:(aw.checks||{}).dist18f,o:(aw.texts||{}).dist18fOther,i13:(aw.texts||{}).item13,e:(aw.texts||{}).iEffort},b:{f:(bw.checks||{}).dist18f,o:(bw.texts||{}).dist18fOther}});
 });
 await ta('a Revision is not a copy: it keeps the task order and Item 18f', async()=>{

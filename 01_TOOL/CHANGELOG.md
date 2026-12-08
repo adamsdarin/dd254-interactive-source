@@ -1,3 +1,49 @@
+## v3.2.1 — 8 December 2026
+
+Tool version 2.186. Contract numbers in the issuance e-mail, a clearer
+template screen, a copy that never carries Item 18f, and a round of smaller
+changes that make the tool quicker to follow and easier to use from the
+keyboard.
+
+- **Changed: {contract} in the issuance e-mail wording.** It now gives the
+  Item 2a number, then the 2b number (2c when there is no 2b), as
+  "1234 - 5678". One e-mail for several DD-254s joins them with AND:
+  "1234 - 5678 AND 2345 - 6789". The task order has its own new field,
+  {order}, and is no longer part of {contract}; add {order} to your wording
+  if you want it. The built-in wording (boxes left blank) is unchanged.
+- **Template Language screen.** Each prime contract's group is headed by its
+  contract number alone, with a rule between one group and the next. A new
+  task-order template is named by its order type, order number and prime
+  contract number. Templates you already have keep their names.
+- **Changed: a copy never carries Item 18f.** A copy rebuilt from a template
+  that names an 18f addressee used to take that addressee. It now starts
+  with 18f unticked and empty, like any other copy. Items 18a to 18e,
+  Revisions, Finals and new DD-254s made from a template are unchanged.
+- **Fixed: messages that never appeared.** Seventeen messages were silent,
+  among them the one on **Done** saying what is still outstanding and the
+  confirmation that the audit log was cleared. Six actions stopped with an
+  error instead of a message; one was issuing a SAP subcontract with the
+  subcontractor signature outstanding, which now warns, issues and writes
+  the audit entry.
+- **Success messages no longer stop the work.** The results of a restore, a
+  recount, an import and an upload appear as a notice at the bottom right
+  that stays until you dismiss it. The × or Escape dismisses it and puts the
+  focus back where you were. Errors and refusals still wait for OK.
+- **Back on the dashboard**, the DD-254 you just left is in view with its
+  **Open** button focused.
+- **A dialog taller than the window** scrolls inside itself instead of being
+  cut off.
+- **Narrow windows.** The top bar stays on one row. In the template
+  libraries an address box shows its three lines without a scrollbar, the
+  label fields are wider, and the Facility library no longer scrolls
+  sideways.
+- **Screen readers.** A step change is announced, for example "Step 3 of 8:
+  Procurement, Item 9". The errors and recommendations panels no longer
+  interrupt on every keystroke; the two counts are announced once after
+  they settle.
+
+1805 assertions pass; both builds pass the native-browser smoke test.
+
 ## v3.2.0 — 7 December 2026
 
 Tool version 2.185. Your own issuance e-mail wording, spawned DD-254s dated
