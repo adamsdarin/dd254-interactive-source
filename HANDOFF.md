@@ -1,8 +1,46 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-12-08 by Claude
+Last updated: 2026-12-11 by Claude
 
-**Latest published release: v3.2.1 (Tool 2.186): contract numbers in the
+**Latest published release: v3.2.2 (Tool 2.187): "Reference Item 11(m):"
+headings count, {contract-order} and an AND/comma setting, Item 13 rules by
+Item 1a level, 18f from a template on a copy**, build ef0f9ca4 (demo
+0e3823e3), published 2026-12-11 on the owner's word ("push the new update";
+no name given, so the patch number followed v3.2.1's). Suite 1811/0 on the
+stamped build (TEST_RESULT.txt). All five gates and verify_pdflib pass; the
+kit round-trips byte-identically; both builds pass the native-browser smoke
+test; axe shows 0 WCAG violations in 40 states of the v3.2.2 demo. `verify`
+(run 48892994324) passed on 530748f (branch `release/v3.2.2`); main
+fast-forwarded from 342acf6; SSH-signed tag v3.2.2 at 530748f, verified by
+GitHub; the release workflow (run 48894830123) passed first time. From a
+fresh download: 12/12 checksums; both HTML files and the manual
+byte-identical to the local build; the provenance attestation (ref
+refs/tags/v3.2.2, commit 530748f) verifies for both; the kit has no
+`__pycache__` and rebuilds the build byte-identically. Live demo published
+as dd254-interactive 19c411b and served by Pages (sha256 0e3823e3...). The
+working copy `01_TOOL/dd254.htm` is this release.
+
+What v3.2.2 changes (owner's corrections to v3.2.1, 11 Dec; detail in the
+CHANGELOG, `02_DOCS/RELEASE_ASSESSMENT_v3.2.2.md`, section 180):
+  - Item 13 reader (`scanItem13` ID/ONE regex): the item letter may be in
+    parentheses, so "Reference Item 11(m):", "Ref Item 11(m):", "11(m):",
+    "10(e)(1)" count for the box; prose cross-references still don't.
+    `dashItem13Parts` (revision report) accepts "Item" and folds 11(m)->11m.
+  - 18f on a copy (owner's choice "If the template has it"): the original's
+    18f is still cleared before the template is applied; v3.2.1's second,
+    unconditional clear after it is gone, so a template's 18f reaches the
+    copy (section 162 test restated).
+  - E-mail: new `{contract-order}` (2a, else 2b/2c, then " - " task order,
+    per DD-254); Settings `mailJoin` (AND default, or commas) applies to
+    {contract} and {contract-order}; mailFill accepts hyphenated fields.
+  - Item 13 rules: `fcl` condition ("When Item 1a is"), `whole` (whole words
+    only), and "+ Add classification-level rules" (1a S: no Top Secret / no
+    Confidential; 1a C: no Top Secret / no Secret; warnings, all stages,
+    idempotent).
+  - TEST_RESULT.txt is the suite's own output: it already starts with the
+    BUILD_SHA256 line, so do not prepend another.
+
+**Previous release: v3.2.1 (Tool 2.186): contract numbers in the
 issuance e-mail, template groups, copies without 18f, usability fixes**,
 build 76e55c92 (demo d299dcc4), published 2026-12-08 on the owner's word
 ("push the new update ... name is 3.2.1"). Suite 1805/0 on the unstamped
