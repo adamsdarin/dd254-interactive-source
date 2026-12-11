@@ -1,4 +1,4 @@
-BUILD_SHA256 76e55c92985efd92b407ffc494dcc41635314afc99b1f2ef23d2b10591009955
+BUILD_SHA256 ef0f9ca4dfea3f6185cd9167b4e367dbd89128a592ed81559af3ebbaed8aefde
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1794,6 +1794,14 @@ BUILD_SHA256 76e55c92985efd92b407ffc494dcc41635314afc99b1f2ef23d2b10591009955
   PASS  assigning a manager with one programme fills it in
   PASS  a manager with several leaves the choice to the operator
 
+### 180. Owner, 11 December 2026: "Reference Item 11(m):" counts, contract - task order in the e-mail, Item 13 rules by Item 1a level
+  PASS  Item 13 headings with the letter in parentheses count for the box
+  PASS  a prose cross-reference with the letter in parentheses is still not a heading
+  PASS  the revision report splits Item 13 on "Reference Item 11(m):" and keeps one key per item
+  PASS  {contract-order} pairs each DD-254’s contract with its own task order; several join with AND or commas
+  PASS  an Item 13 rule can apply only at one Item 1a level, and match whole words only
+  PASS  the ready-made classification-level rules: Secret warns on Top Secret and Confidential, Confidential on Top Secret and Secret, added once
+
 ### 179. Back on the dashboard, the draft you left is in view with its Open button focused
   PASS  returning from a draft puts the focus on the Open button of that draft
   PASS  nothing moves when another view has taken over, or the draft is filtered out
@@ -1939,7 +1947,7 @@ BUILD_SHA256 76e55c92985efd92b407ffc494dcc41635314afc99b1f2ef23d2b10591009955
   PASS  the copy dialog does not start with the original’s task order, and the copy has none
   PASS  an order typed for the copy is the copy’s order, on the form and in Item 13
   PASS  a copy kept as copied leaves Item 18f behind and keeps the rest of Item 18
-  PASS  a copy rebuilt from a template has no Item 18f, whether the template leaves it blank or names an addressee
+  PASS  a copy rebuilt from a template takes the template’s Item 18f, and never the original’s
   PASS  a Revision is not a copy: it keeps the task order and Item 18f
 
 ### 161. v2.26.0 the template list is racked and stacked under its prime contract
@@ -2180,5 +2188,5 @@ BUILD_SHA256 76e55c92985efd92b407ffc494dcc41635314afc99b1f2ef23d2b10591009955
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1805   FAIL 0
+  PASS 1811   FAIL 0
 ================================

@@ -1,3 +1,32 @@
+## v3.2.2 — 11 December 2026
+
+Tool version 2.187. Your corrections to v3.2.1: Block 13 headings written
+"Reference Item 11(m):", contract and task order paired in the issuance
+e-mail, Item 13 rules by Item 1a level, and Item 18f on a copy.
+
+- **Fixed: "Reference Item 11(m):" counts.** A Block 13 heading that writes
+  the item letter in parentheses (Reference Item 11(m):, Ref Item 11(m):,
+  11(m):, Reference Item 10(e)(1):) now satisfies the ticked box, the same
+  as Ref Item 11m. It used to go unread, so the box-without-Item-13 warning
+  stayed lit. Prose cross-references ("Reference Item 11(c) for guidance")
+  still raise nothing. The Revision change report splits Item 13 on these
+  headings too.
+- **New: {contract-order} in the issuance e-mail wording.** Each DD-254's
+  contract number with its own task order, "1234 - TO-0007"; a DD-254 with
+  no task order gives its contract number alone. A new setting, **Several
+  numbers in one issuance e-mail**, joins several DD-254s with AND (the
+  default, as before) or with commas: "1234 - TO-1, 2345 - TO-2". It applies
+  to {contract} and {contract-order}.
+- **New: Item 13 rules by Item 1a level.** A rule can apply only **When Item
+  1a is** Confidential, Secret or Top Secret, and can match **Whole words
+  only**, so "Secret" is not found inside "Secretary". **+ Add
+  classification-level rules** adds four warnings: with Item 1a at Secret,
+  Item 13 must not say Top Secret or Confidential; at Confidential, it must
+  not say Top Secret or Secret. Adding the set twice adds nothing twice.
+- **Changed: a copy takes Item 18f from its template.** An 18f addressee
+  left on the DD-254 being copied still never reaches the copy; one named by
+  the template the copy is rebuilt from now does (v3.2.1 cleared both).
+
 ## v3.2.1 — 8 December 2026
 
 Tool version 2.186. Contract numbers in the issuance e-mail, a clearer

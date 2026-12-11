@@ -1,6 +1,6 @@
 {
-  "source": "DD254_Interactive_v3.2.1.HTM",
-  "sha256": "76e55c92985efd92b407ffc494dcc41635314afc99b1f2ef23d2b10591009955",
+  "source": "DD254_Interactive_v3.2.2.HTM",
+  "sha256": "ef0f9ca4dfea3f6185cd9167b4e367dbd89128a592ed81559af3ebbaed8aefde",
   "parts": {
     "01_pdflib.js": {
       "chars": 525598,
@@ -15,8 +15,8 @@
       "decoded_bytes": 57002
     },
     "04_application.html": {
-      "chars": 1364922,
-      "sha256": "996873f068a97c5a8bd45c16ef921dcd33287863a6e195eadcbc03c72d24726f",
+      "chars": 1371306,
+      "sha256": "9f80797bceb40425b14378b2fcfd3050feb7c767d1b21abba24522a066322148",
       "note": "Application code, markup and CSS. THIS is the part to review."
     }
   }

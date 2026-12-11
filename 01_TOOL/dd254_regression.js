@@ -10642,6 +10642,68 @@ await ta('a manager with several leaves the choice to the operator', async()=>{
   return (blank===''&&kept==='BIRCH'&&dropped==='')
       ? true : JSON.stringify({blank,kept,dropped}); });
 
+H('180. Owner, 11 December 2026: "Reference Item 11(m):" counts, contract - task order in the e-mail, Item 13 rules by Item 1a level');
+/* "for the cross check warnings regarding boxes being selected and text not
+   appearing in block 13, this flags in error if/when a person uses the full
+   word Reference Item (m):" — the letter in parentheses was never read. */
+t('Item 13 headings with the letter in parentheses count for the box', ()=>{
+  const want={'Reference Item 11(m):\nText':'11m','Ref Item 11(m):\nText':'11m','11(m):\nText':'11m','11m:\nText':'11m',
+    'Ref Item 11m\nText':'11m','Reference Item 11 (m):\nText':'11m','Item 11(m) - Text':'11m',
+    'Reference Item 10(e)(1):\nText':'10e1','Ref Item 10(e)(2): Text':'10e2','Ref. 10(g): Text':'10g'};
+  const keysOf=k=>{ const r=E("scanItem13("+JSON.stringify(k)+")")||{}; return Object.keys(r.found||r); };
+  const bad=Object.keys(want).filter(k=>!keysOf(k).includes(want[k]));
+  return bad.length ? JSON.stringify(bad) : true;
+});
+t('a prose cross-reference with the letter in parentheses is still not a heading', ()=>{
+  const prose=['Reference Item 11(c) for guidance','See Item 11(l) for obligations.','Reference Item 11(m) N/A','11(c)(2): bad'];
+  const hit=prose.filter(k=>{ const r=E("scanItem13("+JSON.stringify(k)+")")||{}; return Object.keys(r.found||r).length; });
+  const ctrl=E("scanItem13('Reference Item 11(m):\\nText')")||{};
+  if(!Object.keys(ctrl.found||ctrl).length) return 'control heading not seen: the test would pass on nothing';
+  return hit.length ? JSON.stringify(hit) : true;
+});
+t('the revision report splits Item 13 on "Reference Item 11(m):" and keeps one key per item', ()=>{
+  const keys=Object.keys(E("dashItem13Parts('Intro\\nReference Item 11(m):\\nBody m\\nRef. 10e(1):\\nBody e\\nReference 11 (c):\\nBody c')"));
+  return JSON.stringify(keys)===JSON.stringify(['Item 13 — Introductory / Standard Language','Item 13 — Reference 11m','Item 13 — Reference 10e(1)','Item 13 — Reference 11c'])
+    ? true : JSON.stringify(keys);
+});
+/* "it should allow for contract number - task order number, in batches
+   contract number - task order number ect. When there are mulitple it should
+   allow for contract 1, contract 2, contract 3". */
+t('{contract-order} pairs each DD-254’s contract with its own task order; several join with AND or commas', ()=>{
+  const recs=[{workspace:{texts:{i2a:'C-1',iEffort:'TO-1'}}},{workspace:{texts:{i2a:'C-2',iEffort:'TO-2'}}},{workspace:{texts:{i2a:'C-3'}}}];
+  E("localStorage.removeItem('dd254_mail_join')");
+  const and=E("mailFill('{contract-order}',mailFieldValues("+JSON.stringify(recs)+"))");
+  E("mailJoinSet('comma')");
+  const comma=E("mailFill('{contract-order} / {contract}',mailFieldValues("+JSON.stringify(recs)+"))");
+  const exp=E("settingsExport().mailJoin");
+  E("mailJoinSet('and')");
+  const listed=E("MAIL_FIELDS.map(function(f){return f[0];})").includes('contract-order');
+  return (and==='C-1 - TO-1 AND C-2 - TO-2 AND C-3' && comma==='C-1 - TO-1, C-2 - TO-2, C-3 / C-1, C-2, C-3' && exp==='comma' && listed)
+    ? true : JSON.stringify({and,comma,exp,listed});
+});
+/* "Settings needs to allow more options for block 13 monitoring, ex if block
+   1a is secret, then confidential or top secret shouldn't appear in block 13." */
+t('an Item 13 rule can apply only at one Item 1a level, and match whole words only', ()=>{
+  E("i13RulesSet([{label:'L',kind:'mustnot',text:'Secret',stages:['orig'],severity:'warn',fcl:'C',whole:true}])");
+  const f=(txt,fcl)=>{ const r=E("i13RuleFindings("+JSON.stringify(txt)+",'orig',"+JSON.stringify(fcl)+")"); return r.warn.length+r.block.length; };
+  const out={atC:f('SECRET material is stored.','C'),atS:f('SECRET material is stored.','S'),word:f('Coordinate with the Secretary.','C'),
+    msg:/with Item 1a at Confidential/.test((E("i13RuleFindings('Secret','orig','C')").warn||[])[0]||''),
+    kept:E("i13RulesGet()[0].fcl+'|'+i13RulesGet()[0].whole"),bad:E("i13RuleClean({fcl:'XX',whole:'yes'}).fcl+'|'+i13RuleClean({fcl:'XX',whole:'yes'}).whole")};
+  E("i13RulesSet([])");
+  return (out.atC===1&&out.atS===0&&out.word===0&&out.msg&&out.kept==='C|true'&&out.bad==='|false') ? true : JSON.stringify(out);
+});
+t('the ready-made classification-level rules: Secret warns on Top Secret and Confidential, Confidential on Top Secret and Secret, added once', ()=>{
+  E("i13RulesSet([])");
+  const n1=E("i13RuleAddLevelSet()"), n2=E("i13RuleAddLevelSet()");
+  const r=E("i13RulesGet()");
+  const f=(txt,fcl)=>E("i13RuleFindings("+JSON.stringify(txt)+",'sol',"+JSON.stringify(fcl)+")").warn.length;
+  const out={n1,n2,all:r.every(x=>x.kind==='mustnot'&&x.whole&&x.severity==='warn'&&x.stages.length===4),
+    sTS:f('Top Secret access','S'),sC:f('Confidential material','S'),sS:f('Secret material','S'),
+    cS:f('Secret material','C'),ts:f('Top Secret and Confidential','TS'),none:f('Top Secret','')};
+  E("i13RulesSet([])");
+  return (n1===4&&n2===0&&out.all&&out.sTS===1&&out.sC===1&&out.sS===0&&out.cS===1&&out.ts===0&&out.none===0) ? true : JSON.stringify(out);
+});
+
 H('179. Back on the dashboard, the draft you left is in view with its Open button focused');
 await ta('returning from a draft puts the focus on the Open button of that draft', async()=>{
   /* An earlier section can leave Settings or a template library open, which
@@ -10708,7 +10770,7 @@ t('the task order has its own field, {order}, and the built-in wording is unchan
   NSET('','');
   const builtin=E("dashIssueMailMany("+JSON.stringify([NUMREC('1234','5678'),NUMREC('2345','6789')])+")").subject;
   const listed=E("MAIL_FIELDS.map(function(f){return f[0];}).join(',')");
-  return (o==='1234 - 5678 | 0042'&&builtin==='Issued DD Forms 254 — 2 selected records'&&/contract,order/.test(listed)) ? true : JSON.stringify({o,builtin,listed});
+  return (o==='1234 - 5678 | 0042'&&builtin==='Issued DD Forms 254 — 2 selected records'&&/(^|,)contract,(contract-order,)?order(,|$)/.test(listed)) ? true : JSON.stringify({o,builtin,listed});
 });
 await ta('each prime contract on the template screen is headed by its number alone, with a rule between one contract and the next', async()=>{
   E("window.TPL_EDIT=null;window.TPL_EDIT_KIND='';CT_REPO_VIEW.open={};");
@@ -11843,9 +11905,10 @@ await ta('a copy kept as copied leaves Item 18f behind and keeps the rest of Ite
        && och.dist18f===true && otx.dist18fOther==='other.office@example.test')
     ? true : JSON.stringify({f:ch.dist18f,other:tx.dist18fOther,a:ch.dist18a,orig:och.dist18f});
 });
-/* Owner, 8 December 2026: "stop 18f from copying when a contract is copied in
-   the workflow". The template's own 18f no longer reaches a copy either. */
-await ta('a copy rebuilt from a template has no Item 18f, whether the template leaves it blank or names an addressee', async()=>{
+/* Owner, 11 December 2026, correcting v3.2.1: "it's not a matter of 18f should
+   never copy over". The original's 18f never reaches a copy; the template's
+   own 18f does. A template that leaves 18f blank leaves the copy with none. */
+await ta('a copy rebuilt from a template takes the template’s Item 18f, and never the original’s', async()=>{
   await E("tplSave(TPL_CT,[{ioId:'cx-blank',label:'Blank 18f',data:Object.assign(ctBlankData(),{primeContract:'CX-BLANK',i13:'BLANK WORDING.'})},"
     +"{ioId:'cx-18f',label:'With 18f',data:Object.assign(ctBlankData(),{primeContract:'CX-18F',i13:'WITH WORDING.',c18:{'18f':true},t18f:'template.office@example.test'})}])");
   const src=CXSRC(); src.workspace.selects={ctTplSel:'cx-blank'};
@@ -11858,7 +11921,7 @@ await ta('a copy rebuilt from a template has no Item 18f, whether the template l
   const bw=b.copy.workspace||{};
   await cxReset(); await E("tplSave(TPL_CT,[])");
   return (a.out==='' && !(aw.checks||{}).dist18f && String((aw.texts||{}).dist18fOther||'')==='' && /BLANK WORDING\./.test((aw.texts||{}).item13||'') && (aw.texts||{}).iEffort===''
-       && !(bw.checks||{}).dist18f && String((bw.texts||{}).dist18fOther||'')==='' && /WITH WORDING\./.test((bw.texts||{}).item13||''))
+       && (bw.checks||{}).dist18f===true && (bw.texts||{}).dist18fOther==='template.office@example.test' && /WITH WORDING\./.test((bw.texts||{}).item13||''))
     ? true : JSON.stringify({a:{f:(aw.checks||{}).dist18f,o:(aw.texts||{}).dist18fOther,i13:(aw.texts||{}).item13,e:(aw.texts||{}).iEffort},b:{f:(bw.checks||{}).dist18f,o:(bw.texts||{}).dist18fOther}});
 });
 await ta('a Revision is not a copy: it keeps the task order and Item 18f', async()=>{

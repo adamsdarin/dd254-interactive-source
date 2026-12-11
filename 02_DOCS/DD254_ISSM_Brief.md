@@ -1,6 +1,6 @@
 # DD254 Interactive — brief for the ISSM
 
-DD254 Interactive v3.2.1 / Tool v2.186. Two pages, for the officer deciding
+DD254 Interactive v3.2.2 / Tool v2.187. Two pages, for the officer deciding
 whether this file may be opened on a managed workstation.
 
 The longer [security fact sheet](DD254_Tool_Security_Fact_Sheet.md) is written
@@ -95,7 +95,7 @@ the Government form.
 ## Limits this brief does not cover
 
 - **Section 508.** No accessibility conformance report (VPAT/ACR) exists. For
-  v3.2.1 the developer ran the axe-core automated rules for WCAG 2.0 and 2.1
+  v3.2.2 the developer ran the axe-core automated rules for WCAG 2.0 and 2.1
   A and AA in Chrome over the dashboard, Settings, every form step in both
   themes and twenty dialogs, with no violations left, and checked keyboard
   operation by hand. Automated rules cover only part of WCAG, and no
