@@ -25,7 +25,10 @@ jobs:
     # A hung step otherwise runs to the six-hour job limit. The regression
     # suite must fail fast and legibly if an unexpected stall returns, not consume
     # a runner and leave an ambiguous red X hours later.
-    timeout-minutes: 25
+    # The sum of the step limits below (suite 25, smoke test 8) plus about
+    # five minutes for setup, a browser install and the short checks. Raise it
+    # with them: a job limit below that sum cuts a slow, healthy run short.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
 
@@ -66,7 +69,16 @@ jobs:
         run: python3 .github/scripts/check_documentation.py
 
       - name: Regression suite
-        timeout-minutes: 10
+        # This limit is the backstop, not the stall detector. The harness stops
+        # at the first asynchronous assertion that takes 30 seconds and names
+        # it, which is the fast, legible failure. What the limit has to allow
+        # is a slow runner: the suite has taken from under 5 minutes to nearly
+        # 12 on hosted runners, runs of one commit differing by a factor of
+        # two, and at 10 minutes this step failed three runs with nothing wrong
+        # in them (the v2.27.0 tag, and main at 2314946 and 9f8e94b). 25 is
+        # about twice the slowest run measured; the job limit above and
+        # release.yml are sized from it.
+        timeout-minutes: 25
         run: |
           cp "${{ steps.build.outputs.path }}" 01_TOOL/dd254.htm
           cd 01_TOOL && node dd254_regression.js

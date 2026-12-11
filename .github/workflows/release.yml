@@ -34,7 +34,9 @@ jobs:
     # only worth as much as the environment it ran in being a known one.
     # Moving to a newer image is then a deliberate change with its own run.
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # The checks step below (35) plus about ten minutes for setup, staging,
+    # attestation and publishing.
+    timeout-minutes: 45
     # The checks import rebuild_kit/split.py, and Python would leave a __pycache__
     # beside it that the kit tarball then shipped. The kit is meant to hold only
     # the files a reviewer is asked to read (make_build_facts.py refuses bytecode
@@ -64,7 +66,12 @@ jobs:
           python3 -m pip install --quiet pypdf
 
       - name: Re-run every check
-        timeout-minutes: 20
+        # One limit for everything verify.yml limits separately: 25 minutes for
+        # the regression suite, 8 for the two smoke runs, and the short checks.
+        # At 20 this step had run to 13 minutes 26 seconds (v3.1.0), with the
+        # suite alone at 11 minutes 50; see the suite step in verify.yml for
+        # why a slow runner needs the room.
+        timeout-minutes: 35
         # Same reason as verify.yml: a hosted runner cannot give Chrome a
         # usable sandbox, and the smoke test is the one step that needs it.
         env:
