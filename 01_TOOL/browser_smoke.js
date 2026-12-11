@@ -134,6 +134,18 @@ class CDP {
 
     const expression = `(async function(){
       const byText=(root,rx)=>Array.from(root.querySelectorAll('button')).find(b=>rx.test(b.textContent));
+      /* The template editor saves 600ms after the last input or change event
+         inside it, and that save writes whatever the editor holds when the
+         timer fires. This script also writes libraries directly with tplSave().
+         Call this before leaving an editor by a shortcut, and before writing a
+         library behind an open editor, so that a save still waiting cannot land
+         on top of what the script writes next. dashTplLeave() is the
+         application's own way out of the editor: it saves and it cancels the
+         timer. */
+      const editorSettle=async function(where){
+        await dashTplLeave();
+        if(TPL_TOUCH_T||TPL_DIRTY||TPL_SAVE_PENDING) throw new Error('a template editor save was still pending when '+where);
+      };
       const manage=byText(document,/^Manage/); if(!manage) return {error:'Manage button missing'};
       manage.click();
       const settings=byText(document.getElementById('dashManageMenu'),/Settings/);
@@ -246,6 +258,15 @@ class CDP {
       certSel[0].value='Live certifier';
       certSel[0].dispatchEvent(new Event('change',{bubbles:true}));
       const linked=(tplLoad(TPL_FAC)[0]||{}).certLabel==='Live certifier';
+      /* The change event above also started the editor's save timer, and
+         showFormView() only swaps the view: it cancels nothing. The timer used
+         to stay armed and fire 600ms later into whichever step had been reached.
+         On a hosted runner that was the await of the DD-254 Template Language
+         seed further down: the previous step's two templates went back over
+         the seed, no order 0021 was created, and the run failed there with
+         "Cannot read properties of undefined (reading 'ioId')" (release run
+         48115093562, first attempt). */
+      await editorSettle('the Facility editor was left');
       showFormView(); resetFormFields(); buildTplSelects();
       applyFacTplFromSearch({value:'1ABC2'});
       const fv=id=>(document.getElementById(id)||{}).value;
@@ -450,6 +471,10 @@ class CDP {
         &&document.querySelectorAll('#tplRows .tpl-row').length===2
         &&document.querySelectorAll('.ct-group-heading').length===1
         &&/Duplicate prime contract.*order number/.test(warning.textContent)&&!!document.querySelector('.ct-dup-compare');
+      /* The DD-254 Template Language editor is open here and still holds the
+         two templates of the step above. Nothing may be waiting to save them
+         while the library is replaced behind it. */
+      await editorSettle('the order templates were seeded');
       await tplSave(TPL_ORDERS,[]);
       await tplSave(TPL_CT,[{ioId:'native-prime',label:'Native prime source',srcType:'rev',srcRev:'2',srcDate:'2026-09-15',data:Object.assign(ctBlankData(),{primeContract:'NATIVE-PRIME',i13:'Native prime language'})},{ioId:'native-own',label:'Native own source',srcType:'orig',srcDate:'2026-09-20',data:Object.assign(ctBlankData(),{primeContract:'NATIVE-PRIME',taskOrder:'0021',i13:'Native own language'})}]);
       await dashTplEdit('ct');

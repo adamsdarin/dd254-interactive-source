@@ -122,6 +122,11 @@ Both are fixed, and both have tests pinning the fix.
 - `dashTplEdit()` flushes the live editor buffer into the previous library when
   you switch. Call the `SEED()` helper before seeding a store directly, or the
   flush will undo it.
+- In `browser_smoke.js`, an `input` or `change` event inside the template
+  editor starts a 600 ms save that writes whatever the editor holds when it
+  fires. Call `editorSettle()` before leaving the editor with `showFormView()`
+  and before writing a library with `tplSave()` behind an open editor. A timer
+  left running once landed on a later step's seed, on a hosted runner only.
 - The template search box hides rows with `display:none` rather than removing
   them, and `data-lbl` is lowercased. Assert on the style, not on innerHTML.
 - Never index a performance block by field position. Use the `PB()` helper (or
