@@ -100,18 +100,49 @@ What v3.2.1 changes (detail in the CHANGELOG,
   dialog), UX-10 (Undo instead of a confirm on hold and distribution
   deletes), UX-11 (backup counter counts an open-and-leave as a change).
 
-CI notes, open:
+CI notes (worked 2026-12-11 on branch `ci/smoke-flake-suite-cap`, not pushed,
+for the owner's review; no build was changed):
 
-- Smoke test, one failure: release run 48115093562, first attempt,
-  `browser_smoke.js` line 470, no order "0021" after `dashTplEdit('ct')`
-  ("Cannot read properties of undefined (reading 'ioId')"). The same commit
-  passed on the branch run, the tag run, the re-run and eight local runs.
-  Cause not found. `dashTplEdit` does not await `ctOrderMigrate`, but
-  `tplSave` updates the cache at once, so that alone does not explain it.
-- The `verify` workflow caps the regression suite at 10 minutes and the
-  suite takes 7.5 to 9.6 minutes on hosted runners. It timed out on main for
-  9f8e94b and, the night before, for 2314946. The cap is in
-  `.github/workflows/verify.yml`; raising it is the owner's call.
+- Smoke test: cause found, fixed in `browser_smoke.js`. The script fired a
+  `change` event in the Facility editor, which starts the editor's 600 ms
+  save timer, then left with `showFormView()`, which cancels nothing. The
+  timer saved whatever the editor held when it came due. In release run
+  48115093562 that was inside the await of the DD-254 Template Language seed
+  (then line 454): the two templates of the step before went back over the
+  seed, order 0021 was never created, and line 470 threw. Locally that
+  stretch takes about 350 ms and the next save cancels the timer first, so it
+  never failed here. Holding the seed until the timer was due failed 3 of 3
+  with the CI message; CPU throttling at 1.4x through CDP failed 1 of 16. The
+  script now leaves the editor through `dashTplLeave()` (`editorSettle`),
+  there and before the seed. After: the forced case passes 3 of 3, throttled
+  runs 10 of 10, and 20 of 20 on each of the build and the demo.
+- Suite time: the 10-minute cap was inside the suite's normal range. The
+  suite step took 279 s to 579 s in the passing runs among the last 40
+  `verify` runs, and the suite took 11 min 50 s in the v3.1.0 release run and
+  10 min 24 s in the v3.2.1 re-run. Three runs hit the cap, each still
+  passing tests when cut off: the v2.27.0 tag (run 47549079184, on its last
+  test), 2314946 (1475 of 1778) and 9f8e94b (1718 of 1805). The suite is
+  compute-bound: CPU time is 98% of wall time, waiting is 8 s in all, and 85%
+  is `document.querySelector`/`querySelectorAll` inside jsdom (180,000 calls
+  at about 2 ms each over a 2,800-element page, most of them from `run()`).
+  No single test is the cause; the two slowest take 53 s between them.
+  Limits raised: `verify.yml` suite step 10 to 25 and job 25 to 40;
+  `release.yml` checks step 20 to 35 and job 30 to 45. A stuck assertion is
+  still reported by the harness's own 30-second limit. Not done, owner's
+  call: a newer jsdom (29.1.1 is locked, 31.2.0 is published) may be faster
+  and needs its own full run; splitting the suite across cores needs sections
+  that do not share state.
+- Found on the way, in the application, not fixed (v3.2.1 is released):
+  `dashTplEdit` saves the previous library's editor buffer whenever a
+  different library is opened, edited or not, and nothing clears that buffer
+  when the editor closes. Entries added to the first library in between from
+  outside the editor (a performance location harvested from a draft, a Full
+  Backup restore, a colleague pack) are deleted with no message. Reproduced
+  in Chrome on v3.2.1: open Performance/Sub, Done, save a location from the
+  form, open Facility; the location is gone from memory and from IndexedDB.
+  Smallest fix: flush in `dashTplEdit` only when `TPL_DIRTY` or `TPL_TOUCH_T`,
+  and clear the timer when the buffer is replaced. Needs the owner to
+  schedule it, with a test for those four steps.
 
 **Previous release: v3.2.0 (Tool 2.185): issuance e-mail wording,
 spawned DD-254s dated, Section 508 and HTML reports**, build 36dbb5b5 (demo
