@@ -10642,6 +10642,119 @@ await ta('a manager with several leaves the choice to the operator', async()=>{
   return (blank===''&&kept==='BIRCH'&&dropped==='')
       ? true : JSON.stringify({blank,kept,dropped}); });
 
+H('181. Owner, 11 December 2026: Item 18f on a copy, validated five times through the copy dialog');
+/* "I want you to validate five times by trying different scenarios that 18F
+   does not stay ... You're copying a template, that it stays. If you change a
+   template, that it changes. If you use a different contract template, that it
+   changes. If you go from a contract template to a DD254 template, that it
+   changes. It needs to be consistent."
+   Five rounds, each with its own addresses and the scenarios in a different
+   order, every copy made through the copy dialog (contract typed, kind button
+   pressed, template picked from the list). Each copy is checked as saved AND as
+   the form shows it when opened: 18f ticked with exactly the template's
+   address, or unticked and empty, and never an address it should not have. The
+   pass runs once; the tests below report it by scenario. v3.2.1, which cleared
+   18f on every copy, fails 45 of these checks and passes 30. */
+const CP18={fails:{s1:[],s2:[],s3:[],s4:[],s5:[]},counts:{s1:0,s2:0,s3:0,s4:0,s5:0},err:null};
+{
+  const pause=ms=>new Promise(r=>setTimeout(r,ms));
+  const home="window.TPL_EDIT=null;window.TPL_EDIT_KIND='';clearTimeout(DASH.timer);DASH.current=null;showDashView();resetFormFields();";
+  const put=(d,id,v)=>{ const e=d.querySelector('#'+id); e.value=v; if(e.oninput) e.oninput(); };
+  const copyVia=async(srcId,how)=>{
+    const before=(await E("draftAll()")).map(r=>r.id);
+    E("window.uiConfirm=async function(){return true;};window.__CP18=dashDuplicate("+JSON.stringify(srcId)+");");
+    const d=await waitFor(()=>w.document.getElementById('dashCopyDlg'),'the copy dialog');
+    if(how.prime!=null) put(d,'cp_prime',how.prime);
+    if(how.kind){
+      d.querySelector('#cp_tk_'+how.kind).click();
+      d.querySelector('#cp_tplbtn').click();
+      const opt=[...d.querySelectorAll('#cp_tpllist [role=option]')].find(o=>o.getAttribute('data-key')===how.key);
+      if(!opt) throw new Error('template '+how.key+' is not in the copy dialog list');
+      opt.click();
+    }
+    d.querySelector('#cpForm').click();
+    await E("window.__CP18");
+    return (await E("draftAll()")).find(r=>before.indexOf(r.id)<0)||{};
+  };
+  const f18=rec=>{ const ws=rec.workspace||{}; return {on:!!(ws.checks||{}).dist18f,addr:String((ws.texts||{}).dist18fOther||'')}; };
+  const onForm=async id=>{
+    await E("dashOpen("+JSON.stringify(id)+")"); await pause(150);
+    const r={on:!!(w.document.getElementById('dist18f')||{}).checked,addr:String((w.document.getElementById('dist18fOther')||{}).value||'')};
+    E(home); return r;
+  };
+  const expect=async(round,s,name,copy,want,bad)=>{
+    CP18.counts[s]++;
+    const sv=f18(copy), fm=await onForm(copy.id);
+    const leaked=(bad||[]).filter(a=>a&&(sv.addr.indexOf(a)>=0||fm.addr.indexOf(a)>=0));
+    const ok=want?(sv.on&&sv.addr===want&&fm.on&&fm.addr===want&&!leaked.length)
+                 :(!sv.on&&sv.addr===''&&!fm.on&&fm.addr===''&&!leaked.length);
+    if(!ok) CP18.fails[s].push({round,name,want:want||'(no 18f)',saved:sv,form:fm,leaked});
+  };
+  const TPL=(a,b)=>"tplSave(TPL_CT,["
+    +"{ioId:'f18-a',label:'Alpha DD-254',data:Object.assign(ctBlankData(),{primeContract:'CP18-ALPHA',i13:'ALPHA WORDING.'"+(a?",c18:{'18f':true},t18f:'"+a+"'":"")+"})},"
+    +"{ioId:'f18-b',label:'Bravo DD-254',data:Object.assign(ctBlankData(),{primeContract:'CP18-BRAVO',i13:'BRAVO WORDING.'"+(b?",c18:{'18f':true},t18f:'"+b+"'":"")+"})},"
+    +"{ioId:'f18-n',label:'November DD-254',data:Object.assign(ctBlankData(),{primeContract:'CP18-NOV',i13:'NOVEMBER WORDING.'})}])";
+  const TYPES=x=>"tplSave(TPL_B13,["
+    +"{label:'Type X',data:Object.assign(ctBlankData(),{i13:'TYPE X WORDING.',c18:{'18f':true},t18f:'"+x+"'})},"
+    +"{label:'Type Y',data:Object.assign(ctBlankData(),{i13:'TYPE Y WORDING.'})}])";
+  const ORIG=(id,addr,extra)=>Object.assign({id,title:'Original '+id,status:'Draft',stage:'orig',
+    meta:{contract:'CP18-ALPHA',identity:{prime:'CP18-ALPHA',order:'',sub:'N/A',solicitation:''}},todos:[],dist:[],holds:[],notes:'',
+    requestedBy:'r.q@example.test',requestedByName:'Rae Quinn',requester:{firstName:'Rae',lastName:'Quinn',email:'r.q@example.test'},
+    workspace:{texts:{i2a:'CP18-ALPHA',i2b:'N/A',i6a:'Example Contractor',item13:'ALPHA WORDING.',dist18fOther:addr},
+               checks:{c11c:true,dist18a:true,dist18f:true},radios:{},selects:{ctTplSel:'f18-a'},perf:[]}},extra||{});
+  try{
+    for(let r=1;r<=5;r++){
+      const A='alpha.r'+r+'@example.test', A2='alpha.edited.r'+r+'@example.test', B='bravo.r'+r+'@example.test',
+            X='typex.r'+r+'@example.test', O='original.r'+r+'@example.test', TO='type.original.r'+r+'@example.test';
+      E(home); await wipe(); await E(TPL(A,B)); await E(TYPES(X));
+      await E("draftPut("+JSON.stringify(ORIG('F18O'+r,O))+")");
+      const S={
+        async s1(){
+          const c=await copyVia('F18O'+r,{prime:'CP18-ALPHA'});
+          await expect(r,'s1','copy for the same contract takes its template’s 18f',c,A,[O]);
+          await expect(r,'s1','a copy of that copy takes it too',await copyVia(c.id,{prime:'CP18-ALPHA'}),A,[O]);
+        },
+        async s2(){
+          await E(TPL(A2,B));
+          await expect(r,'s2','the template’s 18f changed: the copy takes the new address',await copyVia('F18O'+r,{prime:'CP18-ALPHA'}),A2,[O,A]);
+          await E(TPL('',B));
+          await expect(r,'s2','the template’s 18f removed: the copy has none',await copyVia('F18O'+r,{prime:'CP18-ALPHA'}),'',[O,A,A2]);
+          await E(TPL(A,B));
+          await expect(r,'s2','the template’s 18f put back: the copy takes it again',await copyVia('F18O'+r,{prime:'CP18-ALPHA'}),A,[O,A2]);
+        },
+        async s3(){
+          await expect(r,'s3','another contract: its template’s 18f',await copyVia('F18O'+r,{prime:'CP18-BRAVO'}),B,[O,A]);
+          await expect(r,'s3','another contract whose template has no 18f: none',await copyVia('F18O'+r,{prime:'CP18-NOV'}),'',[O,A,B]);
+          await expect(r,'s3','another template picked from the list wins over the match',await copyVia('F18O'+r,{prime:'CP18-ALPHA',kind:'ct',key:'ct:f18-b'}),B,[O,A]);
+        },
+        async s4(){
+          const t=await copyVia('F18O'+r,{prime:'CP18-ALPHA',kind:'b13',key:'b13:0'});
+          await expect(r,'s4','DD-254 template to Contract Type X: Type X’s 18f',t,X,[O,A]);
+          await expect(r,'s4','DD-254 template to Contract Type Y (no 18f): none',await copyVia('F18O'+r,{prime:'CP18-ALPHA',kind:'b13',key:'b13:1'}),'',[O,A]);
+          const src=ORIG('F18T'+r,TO,{ctType:'Type X'}); src.workspace.selects={}; src.workspace.texts.item13='TYPE X WORDING.';
+          await E("draftPut("+JSON.stringify(src)+")");
+          await expect(r,'s4','Contract Type to DD-254 template Alpha: Alpha’s 18f',await copyVia('F18T'+r,{prime:'CP18-ALPHA',kind:'ct',key:'ct:f18-a'}),A,[TO,X]);
+          await expect(r,'s4','Contract Type DD-254 kept as copied: none',await copyVia('F18T'+r,{prime:'CP18-ALPHA'}),'',[TO,X]);
+          await expect(r,'s4','the Type X copy to DD-254 template Bravo: Bravo’s 18f',await copyVia(t.id,{prime:'CP18-BRAVO',kind:'ct',key:'ct:f18-b'}),B,[O,X,A]);
+        }
+      };
+      for(const k of [['s1','s2','s3','s4'],['s4','s3','s2','s1'],['s2','s4','s1','s3'],['s3','s1','s4','s2'],['s1','s3','s2','s4']][r-1]) await S[k]();
+      const all=await E("draftAll()"), o=f18(all.find(x=>x.id==='F18O'+r)||{}), copies=all.filter(x=>x.copiedFrom);
+      CP18.counts.s5+=2;
+      if(!(o.on&&o.addr===O)) CP18.fails.s5.push({round:r,name:'the original keeps its own 18f',saw:o});
+      const strays=copies.filter(x=>/original\./.test(f18(x).addr)).map(x=>x.id);
+      if(copies.length!==13||strays.length) CP18.fails.s5.push({round:r,name:'no copy carries an original’s 18f',copies:copies.length,strays});
+    }
+  }catch(e){ CP18.err=e.message; }
+  E(home); await wipe(); await E("tplSave(TPL_CT,[])"); await E("tplSave(TPL_B13,[])");
+}
+const cp18Report=s=>CP18.err?('the pass stopped: '+CP18.err):(CP18.counts[s]===0?'nothing was checked':(CP18.fails[s].length?JSON.stringify(CP18.fails[s]):true));
+t('copying with a template: the template’s 18f stays, the original’s never does (5 rounds)',()=>cp18Report('s1'));
+t('changing the template’s 18f changes, removes and restores it on the next copy (5 rounds)',()=>cp18Report('s2'));
+t('a different contract’s template gives that template’s 18f, or none (5 rounds)',()=>cp18Report('s3'));
+t('between a Contract Type and a DD-254 template, the copy takes the one chosen (5 rounds)',()=>cp18Report('s4'));
+t('consistent: every original keeps its own 18f and no copy carries one (5 rounds, 65 copies)',()=>cp18Report('s5'));
+
 H('180. Owner, 11 December 2026: "Reference Item 11(m):" counts, contract - task order in the e-mail, Item 13 rules by Item 1a level');
 /* "for the cross check warnings regarding boxes being selected and text not
    appearing in block 13, this flags in error if/when a person uses the full

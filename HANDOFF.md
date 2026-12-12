@@ -2,6 +2,19 @@
 
 Last updated: 2026-12-11 by Claude
 
+**Since v3.2.2 (unreleased, suite only):** section 181 in
+`01_TOOL/dd254_regression.js`, from the owner's "validate five times ...
+that 18F does not stay" (11 Dec). Five rounds, scenarios in a different
+order each round, every copy made through the copy dialog and checked as
+saved and as opened on the form: same template (its 18f stays, the
+original's never does), template's 18f edited/removed/restored, another
+contract's template, Contract Type <-> DD-254 template both ways, and
+consistency (originals keep their 18f; none of 65 copies carries one).
+Five tests; suite 1816/0 on the v3.2.2 build. Against v3.2.1 the same
+checks fail 45 and pass 30, so they discriminate. No app change; the build
+is still v3.2.2. TEST_RESULT.txt still records the release run (1811) and
+is regenerated at the next release.
+
 **Latest published release: v3.2.2 (Tool 2.187): "Reference Item 11(m):"
 headings count, {contract-order} and an AND/comma setting, Item 13 rules by
 Item 1a level, 18f from a template on a copy**, build ef0f9ca4 (demo
