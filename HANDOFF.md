@@ -2,20 +2,57 @@
 
 Last updated: 2026-12-11 by Claude
 
-**Since v3.2.2 (unreleased, suite only):** section 181 in
-`01_TOOL/dd254_regression.js`, from the owner's "validate five times ...
-that 18F does not stay" (11 Dec). Five rounds, scenarios in a different
-order each round, every copy made through the copy dialog and checked as
-saved and as opened on the form: same template (its 18f stays, the
-original's never does), template's 18f edited/removed/restored, another
-contract's template, Contract Type <-> DD-254 template both ways, and
-consistency (originals keep their 18f; none of 65 copies carries one).
-Five tests; suite 1816/0 on the v3.2.2 build. Against v3.2.1 the same
-checks fail 45 and pass 30, so they discriminate. No app change; the build
-is still v3.2.2. TEST_RESULT.txt still records the release run (1811) and
-is regenerated at the next release.
+**Latest published release: v3.2.3 (Tool 2.188): a closed template library
+is no longer written back over what was added since**, build dd0933a6 (demo
+89f53f12), published 2026-12-12. The owner delegated the call ("do what you
+think is bets", answering whether to merge the CI branch and when the
+data-loss fix ships); Claude chose to ship it at once as a patch release.
+Suite 1822/0 on the stamped build (TEST_RESULT.txt). All five gates and
+verify_pdflib pass; the kit round-trips byte-identically; both builds pass
+the native-browser smoke test; axe shows 0 WCAG violations in 40 states of
+the v3.2.3 demo. `verify` (run 49009568046) passed on db90f75 (branch
+`release/v3.2.3`); main fast-forwarded from 12a8af5; SSH-signed tag v3.2.3
+at db90f75, verified by GitHub; the release workflow (run 49011048211)
+passed first time, and `verify` passed on main and on the tag (suite 7.5 to
+11.5 minutes on the runners that day; the cap is now 25). From a
+fresh download: 12/12 checksums; both HTML files and the manual
+byte-identical to the local build; the provenance attestation (ref
+refs/tags/v3.2.3, commit db90f75) verifies for both; the kit has no
+`__pycache__` and rebuilds the build byte-identically. Live demo published
+as dd254-interactive 6f13060 and served by Pages (sha256 89f53f12...). The gitignored working copy
+`01_TOOL/dd254.htm` in the MAIN checkout is still v3.2.2: copy
+`01_TOOL/DD254_Interactive_v3.2.3.HTM` over it before the next change.
 
-**Latest published release: v3.2.2 (Tool 2.187): "Reference Item 11(m):"
+What v3.2.3 changes (detail in the CHANGELOG,
+`02_DOCS/RELEASE_ASSESSMENT_v3.2.3.md`, section 182):
+  - The defect (found by the CI work on 11 Dec, reproduced in Chrome on
+    v3.2.1, same code in v3.2.2): `window.TPL_EDIT` outlives the editor.
+    `dashTplEdit` on a change of library and `tplBookItems` (template book)
+    saved it again unconditionally, so entries added to that library since
+    from outside the editor (tplHarvestPerf on return to the dashboard, a
+    Full Backup restore, a colleague pack) were deleted with no message.
+  - The fix: `tplEditDropStale(key,arr)` at the top of `tplSave`. A write
+    to the buffer's library that is not the buffer itself discards the
+    buffer, but only when the editor is hidden (`#tplView`) and nothing is
+    unsaved (`TPL_DIRTY`, `TPL_TOUCH_T`). The four save sites are unchanged.
+  - Do NOT "simplify" this to "flush only when TPL_DIRTY". That was tried
+    first and fails the older test "edits still on screen are what is
+    exported": several editor functions (smProgramAdd/Del, ctMgrToggle,
+    ctSetClosed and others) change the buffer without `dashTplTouch` and
+    rely on the unconditional save on the way out.
+  - Known limit, not fixed: an outside write while that library is open on
+    screen, or while the editor holds an edit it could not save, keeps the
+    buffer and the next save still writes it. No screen route to the first
+    was found.
+  - Section 182 (6 tests; the first, third and fourth fail on v3.2.2).
+    Section 181 (18f on a copy, five rounds) shipped in this release's
+    suite; no app change went with it.
+  - Driven in Chrome on the v3.2.3 file: Performance / Sub-contractor
+    opened and closed with Done, a DD-254 created with a new Item 7
+    location, back to the dashboard, Facility opened: the location is still
+    in the library, and still there after a page reload.
+
+**Previous release: v3.2.2 (Tool 2.187): "Reference Item 11(m):"
 headings count, {contract-order} and an AND/comma setting, Item 13 rules by
 Item 1a level, 18f from a template on a copy**, build ef0f9ca4 (demo
 0e3823e3), published 2026-12-11 on the owner's word ("push the new update";
@@ -30,8 +67,7 @@ fresh download: 12/12 checksums; both HTML files and the manual
 byte-identical to the local build; the provenance attestation (ref
 refs/tags/v3.2.2, commit 530748f) verifies for both; the kit has no
 `__pycache__` and rebuilds the build byte-identically. Live demo published
-as dd254-interactive 19c411b and served by Pages (sha256 0e3823e3...). The
-working copy `01_TOOL/dd254.htm` is this release.
+as dd254-interactive 19c411b and served by Pages (sha256 0e3823e3...).
 
 What v3.2.2 changes (owner's corrections to v3.2.1, 11 Dec; detail in the
 CHANGELOG, `02_DOCS/RELEASE_ASSESSMENT_v3.2.2.md`, section 180):
@@ -53,7 +89,7 @@ CHANGELOG, `02_DOCS/RELEASE_ASSESSMENT_v3.2.2.md`, section 180):
   - TEST_RESULT.txt is the suite's own output: it already starts with the
     BUILD_SHA256 line, so do not prepend another.
 
-**Previous release: v3.2.1 (Tool 2.186): contract numbers in the
+**Earlier release: v3.2.1 (Tool 2.186): contract numbers in the
 issuance e-mail, template groups, copies without 18f, usability fixes**,
 build 76e55c92 (demo d299dcc4), published 2026-12-08 on the owner's word
 ("push the new update ... name is 3.2.1"). Suite 1805/0 on the unstamped
@@ -100,8 +136,9 @@ What v3.2.1 changes (detail in the CHANGELOG,
   dialog), UX-10 (Undo instead of a confirm on hold and distribution
   deletes), UX-11 (backup counter counts an open-and-leave as a change).
 
-CI notes (worked 2026-12-11 on branch `ci/smoke-flake-suite-cap`, not pushed,
-for the owner's review; no build was changed):
+CI notes (worked 2026-12-11 on branch `ci/smoke-flake-suite-cap`; rebased onto
+593b41f and merged to main as 12a8af5 on 2026-12-12 on the owner's word
+"merge the CI fix branch"; no build was changed):
 
 - Smoke test: cause found, fixed in `browser_smoke.js`. The script fired a
   `change` event in the Facility editor, which starts the editor's 600 ms
@@ -132,7 +169,8 @@ for the owner's review; no build was changed):
   call: a newer jsdom (29.1.1 is locked, 31.2.0 is published) may be faster
   and needs its own full run; splitting the suite across cores needs sections
   that do not share state.
-- Found on the way, in the application, not fixed (v3.2.1 is released):
+- Found on the way, in the application; FIXED in v3.2.3 (see the top of
+  this file; the fix is in `tplSave`, not the one proposed below):
   `dashTplEdit` saves the previous library's editor buffer whenever a
   different library is opened, edited or not, and nothing clears that buffer
   when the editor closes. Entries added to the first library in between from
