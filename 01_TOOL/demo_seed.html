@@ -101,11 +101,13 @@
       {label:'Visit authorisation', text:'Reference 11a:\n\nThe host will verify each visitor\'s personnel clearance through a CSA-designated database or a visit authorization letter (32 CFR 117.16(a)(4)). Visit requests shall cite this contract number.'},
       {label:'Return or destruction', text:'Reference 13:\n\nUpon completion of the contract, the contractor must return all USG-provided or deliverable information to USG custody; unless the GCA advises otherwise, copies may be retained for two years (32 CFR 117.13(d)(5)). Destruction records are required for TOP SECRET material (32 CFR 117.15(e)(2)(vii)).'}
     ]);
+    /* v3.3.0: each carries the Item 1a / 1b pair its name states, so the
+       library shows the cover-sheet colours. */
     seed(TPL_B13, [
-      {label:'CPFF Research — SECRET (demo)', data:ctData({cls:'',c10:{'10a':true,'10b':true},c11:{'11a':true,'11c':true},i14:'no',i15:'yes',i15text:'Inspections by the cognizant security office.'})},
-      {label:'FFP Services — CONFIDENTIAL (demo)', data:ctData({c11:{'11e':true},i14:'no',i15:'no'})},
-      {label:'IDIQ Task Order — SECRET/CUI (demo)', data:ctData({cls:'CUI',c10:{'10b':true},c11:{'11c':true,'11l':true},i14:'yes',i14text:'CUI handling per 32 CFR Part 2002 and the CUI designation block in Item 13.'})},
-      {label:'Subcontract flow-down — SECRET (demo)', data:ctData({c10:{'10a':true},c11:{'11b':true,'11c':true},i14:'no',i15:'yes',i15text:'Prime retains inspection responsibility.'})}
+      {label:'CPFF Research — SECRET (demo)', level:'S', safe:'S', data:ctData({cls:'',level:'S',safe:'S',c10:{'10a':true,'10b':true},c11:{'11a':true,'11c':true},i14:'no',i15:'yes',i15text:'Inspections by the cognizant security office.'})},
+      {label:'FFP Services — CONFIDENTIAL (demo)', level:'C', safe:'NONE', data:ctData({level:'C',safe:'NONE',c11:{'11e':true},i14:'no',i15:'no'})},
+      {label:'IDIQ Task Order — SECRET/CUI (demo)', level:'S', safe:'S', data:ctData({cls:'CUI',level:'S',safe:'S',c10:{'10b':true},c11:{'11c':true,'11l':true},i14:'yes',i14text:'CUI handling per 32 CFR Part 2002 and the CUI designation block in Item 13.'})},
+      {label:'Subcontract flow-down — SECRET (demo)', level:'S', safe:'S', data:ctData({level:'S',safe:'S',c10:{'10a':true},c11:{'11b':true,'11c':true},i14:'no',i15:'yes',i15text:'Prime retains inspection responsibility.'})}
     ]);
     seed(TPL_CT, [
       {label:'Aurora Dynamics — Programme ALDER (demo)', srcDate:'2026-02-02', smName:'R. Vance', smEmail:'r.vance@example.com', smProgram:'Programme ALDER (demo)',
@@ -118,6 +120,13 @@
        data:ctData({primeContract:'HQ0034-25-D-0101', taskOrder:'0042', c11:{'11c':true}, always:{'11c':true}, l11:{'11c':'Reference 11c:\n\nThe contractor will reference the applicable security classification guide when generating or deriving classified material.','11d':'Reference 11d:\n\nClassified hardware fabricated, modified or stored under this task order shall be marked in accordance with the applicable security classification guide and stored in approved security equipment at the cleared facility named in Item 8a.'}, attText:'SCG-0042 Security Classification Guide, dated 14 Mar 2026 (demo).\nProgramme BIRCH access roster (demo).'})},
       {label:'Calder Aerospace — Programme CEDAR (demo)', srcDate:'2026-04-01', smName:'M. Lindqvist', smEmail:'m.lindqvist@example.com', smProgram:'Programme CEDAR (demo)',
        data:ctData({primeContract:'N00178-25-D-2204', c11:{'11l':true}, always:{'11l':true}, l11:{'11l':'Reference 11l:\n\nControlled Unclassified Information generated under this contract shall be marked and safeguarded per 32 CFR Part 2002 and the CUI designation block below. CUI requirements are outside the scope of 32 CFR Part 117 (32 CFR 117.7(h)(1)(iii)).'}})},
+      /* v3.3.0: the same contract written for two Item 1a / 1b pairs. Create a
+         DD-254 for N00178-25-D-2204 with Items 1a and 1b, and the variant for
+         them is picked; any other pair falls back to the plain template above. */
+      {label:'Calder Aerospace — Programme CEDAR (demo)', level:'S', safe:'S', srcDate:'2026-04-01', smName:'M. Lindqvist', smEmail:'m.lindqvist@example.com', smProgram:'Programme CEDAR (demo)',
+       data:ctData({primeContract:'N00178-25-D-2204', level:'S', safe:'S', c11:{'11c':true,'11l':true}, always:{'11l':true}, l11:{'11c':'Reference 11c:\n\nThe contractor will reference the applicable security classification guide when generating or deriving classified material at the SECRET level.','11l':'Reference 11l:\n\nControlled Unclassified Information generated under this contract shall be marked and safeguarded per 32 CFR Part 2002 and the CUI designation block below. CUI requirements are outside the scope of 32 CFR Part 117 (32 CFR 117.7(h)(1)(iii)).'}})},
+      {label:'Calder Aerospace — Programme CEDAR (demo)', level:'TS', safe:'TS', srcDate:'2026-04-01', smName:'M. Lindqvist', smEmail:'m.lindqvist@example.com', smProgram:'Programme CEDAR (demo)',
+       data:ctData({primeContract:'N00178-25-D-2204', level:'TS', safe:'TS', c11:{'11c':true,'11l':true}, always:{'11l':true}, l11:{'11c':'Reference 11c:\n\nThe contractor will reference the applicable security classification guide when generating or deriving classified material at the TOP SECRET level.','11l':'Reference 11l:\n\nControlled Unclassified Information generated under this contract shall be marked and safeguarded per 32 CFR Part 2002 and the CUI designation block below. CUI requirements are outside the scope of 32 CFR Part 117 (32 CFR 117.7(h)(1)(iii)).'}})},
       {label:'Northwind Defense — Programme DAMSON (demo)', srcDate:'2026-05-20', smName:'J. Serrano', smEmail:'j.serrano@example.com', smProgram:'Programme DAMSON (demo)',
        data:ctData({primeContract:'SP4701-25-C-3310', taskOrder:'0007', c10:{'10b':true}, always:{'10b':true}, l10:{'10b':'Reference 10b:\n\nRestricted Data access is limited to personnel briefed under the applicable programme access requirements.'}})}
     ]);

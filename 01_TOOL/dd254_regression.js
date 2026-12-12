@@ -1349,6 +1349,10 @@ const fillParty=async(o)=>{
   if(d.querySelector('#np_due')) put('np_due',o.due===undefined?'2026-11-30':o.due);
   put('np_email',o.email===undefined?'jane.doe@example.com':o.email);
   if(o.sm!=null){ const sel=d.querySelector('#np_sm'); if(sel){ sel.value=o.sm; if(sel.onchange) sel.onchange(); } }
+  /* Items 1a and 1b, optional at creation (section 183). */
+  if(o.fcl1a!=null){ const a=d.querySelector('#np_1a'); if(a){ a.value=o.fcl1a; if(a.onchange) a.onchange(); } }
+  if(o.sfg1b!=null){ const b=d.querySelector('#np_1b'); if(b){ b.value=o.sfg1b; if(b.onchange) b.onchange(); } }
+  if(o.before) await o.before(d);
   if(o.title!=null) put('np_title',o.title);
   d.querySelector('#np_ok').click();
   return d;
@@ -10641,6 +10645,199 @@ await ta('a manager with several leaves the choice to the operator', async()=>{
   E("window.TPL_EDIT=[];tplSave(TPL_SM,[]);");
   return (blank===''&&kept==='BIRCH'&&dropped==='')
       ? true : JSON.stringify({blank,kept,dropped}); });
+
+H('183. Owner, 12 December 2026: Item 1a / 1b template variants, colour-coded, picked at creation');
+/* "In the contract type repository and the DD254 template repository, I want
+   there to be multiple iterations of the various templates predicated on
+   safeguarding and predicated on the classification ... They should be
+   color-coded ... I want to be able in the origination screen ... to select 1A
+   and 1B. So then when I click template, it'll automatically populate the 1A
+   1B template for the right level of classification."
+   Settled with the owner: every valid pair (1b never above 1a); cover-sheet
+   colours by Item 1a (C blue, S red, TS orange), the plain template uncoloured;
+   a missing variant falls back to the plain template and says so; a variant is
+   made by copying; it fills the form's 1a/1b only where empty; 1a/1b are
+   optional at creation; None and N/A are one "no safeguarding". */
+{
+  const pause=ms=>new Promise(r=>setTimeout(r,ms));
+  const home="window.TPL_EDIT=null;window.TPL_EDIT_KIND='';clearTimeout(DASH.timer);DASH.current=null;showDashView();resetFormFields();window.uiAlert=async function(){};window.uiConfirm=async function(){return true;};";
+  const fill="function(t){t.data=Object.assign(ctBlankData(),t.data||{});if(t.level){t.data.level=t.level;}if(t.safe){t.data.safe=t.safe;}return t;}";
+  const V=(id,lv,sf,i13,extra)=>Object.assign({ioId:id,label:'Contract 1234',level:lv,safe:sf,data:{primeContract:'LV-1234',i13:i13}},extra||{});
+  const CTS=[V('lv-p','','','PLAIN 1234 WORDING.'),V('lv-cn','C','NONE','C NONE WORDING.'),V('lv-cc','C','C','C C WORDING.'),
+    V('lv-sn','S','NONE','S NONE WORDING.'),V('lv-ss','S','S','S S WORDING.'),V('lv-tn','TS','NONE','TS NONE WORDING.'),
+    V('lv-tt','TS','TS','TS TS WORDING.'),
+    {ioId:'lv2-ss',label:'Contract 5678',level:'S',safe:'S',data:{primeContract:'LV-5678',i13:'5678 S S WORDING.'}}];
+  const B13S=[{label:'CPFF',data:{i13:'CPFF PLAIN WORDING.'}},{label:'CPFF',level:'S',safe:'S',data:{i13:'CPFF S S WORDING.'}},
+    {label:'CPFF',level:'TS',safe:'TS',data:{i13:'CPFF TS TS WORDING.'}}];
+  const seed=async(cts,b13s)=>{
+    E(home); await wipe();
+    await E("tplSave(TPL_CT,"+JSON.stringify(cts||CTS)+".map("+fill+"))");
+    await E("tplSave(TPL_B13,"+JSON.stringify(b13s||B13S)+".map("+fill+"))");
+  };
+  const rec=async r=>{ await pause(250); return await E("draftGet("+JSON.stringify(r.id)+")"); };
+  const pick=async(d,key)=>{
+    d.querySelector('#np_tplbtn').click();
+    const opt=[...d.querySelectorAll('#np_tpllist [role=option]')].find(o=>o.getAttribute('data-key')===key);
+    if(!opt) throw new Error('option '+key+' is not in the list');
+    opt.click();
+  };
+  const setLv=(d,a,b)=>{ const x=d.querySelector('#np_1a'); x.value=a; x.onchange(); const y=d.querySelector('#np_1b'); y.value=b; y.onchange(); };
+
+  t('a pair reads as written, None and N/A are one, and a 1b above 1a is not a pair', ()=>{
+    const r=E("[ctVarKey({level:'TS',safe:'S'}),ctVarKey({level:'S',safe:'NA'}),ctVarKey({level:'C',safe:'TS'}),ctVarKey({level:'',safe:'S'}),"
+      +"ctVarText({level:'TS',safe:'NONE'}),ctSafeChoices('S').map(function(o){return o[0];}).join(','),ctSafeChoices('C').map(function(o){return o[0];}).join(',')]");
+    const want=['TS/S','S/NONE','C/*','','1a Top Secret · 1b None','NONE,C,S','NONE,C'];
+    return JSON.stringify(r)===JSON.stringify(want)?true:r;
+  });
+  await ta('the match picks the variant for the 1a and 1b given, falls back to the plain one, and says so', async()=>{
+    await seed();
+    const m=(p,a,b)=>E("(function(){var m=dashIntakeMatch("+JSON.stringify(p)+",'',"+JSON.stringify(a)+","+JSON.stringify(b)+");return {id:m.one?m.one.t.ioId:null,how:m.variant?m.variant.how:null,many:m.many};})()");
+    const got={ss:m('LV-1234','S','S'),tna:m('LV-1234','TS','NA'),cc:m('LV-1234','C','C'),sc:m('LV-1234','S','C'),
+      none:m('LV-1234','',''),other:m('LV-5678','C','C'),other2:m('LV-5678','S','S'),s1a:m('LV-1234','S','')};
+    const bad=[];
+    if(got.ss.id!=='lv-ss'||got.ss.how!=='exact') bad.push('S/S');
+    if(got.tna.id!=='lv-tn') bad.push('TS/N/A should be TS/None');
+    if(got.cc.id!=='lv-cc') bad.push('C/C');
+    if(got.sc.id!=='lv-p'||got.sc.how!=='plain') bad.push('S/C has no variant: plain');
+    if(got.none.id!=='lv-p'||got.none.how!=='unasked') bad.push('no 1a: plain');
+    if(got.other.id!==null||got.other.how!=='none') bad.push('5678 has no C/C and no plain: nothing');
+    if(got.other2.id!=='lv2-ss') bad.push('5678 S/S');
+    if(got.s1a.id!=='lv-p') bad.push('1a Secret, 1b not given, two Secret variants: plain');
+    return bad.length?JSON.stringify({bad,got}):true;
+  });
+  await ta('each pair keeps its own revisions, and variants of one contract are not duplicates', async()=>{
+    const cts=[V('r-p','','','PLAIN ORIG.',{srcType:'orig',srcDate:'2026-01-01'}),
+      V('r-s0','S','S','S ORIG.',{srcType:'orig',srcDate:'2026-01-01'}),V('r-s1','S','S','S REV 1.',{srcType:'rev',srcRev:'1',srcDate:'2026-06-01'})];
+    await seed(cts,[]);
+    const r=E("(function(){var a=dashIntakeMatch('LV-1234','','S','S'),b=dashIntakeMatch('LV-1234','','','');"
+      +"return {s:a.one&&a.one.t.ioId,chain:a.chain,p:b.one&&b.one.t.ioId,dups:ctDuplicatePairs(tplLoad(TPL_CT)).filter(function(x){return tplLoad(TPL_CT)[x.a].ioId==='r-p'||tplLoad(TPL_CT)[x.b].ioId==='r-p';}).length,"
+      +"keys:[tplChainKey(tplLoad(TPL_CT)[0]),tplChainKey(tplLoad(TPL_CT)[1])]};})()");
+    return (r.s==='r-s1'&&r.chain===2&&r.p==='r-p'&&r.dups===0&&r.keys[0]==='LV-1234|'&&r.keys[1]==='LV-1234||S/S')?true:r;
+  });
+  await ta('created with 1a Secret / 1b Secret: the Secret / Secret template is applied and 1a and 1b are on the form', async()=>{
+    await seed();
+    const r=await rec(await newDraft('orig',{prime:'LV-1234',fcl1a:'S',sfg1b:'S',title:'LV S S'}));
+    const ws=r.workspace||{}, tx=ws.texts||{}, sel=ws.selects||{};
+    return (String(tx.item13||'').indexOf('S S WORDING.')>=0&&String(tx.item13||'').indexOf('PLAIN')<0&&sel.ctTplSel==='lv-ss'&&sel.fcl1a==='S'&&sel.sfg1b==='S')?true:{item13:tx.item13,sel};
+  });
+  await ta('created with 1a Top Secret / 1b N/A: the Top Secret / None template, and the form keeps N/A', async()=>{
+    await seed();
+    const r=await rec(await newDraft('orig',{prime:'LV-1234',fcl1a:'TS',sfg1b:'NA',title:'LV TS NA'}));
+    const ws=r.workspace||{}, sel=ws.selects||{};
+    return (String((ws.texts||{}).item13||'').indexOf('TS NONE WORDING.')>=0&&sel.ctTplSel==='lv-tn'&&sel.fcl1a==='TS'&&sel.sfg1b==='NA')?true:{item13:(ws.texts||{}).item13,sel};
+  });
+  await ta('no variant for the pair: the plain template is applied, and the dialog says why before Create', async()=>{
+    await seed();
+    let note='';
+    const r=await rec(await newDraft('orig',{prime:'LV-1234',fcl1a:'S',sfg1b:'C',title:'LV S C',before:d=>{ note=d.querySelector('#np_match').textContent; }}));
+    const ws=r.workspace||{};
+    return (String((ws.texts||{}).item13||'').indexOf('PLAIN 1234 WORDING.')>=0&&(ws.selects||{}).ctTplSel==='lv-p'
+      &&/No template for 1a Secret · 1b Confidential is saved for it, so its plain template is used/.test(note))?true:{note,item13:(ws.texts||{}).item13};
+  });
+  await ta('no 1a or 1b given: the plain template, and the dialog says variants exist', async()=>{
+    await seed();
+    let note='';
+    const r=await rec(await newDraft('orig',{prime:'LV-1234',title:'LV none',before:d=>{ note=d.querySelector('#np_match').textContent; }}));
+    const ws=r.workspace||{}, sel=ws.selects||{};
+    return (sel.ctTplSel==='lv-p'&&!sel.fcl1a&&/6 Item 1a \/ 1b variants are saved for it too/.test(note))?true:{note,sel};
+  });
+  await ta('a variant chosen by hand with no 1a given fills Items 1a and 1b on the form', async()=>{
+    await seed();
+    const r=await rec(await newDraft('orig',{prime:'LV-1234',title:'LV hand',before:d=>pick(d,'ct:lv-tt')}));
+    const sel=(r.workspace||{}).selects||{};
+    return (sel.ctTplSel==='lv-tt'&&sel.fcl1a==='TS'&&sel.sfg1b==='TS')?true:sel;
+  });
+  t('a variant never writes a 1b above the form’s 1a, and never over a 1a already there', ()=>{
+    const r=E("(function(){var t={level:'TS',safe:'TS',data:Object.assign(ctBlankData(),{level:'TS',safe:'TS'})};"
+      +"var a=ctApplyDataToWorkspace(t.data,{texts:{},checks:{},radios:{},selects:{fcl1a:'C'},perf:[]},t).selects;"
+      +"var b=ctApplyDataToWorkspace(t.data,{texts:{},checks:{},radios:{},selects:{},perf:[]},t).selects;"
+      +"return [a.fcl1a,a.sfg1b||'',b.fcl1a,b.sfg1b];})()");
+    return JSON.stringify(r)===JSON.stringify(['C','','TS','TS'])?true:r;
+  });
+  await ta('the dialog offers no 1b above 1a, and clears one when 1a drops below it', async()=>{
+    await seed();
+    let res=null;
+    await newDraft('orig',{prime:'LV-1234',title:'LV opts',before:d=>{
+      const a=d.querySelector('#np_1a'), b=d.querySelector('#np_1b');
+      const off=b.disabled;
+      a.value='C'; a.onchange();
+      const cOpts=[...b.options].map(o=>o.value).join(',');
+      a.value='TS'; a.onchange(); b.value='TS'; b.onchange();
+      a.value='S'; a.onchange();
+      res={off,cOpts,after:b.value,sOpts:[...b.options].map(o=>o.value).join(',')};
+    }});
+    return (res.off&&res.cOpts===',NONE,NA,C'&&res.after===''&&res.sOpts===',NONE,NA,C,S')?true:res;
+  });
+  await ta('the list colours each variant by Item 1a and writes the pair; the plain template is uncoloured', async()=>{
+    await seed();
+    let res=null;
+    await newDraft('orig',{prime:'LV-1234',title:'LV colours',before:d=>{
+      d.querySelector('#np_tplbtn').click();
+      const o=k=>[...d.querySelectorAll('#np_tpllist [role=option]')].find(x=>x.getAttribute('data-key')===k);
+      const cls=k=>{ const x=o(k); return x?[...x.classList].filter(c=>/^lv-row-/.test(c)).join(''):'missing'; };
+      res={p:cls('ct:lv-p'),c:cls('ct:lv-cc'),s:cls('ct:lv-ss'),ts:cls('ct:lv-tt'),tag:(o('ct:lv-ss')||{}).textContent,
+        order:[...d.querySelectorAll('#np_tpllist [role=option]')].map(x=>x.getAttribute('data-key')).filter(k=>/^ct:lv-/.test(k)).join(',')};
+      d.querySelector('#np_tplbtn').click();
+    }});
+    return (res.p===''&&res.c==='lv-row-C'&&res.s==='lv-row-S'&&res.ts==='lv-row-TS'&&/1a Secret · 1b Secret/.test(res.tag)
+      &&res.order==='ct:lv-p,ct:lv-cn,ct:lv-cc,ct:lv-sn,ct:lv-ss,ct:lv-tn,ct:lv-tt')?true:res;
+  });
+  await ta('a template picked by hand follows Items 1a and 1b to its own variant when they change', async()=>{
+    await seed();
+    const r=await rec(await newDraft('orig',{prime:'LV-1234',title:'LV relevel',before:async d=>{ await pick(d,'ct:lv-cc'); setLv(d,'S','S'); }}));
+    return ((r.workspace||{}).selects||{}).ctTplSel==='lv-ss'?true:(r.workspace||{}).selects;
+  });
+  await ta('a Contract Type picked by hand follows 1a and 1b to its variant, and the record says which one', async()=>{
+    await seed();
+    const r=await rec(await newDraft('orig',{prime:'NO-MATCH-1',title:'CPFF SS',before:async d=>{ d.querySelector('#np_tk_b13').click(); await pick(d,'b13:0'); setLv(d,'S','S'); }}));
+    const found=E("(function(){window.DD254_CT_APPLIED='CPFF';window.DD254_CT_APPLIED_VAR="+JSON.stringify(r.ctTypeVar||null)+";var t=ctTypeByLabel('CPFF');return t&&t.data.i13;})()");
+    return (r.ctType==='CPFF'&&r.ctTypeVar==='S/S'&&String(((r.workspace||{}).texts||{}).item13||'').indexOf('CPFF S S WORDING.')>=0&&found==='CPFF S S WORDING.')?true:{ctType:r.ctType,v:r.ctTypeVar,found};
+  });
+  await ta('a copy is rebuilt from the variant for the Items 1a and 1b it carries', async()=>{
+    await seed();
+    const src={id:'LVSRC',title:'LV source',status:'Draft',stage:'orig',meta:{contract:'LV-1234',identity:{prime:'LV-1234',order:'',sub:'N/A',solicitation:''}},
+      todos:[],dist:[],holds:[],notes:'',requestedBy:'r.q@example.test',requestedByName:'Rae Quinn',requester:{firstName:'Rae',lastName:'Quinn',email:'r.q@example.test'},
+      workspace:{texts:{i2a:'LV-1234',i2b:'N/A',item13:'C C WORDING.'},checks:{},radios:{},selects:{ctTplSel:'lv-cc',fcl1a:'TS',sfg1b:'TS'},perf:[]}};
+    await E("draftPut("+JSON.stringify(src)+")");
+    const before=(await E("draftAll()")).map(r=>r.id);
+    E("window.__LVC=dashDuplicate('LVSRC');");
+    const d=await waitFor(()=>w.document.getElementById('dashCopyDlg'),'the copy dialog');
+    const pe=d.querySelector('#cp_prime'); pe.value='LV-1234'; if(pe.oninput) pe.oninput();
+    const note=(d.querySelector('#cp_match')||d.querySelector('[role=status]')||{}).textContent||'';
+    d.querySelector('#cpForm').click();
+    await E("window.__LVC");
+    const c=(await E("draftAll()")).find(r=>before.indexOf(r.id)<0)||{};
+    const ws=c.workspace||{};
+    return ((ws.selects||{}).ctTplSel==='lv-tt'&&String((ws.texts||{}).item13||'').indexOf('TS TS WORDING.')>=0)?true:{sel:ws.selects,note};
+  });
+  await ta('Make variant copies a template for a new pair, next to it, coloured; a pair that exists is refused', async()=>{
+    await seed();
+    await E("dashTplEdit('b13')");
+    const made=await E("ctVarMake(0,{lv:'C',sf:'C'})");
+    const dup=await E("ctVarMake(0,{lv:'S',sf:'S'})");
+    const lib=E("tplLoad(TPL_B13).map(function(t){return t.label+'|'+ctVarKey(t)+'|'+t.data.i13;})");
+    const row=w.document.getElementById('ctRow_1'), row0=w.document.getElementById('ctRow_0');
+    const res={made:!!made,dup,lib,rowCls:row&&row.className,row0:row0&&row0.className};
+    await E("dashTplLeave()"); E(home);
+    return (made&&dup===null&&lib.length===4&&lib[1]==='CPFF|C/C|CPFF PLAIN WORDING.'&&/lv-row-C/.test(res.rowCls)&&/u-bg-card/.test(res.row0))?true:res;
+  });
+  await ta('lowering a template’s Item 1a drops a 1b it can no longer carry, and recolours the row', async()=>{
+    await seed();
+    await E("dashTplEdit('b13')");
+    E("ctLevelSet(2,'S')");
+    const t2=E("({lv:ctVarOf(TPL_EDIT[2]).lv,sf:ctVarOf(TPL_EDIT[2]).sf,safe:TPL_EDIT[2].safe})");
+    const cls=(w.document.getElementById('ctRow_2')||{}).className||'';
+    await E("dashTplLeave()"); E(home);
+    return (t2.lv==='S'&&t2.sf===''&&t2.safe===''&&/lv-row-S/.test(cls))?true:{t2,cls};
+  });
+  t('the spreadsheets carry Items 1a and 1b, and keep variants of one name apart', ()=>{
+    const r=E("(function(){var h=TPL_IO.ct.cols.map(function(c){return c.h;});var k=TPL_IO.b13.key;"
+      +"return {a:h.indexOf('Item 1a Level')>=0,b:TPL_IO.b13.cols.map(function(c){return c.h;}).indexOf('Item 1b Level')>=0,"
+      +"plain:k({label:'CPFF'}),ss:k({label:'CPFF',level:'S',safe:'S'})};})()");
+    return (r.a&&r.b&&r.plain==='L:cpff'&&r.ss==='L:cpff|S/S')?true:r;
+  });
+  E(home); await wipe(); await E("tplSave(TPL_CT,[])"); await E("tplSave(TPL_B13,[])");
+}
 
 H('182. A library that was opened and closed is not written back over what was added since');
 /* Found while chasing a smoke-test failure (v3.2.1, 11 December 2026). The

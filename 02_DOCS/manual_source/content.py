@@ -1,10 +1,16 @@
 # -*- coding: utf-8 -*-
 TITLE="DD-254 Interactive — User Manual"
 SUB="Preparing, validating, issuing and tracking DD Form 254"
-VER="DD254 Interactive v3.2.3 (tool version 2.188)"
+VER="DD254 Interactive v3.3.0 (tool version 2.189)"
 
 DOC = [
-("h1","DD254 Interactive v3.2.3 changes"),
+("h1","DD254 Interactive v3.3.0 changes"),
+("b","<b>New: a template for each Item 1a / Item 1b pair.</b> A DD-254 template or a Contract Type can be kept in several versions, one per pair: Confidential with no safeguarding, Secret with Secret safeguarding, Top Secret with Secret safeguarding, and so on. Item 1b is never above Item 1a, so there are nine pairs. None and N/A are one “no safeguarding” variant. Each template row has an <b>Item 1b</b> list beside <b>Item 1a</b>; <b>Make variant</b> copies a template for another pair, so you change only what differs. A pair the contract (or the Contract Type name) already has is refused."),
+("b","<b>New: colour by classification.</b> A variant is tinted in the cover-sheet colour of its Item 1a level — Confidential blue (SF 705), Secret red (SF 704), Top Secret orange (SF 703) — in the library and in the template list, and the pair is always written beside it, as <b>1a Secret · 1b Secret</b>. A template with no Item 1a level is the plain one and is not coloured."),
+("b","<b>New: Items 1a and 1b on Create DD-254 Workspace.</b> Both are optional. Give them and the list picks the variant written for that pair. If the contract has none, its plain template is used and the dialog says so; if it has no plain template either, nothing is applied. A template you pick by hand moves to its own variant when you change Items 1a and 1b. Both go onto the new form."),
+("b","<b>A variant fills Items 1a and 1b only where they are empty</b>, and never writes an Item 1b above the form’s Item 1a. A copy rebuilt from a template uses the variant for the Items 1a and 1b it carries."),
+("n","Each pair keeps its own revisions: a contract’s Secret template is never a later revision of its Confidential one, and variants are not flagged as duplicates. The template spreadsheets gain <b>Item 1a Level</b> and <b>Item 1b Level</b> columns. Templates already saved keep their Item 1a level and fit any Item 1b until you set one. <b>Capture from form</b> and <b>Save this language template</b> record the form’s Item 1a, as before, and leave Item 1b as any."),
+("h2","DD254 Interactive v3.2.3 changes"),
 ("b","<b>Fixed: entries added to a library after it was closed could be deleted.</b> Once a library had been opened in the editor and closed with <b>Done</b>, opening a different library, or opening the template book, saved the editor’s old copy of it again. Anything added in between from outside the editor — a performance location kept from a form, or entries brought in by a Full Backup restore or a colleague pack — was removed with no message. The editor now discards its copy of a closed library as soon as anything else writes to that library. A library that is open on screen, or holds an edit not yet saved, is saved exactly as before."),
 ("b","<b>What to check.</b> If a performance location or another library entry you expected is missing, add it again or restore it from a Full Backup taken before it went missing. Nothing on a DD-254 itself was affected."),
 ("h2","DD254 Interactive v3.2.2 changes"),

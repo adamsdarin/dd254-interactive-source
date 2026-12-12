@@ -1,4 +1,4 @@
-BUILD_SHA256 dd0933a6db24a94d1304db247fc08daddc385e7eca15640766d0abf6e39ec94e
+BUILD_SHA256 467b6f827faf3da28121676ec1ba26ecd8d3613ea5896913720115ae7a6ec99a
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1794,6 +1794,25 @@ BUILD_SHA256 dd0933a6db24a94d1304db247fc08daddc385e7eca15640766d0abf6e39ec94e
   PASS  assigning a manager with one programme fills it in
   PASS  a manager with several leaves the choice to the operator
 
+### 183. Owner, 12 December 2026: Item 1a / 1b template variants, colour-coded, picked at creation
+  PASS  a pair reads as written, None and N/A are one, and a 1b above 1a is not a pair
+  PASS  the match picks the variant for the 1a and 1b given, falls back to the plain one, and says so
+  PASS  each pair keeps its own revisions, and variants of one contract are not duplicates
+  PASS  created with 1a Secret / 1b Secret: the Secret / Secret template is applied and 1a and 1b are on the form
+  PASS  created with 1a Top Secret / 1b N/A: the Top Secret / None template, and the form keeps N/A
+  PASS  no variant for the pair: the plain template is applied, and the dialog says why before Create
+  PASS  no 1a or 1b given: the plain template, and the dialog says variants exist
+  PASS  a variant chosen by hand with no 1a given fills Items 1a and 1b on the form
+  PASS  a variant never writes a 1b above the form’s 1a, and never over a 1a already there
+  PASS  the dialog offers no 1b above 1a, and clears one when 1a drops below it
+  PASS  the list colours each variant by Item 1a and writes the pair; the plain template is uncoloured
+  PASS  a template picked by hand follows Items 1a and 1b to its own variant when they change
+  PASS  a Contract Type picked by hand follows 1a and 1b to its variant, and the record says which one
+  PASS  a copy is rebuilt from the variant for the Items 1a and 1b it carries
+  PASS  Make variant copies a template for a new pair, next to it, coloured; a pair that exists is refused
+  PASS  lowering a template’s Item 1a drops a 1b it can no longer carry, and recolours the row
+  PASS  the spreadsheets carry Items 1a and 1b, and keep variants of one name apart
+
 ### 182. A library that was opened and closed is not written back over what was added since
   PASS  a location added after the library was closed survives opening another library
   PASS  an edit still on screen is saved when another library is opened, and its timer is gone
@@ -2203,5 +2222,5 @@ BUILD_SHA256 dd0933a6db24a94d1304db247fc08daddc385e7eca15640766d0abf6e39ec94e
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1822   FAIL 0
+  PASS 1839   FAIL 0
 ================================

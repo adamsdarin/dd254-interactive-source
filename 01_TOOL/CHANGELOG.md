@@ -1,3 +1,53 @@
+## v3.3.0 — 12 December 2026
+
+Tool version 2.189. Templates for each Item 1a / Item 1b pair, colour-coded,
+and picked for you when a DD-254 is created.
+
+- **New: Item 1a / 1b variants of a template.** A DD-254 template or a
+  Contract Type can now be kept in several versions, one per Item 1a /
+  Item 1b pair: Confidential with no safeguarding, Secret with Secret
+  safeguarding, Top Secret with Secret safeguarding, and so on. Any pair is
+  allowed where Item 1b is not above Item 1a (nine in all). None and N/A in
+  Item 1b are one "no safeguarding" variant. Each template row has an
+  **Item 1b** list beside **Item 1a**, and **Make variant** copies a template
+  for another pair, so only what differs has to change. A pair that already
+  exists for the contract (or the Contract Type name) is refused.
+- **New: colour by classification.** Variants are tinted and barred in the
+  cover-sheet colours of their Item 1a level: Confidential blue (SF 705),
+  Secret red (SF 704), Top Secret orange (SF 703). The level is always written
+  beside the colour as well ("1a Secret · 1b Secret"). A template with no
+  Item 1a level is the plain one and stays uncoloured.
+- **New: Items 1a and 1b on the create screen.** Create DD-254 Workspace asks
+  for Items 1a and 1b (optional). Give them and the template list picks the
+  variant written for that pair. If the contract has none, its plain template
+  is used and the dialog says so; with no plain template either, nothing is
+  applied. A template you pick by hand follows Items 1a and 1b to its own
+  variant when you change them. Items 1a and 1b go onto the new form.
+- **A variant fills Items 1a and 1b only where they are empty.** What you
+  entered stands, as the contract number always has, and a variant never
+  writes an Item 1b above the form's Item 1a.
+- **Copies and Contract Types.** A copy rebuilt from a template uses the
+  variant for the Items 1a and 1b it carries. A DD-254 built from a Contract
+  Type records which variant it used, since variants share a name.
+- **Revisions and duplicates.** Each pair keeps its own revision chain, so a
+  contract's Secret template is never treated as a later revision of its
+  Confidential one, and variants of one contract are not flagged as
+  duplicates.
+- **Spreadsheets and packs.** The template spreadsheets gain Item 1a Level and
+  Item 1b Level columns. Importing a spreadsheet or a colleague pack keeps
+  variants of one name apart.
+
+Unchanged: a template already saved keeps its Item 1a level (blank is the
+plain template) and is read as fitting any Item 1b until you give it one.
+Created without Items 1a and 1b, a DD-254 gets the template it always did,
+except that a contract holding templates for different levels now gives its
+plain template (and says variants exist) where before it applied none.
+"Save this language template" and **Capture from form** record the form's
+Item 1a level, as they have since v2.14, and leave Item 1b as any; set
+Item 1b on the template row if the variant is for one safeguarding level.
+
+1839 assertions pass; both builds pass the native-browser smoke test.
+
 ## v3.2.3 — 12 December 2026
 
 Tool version 2.188. One fix: a template library could lose entries that

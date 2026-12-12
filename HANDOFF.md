@@ -1,6 +1,34 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-12-11 by Claude
+Last updated: 2026-12-12 by Claude
+
+**Release v3.3.0 (Tool 2.189) prepared, NOT yet tagged or published
+(2026-12-12, Claude): Item 1a / 1b template variants.** Owner approved
+committing and preparing v3.3.0 ("v3.30"); tagging, the GitHub release and
+the demo update wait for the owner's go-ahead. Owner request: several
+versions of each DD-254 template and Contract Type, one per Item 1a / Item 1b
+pair, colour-coded, with 1a and 1b chosen on the create screen picking the
+matching one. Owner's answers: every valid pair (1b never above 1a, nine
+pairs); cover-sheet colours by Item 1a (C blue SF 705, S red SF 704, TS orange
+SF 703), with the plain (no-level) template uncoloured; None and N/A are one
+"no safeguarding"; a missing variant falls back to the plain template and the
+dialog says so (no plain template means nothing is applied); "Make variant"
+copies an existing template; a variant fills the form's 1a/1b only where
+empty; 1a/1b optional at creation. Helpers `ctVarOf`/`ctVarKey`/`ctVarPick`
+beside `ctLevelOf`; `tplChainKey` and `ctDuplicatePairs` include the pair, so
+each pair has its own revision chain and variants are not duplicates;
+`dashIntakeMatch(prime,order,1a,1b)`; picker colours and sibling swap in
+`dashTplChooser`; `np_1a`/`np_1b` in `dashPartyPrompt`; the copy dialog uses
+the source's 1a/1b; Contract Type records carry `ctTypeVar` because variants
+share a name; CSV gains Item 1a/1b Level columns, and the CSV and pack-import
+name keys include the pair. The demo seed now gives its Contract Types their
+pairs and adds S/S and TS/TS variants of the Calder contract. Suite section
+183 (17 tests); full suite **1839/0** on the stamped build; v3.2.3 fails the
+new section. Detail: CHANGELOG, `02_DOCS/RELEASE_ASSESSMENT_v3.3.0.md`,
+`02_DOCS/product_planning/IMPLEMENTATION_v3.3.0.md`. Open question for the
+owner: should "Save this language template" / Capture from form record the
+form's Item 1b too (today they record Item 1a only). No axe sweep run for
+this release.
 
 **Latest published release: v3.2.3 (Tool 2.188): a closed template library
 is no longer written back over what was added since**, build dd0933a6 (demo
@@ -20,8 +48,8 @@ byte-identical to the local build; the provenance attestation (ref
 refs/tags/v3.2.3, commit db90f75) verifies for both; the kit has no
 `__pycache__` and rebuilds the build byte-identically. Live demo published
 as dd254-interactive 6f13060 and served by Pages (sha256 89f53f12...). The gitignored working copy
-`01_TOOL/dd254.htm` in the MAIN checkout is still v3.2.2: copy
-`01_TOOL/DD254_Interactive_v3.2.3.HTM` over it before the next change.
+`01_TOOL/dd254.htm` in the main checkout was brought to v3.2.3 the same day,
+and v3.3.0 was built from it.
 
 What v3.2.3 changes (detail in the CHANGELOG,
 `02_DOCS/RELEASE_ASSESSMENT_v3.2.3.md`, section 182):
