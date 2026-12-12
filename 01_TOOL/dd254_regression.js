@@ -10642,6 +10642,66 @@ await ta('a manager with several leaves the choice to the operator', async()=>{
   return (blank===''&&kept==='BIRCH'&&dropped==='')
       ? true : JSON.stringify({blank,kept,dropped}); });
 
+H('182. A library that was opened and closed is not written back over what was added since');
+/* Found while chasing a smoke-test failure (v3.2.1, 11 December 2026). The
+   editor keeps its copy of a library after Done. Opening a different library
+   saved that copy again whether or not it had been edited, and so did listing
+   the library for the template book and the spreadsheet export. Anything added
+   to the library in between from outside the editor (a location kept from a
+   form, a Full Backup restore, a colleague pack) was deleted with no message.
+   A write from outside now discards the closed editor's copy. The first, third
+   and fourth tests fail on v3.2.2; the rest hold what must not change. */
+const TL182={A:{label:'Alder',name:'Alder Works, 1 Ash Road',cage:'1ALD1',cso:''},B:{label:'Birch',name:'Birch Labs, 2 Bay Street',cage:'2BIR2',cso:''}};
+const tl182Reset="clearTimeout(TPL_TOUCH_T);TPL_TOUCH_T=null;TPL_DIRTY=false;window.TPL_EDIT=null;window.TPL_EDIT_KIND='';";
+const tl182Open=async()=>{ E(tl182Reset);
+  await E("tplSave(TPL_FAC,[])"); await E("tplSave(TPL_PERF,"+JSON.stringify([TL182.A])+")"); await E("dashTplEdit('perf')"); };
+const tl182Add=async()=>{ await E("tplSave(TPL_PERF,tplLoad(TPL_PERF).concat(["+JSON.stringify(TL182.B)+"]))"); };
+const tl182Names=()=>E("tplLoad(TPL_PERF).map(function(x){return x.label;}).join()");
+await ta('a location added after the library was closed survives opening another library', async()=>{
+  await tl182Open(); await E("dashTplDone()"); await tl182Add();
+  await E("dashTplEdit('fac')"); await E("TPL_WRITE");
+  const got=tl182Names(), shown=E("window.TPL_EDIT_KIND");
+  await E("dashTplDone()");
+  return (got==='Alder,Birch'&&shown==='fac') ? true : JSON.stringify({got,shown}); });
+await ta('an edit still on screen is saved when another library is opened, and its timer is gone', async()=>{
+  await tl182Open();
+  E("window.TPL_EDIT[0].label='Alder East';dashTplTouch();");
+  await E("dashTplEdit('fac')"); await E("TPL_WRITE");
+  const got=tl182Names(), settled=E("TPL_TOUCH_T===null&&TPL_DIRTY===false");
+  await E("dashTplDone()");
+  return (got==='Alder East'&&settled) ? true : JSON.stringify({got,settled}); });
+await ta('listing a closed library for the template book leaves what was added since', async()=>{
+  await tl182Open(); await E("dashTplDone()"); await tl182Add();
+  const listed=E("tplBookItems('perf').map(function(x){return x.label;}).join()"); await E("TPL_WRITE");
+  const got=tl182Names();
+  return (listed==='Alder,Birch'&&got==='Alder,Birch') ? true : JSON.stringify({listed,got}); });
+await ta('the spreadsheet export of a closed library leaves what was added since, and includes it', async()=>{
+  await tl182Open(); await E("dashTplDone()"); await tl182Add();
+  let cap=''; const OB=w.Blob; w.Blob=function(p){cap=String(p[0]||'');return new OB(p,{type:'text/csv'});};
+  w.URL.createObjectURL=()=>'blob:x'; w.URL.revokeObjectURL=()=>{};
+  E("tplIoExport('perf');"); w.Blob=OB; await E("TPL_WRITE");
+  const got=tl182Names();
+  return (got==='Alder,Birch'&&/Birch Labs/.test(cap)) ? true : JSON.stringify({got,exported:/Birch Labs/.test(cap)}); });
+await ta('a change made in the editor with a button, never marked as an edit, is still saved on the way out', async()=>{
+  await tl182Open();
+  E("window.TPL_EDIT[0].label='Alder North';");
+  const listed=E("tplBookItems('perf').map(function(x){return x.label;}).join()");
+  E("window.TPL_EDIT[0].label='Alder South';");
+  await E("dashTplEdit('fac')"); await E("TPL_WRITE");
+  const got=tl182Names();
+  await E("dashTplDone()");
+  return (listed==='Alder North'&&got==='Alder South') ? true : JSON.stringify({listed,got}); });
+await ta('the copy is kept while the library is on screen or holds an unsaved edit', async()=>{
+  await tl182Open(); await tl182Add();
+  const onScreen=E("!!window.TPL_EDIT&&window.TPL_EDIT_KIND==='perf'");
+  await E("dashTplDone()"); await tl182Open();
+  E("window.TPL_EDIT[0].label='Alder West';dashTplTouch();document.getElementById('tplView').style.display='none';");
+  await tl182Add();
+  const unsaved=E("!!window.TPL_EDIT&&window.TPL_EDIT_KIND==='perf'");
+  E(tl182Reset+"showDashView();");
+  await E("tplSave(TPL_PERF,[])"); await E("tplSave(TPL_FAC,[])");
+  return (onScreen&&unsaved) ? true : JSON.stringify({onScreen,unsaved}); });
+
 H('181. Owner, 11 December 2026: Item 18f on a copy, validated five times through the copy dialog');
 /* "I want you to validate five times by trying different scenarios that 18F
    does not stay ... You're copying a template, that it stays. If you change a

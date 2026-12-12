@@ -1,4 +1,4 @@
-BUILD_SHA256 ef0f9ca4dfea3f6185cd9167b4e367dbd89128a592ed81559af3ebbaed8aefde
+BUILD_SHA256 dd0933a6db24a94d1304db247fc08daddc385e7eca15640766d0abf6e39ec94e
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1794,6 +1794,21 @@ BUILD_SHA256 ef0f9ca4dfea3f6185cd9167b4e367dbd89128a592ed81559af3ebbaed8aefde
   PASS  assigning a manager with one programme fills it in
   PASS  a manager with several leaves the choice to the operator
 
+### 182. A library that was opened and closed is not written back over what was added since
+  PASS  a location added after the library was closed survives opening another library
+  PASS  an edit still on screen is saved when another library is opened, and its timer is gone
+  PASS  listing a closed library for the template book leaves what was added since
+  PASS  the spreadsheet export of a closed library leaves what was added since, and includes it
+  PASS  a change made in the editor with a button, never marked as an edit, is still saved on the way out
+  PASS  the copy is kept while the library is on screen or holds an unsaved edit
+
+### 181. Owner, 11 December 2026: Item 18f on a copy, validated five times through the copy dialog
+  PASS  copying with a template: the template’s 18f stays, the original’s never does (5 rounds)
+  PASS  changing the template’s 18f changes, removes and restores it on the next copy (5 rounds)
+  PASS  a different contract’s template gives that template’s 18f, or none (5 rounds)
+  PASS  between a Contract Type and a DD-254 template, the copy takes the one chosen (5 rounds)
+  PASS  consistent: every original keeps its own 18f and no copy carries one (5 rounds, 65 copies)
+
 ### 180. Owner, 11 December 2026: "Reference Item 11(m):" counts, contract - task order in the e-mail, Item 13 rules by Item 1a level
   PASS  Item 13 headings with the letter in parentheses count for the box
   PASS  a prose cross-reference with the letter in parentheses is still not a heading
@@ -2188,5 +2203,5 @@ BUILD_SHA256 ef0f9ca4dfea3f6185cd9167b4e367dbd89128a592ed81559af3ebbaed8aefde
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1811   FAIL 0
+  PASS 1822   FAIL 0
 ================================

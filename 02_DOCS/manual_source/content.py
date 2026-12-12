@@ -1,10 +1,13 @@
 # -*- coding: utf-8 -*-
 TITLE="DD-254 Interactive — User Manual"
 SUB="Preparing, validating, issuing and tracking DD Form 254"
-VER="DD254 Interactive v3.2.2 (tool version 2.187)"
+VER="DD254 Interactive v3.2.3 (tool version 2.188)"
 
 DOC = [
-("h1","DD254 Interactive v3.2.2 changes"),
+("h1","DD254 Interactive v3.2.3 changes"),
+("b","<b>Fixed: entries added to a library after it was closed could be deleted.</b> Once a library had been opened in the editor and closed with <b>Done</b>, opening a different library, or opening the template book, saved the editor’s old copy of it again. Anything added in between from outside the editor — a performance location kept from a form, or entries brought in by a Full Backup restore or a colleague pack — was removed with no message. The editor now discards its copy of a closed library as soon as anything else writes to that library. A library that is open on screen, or holds an edit not yet saved, is saved exactly as before."),
+("b","<b>What to check.</b> If a performance location or another library entry you expected is missing, add it again or restore it from a Full Backup taken before it went missing. Nothing on a DD-254 itself was affected."),
+("h2","DD254 Interactive v3.2.2 changes"),
 ("b","<b>Fixed: \u201cReference Item 11(m):\u201d counts.</b> A Block 13 heading that writes the item letter in parentheses \u2014 <b>Reference Item 11(m):</b>, <b>Ref Item 11(m):</b>, <b>11(m):</b>, <b>Reference Item 10(e)(1):</b> \u2014 now satisfies the ticked box, the same as <b>Ref Item 11m</b>. Before, it was not read, and the box-without-Item-13 warning stayed lit. The Revision change report splits Item 13 on these headings too."),
 ("b","<b>New: {contract-order} in your issuance e-mail wording.</b> It gives each DD-254\u2019s contract number and its own task order, as 1234 - TO-0007, so a batch keeps every order beside its contract. A new setting, <b>Several numbers in one issuance e-mail</b>, joins several DD-254s\u2019 numbers with AND (as before) or with commas: 1234 - TO-1, 2345 - TO-2, 3456 - TO-3. It applies to {contract} and {contract-order}."),
 ("b","<b>New: Item 13 rules by Item 1a level.</b> A rule can apply only <b>When Item 1a is</b> Confidential, Secret or Top Secret, and can match <b>Whole words only</b>, so \u201cSecret\u201d is not found inside \u201cSecretary\u201d. <b>+ Add classification-level rules</b> adds a ready-made set of warnings: with Item 1a at Secret, Item 13 must not say Top Secret or Confidential; at Confidential, it must not say Top Secret or Secret. Edit or remove them like any other rule."),

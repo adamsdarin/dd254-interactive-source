@@ -1,3 +1,23 @@
+## v3.2.3 — 12 December 2026
+
+Tool version 2.188. One fix: a template library could lose entries that
+were added to it after you last closed it.
+
+- **Fixed: entries added to a library after it was closed could be
+  deleted.** Once a library had been opened in the editor and closed with
+  **Done**, the editor kept its copy. Opening a different library, or
+  opening the template book, saved that old copy again, edited or not. Anything added to the library in between from
+  outside the editor was removed with no message: a performance location
+  kept from a form, or entries brought in by a Full Backup restore or a
+  colleague pack. The editor now discards its copy of a closed library as
+  soon as anything else writes to that library. A library that is open on
+  screen, or holds an edit not yet saved, is saved exactly as before.
+- **What to check.** If a performance location or another library entry you
+  expected is missing, add it again or restore it from a Full Backup taken
+  before it went missing. Nothing on a DD-254 itself was affected.
+
+1822 assertions pass; both builds pass the native-browser smoke test.
+
 ## v3.2.2 — 11 December 2026
 
 Tool version 2.187. Your corrections to v3.2.1: Block 13 headings written
