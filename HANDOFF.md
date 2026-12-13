@@ -2,8 +2,14 @@
 
 Last updated: 2026-12-13 by Claude
 
-**Release v3.3.1 (Tool 2.190) prepared (2026-12-13, Claude): Save and
-Capture record Item 1b.** Owner: "yes, have Save template record Item 1b
+**Latest published release: v3.3.1 (Tool 2.190): Save and Capture record
+Item 1b**, build 9cec2076 (demo 23ad3a83), published 2026-12-13 by Claude.
+Release commit d2faf68 (branch `release/v3.3.1`, `verify` run 49143298936
+passed); main fast-forwarded from 80f3618; SSH-signed tag v3.3.1 (GitHub:
+verified); release workflow run 49144774017 passed. From a fresh download:
+12/12 checksums; both HTML files and the manual byte-identical; attestation
+(refs/tags/v3.3.1) verifies for both; no `__pycache__` in the kit. Live demo
+dd254-interactive 403f7d4, served by Pages (sha256 23ad3a83...). Owner: "yes, have Save template record Item 1b
 too", then "release it as v3.3.1". `ctCaptureData()` sets `data.safe` from the
 form's `sfg1b` (blank with no Item 1a or 1b above it), so "Save this language
 template" saves the variant for the form's pair; `dashCtCapture` keeps the
@@ -17,7 +23,7 @@ extended run that left the template editor open behind it, the Compare
 dialog's scroll panel was flagged scrollable-region-focusable; it passes in
 the standard run. Not investigated further.
 
-**Latest published release: v3.3.0 (Tool 2.189): Item 1a / 1b template
+**Previous release: v3.3.0 (Tool 2.189): Item 1a / 1b template
 variants**, build 467b6f82 (demo d9ae9ff6), published 2026-12-13 by Claude on
 the owner's instruction ("yes, publish v3.3.0 and update the demo"). Release
 commit a81f385 (branch `release/v3.3.0`, `verify` run 49038654024 passed);
