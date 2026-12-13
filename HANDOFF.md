@@ -1,11 +1,17 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-12-12 by Claude
+Last updated: 2026-12-13 by Claude
 
-**Release v3.3.0 (Tool 2.189) prepared, NOT yet tagged or published
-(2026-12-12, Claude): Item 1a / 1b template variants.** Owner approved
-committing and preparing v3.3.0 ("v3.30"); tagging, the GitHub release and
-the demo update wait for the owner's go-ahead. Owner request: several
+**Latest published release: v3.3.0 (Tool 2.189): Item 1a / 1b template
+variants**, build 467b6f82 (demo d9ae9ff6), published 2026-12-13 by Claude on
+the owner's instruction ("yes, publish v3.3.0 and update the demo"). Release
+commit a81f385 (branch `release/v3.3.0`, `verify` run 49038654024 passed);
+main fast-forwarded from 41e5251; SSH-signed tag v3.3.0 at a81f385; release
+workflow run 49120023695 passed. From a fresh download: 12/12 checksums; both
+HTML files and the manual byte-identical to the local build; the provenance
+attestation (refs/tags/v3.3.0) verifies for both; no `__pycache__` in the kit.
+Live demo published as dd254-interactive 8e219f5 and served by Pages (sha256
+d9ae9ff6...). Owner request: several
 versions of each DD-254 template and Contract Type, one per Item 1a / Item 1b
 pair, colour-coded, with 1a and 1b chosen on the create screen picking the
 matching one. Owner's answers: every valid pair (1b never above 1a, nine
@@ -30,7 +36,7 @@ owner: should "Save this language template" / Capture from form record the
 form's Item 1b too (today they record Item 1a only). No axe sweep run for
 this release.
 
-**Latest published release: v3.2.3 (Tool 2.188): a closed template library
+**Previous release: v3.2.3 (Tool 2.188): a closed template library
 is no longer written back over what was added since**, build dd0933a6 (demo
 89f53f12), published 2026-12-12. The owner delegated the call ("do what you
 think is bets", answering whether to merge the CI branch and when the
