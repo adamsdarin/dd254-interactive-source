@@ -1,10 +1,13 @@
 # -*- coding: utf-8 -*-
 TITLE="DD-254 Interactive — User Manual"
 SUB="Preparing, validating, issuing and tracking DD Form 254"
-VER="DD254 Interactive v3.3.0 (tool version 2.189)"
+VER="DD254 Interactive v3.3.1 (tool version 2.190)"
 
 DOC = [
-("h1","DD254 Interactive v3.3.0 changes"),
+("h1","DD254 Interactive v3.3.1 changes"),
+("b","<b>Changed: Save this language template records Item 1b.</b> A template saved from a form is saved as the variant for the form\u2019s Items 1a and 1b \u2014 Secret / None, say \u2014 not as Secret for any Item 1b. An Item 1b with no Item 1a, or above it, is not recorded."),
+("b","<b>Changed: Capture from form, the same.</b> Capturing into a plain template gives it the form\u2019s Items 1a and 1b. A template that already has its own Item 1a keeps its pair: only its wording is replaced."),
+("h2","DD254 Interactive v3.3.0 changes"),
 ("b","<b>New: a template for each Item 1a / Item 1b pair.</b> A DD-254 template or a Contract Type can be kept in several versions, one per pair: Confidential with no safeguarding, Secret with Secret safeguarding, Top Secret with Secret safeguarding, and so on. Item 1b is never above Item 1a, so there are nine pairs. None and N/A are one “no safeguarding” variant. Each template row has an <b>Item 1b</b> list beside <b>Item 1a</b>; <b>Make variant</b> copies a template for another pair, so you change only what differs. A pair the contract (or the Contract Type name) already has is refused."),
 ("b","<b>New: colour by classification.</b> A variant is tinted in the cover-sheet colour of its Item 1a level — Confidential blue (SF 705), Secret red (SF 704), Top Secret orange (SF 703) — in the library and in the template list, and the pair is always written beside it, as <b>1a Secret · 1b Secret</b>. A template with no Item 1a level is the plain one and is not coloured."),
 ("b","<b>New: Items 1a and 1b on Create DD-254 Workspace.</b> Both are optional. Give them and the list picks the variant written for that pair. If the contract has none, its plain template is used and the dialog says so; if it has no plain template either, nothing is applied. A template you pick by hand moves to its own variant when you change Items 1a and 1b. Both go onto the new form."),

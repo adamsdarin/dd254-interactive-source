@@ -1,3 +1,20 @@
+## v3.3.1 — 13 December 2026
+
+Tool version 2.190. A template saved from a form is saved as the variant for
+the form's Item 1a / Item 1b pair.
+
+- **Changed: Save this language template records Item 1b.** It recorded the
+  form's Item 1a only, so a template saved from a Secret / None form was
+  filed as Secret for any Item 1b. It now records Item 1b as well and is
+  saved as the Secret / None variant. An Item 1b with no Item 1a, or above
+  it, is not recorded.
+- **Changed: Capture from form, the same.** Capturing a form into a plain
+  template gives it the form's Items 1a and 1b. A template that already has
+  its own Item 1a is a variant and keeps its pair: only its wording is
+  replaced, so capturing never moves it to another pair.
+
+1842 assertions pass; both builds pass the native-browser smoke test.
+
 ## v3.3.0 — 12 December 2026
 
 Tool version 2.189. Templates for each Item 1a / Item 1b pair, colour-coded,

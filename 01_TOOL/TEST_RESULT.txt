@@ -1,4 +1,4 @@
-BUILD_SHA256 467b6f827faf3da28121676ec1ba26ecd8d3613ea5896913720115ae7a6ec99a
+BUILD_SHA256 9cec2076f3966183e68dc2e38436a672ad19363151abf92b6eafbae8c0181119
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1813,6 +1813,11 @@ BUILD_SHA256 467b6f827faf3da28121676ec1ba26ecd8d3613ea5896913720115ae7a6ec99a
   PASS  lowering a template’s Item 1a drops a 1b it can no longer carry, and recolours the row
   PASS  the spreadsheets carry Items 1a and 1b, and keep variants of one name apart
 
+### 184. Owner, 13 December 2026: a template saved or captured from a form records its Item 1b too
+  PASS  Save this language template records the form’s Items 1a and 1b as its variant
+  PASS  a form’s Item 1b with no Item 1a, or above it, is not recorded
+  PASS  Capture from form: a variant row keeps its pair, a plain row takes the form’s
+
 ### 182. A library that was opened and closed is not written back over what was added since
   PASS  a location added after the library was closed survives opening another library
   PASS  an edit still on screen is saved when another library is opened, and its timer is gone
@@ -2222,5 +2227,5 @@ BUILD_SHA256 467b6f827faf3da28121676ec1ba26ecd8d3613ea5896913720115ae7a6ec99a
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1839   FAIL 0
+  PASS 1842   FAIL 0
 ================================

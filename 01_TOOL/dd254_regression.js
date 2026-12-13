@@ -10839,6 +10839,45 @@ H('183. Owner, 12 December 2026: Item 1a / 1b template variants, colour-coded, p
   E(home); await wipe(); await E("tplSave(TPL_CT,[])"); await E("tplSave(TPL_B13,[])");
 }
 
+H('184. Owner, 13 December 2026: a template saved or captured from a form records its Item 1b too');
+/* "yes, have Save template record Item 1b too". v3.3.0 recorded only the
+   form's Item 1a, so a template saved from a Secret / None form was the
+   Secret variant for any Item 1b. A row that already is a variant keeps its
+   pair when wording is captured into it. */
+{
+  const home="window.TPL_EDIT=null;window.TPL_EDIT_KIND='';clearTimeout(DASH.timer);DASH.current=null;showDashView();resetFormFields();window.uiAlert=async function(){};window.uiConfirm=async function(){return true;};";
+  const form=(a,b)=>E("resetFormFields();document.getElementById('i2a').value='SV-1234';document.getElementById('item13').value='Saved wording';"
+    +"document.getElementById('fcl1a').value='"+a+"';document.getElementById('sfg1b').value='"+b+"';");
+  await ta('Save this language template records the form’s Items 1a and 1b as its variant', async()=>{
+    E(home); await wipe(); await E("tplSave(TPL_CT,[])");
+    form('S','NA');
+    const prompt=w.uiPrompt; w.uiPrompt=async()=> 'SV S none';
+    try{ await E('ctSaveFormTemplate()'); }finally{ w.uiPrompt=prompt; }
+    const r=E("(function(){var a=tplLoad(TPL_CT);return {n:a.length,key:a[0]&&ctVarKey(a[0]),safe:a[0]&&a[0].data.safe,level:a[0]&&a[0].data.level};})()");
+    return (r.n===1&&r.key==='S/NONE'&&r.safe==='NONE'&&r.level==='S')?true:r;
+  });
+  t('a form’s Item 1b with no Item 1a, or above it, is not recorded', ()=>{
+    form('C','TS'); const above=E('ctCaptureData().safe');
+    form('','S'); const none=E('ctCaptureData().safe');
+    form('TS','C'); const ok=E('ctCaptureData().safe');
+    return (above===''&&none===''&&ok==='C')?true:{above,none,ok};
+  });
+  await ta('Capture from form: a variant row keeps its pair, a plain row takes the form’s', async()=>{
+    E(home); await wipe();
+    await E("tplSave(TPL_CT,[{ioId:'cap-v',label:'Cap',level:'TS',safe:'TS',data:Object.assign(ctBlankData(),{primeContract:'CAP-1',level:'TS',safe:'TS',i13:'Old TS'})},"
+      +"{ioId:'cap-p',label:'Cap',data:Object.assign(ctBlankData(),{primeContract:'CAP-1',i13:'Old plain'})}])");
+    await E("dashTplEdit('ct')");
+    form('S','S');
+    await E("dashCtCapture(TPL_EDIT.findIndex(function(t){return t.ioId==='cap-v';}))");
+    await E("dashCtCapture(TPL_EDIT.findIndex(function(t){return t.ioId==='cap-p';}))");
+    const r=E("(function(){var a=tplLoad(TPL_CT),v=a.find(function(t){return t.ioId==='cap-v';}),p=a.find(function(t){return t.ioId==='cap-p';});"
+      +"return {v:ctVarKey(v),vi:v.data.i13,p:ctVarKey(p),pi:p.data.i13,pc:p.data.primeContract};})()");
+    await E("dashTplLeave()"); E(home);
+    return (r.v==='TS/TS'&&r.vi==='Saved wording'&&r.p==='S/S'&&r.pi==='Saved wording'&&r.pc==='CAP-1')?true:r;
+  });
+  E(home); await wipe(); await E("tplSave(TPL_CT,[])");
+}
+
 H('182. A library that was opened and closed is not written back over what was added since');
 /* Found while chasing a smoke-test failure (v3.2.1, 11 December 2026). The
    editor keeps its copy of a library after Done. Opening a different library

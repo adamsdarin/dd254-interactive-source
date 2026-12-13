@@ -2,6 +2,21 @@
 
 Last updated: 2026-12-13 by Claude
 
+**Release v3.3.1 (Tool 2.190) prepared (2026-12-13, Claude): Save and
+Capture record Item 1b.** Owner: "yes, have Save template record Item 1b
+too", then "release it as v3.3.1". `ctCaptureData()` sets `data.safe` from the
+form's `sfg1b` (blank with no Item 1a or 1b above it), so "Save this language
+template" saves the variant for the form's pair; `dashCtCapture` keeps the
+pair of a row that has its own Item 1a. Suite section 184 (3 tests, all fail
+on v3.3.0); full suite **1842/0** on the stamped build. axe-core 4.10.3: 0 WCAG
+violations in the standard 40 states (v3.2.3 rerun also 0) and in 6 new
+variant states (both editors, create dialog; light and dark). The v3.3.0 ISSM
+brief named v3.3.0 in its axe statement though no sweep was run for v3.3.0;
+recorded as a correction in `02_DOCS/RELEASE_ASSESSMENT_v3.3.1.md`. In an
+extended run that left the template editor open behind it, the Compare
+dialog's scroll panel was flagged scrollable-region-focusable; it passes in
+the standard run. Not investigated further.
+
 **Latest published release: v3.3.0 (Tool 2.189): Item 1a / 1b template
 variants**, build 467b6f82 (demo d9ae9ff6), published 2026-12-13 by Claude on
 the owner's instruction ("yes, publish v3.3.0 and update the demo"). Release
@@ -31,9 +46,8 @@ name keys include the pair. The demo seed now gives its Contract Types their
 pairs and adds S/S and TS/TS variants of the Calder contract. Suite section
 183 (17 tests); full suite **1839/0** on the stamped build; v3.2.3 fails the
 new section. Detail: CHANGELOG, `02_DOCS/RELEASE_ASSESSMENT_v3.3.0.md`,
-`02_DOCS/product_planning/IMPLEMENTATION_v3.3.0.md`. Open question for the
-owner: should "Save this language template" / Capture from form record the
-form's Item 1b too (today they record Item 1a only). No axe sweep run for
+`02_DOCS/product_planning/IMPLEMENTATION_v3.3.0.md`. The open question (should Save / Capture record
+Item 1b) was answered yes and shipped in v3.3.1. No axe sweep was run for
 this release.
 
 **Previous release: v3.2.3 (Tool 2.188): a closed template library
