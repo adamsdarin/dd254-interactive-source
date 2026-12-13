@@ -7,7 +7,7 @@
     "node": ">=24"
   },
   "devDependencies": {
-    "fake-indexeddb": "6.2.5",
+    "fake-indexeddb": "6.2.9",
     "jsdom": "29.1.1"
   }
 }
