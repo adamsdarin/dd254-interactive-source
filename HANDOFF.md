@@ -2,7 +2,30 @@
 
 Last updated: 2026-12-18 by Claude
 
-**Latest published release: v3.4.0 (Tool 2.191): the tool's own dropdown
+**Latest published release: v3.5.0 (Tool 2.192): the batch check, one
+DD-254 per prime contract, and a stop on an old action date**, build
+c3e483a4 (demo 90d48cd7), published 2026-12-18 by Claude. Release commit
+e182adb (branch `release/v3.5.0`, `verify` run 50326893774 passed); main
+fast-forwarded; SSH-signed tag v3.5.0 (GitHub: verified); release workflow
+run 50328994008 passed. From a fresh download: 12/12 checksums; both HTML
+files and the manual byte-identical; attestation (refs/tags/v3.5.0)
+verifies for both; no `__pycache__` in the kit. Live demo dd254-interactive
+2f42fa8, served by Pages (sha256 90d48cd7...). Owner, 18 December 2026:
+"validate if the task order's reference flow up to the same prime contract.
+So that way I only issue 1 254 instead of 2" (chosen: warn and offer to
+cancel the extras; follow order coverage; count the prime's Issued DD-254
+outside the batch), and a stop when a draft's date is older than today,
+"the current day is October 18th, but the original date in that workflow is
+like September 26th" (chosen: the action date of the stage, any earlier day,
+blocking with "set to today" or a set-aside; read from the record at every
+status change, in bulk issue and on the card). Suite sections 186 (10; 9 fail
+on v3.4.0, the tenth is a no-overlap case true of both) and 187 (9; all fail
+on v3.4.0); the `CLEAN()` fixture and one Revision test now use today's date.
+Full suite **1873/0** on the stamped build. axe-core 4.10.3: 0 WCAG
+violations in 58 states (52 of v3.4.0 plus batch-check badge, dialog and
+old-date finding, light and dark).
+
+**Previous release: v3.4.0 (Tool 2.191): the tool's own dropdown
 on every type-to-pick field, and No 18f on templates**, build e891b9af (demo
 0628f032), published 2026-12-18 by Claude. Release commit 2225156 (branch
 `release/v3.4.0`, `verify` run 50313278960 passed); main fast-forwarded from
@@ -21,15 +44,6 @@ security manager. Suite section 185 (12 tests, all fail on v3.3.1); full
 suite **1854/0** on the stamped build. axe-core 4.10.3: 0 WCAG violations
 in 52 states (40 standard, 6 variant, 6 new: dropdowns open and No 18f
 editor, light and dark).
-
-**In progress (not released): v3.5.0 batch check, one DD-254 per prime.**
-Owner, 18 December 2026: "validate if the task order's reference flow up to
-the same prime contract. So that way I only issue 1 254 instead of 2."
-Chosen: warn and offer to cancel the extras; follow order coverage; count
-the prime's Issued DD-254 outside the batch. Built in the working
-`01_TOOL/dd254.htm` (`dashBatchOverlap`, `dashOverlapDialog`,
-`dashOverlapCancel`, `dashBatchOverlapCheck`; badge in `dashBatchHtml`) with
-suite section 186 (10 tests) in `dd254_regression.js`, uncommitted.
 
 **Previous release: v3.3.1 (Tool 2.190): Save and Capture record
 Item 1b**, build 9cec2076 (demo 23ad3a83), published 2026-12-13 by Claude.
