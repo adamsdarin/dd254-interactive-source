@@ -1,4 +1,4 @@
-BUILD_SHA256 e891b9aff4170bd7846e7443793208ca6defd12ae5566949694c4f38952d2f2b
+BUILD_SHA256 c3e483a47757591245db63a2217571170bd18f0ac3e9c6e3232900dae134cfc0
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1813,6 +1813,29 @@ BUILD_SHA256 e891b9aff4170bd7846e7443793208ca6defd12ae5566949694c4f38952d2f2b
   PASS  lowering a template’s Item 1a drops a 1b it can no longer carry, and recolours the row
   PASS  the spreadsheets carry Items 1a and 1b, and keep variants of one name apart
 
+### 187. Owner, 18 December 2026: a DD-254 cannot go out with an earlier day as its action date
+  PASS  THE REPORT: an Original dated 22 days ago (26 September, on 18 October) is stopped, its date marked; today, and no date, are not
+  PASS  a Revision is checked on its revision date, never on the Original’s 3a; a Final on its final date
+  PASS  “set to today” beside the finding puts today’s date in and clears it
+  PASS  the finding names the date in the field and not today, so a set-aside still matches tomorrow
+  PASS  on the dashboard: Ready to sign is refused, the reason shown, and the card says why
+  PASS  a DD-254 already Ready to sign with an old date cannot be Issued: it goes back to Draft
+  PASS  bulk issue names the old date and issues nothing
+  PASS  set aside with a reason, the old date passes the dashboard too; Issued and Cancelled records are never flagged
+  PASS  opening the stored draft shows the finding in Checks, and saving counts it
+
+### 186. Owner, 18 December 2026: a batch is checked for requests one DD-254 could cover
+  PASS  the prime and an order that runs under its DD-254 are flagged; an order with its own DD-254 is not
+  PASS  two orders whose coverage was never recorded are flagged; one order on its own with its own DD-254 is not
+  PASS  an order is flagged when its prime already has an Issued DD-254 outside the batch; a Final or a solicitation does not count
+  PASS  cancelled requests and different primes are never flagged
+  PASS  batching opens the check: the prime is kept, the order is ticked, and only the ticked one is cancelled with its reason
+  PASS  keeping a different request moves the tick: the kept one is never cancelled
+  PASS  Leave them changes nothing, and the batch header keeps the warning, which opens the check again
+  PASS  with the prime already Issued outside the batch, every flagged request is offered and nothing is kept from the batch
+  PASS  an Issued request in the batch is shown but never offered for cancelling
+  PASS  a batch with nothing to share raises no dialog and no badge
+
 ### 185. Owner, 17 December 2026: the tool’s own type-ahead on every type-to-pick field, and a No 18f box on templates
   PASS  the CAGE search opens on a click with every facility, and narrows to CAGEs containing what is typed
   PASS  picking a CAGE with the keyboard fills Items 6a and 6b, as a native pick did
@@ -2241,5 +2264,5 @@ BUILD_SHA256 e891b9aff4170bd7846e7443793208ca6defd12ae5566949694c4f38952d2f2b
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1854   FAIL 0
+  PASS 1873   FAIL 0
 ================================

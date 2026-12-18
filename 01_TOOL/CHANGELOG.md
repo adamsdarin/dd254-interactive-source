@@ -1,3 +1,36 @@
+## v3.5.0 — 18 December 2026
+
+Tool version 2.192. The batch check, one DD-254 per prime contract, and a
+stop on an old action date.
+
+- **New: the batch check.** When requests are batched, they are grouped by
+  prime contract (Item 2a, in any case and with spaces at either end
+  ignored). A request for the prime itself, and every task order that runs
+  under the prime's DD-254 or whose coverage was never recorded, could be
+  covered by one DD-254. Two or more of them in a batch, or any of them
+  when the prime already has an Issued DD-254 elsewhere on the dashboard,
+  opens a dialog listing them. Choose the one to keep; the others are
+  ticked to be cancelled. **Cancel the ticked requests** marks them
+  Cancelled with the reason "covered by ..., the DD-254 for prime contract
+  ..." on the card and in the audit log; **Leave them** changes nothing. A
+  task order set to have its own DD-254 is listed as needing its own and is
+  never flagged; an Issued request is never offered for cancelling. Until
+  it is resolved the batch header shows "1 prime contract may need only one
+  DD-254", which opens the dialog again.
+- **New: a DD-254 cannot go out with an earlier day as its action date.**
+  The date of this action - Item 3a on an Original or Solicitation, the 3b
+  date on a Revision, the 3c date on a Final - earlier than today is a
+  blocking finding, with **set to today** beside it. It can be set aside
+  with a reason where the earlier date is deliberate. A Revision's Item 3a
+  is the Original's and is not checked. It is read from the record when the
+  status changes, so a draft saved clean weeks ago is stopped too: Ready to
+  sign and Issued are refused with the reason, a request already Ready to
+  sign goes back to Draft, bulk issue names the date, and the card shows
+  "Item 3a dated ..., before today" instead of "validation clean". Issued,
+  Cancelled and Skipped DD-254s are never flagged.
+
+1873 assertions pass; both builds pass the native-browser smoke test.
+
 ## v3.4.0 — 18 December 2026
 
 Tool version 2.191. The tool's own dropdown on every type-to-pick field, and a

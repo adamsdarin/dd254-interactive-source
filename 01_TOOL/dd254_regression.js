@@ -1305,8 +1305,11 @@ const REPORT_OPEN_SRC=E("String(openGeneratedReport)");
    rules existed, most tests could reach "no errors" on a nearly empty form;
    now anything asserting a clean state has to actually build a clean form. */
 const RUNSRC=require('fs').readFileSync('dd254.htm','utf8').split('function run()')[1].split('window.DD254_ERRORS')[0];
+/* Today's date, YYYYMMDD: since v3.5.0 a clean form carries the day it is
+   issued in its action date, and any earlier day is a finding. */
+const TODAY_YMD=(()=>{ const d=new Date(), p=n=>(n<10?'0':'')+n; return ''+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate()); })();
 const CLEAN=()=>{ F();
-  V('fcl1a','S'); V('sfg1b','S'); R('spec','3a'); V('i3a_date','20260315');
+  V('fcl1a','S'); V('sfg1b','S'); R('spec','3a'); V('i3a_date',TODAY_YMD);
   V('i2a','W911NF-26-C-0001'); V('i9','Widget development');
   V('i6a','Acme Corp'); V('i6b','1ABC2'); V('i6c','DCSA Dayton');
   V('i16a','AFLCMC'); V('i16b','FA8601'); V('i16c','WPAFB OH 45433');
@@ -7575,9 +7578,9 @@ await ta('a Final with no 3a date is blocked, and a recount counts a changed dat
   return blocked && r.meta && r.meta.errors===cleanErrs+1 ? true : {blocked,cleanErrs,meta:r.meta}; });
 t('a stand-alone Revision with no chain is not compared, and an Original is unaffected', ()=>{
   E("showFormView();resetFormFields();window.DD254_PARENT=null;");
-  R('spec','3b'); V('i3a_date','20200101'); V('i3b_rev','4'); V('i3b_date','20260101'); RUN();
+  R('spec','3b'); V('i3a_date','20200101'); V('i3b_rev','4'); V('i3b_date',TODAY_YMD); RUN();
   const lone=I3ERR(/^Item 3[ab]/).length===0;
-  R('spec','3a'); V('i3b_rev','x'); RUN();
+  R('spec','3a'); V('i3a_date',TODAY_YMD); V('i3b_rev','x'); RUN();
   const orig=I3ERR(/^Item 3a: the original date|^Item 3b: revision number/).length===0;
   return lone && orig ? true : E("window.DD254_ERRORS"); });
 t('the dynamic XFA data carries 3a on a Revision and a Final as well as 3b', ()=>{
@@ -10840,6 +10843,234 @@ H('183. Owner, 12 December 2026: Item 1a / 1b template variants, colour-coded, p
     return (r.a&&r.b&&r.plain==='L:cpff'&&r.ss==='L:cpff|S/S')?true:r;
   });
   E(home); await wipe(); await E("tplSave(TPL_CT,[])"); await E("tplSave(TPL_B13,[])");
+}
+
+H('187. Owner, 18 December 2026: a DD-254 cannot go out with an earlier day as its action date');
+/* "sometimes 254s are, the workflow is started, and once it's in draft, and it
+   sits in draft for a week or two, there needs to be a stop that comes out if,
+   the current day is October 18th, but the original date in that workflow is
+   like September 26th." Chosen: the action date (3a / 3b / 3c by stage), any
+   earlier day, blocking until updated or set aside with a reason. */
+{
+  const DY=(days)=>E("(function(){var d=new Date();d.setDate(d.getDate()+("+days+"));var p=function(n){return (n<10?'0':'')+n;};return ''+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());})()");
+  const AD=()=>E("(window.DD254_ERRORS||[]).filter(function(e){return /an earlier day\\./.test(e);})");
+  const ADR=(id,spec,texts,extra)=>Object.assign({id:id,title:'Dated '+id,status:'Draft',stage:spec==='3b'?'rev':(spec==='3c'?'final':'orig'),
+    createdAt:'2026-09-26T10:00:00.000Z',updatedAt:'2026-09-26T10:00:00.000Z',meta:{errors:0,warns:0},todos:[],dist:[],holds:[],notes:'',
+    workspace:{texts:texts,checks:{},radios:{spec:spec},selects:{},perf:[]}},extra||{});
+  const reset=async()=>{
+    E("window.TPL_EDIT=null;clearTimeout(DASH.timer);DASH.current=null;DASH.selected.clear();showDashView();resetFormFields();");
+    await wipe();
+    E("AUD_CACHE=[];window.__A='';window.uiAlert=async function(m){window.__A=m;};");
+  };
+
+  t('THE REPORT: an Original dated 22 days ago (26 September, on 18 October) is stopped, its date marked; today, and no date, are not', ()=>{
+    E("showFormView();resetFormFields();window.DD254_STATUS='Draft';radioSel('spec','3a');");
+    E("document.getElementById('i3a_date').value='"+DY(-22)+"';run();");
+    const old=AD(), marked=E("document.getElementById('i3a_date').classList.contains('req-missing')");
+    E("document.getElementById('i3a_date').value='"+DY(0)+"';run();");
+    const today=AD().length;
+    E("document.getElementById('i3a_date').value='"+DY(5)+"';run();");
+    const later=AD().length;
+    E("resetFormFields();");
+    return (old.length===1&&/^Item 3a: the original date is \d{4}-\d\d-\d\d, an earlier day\./.test(old[0])&&marked===true&&today===0&&later===0)
+      ?true:JSON.stringify({old,marked,today,later});
+  });
+  t('a Revision is checked on its revision date, never on the Original\u2019s 3a; a Final on its final date', ()=>{
+    E("showFormView();resetFormFields();window.DD254_STATUS='Draft';radioSel('spec','3b');");
+    E("document.getElementById('i3a_date').value='"+DY(-300)+"';document.getElementById('i3b_rev').value='1';document.getElementById('i3b_date').value='"+DY(0)+"';run();");
+    const revToday=AD().length;
+    E("document.getElementById('i3b_date').value='"+DY(-1)+"';run();");
+    const revOld=AD();
+    E("radioSel('spec','3c');document.getElementById('i3c_date').value='"+DY(-9)+"';run();");
+    const fin=AD();
+    E("resetFormFields();");
+    return (revToday===0&&revOld.length===1&&/^Item 3b: the revision date is/.test(revOld[0])&&fin.length===1&&/^Item 3c: the final date is/.test(fin[0]))
+      ?true:JSON.stringify({revToday,revOld,fin});
+  });
+  t('\u201cset to today\u201d beside the finding puts today\u2019s date in and clears it', ()=>{
+    E("showFormView();resetFormFields();window.DD254_STATUS='Draft';radioSel('spec','3a');document.getElementById('i3a_date').value='"+DY(-23)+"';run();");
+    const btn=w.document.querySelector('#errorsPanel .ad-today');
+    if(btn) btn.click();
+    const v=E("document.getElementById('i3a_date').value"), left=AD().length;
+    E("resetFormFields();");
+    return (!!btn&&v===DY(0)&&left===0)?true:JSON.stringify({btn:!!btn,v,left});
+  });
+  t('the finding names the date in the field and not today, so a set-aside still matches tomorrow', ()=>{
+    const a=E("dd254ActionDateFinding('3a','20260926','20261018').text"), b=E("dd254ActionDateFinding('3a','20260926','20261119').text");
+    const none=E("dd254ActionDateFinding('3a','20261018','20261018')");
+    return (a===b&&/2026-09-26/.test(a)&&!/2026-10-18/.test(a)&&none===null)?true:JSON.stringify({a,b,none});
+  });
+  await ta('on the dashboard: Ready to sign is refused, the reason shown, and the card says why', async()=>{
+    await reset();
+    await E("draftPut("+JSON.stringify(ADR('DT1','3a',{i3a_date:'20260926'}))+")");
+    await E("dashRenderCards()");
+    const card=w.document.querySelector('.dash-card[data-id="DT1"]');
+    const badge=card&&card.querySelector('.dash-date-old'), clean=card&&/validation clean/.test(card.textContent);
+    await E("dashSetStatus('DT1','Ready to sign')");
+    const r=await E("draftGet('DT1')"), a=String(E("window.__A"));
+    const aud=E("(AUD_CACHE||[]).map(function(x){return x.action;})");
+    return (badge&&/Item 3a dated 2026-09-26, before today/.test(badge.textContent)&&!clean&&r.status==='Draft'
+         &&/Item 3a: the original date is 2026-09-26, an earlier day/.test(a)&&/set to today/.test(a)&&aud.indexOf('blocked-by-date')>=0)
+      ?true:JSON.stringify({badge:badge&&badge.textContent,clean,s:r.status,a,aud});
+  });
+  await ta('a DD-254 already Ready to sign with an old date cannot be Issued: it goes back to Draft', async()=>{
+    await reset();
+    await E("draftPut("+JSON.stringify(ADR('DT2','3a',{i3a_date:'20260926'},{status:'Ready to sign'}))+")");
+    await E("dashSetStatus('DT2','Issued')");
+    const r=await E("draftGet('DT2')");
+    return (r.status==='Draft')?true:JSON.stringify({s:r.status,a:E("window.__A")});
+  });
+  await ta('bulk issue names the old date and issues nothing', async()=>{
+    await reset();
+    await E("draftPut("+JSON.stringify(ADR('DT3','3b',{i3a_date:'20250101',i3b_rev:'1',i3b_date:'20260926'},{status:'Ready to sign'}))+")");
+    await E("dashBulkIssue(['DT3'])");
+    const r=await E("draftGet('DT3')"), a=String(E("window.__A"));
+    return (r.status==='Ready to sign'&&/Bulk issuance stopped/.test(a)&&/Item 3b is dated 2026-09-26, before today/.test(a))?true:JSON.stringify({s:r.status,a});
+  });
+  await ta('set aside with a reason, the old date passes the dashboard too; Issued and Cancelled records are never flagged', async()=>{
+    await reset();
+    const txt=E("dd254ActionDateFinding('3a','20260926').text");
+    const rec=ADR('DT4','3a',{i3a_date:'20260926'}); rec.dismissed={}; rec.dismissed[E("dismissKey("+JSON.stringify(txt)+")")]={text:txt,reason:'Signed on the 26th; issuing late',ts:'x'};
+    await E("draftPut("+JSON.stringify(rec)+")");
+    await E("draftPut("+JSON.stringify(ADR('DT5','3a',{i3a_date:'20260926'},{status:'Issued'}))+")");
+    await E("draftPut("+JSON.stringify(ADR('DT6','3a',{i3a_date:'20260926'},{status:'Cancelled'}))+")");
+    await E("dashRenderCards()");
+    const n=w.document.querySelectorAll('.dash-date-old').length;
+    await E("dashSetStatus('DT4','Ready to sign')");
+    const r=await E("draftGet('DT4')");
+    return (n===0&&r.status==='Ready to sign')?true:JSON.stringify({n,s:r.status,a:E("window.__A")});
+  });
+  await ta('opening the stored draft shows the finding in Checks, and saving counts it', async()=>{
+    await reset();
+    await E("draftPut("+JSON.stringify(ADR('DT7','3a',{i3a_date:'20260926'}))+")");
+    await E("dashOpen('DT7')");
+    const f=AD();
+    await E("dashSaveNow()");
+    const r=await E("draftGet('DT7')");
+    E("DASH.current=null;showDashView();resetFormFields();");
+    await reset();
+    return (f.length===1&&(r.meta||{}).errors>=1)?true:JSON.stringify({f,m:r.meta});
+  });
+}
+
+H('186. Owner, 18 December 2026: a batch is checked for requests one DD-254 could cover');
+/* "when I batch a batch of 254s, it would be nice if there was a way that it
+   would validate if the task order's reference flow up to the same prime
+   contract. So that way I only issue 1 254 instead of 2." Chosen: warn and
+   offer to cancel the extras; follow each order's coverage; and count the
+   prime's Issued DD-254 outside the batch. */
+{
+  const OVQ=(id,prime,order,extra)=>Object.assign({id:id,title:'Request '+id,status:'Draft',stage:'orig',createdAt:'2026-12-10T10:00:00.000Z',updatedAt:'2026-12-10T10:00:00.000Z',
+    requestedBy:'rae.quinn@example.test',requestedByName:'Rae Quinn',meta:{contract:prime,identity:{prime:prime,order:order||'',sub:'N/A',solicitation:''}},todos:[],dist:[],holds:[],notes:'',
+    workspace:{texts:{i2a:prime,iEffort:order||''},checks:{},radios:{},selects:{},perf:[]}},extra||{});
+  const ORD=(prime,num,mode)=>({recordType:'order',ioId:'o-'+prime+'-'+num,label:prime+' '+num,primeContract:prime,number:num,orderType:'Task Order',coverageMode:mode,sourceMode:mode});
+  const reset=async()=>{
+    E("window.TPL_EDIT=null;window.TPL_EDIT_KIND='';clearTimeout(DASH.timer);DASH.current=null;DASH.selected.clear();DASH.batchClosed=new Set();DASH.filterPerson='';DASH.statusFilter='';DASH.search='';DASH.sort='edited';showDashView();resetFormFields();");
+    await wipe();
+    E("AUD_CACHE=[];window.__A='';window.uiAlert=async function(m){window.__A=m;};");
+  };
+  const seed=async(recs,orders)=>{ for(const r of recs) await E("draftPut("+JSON.stringify(r)+")"); await E("tplSave(TPL_ORDERS,"+JSON.stringify(orders||[])+")"); await E("dashRenderCards()"); };
+  const OVER=async ids=>E("(function(){return draftAll().then(function(d){var m=d.filter(function(r){return "+JSON.stringify(ids)+".indexOf(r.id)>=0;});"
+    +"return dashBatchOverlap(m,d).map(function(g){return {prime:g.prime,flagged:g.flagged.map(function(i){return i.id;}).sort().join(),issued:g.issued&&g.issued.id};});});})()");
+  /* Batch ids through the Batch button; answer the overlap dialog with fn. */
+  const BATCH=async(ids,fn)=>{
+    E("window.__A='';DASH.selected.clear();"+ids.map(i=>"DASH.selected.add('"+i+"');").join('')+"window.__B=dashBatchSelected();");
+    const bd=await waitFor(()=>w.document.getElementById('dashBatchDlg'),'the batch dialog');
+    bd.querySelector('#btOk').click();
+    let ov=null;
+    for(let i=0;i<60&&!ov;i++){ ov=w.document.getElementById('dashOverlapDlg'); if(!ov) await new Promise(r=>setTimeout(r,25)); }
+    const seen=ov?{text:ov.textContent,keep:Array.from(ov.querySelectorAll('input[type=radio]')).map(x=>x.getAttribute('aria-label')+(x.checked?'*':'')),
+      cancel:Array.from(ov.querySelectorAll('input.ov-cancel')).map(x=>x.id+(x.checked?'*':''))}:null;
+    if(ov&&fn) fn(ov);
+    await E("window.__B");
+    return seen;
+  };
+  const GET=async id=>await E("draftGet('"+id+"')");
+
+  await ta('the prime and an order that runs under its DD-254 are flagged; an order with its own DD-254 is not', async()=>{
+    await reset();
+    await seed([OVQ('P1','W91CRB-26-C-0042'),OVQ('T1','W91CRB-26-C-0042','0007'),OVQ('T2','w91crb-26-c-0042 ','0008'),OVQ('X1','N00178-25-D-2204')],
+      [ORD('W91CRB-26-C-0042','0007','prime'),ORD('W91CRB-26-C-0042','0008','order')]);
+    const r=await OVER(['P1','T1','T2','X1']);
+    return (r.length===1&&r[0].flagged==='P1,T1'&&!r[0].issued)?true:JSON.stringify(r);
+  });
+  await ta('two orders whose coverage was never recorded are flagged; one order on its own with its own DD-254 is not', async()=>{
+    await reset();
+    await seed([OVQ('T3','HQ0034-25-D-0101','0001'),OVQ('T4','HQ0034-25-D-0101','0002'),OVQ('T5','FA8650-26-C-1111','0003'),OVQ('P5','FA8650-26-C-1111')],
+      [ORD('FA8650-26-C-1111','0003','order')]);
+    const r=await OVER(['T3','T4','T5','P5']);
+    return (r.length===1&&r[0].flagged==='T3,T4')?true:JSON.stringify(r);
+  });
+  await ta('an order is flagged when its prime already has an Issued DD-254 outside the batch; a Final or a solicitation does not count', async()=>{
+    await reset();
+    await seed([OVQ('T6','W91CRB-26-C-0042','0007'),OVQ('PI','W91CRB-26-C-0042','',{status:'Issued',title:'Prime DD-254 (Issued)'}),
+                OVQ('T7','N00178-25-D-2204','0009'),OVQ('PF','N00178-25-D-2204','',{status:'Issued',stage:'final'}),OVQ('PS','N00178-25-D-2204','',{status:'Issued',stage:'sol'})],
+      [ORD('W91CRB-26-C-0042','0007','prime'),ORD('N00178-25-D-2204','0009','prime')]);
+    const r=await OVER(['T6','T7']);
+    return (r.length===1&&r[0].flagged==='T6'&&r[0].issued==='PI')?true:JSON.stringify(r);
+  });
+  await ta('cancelled requests and different primes are never flagged', async()=>{
+    await reset();
+    await seed([OVQ('C1','W91CRB-26-C-0042'),OVQ('C2','W91CRB-26-C-0042','0007',{status:'Cancelled'}),OVQ('D1','N00178-25-D-2204')]);
+    const r=await OVER(['C1','C2','D1']);
+    return r.length===0?true:JSON.stringify(r);
+  });
+  await ta('batching opens the check: the prime is kept, the order is ticked, and only the ticked one is cancelled with its reason', async()=>{
+    await reset();
+    await seed([OVQ('P1','W91CRB-26-C-0042',''),OVQ('T1','W91CRB-26-C-0042','0007')],[ORD('W91CRB-26-C-0042','0007','prime')]);
+    const seen=await BATCH(['P1','T1'],ov=>ov.querySelector('#ovOk').click());
+    const p=await GET('P1'), t=await GET('T1');
+    const aud=E("audAll()").filter(x=>x.id==='T1'||x.draftId==='T1'||/Request T1/.test(JSON.stringify(x))).map(x=>x.action);
+    return (seen&&/Prime contract W91CRB-26-C-0042/.test(seen.text)&&seen.keep.join()==='Keep Request P1*,Keep Request T1'
+         &&p.status==='Draft'&&t.status==='Cancelled'&&/covered by “Request P1”, the DD-254 for prime contract W91CRB-26-C-0042 \(task order 0007 runs under it\)/.test((t.cancel||{}).reason)
+         &&t.cancel.from==='Draft'&&aud.indexOf('cancelled')>=0&&/1 request cancelled/.test(String(E("window.__A"))))
+      ?true:JSON.stringify({seen,p:p.status,t:t.status,c:t.cancel,aud,a:E("window.__A")});
+  });
+  await ta('keeping a different request moves the tick: the kept one is never cancelled', async()=>{
+    await reset();
+    await seed([OVQ('P1','W91CRB-26-C-0042',''),OVQ('T1','W91CRB-26-C-0042','0007')],[ORD('W91CRB-26-C-0042','0007','prime')]);
+    await BATCH(['P1','T1'],ov=>{
+      const k=ov.querySelector('input[aria-label="Keep Request T1"]'); k.checked=true; k.dispatchEvent(new w.Event('change',{bubbles:true}));
+      ov.querySelector('#ovOk').click(); });
+    const p=await GET('P1'), t=await GET('T1');
+    return (p.status==='Cancelled'&&t.status==='Draft'&&/covered by “Request T1”/.test((p.cancel||{}).reason))?true:JSON.stringify({p:p.status,t:t.status,c:p.cancel});
+  });
+  await ta('Leave them changes nothing, and the batch header keeps the warning, which opens the check again', async()=>{
+    await reset();
+    await seed([OVQ('P1','W91CRB-26-C-0042',''),OVQ('T1','W91CRB-26-C-0042','0007')],[ORD('W91CRB-26-C-0042','0007','prime')]);
+    await BATCH(['P1','T1'],ov=>ov.querySelector('#ovLeave').click());
+    const p=await GET('P1'), t=await GET('T1');
+    await E("dashRenderCards()");
+    const badge=w.document.querySelector('.dash-batch .dash-ov-badge');
+    const txt=badge&&badge.textContent;
+    if(badge) badge.click();
+    const again=await waitFor(()=>w.document.getElementById('dashOverlapDlg'),'the check from the header');
+    again.querySelector('#ovLeave').click();
+    return (p.status==='Draft'&&t.status==='Draft'&&!!p.batch&&/1 prime contract may need only one DD-254/.test(txt||''))?true:JSON.stringify({p:p.status,t:t.status,txt});
+  });
+  await ta('with the prime already Issued outside the batch, every flagged request is offered and nothing is kept from the batch', async()=>{
+    await reset();
+    await seed([OVQ('T6','W91CRB-26-C-0042','0007'),OVQ('PI','W91CRB-26-C-0042','',{status:'Issued',title:'Prime DD-254 (Issued)',requestedBy:'other@example.test'})],
+      [ORD('W91CRB-26-C-0042','0007','prime')]);
+    const seen=await BATCH(['T6'],ov=>ov.querySelector('#ovOk').click());
+    const t=await GET('T6');
+    return (seen&&seen.keep.length===0&&/Already covered by the Issued DD-254 Prime DD-254 \(Issued\)/.test(seen.text)&&t.status==='Cancelled'
+         &&/covered by “Prime DD-254 \(Issued\)”/.test((t.cancel||{}).reason))?true:JSON.stringify({seen,t:t.status,c:t.cancel});
+  });
+  await ta('an Issued request in the batch is shown but never offered for cancelling', async()=>{
+    await reset();
+    await seed([OVQ('PI2','W91CRB-26-C-0042','',{status:'Issued'}),OVQ('T8','W91CRB-26-C-0042','0007')],[ORD('W91CRB-26-C-0042','0007','prime')]);
+    const seen=await BATCH(['PI2','T8'],ov=>ov.querySelector('#ovLeave').click());
+    return (seen&&seen.cancel.length===1&&/_1_c\*$/.test(seen.cancel[0])&&seen.keep[0]==='Keep Request PI2*')?true:JSON.stringify(seen);
+  });
+  await ta('a batch with nothing to share raises no dialog and no badge', async()=>{
+    await reset();
+    await seed([OVQ('A1','W91CRB-26-C-0042'),OVQ('A2','N00178-25-D-2204')]);
+    const seen=await BATCH(['A1','A2']);
+    await E("dashRenderCards()");
+    return (!seen&&!w.document.querySelector('.dash-ov-badge')&&String(E("window.__A"))==='')?true:JSON.stringify({seen,a:E("window.__A")});
+  });
+  await reset();
 }
 
 H('185. Owner, 17 December 2026: the tool’s own type-ahead on every type-to-pick field, and a No 18f box on templates');
