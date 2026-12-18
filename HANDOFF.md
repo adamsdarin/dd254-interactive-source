@@ -1,8 +1,37 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-12-13 by Claude
+Last updated: 2026-12-18 by Claude
 
-**Latest published release: v3.3.1 (Tool 2.190): Save and Capture record
+**Latest published release: v3.4.0 (Tool 2.191): the tool's own dropdown
+on every type-to-pick field, and No 18f on templates**, build e891b9af (demo
+0628f032), published 2026-12-18 by Claude. Release commit 2225156 (branch
+`release/v3.4.0`, `verify` run 50313278960 passed); main fast-forwarded from
+dd75451; SSH-signed tag v3.4.0 (GitHub: verified); release workflow run
+50315433701 passed. From a fresh download: 12/12 checksums; both HTML files
+and the manual byte-identical; attestation (refs/tags/v3.4.0) verifies for
+both; no `__pycache__` in the kit. Live demo dd254-interactive 43f390a,
+served by Pages (sha256 0628f032...). Owner, 17 December 2026: the dropdowns
+"no longer function" (cause: the browser's own datalist popup, not tool
+code; chosen fix "Every type-to-pick field"), and "an 18F box ... there's no
+fill and it doesn't check it on the form" (chosen: clear 18f whatever put it
+there, whenever the template applies). Also fixed: a numeric CAGE or null
+library entry emptied every list; four unnamed lists in the template block
+editor (found by the v3.4.0 axe sweep). Demo templates now pair with their
+security manager. Suite section 185 (12 tests, all fail on v3.3.1); full
+suite **1854/0** on the stamped build. axe-core 4.10.3: 0 WCAG violations
+in 52 states (40 standard, 6 variant, 6 new: dropdowns open and No 18f
+editor, light and dark).
+
+**In progress (not released): v3.5.0 batch check, one DD-254 per prime.**
+Owner, 18 December 2026: "validate if the task order's reference flow up to
+the same prime contract. So that way I only issue 1 254 instead of 2."
+Chosen: warn and offer to cancel the extras; follow order coverage; count
+the prime's Issued DD-254 outside the batch. Built in the working
+`01_TOOL/dd254.htm` (`dashBatchOverlap`, `dashOverlapDialog`,
+`dashOverlapCancel`, `dashBatchOverlapCheck`; badge in `dashBatchHtml`) with
+suite section 186 (10 tests) in `dd254_regression.js`, uncommitted.
+
+**Previous release: v3.3.1 (Tool 2.190): Save and Capture record
 Item 1b**, build 9cec2076 (demo 23ad3a83), published 2026-12-13 by Claude.
 Release commit d2faf68 (branch `release/v3.3.1`, `verify` run 49143298936
 passed); main fast-forwarded from 80f3618; SSH-signed tag v3.3.1 (GitHub:
