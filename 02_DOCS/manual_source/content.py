@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
 TITLE="DD-254 Interactive — User Manual"
 SUB="Preparing, validating, issuing and tracking DD Form 254"
-VER="DD254 Interactive v3.3.1 (tool version 2.190)"
+VER="DD254 Interactive v3.4.0 (tool version 2.191)"
 
 DOC = [
-("h1","DD254 Interactive v3.3.1 changes"),
+("h1","DD254 Interactive v3.4.0 changes"),
+("b","<b>Changed: type-to-pick fields use the tool\u2019s own dropdown.</b> The CAGE search, the requester e-mail, performance locations and the other fields that offer a list open the whole list when you click them or press the Down arrow, and narrow it as you type to entries containing the text anywhere, in upper or lower case: type <b>0</b> and every CAGE with a 0 in it is listed. Pick with the mouse, or with the arrow keys and Enter; Escape closes the list. A pick fills the form as before. The requester list shows each person\u2019s name and can be searched by it."),
+("b","<b>New: No 18f on DD-254 templates and Contract Types.</b> Tick <b>No 18f</b> in the Item 18 section of the template editor, and every DD-254 the template is applied to gets Item 18f unticked and blank, whatever it had before \u2014 at creation, from a card, from the template panel, and when a Revision is built from the current template. Use it instead of naming somebody on the template who may have moved on. See 4.11."),
+("b","<b>Fixed: one bad library entry emptied every list.</b> A facility with a numeric CAGE or an empty entry left by an old import no longer stops the CAGE search and the other lists from filling."),
+("h2","DD254 Interactive v3.3.1 changes"),
 ("b","<b>Changed: Save this language template records Item 1b.</b> A template saved from a form is saved as the variant for the form\u2019s Items 1a and 1b \u2014 Secret / None, say \u2014 not as Secret for any Item 1b. An Item 1b with no Item 1a, or above it, is not recorded."),
 ("b","<b>Changed: Capture from form, the same.</b> Capturing into a plain template gives it the form\u2019s Items 1a and 1b. A template that already has its own Item 1a keeps its pair: only its wording is replaced."),
 ("h2","DD254 Interactive v3.3.0 changes"),
@@ -592,6 +596,7 @@ DOC = [
 ("p","Item 16 is the GCA block, 16a to 16f. The browser captures Items 17a, 17b, 17c, 17e, 17f and 17g from Certifier templates; 17d AAC is not held in a template and 17e is for subcontracts only. Complete 17h Signature and 17i Date Signed in the generated dynamic PDF."),
 ("n","Neither block is enforced by the cross-checks — see 4.3. You can complete and issue a form with both left empty."),
 ("p","Item 18 is the required distribution: 18a contractor FSO, 18b subcontractor FSO, 18c cognizant security office, 18d overseas activity, 18e ACO, 18f other with a free-text field. 18d must be checked whenever 11f is checked, and 18b on any subcontract form. What you tick here becomes the checklist presented when you record distribution."),
+("n","<b>No 18f.</b> A DD-254 template or Contract Type with <b>No 18f</b> ticked unticks Item 18f and blanks its addresses every time it is applied, including when a Revision is built from it. Anything you type into 18f afterwards stays."),
 ("h2","4.12 Classified mailing addresses"),
 ("p","If the subcontractor or a performance location holds a separate classified mailing address, put it in that block's optional field. The tool maintains a matching section at the bottom of Item 13:"),
 ("p","<font face='Courier'>Classified Mailing Address (Beta Corp):<br/>PO Box 0000<br/>Anytown, ST 00000</font>"),

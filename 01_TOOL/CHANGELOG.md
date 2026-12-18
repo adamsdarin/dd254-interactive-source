@@ -1,3 +1,38 @@
+## v3.4.0 — 18 December 2026
+
+Tool version 2.191. The tool's own dropdown on every type-to-pick field, and a
+No 18f box on templates.
+
+- **Changed: type-to-pick fields use the tool's own dropdown.** The CAGE
+  search, the requester e-mail, performance locations, the template and
+  Contract Type fields on the cards, the security manager on a template row
+  and the other fields that offer a list used the browser's own suggestion
+  popup. Whether it opened on a click, and whether "0" found a CAGE with a
+  0 in the middle, was up to the browser. Now a click or the Down arrow opens
+  the whole list, and typing narrows it to entries containing the text
+  anywhere, in upper or lower case. Pick with the mouse, or with the arrow
+  keys and Enter; Escape closes it. A pick fills the form exactly as before:
+  a CAGE fills Items 6a and 6b, a requester e-mail fills the name. The
+  requester list shows each person's name, and can be searched by it.
+- **New: No 18f on DD-254 templates and Contract Types.** A box in the
+  Item 18 section of both editors. Ticked, it unticks and blanks the
+  template's own 18f and locks it. Whenever the template is applied - at
+  creation, from a card, from the template panel, and when a Revision is
+  built from the current template - Item 18f on the DD-254 is unticked and
+  its names are blanked, whatever put them there. Anything typed into 18f
+  afterwards stands. It shows in the template summary and the template book,
+  and the template spreadsheets gain a **No 18f** column.
+- **Fixed: one bad library entry emptied every list.** A facility saved with
+  a numeric CAGE (as a spreadsheet can store one) or an empty entry left by
+  an old import stopped the page filling any of its lists, the CAGE search
+  included. Such entries are skipped and a CAGE is read as text.
+- **Fixed: four lists in the template block editor had no accessible name**
+  (form marking, Items 12, 14 and 15). Found by this release's axe sweep,
+  the first to open a template's blocks.
+- **Demo:** the demo templates now find their security manager.
+
+1854 assertions pass; both builds pass the native-browser smoke test.
+
 ## v3.3.1 — 13 December 2026
 
 Tool version 2.190. A template saved from a form is saved as the variant for

@@ -1,4 +1,4 @@
-BUILD_SHA256 9cec2076f3966183e68dc2e38436a672ad19363151abf92b6eafbae8c0181119
+BUILD_SHA256 e891b9aff4170bd7846e7443793208ca6defd12ae5566949694c4f38952d2f2b
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1813,6 +1813,20 @@ BUILD_SHA256 9cec2076f3966183e68dc2e38436a672ad19363151abf92b6eafbae8c0181119
   PASS  lowering a template’s Item 1a drops a 1b it can no longer carry, and recolours the row
   PASS  the spreadsheets carry Items 1a and 1b, and keep variants of one name apart
 
+### 185. Owner, 17 December 2026: the tool’s own type-ahead on every type-to-pick field, and a No 18f box on templates
+  PASS  the CAGE search opens on a click with every facility, and narrows to CAGEs containing what is typed
+  PASS  picking a CAGE with the keyboard fills Items 6a and 6b, as a native pick did
+  PASS  the requester e-mail list is searched by name too, and picking one fills the name
+  PASS  fields drawn after the page loaded (a template editor row) get it too
+  PASS  No 18f clears 18f and its names in a stored DD-254 the template is applied to
+  PASS  a Contract Type with No 18f, applied to the open form, unticks 18f and blanks it; what is typed after stands
+  PASS  a DD-254 template with No 18f, applied to a card’s stored DD-254, clears its 18f
+  PASS  Apply selections from the template panel unticks 18f too
+  PASS  a Revision built from the current template, now set to No 18f, drops the 18f its Original carried
+  PASS  the editor’s No 18f box unticks and blanks the template’s own 18f, locks it, and is saved
+  PASS  the template spreadsheet carries a No 18f column, read and written
+  PASS  an unreadable facility entry, or a CAGE stored as a number, no longer empties every list
+
 ### 184. Owner, 13 December 2026: a template saved or captured from a form records its Item 1b too
   PASS  Save this language template records the form’s Items 1a and 1b as its variant
   PASS  a form’s Item 1b with no Item 1a, or above it, is not recorded
@@ -2227,5 +2241,5 @@ BUILD_SHA256 9cec2076f3966183e68dc2e38436a672ad19363151abf92b6eafbae8c0181119
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1842   FAIL 0
+  PASS 1854   FAIL 0
 ================================

@@ -8146,11 +8146,14 @@ t('prime and task-order templates use the same complete block editor',()=>{
      insert". Counted on its own, which pins down more than a bare total did:
      every selection box is present, and every 10/11 key can say whether its
      language always applies or waits for its box. */
-  const selBoxes=editor.querySelectorAll('input[type="checkbox"]').length;
+  /* The No 18f box (v3.4.0) is a setting of the template, not a selection
+     box on the form, and is counted apart. */
+  const selBoxes=editor.querySelectorAll('input[type="checkbox"]:not(.ct-no18f)').length;
+  const no18f=editor.querySelectorAll('input.ct-no18f').length;
   const modes=editor.querySelectorAll('label[id^="ctAlw_"] select');
   const bothOptions=Array.from(modes).every(m=>Array.from(m.options).map(o=>o.value).join(',')==='box,always');
   return editor.style.display==='block'
-      &&selBoxes===E('CT_10.length+CT_11.length+CT_18.length')
+      &&selBoxes===E('CT_10.length+CT_11.length+CT_18.length')&&no18f===1
       &&modes.length===E('CT_10.length+CT_11.length')&&bothOptions&&/Required attachments/.test(editor.textContent)&&!!editor.querySelector('textarea[placeholder="Block 13 language…"]');
 });
 await ta('editing a child autosaves the child without overwriting prime language',async()=>{
@@ -10837,6 +10840,158 @@ H('183. Owner, 12 December 2026: Item 1a / 1b template variants, colour-coded, p
     return (r.a&&r.b&&r.plain==='L:cpff'&&r.ss==='L:cpff|S/S')?true:r;
   });
   E(home); await wipe(); await E("tplSave(TPL_CT,[])"); await E("tplSave(TPL_B13,[])");
+}
+
+H('185. Owner, 17 December 2026: the tool’s own type-ahead on every type-to-pick field, and a No 18f box on templates');
+/* "if I typed in A, it would bring up everyone that had A in their email
+   address, and I could just select that. The same thing with the drop-down
+   menu for the cage codes." The browser's own datalist popup decides for
+   itself whether to open and what to match; the tool now draws its own.
+   And "within the contract template and the dd254 template, to have an 18F
+   box where you can check it and there's no fill and it doesn't check it on
+   the form and it doesn't fill out a name": a template with No 18f unticks
+   Item 18f and blanks its names whenever it is applied. */
+{
+  const home="window.TPL_EDIT=null;window.TPL_EDIT_KIND='';clearTimeout(DASH.timer);DASH.current=null;showDashView();resetFormFields();window.uiAlert=async function(){};window.uiConfirm=async function(){return true;};";
+  const ev=(el,type,init)=>el.dispatchEvent(new (type.indexOf('key')===0?w.KeyboardEvent:(type.indexOf('focus')===0?w.FocusEvent:(type==='click'?w.MouseEvent:w.Event)))(type,Object.assign({bubbles:true,cancelable:true},init||{})));
+  const box=()=>Array.from(w.document.querySelectorAll('#taBox .ta-opt .ta-v')).map(x=>x.textContent);
+  const FAC="tplSave(TPL_FAC,[{label:'Northgate Labs',cage:'0NG12',text:'Northgate Labs\\n1 Test St'},{label:'Ridge Systems',cage:'1RD04',text:'Ridge Systems\\n2 Test St'},{label:'Harbor Works',cage:'7HB90',text:'Harbor Works\\n3 Test St'}])";
+  await ta('the CAGE search opens on a click with every facility, and narrows to CAGEs containing what is typed', async()=>{
+    E(home); await wipe(); await E(FAC); E("showFormView();resetFormFields();");
+    const f=w.document.getElementById('facTplSel');
+    ev(f,'focusin'); ev(f,'click'); const all=box(), listOff=f.getAttribute('list');
+    f.value='0'; ev(f,'input'); const zero=box();
+    f.value='rd'; ev(f,'input'); const rd=box();
+    f.value='zz'; ev(f,'input'); const none=box(), hidden=w.document.getElementById('taBox').hidden;
+    ev(f,'focusout'); const listBack=f.getAttribute('list');
+    return (all.join()==='0NG12,1RD04,7HB90'&&zero.length===3&&rd.join()==='1RD04'&&none.length===0&&hidden&&listOff===null&&listBack==='facTplList')
+      ?true:{all,zero,rd,none,hidden,listOff,listBack};
+  });
+  await ta('picking a CAGE with the keyboard fills Items 6a and 6b, as a native pick did', async()=>{
+    const f=w.document.getElementById('facTplSel');
+    ev(f,'focusin'); f.value='04'; ev(f,'input');
+    ev(f,'keydown',{key:'ArrowDown'}); const active=f.getAttribute('aria-activedescendant');
+    ev(f,'keydown',{key:'Enter'}); ev(f,'focusout');
+    const a=E("ctGv('i6a')"), b=E("ctGv('i6b')");
+    return (active==='taOpt_0'&&/^Ridge Systems/.test(a)&&b==='1RD04'&&w.document.getElementById('taBox').hidden)?true:{active,a,b};
+  });
+  await ta('the requester e-mail list is searched by name too, and picking one fills the name', async()=>{
+    E(home); await wipe();
+    await E("tplSave(TPL_REQ,[{firstName:'Avery',lastName:'Stone',email:'avery.stone@example.test',completedCount:2},{firstName:'Blake',lastName:'Rowan',email:'b.rowan@example.test',completedCount:1}])");
+    E("window.__P185=dashNewDraft('orig');");
+    const d=await waitFor(()=>w.document.getElementById('np_email'),'the create dialog');
+    ev(d,'focusin'); ev(d,'click'); const all=box();
+    d.value='ROWAN'; ev(d,'input'); const byName=box();
+    w.document.querySelector('#taBox .ta-opt').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+    const r={all,byName,email:d.value,first:w.document.getElementById('np_first').value,last:w.document.getElementById('np_last').value};
+    ev(d,'focusout');
+    const cancel=w.document.getElementById('np_cancel'); if(cancel) cancel.click();
+    await E("window.__P185");
+    const left=w.document.getElementById('dashPartyDlg'); if(left) left.remove();
+    return (r.all.length===2&&r.byName.join()==='b.rowan@example.test'&&r.email==='b.rowan@example.test'&&r.first==='Blake'&&r.last==='Rowan')?true:r;
+  });
+  await ta('fields drawn after the page loaded (a template editor row) get it too', async()=>{
+    E(home); await wipe();
+    await E("tplSave(TPL_SM,[{name:'Sam Manager',email:'sam.m@example.test',programs:['Programme ALDER (demo)']}])");
+    await E("tplSave(TPL_CT,[{ioId:'ta1',label:'T',program:'Programme ALDER (demo)',data:Object.assign(ctBlankData(),{primeContract:'TA-1'})}])");
+    await E("dashTplEdit('ct')"); E("ctMgrToggle(0)");
+    const sm=w.document.querySelector('input.ct-sm');
+    if(!sm){ await E("dashTplLeave()"); return 'no manager field'; }
+    ev(sm,'focusin'); ev(sm,'click'); const all=box(); ev(sm,'focusout');
+    await E("dashTplLeave()"); E(home);
+    return all.length===1?true:{all};
+  });
+  const D18="Object.assign(ctBlankData(),{primeContract:'N18-1',i13:'N18 WORDING.',c18:{'18a':true},no18f:true})";
+  /* No 18f wins over an 18f box and name the template still holds from before
+     it was set (a spreadsheet row can carry both). Where a template simply
+     does not tick 18f, the panel and the copy cleared it already. */
+  const D18X="Object.assign(ctBlankData(),{primeContract:'N18-1',i13:'N18 WORDING.',c18:{'18a':true,'18f':true},t18f:'Template Name',no18f:true})";
+  await ta('No 18f clears 18f and its names in a stored DD-254 the template is applied to', ()=>{
+    const r=E("(function(){var ws={texts:{dist18fOther:'Stale Name, stale@example.test'},checks:{dist18f:true},radios:{},selects:{},perf:[]};"
+      +"ctApplyDataToWorkspace("+D18+",ws);var p={texts:{dist18fOther:'Kept'},checks:{dist18f:true},radios:{},selects:{},perf:[]};"
+      +"ctApplyDataToWorkspace(Object.assign(ctBlankData(),{i13:'X'}),p);return {on:ws.checks.dist18f,addr:ws.texts.dist18fOther,pOn:p.checks.dist18f,pAddr:p.texts.dist18fOther};})()");
+    return (r.on===false&&r.addr===''&&r.pOn===true&&r.pAddr==='Kept')?true:r;
+  });
+  await ta('a Contract Type with No 18f, applied to the open form, unticks 18f and blanks it; what is typed after stands', async()=>{
+    E(home); await wipe();
+    await E("tplSave(TPL_B13,[{label:'No18 Type',data:"+D18+"}])");
+    await E("draftPut({id:'N18A',title:'N18A',status:'Draft',stage:'orig',meta:{contract:'N18-1'},todos:[],dist:[],holds:[],notes:'',workspace:{texts:{i2a:'N18-1',dist18fOther:'Stale Name'},checks:{dist18f:true},radios:{},selects:{},perf:[]}})");
+    await E("dashOpen('N18A')");
+    const before={on:E("ck('dist18f').checked"),addr:E("ctGv('dist18fOther')")};
+    await E("dashApplyB13('N18A',0,{confirmed:true})");
+    const after={on:E("ck('dist18f').checked"),addr:E("ctGv('dist18fOther')")};
+    E("ck('dist18f').click();ck('dist18fOther').value='Typed Later';run();");
+    await E("dashSaveNow()");
+    const rec=await E("draftGet('N18A')"), ws=rec.workspace;
+    E(home);
+    return (before.on&&before.addr==='Stale Name'&&!after.on&&after.addr===''&&ws.checks.dist18f===true&&ws.texts.dist18fOther==='Typed Later')?true:{before,after,saved:[ws.checks.dist18f,ws.texts.dist18fOther]};
+  });
+  await ta('a DD-254 template with No 18f, applied to a card’s stored DD-254, clears its 18f', async()=>{
+    E(home); await wipe();
+    await E("tplSave(TPL_CT,[{ioId:'n18t',label:'No18 DD-254',data:"+D18+"}])");
+    await E("draftPut({id:'N18B',title:'N18B',status:'Draft',stage:'orig',meta:{contract:'N18-1'},todos:[],dist:[],holds:[],notes:'',workspace:{texts:{i2a:'N18-1',dist18fOther:'Stale Name'},checks:{dist18f:true},radios:{},selects:{},perf:[]}})");
+    await E("dashApplyTpl('N18B','n18t',{confirmed:true})");
+    const ws=(await E("draftGet('N18B')")).workspace;
+    return (ws.checks.dist18f===false&&ws.texts.dist18fOther==='')?true:{on:ws.checks.dist18f,addr:ws.texts.dist18fOther};
+  });
+  await ta('Apply selections from the template panel unticks 18f too', async()=>{
+    E(home); await wipe();
+    await E("tplSave(TPL_CT,[{ioId:'n18t',label:'No18 DD-254',data:"+D18X+"}])");
+    E("showFormView();resetFormFields();ck('dist18f').click();ck('dist18fOther').value='Stale Name';");
+    const idx=E("(function(){var a=tplLoad(TPL_CT);return a.findIndex(function(t){return t.ioId==='n18t';});})()");
+    E("document.getElementById('ctTplSel').value='n18t';buildCtPanel();");
+    let err=''; try{ E("ctApply18("+JSON.stringify(E("document.getElementById('ctTplSel').value"))+")"); }catch(e){ err=String(e.message||e); }
+    const r={on:E("ck('dist18f').checked"),addr:E("ctGv('dist18fOther')"),a:E("ck('dist18a').checked"),err,idx};
+    E(home);
+    return (!r.on&&r.addr===''&&r.a&&!/Template Name/.test(r.addr))?true:r;
+  });
+  await ta('a Revision built from the current template, now set to No 18f, drops the 18f its Original carried', async()=>{
+    /* A Revision keeps its Original's 18f; that is how a name went stale. Once
+       the template says No 18f, building the Revision from it clears 18f. */
+    E(home); await wipe();
+    await E("tplSave(TPL_CT,[{ioId:'n18r',label:'No18 Rev',data:Object.assign(ctBlankData(),{primeContract:'N18-R',i13:'R WORDING.',c18:{'18a':true}})}])");
+    await E("(async function(){ var t=tplLoad(TPL_CT)[0]; var snap=JSON.stringify({srcLabel:'No18 Rev',srcKind:'ct',srcId:'n18r',srcFp:tplFingerprint(t),srcAt:'2026-01-05T12:00:00.000Z'});"
+      +" await draftPut({id:'N18R',title:'Rae Quinn \u2014 N18-R \u00b7 N/A',stage:'orig',status:'Issued',requestedByName:'Rae Quinn',"
+      +"meta:{contract:'N18-R',identity:{prime:'N18-R',order:'',sub:'N/A',solicitation:''}},todos:[],dist:[],holds:[],notes:'',"
+      +"workspace:{texts:{i2a:'N18-R',i2b:'N/A',i3a_date:'20260105',item13:'R WORDING.',ctLangSrc:snap,dist18fOther:'Stale Name, stale@example.test'},checks:{dist18a:true,dist18f:true},radios:{spec:'3a',fo:'no',fin:'no'},selects:{ctTplSel:'n18r'},perf:[]}}); })()");
+    await E("(function(){var a=tplLoad(TPL_CT);a[0].data.no18f=true;return tplSave(TPL_CT,a);})()");
+    E("window.__R185=dashSpawn('N18R','rev');");
+    const d=await waitFor(()=>w.document.getElementById('dashSpawnTplDlg'),'the spawn question');
+    d.querySelector('#sp_tpl_current').click(); d.querySelector('#spTplOk').click(); await E("window.__R185");
+    const k=(await E("draftAll()")).find(r=>r.parentId==='N18R')||{}, ws=k.workspace||{};
+    E(home);
+    return (k.id&&!(ws.checks||{}).dist18f&&!(ws.texts||{}).dist18fOther&&(ws.checks||{}).dist18a)?true:{id:k.id,on:(ws.checks||{}).dist18f,addr:(ws.texts||{}).dist18fOther};
+  });
+  await ta('the editor’s No 18f box unticks and blanks the template’s own 18f, locks it, and is saved', async()=>{
+    E(home); await wipe();
+    await E("tplSave(TPL_CT,[{ioId:'e18',label:'E18',data:Object.assign(ctBlankData(),{primeContract:'E18-1',c18:{'18f':true},t18f:'Stale Name'})}])");
+    await E("dashTplEdit('ct')"); E("ctMgrToggle(0)");
+    w.document.getElementById('ctNo18f_0').click();
+    const ui={c:w.document.getElementById('ctC18f_0').checked,cd:w.document.getElementById('ctC18f_0').disabled,t:w.document.getElementById('ctT18f_0').value,td:w.document.getElementById('ctT18f_0').disabled};
+    await E("dashTplSaveNow()");
+    const s=E("(function(){var d=tplLoad(TPL_CT)[0].data;return {no:d.no18f,f:!!d.c18['18f'],t:d.t18f};})()");
+    E("resetFormFields();ck('dist18f').click();ck('dist18fOther').value='Form Name';document.getElementById('item13').value='Captured';");
+    await E("dashCtCapture(0)"); await E("dashTplSaveNow()");
+    const cap=E("(function(){var d=tplLoad(TPL_CT)[0].data;return {no:d.no18f,f:!!d.c18['18f'],t:d.t18f,i13:d.i13};})()");
+    const sum=E("ctSummary(tplLoad(TPL_CT)[0])");
+    await E("dashTplLeave()"); E(home);
+    return (!ui.c&&ui.cd&&ui.t===''&&ui.td&&s.no===true&&!s.f&&s.t===''&&cap.no===true&&!cap.f&&cap.t===''&&/no 18f/.test(sum))?true:{ui,s,cap,sum};
+  });
+  t('the template spreadsheet carries a No 18f column, read and written', ()=>{
+    const r=E("(function(){var c=TPL_IO.ct.cols.find(function(x){return x.h==='No 18f';});if(!c)return 'none';"
+      +"var t={label:'S',data:Object.assign(ctBlankData(),{c18:{'18f':true},t18f:'N'})};c.s(t,'X');var on={no:t.data.no18f,f:t.data.c18['18f'],t:t.data.t18f,out:c.g(t)};"
+      +"c.s(t,'');return {on:on,off:t.data.no18f===undefined,b13:TPL_IO.b13&&TPL_IO.b13.cols.some(function(x){return x.h==='No 18f';})};})()");
+    return (r&&r.on&&r.on.no===true&&r.on.f===false&&r.on.t===''&&r.on.out==='X'&&r.off)?true:r;
+  });
+  await ta('an unreadable facility entry, or a CAGE stored as a number, no longer empties every list', async()=>{
+    E(home); await wipe();
+    let err='';
+    try{ await E("tplSave(TPL_FAC,[null,{label:'Numeric',cage:12345,text:'Numeric Co'},{label:'Text',cage:'0NG12',text:'Text Co'}])"); }catch(e){ err=String(e&&e.message||e); }
+    const opts=E("Array.from(document.querySelectorAll('#facTplList option')).map(function(o){return o.value;}).join()");
+    const hit=E("(facTplByCage('123')||{}).label");
+    return (!err&&opts==='12345,0NG12'&&hit==='Numeric')?true:{err,opts,hit};
+  });
+  E(home); await wipe(); await E("tplSave(TPL_CT,[]);tplSave(TPL_B13,[]);tplSave(TPL_FAC,[]);tplSave(TPL_REQ,[]);tplSave(TPL_SM,[])");
 }
 
 H('184. Owner, 13 December 2026: a template saved or captured from a form records its Item 1b too');
