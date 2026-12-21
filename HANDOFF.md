@@ -1,8 +1,32 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-12-18 by Claude
+Last updated: 2026-12-21 by Claude
 
-**Latest published release: v3.5.0 (Tool 2.192): the batch check, one
+**Latest published release: v3.5.1 (Tool 2.193): contacts required before
+issuing are a setting, and the batch check matches all three numbers**, build
+52c0389f (demo 1d93e8d2), published 2026-12-21 by Claude. Release commit
+d167c0f (branch `release/v3.5.1`, `verify` run 50842179690 passed); main
+fast-forwarded; SSH-signed tag v3.5.1 (GitHub: verified); release workflow
+run 50844994548 passed. From a fresh download: 12/12 checksums; both HTML
+files and the manual byte-identical; attestation (refs/tags/v3.5.1)
+verifies for both; no `__pycache__` in the kit. Live demo dd254-interactive
+ebe5af2, served by Pages (sha256 1d93e8d2...). Owner, 21 December 2026,
+stopped from bulk issuing by "no address for Item 8 FSO": "these contacts must
+be recorded in order for issuance. Then you select which contacts you
+require." Setting `reqContacts` (`dd254_req_contacts`, 'none' = empty); all
+five start required except the Item 8 FSO, which the form never asks for (DD
+254 Instructions, Items 8 and 18). `dashDistRequired` returns `missing`
+(stops) and `noted` (named in both issuance windows, audited
+`issued-without-contact`). Batch check, same day: "the same task order number
+and the same subcontractor solicitation number, while also the task order
+should flow up to the same prime contract"; all three must match, order
+coverage is no longer read, N/A in 2b on both matches, a blank number never
+does. This replaces the 18 December choices below. Suite sections 188 (12; 11
+fail on v3.5.0) and 186 (rewritten, 16). Full suite **1891/0** on the stamped
+build. axe-core 4.10.3: 0 WCAG violations in 64 states. The ISSM brief's
+stated size is now 2.0 MB (the documentation gate checks it).
+
+**Previous release: v3.5.0 (Tool 2.192): the batch check, one
 DD-254 per prime contract, and a stop on an old action date**, build
 c3e483a4 (demo 90d48cd7), published 2026-12-18 by Claude. Release commit
 e182adb (branch `release/v3.5.0`, `verify` run 50326893774 passed); main
