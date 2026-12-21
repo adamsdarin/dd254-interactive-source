@@ -1,6 +1,6 @@
 # DD254 Interactive - rule catalog
 
-DD254 Interactive v3.5.0 / Tool v2.192. Generated from the shipped build by `02_DOCS/make_rule_catalog.py`; do not edit by hand.
+DD254 Interactive v3.5.1 / Tool v2.193. Generated from the shipped build by `02_DOCS/make_rule_catalog.py`; do not edit by hand.
 
 This lists every claim the tool states about the DD Form 254 and enforces. It exists to be read against the form and its authorities by an FSO. The residual risk in this product is not a missing rule but an enforced rule that is wrong, and only that reading finds one.
 
@@ -23,7 +23,7 @@ The rules were written against the authorities below. When one is reissued, the 
 
 - 28 access and performance boxes
 - 97 stated claims (69 requirements, 28 notes)
-- 30 blocking messages, 14 advisory messages
+- 30 blocking messages, 15 advisory messages
 - 16 further messages are assembled from values at run time and are not reproduced here
 
 ## Claims stated on each box
@@ -329,6 +329,7 @@ Reported, never blocking.
 - Item 18d: Should be checked for overseas access (11f)
 - Item 3b Revised: Confirm reason is a valid one — classification guidance change, security requirement change, or contractor location change (not option year exercise or POC-only update)
 - Item 3b Revised: Must be incorporated into the contract by modification
+- Item 7: no Subcontractor FSO e-mail is recorded. Your settings don’t require it, but the issuance e-mail won’t reach them.
 - Item 9: Unclassified description is required
 - SAP subcontract: this DD Form 254 is not complete until the subcontractor’s authorized representative signs it. DoDM 5205.07 §10.1.d does not name a block, and the form provides no subcontractor signature field — capture the signature by the method your programme accepts (a signed copy, an addendum, or a separate written acknowledgement) and record which. Do not grant access to SAP or classified information until you hold it.
 - This contract involves CUI (Item 10j/11l, a CUI designation, a distribution statement or an LDC). Item 13 must carry the GCA’s CUI protection guidance. The form marking stays UNCLASSIFIED unless the content of this form is itself CUI — naming CUI categories does not make the form CUI.

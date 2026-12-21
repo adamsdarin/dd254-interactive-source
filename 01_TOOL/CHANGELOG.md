@@ -1,3 +1,35 @@
+## v3.5.1 — 21 December 2026
+
+Tool version 2.193. The office chooses which contacts must be recorded before
+issuing, and the batch check matches all three numbers.
+
+- **New setting: Contacts required before issuing.** A DD-254 could not be
+  issued, alone or in bulk, while any contact that applied to it had no
+  address, the Item 8 FSO of a performance location included. The DD Form 254
+  does not ask for that contact, and a government site may not have one. Now
+  five boxes in Settings say which contacts stop an issue: the requestor, the
+  Item 7 FSO, the Item 8 FSO, the cognizant security office and Block 18f.
+  All start ticked except the Item 8 FSO. The stop message says where the
+  setting is.
+- A contact that is not required and has no address is named in the issuance
+  window, does not stop the issue, and is written to the audit log
+  (`issued-without-contact`). Every recorded address still goes on To. With
+  the Item 7 FSO unticked, the form recommends that address instead of
+  holding the DD-254 at Draft. Changes to the setting are logged, and it
+  travels in a Full Backup.
+- **Changed: the batch check matches all three numbers.** Requests in a batch
+  are flagged only when they share the prime contract (Item 2a), the task
+  order number, and the subcontract number (2b) or solicitation number (2c).
+  In v3.5.0 a shared prime contract, with the order coverage recorded on the
+  template screen, decided it. A request for the prime itself is no longer
+  flagged with a task order under it, order coverage is no longer read, and
+  a request with no task order number is never flagged. N/A in 2b on both
+  counts as the same. An Issued DD-254 outside the batch counts on the same
+  terms. The batch header now reads "N sets of requests may need only one
+  DD-254".
+
+1891 assertions pass; both builds pass the native-browser smoke test.
+
 ## v3.5.0 — 18 December 2026
 
 Tool version 2.192. The batch check, one DD-254 per prime contract, and a

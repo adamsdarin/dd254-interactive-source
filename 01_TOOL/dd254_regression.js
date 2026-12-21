@@ -9319,7 +9319,11 @@ t('a named subcontractor with no FSO address is a missing recipient', ()=>{
 /* Named one by one: "an Item 8 FSO is missing" is not actionable, "Building
    400 Patuxent has no FSO address" is. */
 t('each performance location is reported by its own name', ()=>{
+  /* Restated for the owner's request of 21 December 2026: an Item 8 FSO stops
+     an issue only when the office requires that contact, so it is required here. */
+  E("reqContactsSet(['requestor','fsoSub','fsoPerf','cso','other18f'])");
   const rq=E("dashDistRequired({requestedBy:'req@gov.mil',workspace:{checks:{},texts:{i6c:'cso@dcsa.mil'},perf:[{loc:'Building 400 Patuxent',email:''},{loc:'Hangar 9',email:'h9@plant.com'}]}})");
+  E("localStorage.removeItem('dd254_req_contacts')");
   return rq.missing.length===1 && /Building 400 Patuxent/.test(rq.missing[0].label)
       && !/Hangar 9/.test(rq.missing[0].label)
       ? true : JSON.stringify(rq.missing.map(function(r){return r.label;}));
@@ -10845,6 +10849,135 @@ H('183. Owner, 12 December 2026: Item 1a / 1b template variants, colour-coded, p
   E(home); await wipe(); await E("tplSave(TPL_CT,[])"); await E("tplSave(TPL_B13,[])");
 }
 
+H('188. Owner, 21 December 2026: the office chooses which contacts must be recorded before issuing');
+/* "when I click issue selected, it says bulk issue and stop ... no address for
+   item 8 FSO. That isn't required, right? ... these contacts must be recorded
+   in order for issuance. Then you select which contacts you require." */
+{
+  const REC=(id,texts,perf,extra)=>Object.assign({id:id,title:'Contacts '+id,status:'Draft',stage:'orig',meta:{errors:0,warns:0},todos:[],dist:[],holds:[],niss:{on:true},
+    requestedBy:'req@gov.mil',workspace:{texts:Object.assign({i6c:'cso@dcsa.mil'},texts||{}),checks:{},radios:{},selects:{},perf:perf||[]}},extra||{});
+  const put=(r)=>E("draftPut("+JSON.stringify(r)+")");
+  const RQ=(r)=>E("dashDistRequired("+JSON.stringify(r)+")");
+  const keys=(a)=>a.map(x=>x.contact).join(',');
+  const SITE=[{loc:'Building 400 Patuxent',email:''}];
+  const reset=async()=>{
+    E("window.TPL_EDIT=null;clearTimeout(DASH.timer);DASH.current=null;DASH.selected.clear();showDashView();resetFormFields();localStorage.removeItem('dd254_req_contacts');");
+    await wipe();
+    E("AUD_CACHE=[];window.__A='';window.uiAlert=async function(m){window.__A=String(m);};window.alert=function(m){window.__A=String(m);};");
+  };
+  const oldUi=w.uiAlert, oldAl=w.alert;
+
+  await ta('THE REPORT: bulk issue goes through with no address for an Item 8 FSO, and says so without stopping', async()=>{
+    await reset();
+    await put(REC('RC1',{},SITE)); await put(REC('RC2',{},[{loc:'Hangar 9',email:'h9@plant.com'}]));
+    const pr=E("dashBulkIssue(['RC1','RC2'])");
+    const d=await waitDlg('#dashBulkDistDlg',10000); if(!d) return 'no dialog: '+E("window.__A");
+    const notes=Array.from(d.querySelectorAll('.dist-noted')).map(x=>x.textContent);
+    d.querySelector('#bddSkip').click(); await pr;
+    const a=await E("draftGet('RC1')"), b=await E("draftGet('RC2')");
+    const aud=E("audAll()").filter(x=>x.action==='issued-without-contact');
+    return (a.status==='Issued'&&b.status==='Issued'&&notes.length===1&&/Item 8 FSO — Building 400 Patuxent/.test(notes[0])
+        &&/doesn’t stop the issue/.test(notes[0])&&aud.length===1&&aud[0].id==='RC1')?true:JSON.stringify({a:a.status,b:b.status,notes,aud,m:E("window.__A")});
+  });
+  await ta('issuing one at a time follows the same rule', async()=>{
+    await reset();
+    await put(REC('RC3',{},SITE));
+    const pr=E("dashSetStatus('RC3','Issued')");
+    const d=await waitDlg('#dashDistDlg',10000); if(!d) return 'no dialog: '+E("window.__A");
+    const note=(d.querySelector('.dist-noted')||{}).textContent||'';
+    d.querySelector('#ddSkip').click(); await pr;
+    const r=await E("draftGet('RC3')");
+    return (r.status==='Issued'&&/Building 400 Patuxent/.test(note)&&E("audAll()").some(x=>x.action==='issued-without-contact'))?true:JSON.stringify({s:r.status,note});
+  });
+  await ta('backing out at the distribution window records no issue without a contact', async()=>{
+    await reset();
+    await put(REC('RC4',{},SITE));
+    const pr=E("dashSetStatus('RC4','Issued')");
+    const d=await waitDlg('#dashDistDlg',10000); if(!d) return 'no dialog';
+    const c=Array.from(d.querySelectorAll('button')).find(b=>/Cancel/.test(b.textContent)); if(!c) return 'no cancel button';
+    c.click(); await pr;
+    const r=await E("draftGet('RC4')");
+    return (r.status==='Draft'&&!E("audAll()").some(x=>x.action==='issued-without-contact'))?true:r.status;
+  });
+  await ta('ticked in Settings, the Item 8 FSO stops both, by name, and each message says where to change it', async()=>{
+    await reset();
+    E("reqContactToggle('fsoPerf')");
+    await put(REC('RC5',{},SITE));
+    const out=await E("dashBulkIssue(['RC5'])"), bulk=E("window.__A");
+    E("window.__A=''");
+    await E("dashSetStatus('RC5','Issued')");
+    const one=E("window.__A"), r=await E("draftGet('RC5')");
+    const ok=(m)=>/Item 8 FSO — Building 400 Patuxent/.test(m)&&/Manage → Settings/.test(m)&&/Contacts required before issuing/.test(m);
+    return (out===false&&r.status==='Draft'&&ok(bulk)&&ok(one)&&/Nothing was issued/.test(bulk))?true:JSON.stringify({out,s:r.status,bulk,one});
+  });
+  await ta('a bulk stop for some other reason does not point at the contacts setting', async()=>{
+    await reset();
+    await put(REC('RC6',{},[],{meta:{errors:2,warns:0}}));
+    await E("dashBulkIssue(['RC6'])");
+    const m=E("window.__A");
+    return /2 unresolved validation errors/.test(m)&&!/Contacts required/.test(m)?true:m;
+  });
+  t('untouched, everything but the Item 8 FSO is required, as before', ()=>{
+    E("localStorage.removeItem('dd254_req_contacts')");
+    const rq=RQ({requestedBy:'',workspace:{checks:{dist18f:true},texts:{i7a:'Beta Corp'},perf:SITE}});
+    return E("reqContactsGet()").join(',')==='requestor,fsoSub,cso,other18f'
+        && keys(rq.missing)==='requestor,fsoSub,cso,other18f' && keys(rq.noted)==='fsoPerf'
+        ? true : JSON.stringify({m:keys(rq.missing),n:keys(rq.noted)});
+  });
+  t('each contact can be required or not on its own', ()=>{
+    const all=['requestor','fsoSub','fsoPerf','cso','other18f'], bare={requestedBy:'',workspace:{checks:{dist18f:true},texts:{i7a:'Beta Corp'},perf:SITE}};
+    const bad=all.filter(k=>{ E("reqContactsSet(['"+k+"'])"); const rq=RQ(bare); return keys(rq.missing)!==k||rq.noted.length!==4; });
+    E("localStorage.removeItem('dd254_req_contacts')");
+    return bad.length===0?true:bad.join(',');
+  });
+  t('requiring nobody is kept as a choice, not read back as the defaults; an unknown key is dropped', ()=>{
+    E("reqContactsSet([])");
+    const none=E("reqContactsGet()").length, rq=RQ({workspace:{checks:{},texts:{},perf:SITE}});
+    E("localStorage.setItem('dd254_req_contacts','cso,notAContact')");
+    const clean=E("reqContactsGet()").join(',');
+    E("localStorage.removeItem('dd254_req_contacts')");
+    return (none===0&&rq.missing.length===0&&clean==='cso')?true:JSON.stringify({none,m:keys(rq.missing),clean});
+  });
+  t('a recorded address still goes on To when its contact is not required', ()=>{
+    E("reqContactsSet([])");
+    const m=E("dashIssueMail("+JSON.stringify(REC('RC7',{i7a:'Beta',i7fsoEmail:'fso@beta.com'},[{loc:'A',email:'a@plant.com'}]))+")");
+    E("localStorage.removeItem('dd254_req_contacts')");
+    return m.to.join('|')==='req@gov.mil|fso@beta.com|a@plant.com|cso@dcsa.mil'?true:m.to.join('|');
+  });
+  t('with the Item 7 FSO not required, the form recommends the address instead of holding the DD-254', ()=>{
+    const look=()=>({e:E("(window.DD254_ERRORS||[]).some(function(e){return /Subcontractor FSO e-mail/.test(e);})"),
+      box:E("document.getElementById('a7email').classList.contains('show')"),star:E("document.getElementById('i7fsoReq').style.display")});
+    E("showFormView();resetFormFields();document.getElementById('i7a').value='Beta Corp';run();"); const on=look();
+    E("reqContactsSet(['requestor','cso']);run();"); const off=look();
+    const said=/no Subcontractor FSO e-mail is recorded/.test(w.document.body.textContent);
+    E("localStorage.removeItem('dd254_req_contacts');resetFormFields();run();showDashView();");
+    return (on.e&&on.box&&on.star===''&&!off.e&&!off.box&&off.star==='none'&&said)?true:JSON.stringify({on,off,said});
+  });
+  await ta('Settings shows one box per contact, a click changes and logs it, and the keyboard stays on it', async()=>{
+    await reset();
+    await E("settingsOpen()");
+    const box=(k)=>w.document.getElementById('reqCt_'+k);
+    const start=['requestor','fsoSub','fsoPerf','cso','other18f'].map(k=>box(k).checked?1:0).join('');
+    box('fsoPerf').click();
+    const on=box('fsoPerf').checked, foc=(w.document.activeElement||{}).id;
+    const logged=E("audAll()").some(x=>x.action==='setting-changed'&&/Item 8 FSO.*→ required/.test(x.detail||x.d||JSON.stringify(x)));
+    ['requestor','fsoSub','fsoPerf','cso','other18f'].forEach(k=>box(k).click());
+    const empty=/No contact is required/.test(w.document.getElementById('settingsView').textContent);
+    E("settingsClose();localStorage.removeItem('dd254_req_contacts');");
+    return (start==='11011'&&on&&foc==='reqCt_fsoPerf'&&logged&&empty)?true:JSON.stringify({start,on,foc,logged,empty});
+  });
+  t('the choice travels with the settings in a backup, and an older backup leaves it alone', ()=>{
+    E("reqContactsSet(['cso'])");
+    const out=E("settingsExport()").reqContacts;
+    E("settingsImport({distCc:[]})"); const kept=E("reqContactsGet()").join(',');
+    E("settingsImport({reqContacts:['requestor','fsoPerf']})"); const got=E("reqContactsGet()").join(',');
+    E("localStorage.removeItem('dd254_req_contacts');distRolesSet([])");
+    return (out.join(',')==='cso'&&kept==='cso'&&got==='requestor,fsoPerf')?true:JSON.stringify({out,kept,got});
+  });
+  await reset();
+  w.uiAlert=oldUi; w.alert=oldAl;
+}
+
 H('187. Owner, 18 December 2026: a DD-254 cannot go out with an earlier day as its action date');
 /* "sometimes 254s are, the workflow is started, and once it's in draft, and it
    sits in draft for a week or two, there needs to be a stop that comes out if,
@@ -10987,86 +11120,136 @@ H('186. Owner, 18 December 2026: a batch is checked for requests one DD-254 coul
   };
   const GET=async id=>await E("draftGet('"+id+"')");
 
-  await ta('the prime and an order that runs under its DD-254 are flagged; an order with its own DD-254 is not', async()=>{
+  /* Owner, 21 December 2026: "they should have the same task order number and
+     the same subcontractor solicitation number, while also the task order should
+     flow up to the same prime contract." All three, and nothing else. */
+  const PR='W91CRB-26-C-0042';
+  const REF=(id,sub,sol,order,extra)=>{ const r=OVQ(id,PR,order,extra); r.meta.identity.sub=sub; r.meta.identity.solicitation=sol||''; return r; };
+
+  await ta('same prime, same subcontract and same task order: flagged, whatever the case and outer spaces', async()=>{
     await reset();
-    await seed([OVQ('P1','W91CRB-26-C-0042'),OVQ('T1','W91CRB-26-C-0042','0007'),OVQ('T2','w91crb-26-c-0042 ','0008'),OVQ('X1','N00178-25-D-2204')],
-      [ORD('W91CRB-26-C-0042','0007','prime'),ORD('W91CRB-26-C-0042','0008','order')]);
-    const r=await OVER(['P1','T1','T2','X1']);
-    return (r.length===1&&r[0].flagged==='P1,T1'&&!r[0].issued)?true:JSON.stringify(r);
+    await seed([REF('A1','SC-100','','0007'),REF('A2',' sc-100 ','','0007 ')]);
+    const r=await OVER(['A1','A2']);
+    return (r.length===1&&r[0].flagged==='A1,A2')?true:JSON.stringify(r);
   });
-  await ta('two orders whose coverage was never recorded are flagged; one order on its own with its own DD-254 is not', async()=>{
+  await ta('a different subcontract, or a different task order, is not flagged', async()=>{
     await reset();
-    await seed([OVQ('T3','HQ0034-25-D-0101','0001'),OVQ('T4','HQ0034-25-D-0101','0002'),OVQ('T5','FA8650-26-C-1111','0003'),OVQ('P5','FA8650-26-C-1111')],
-      [ORD('FA8650-26-C-1111','0003','order')]);
-    const r=await OVER(['T3','T4','T5','P5']);
-    return (r.length===1&&r[0].flagged==='T3,T4')?true:JSON.stringify(r);
-  });
-  await ta('an order is flagged when its prime already has an Issued DD-254 outside the batch; a Final or a solicitation does not count', async()=>{
-    await reset();
-    await seed([OVQ('T6','W91CRB-26-C-0042','0007'),OVQ('PI','W91CRB-26-C-0042','',{status:'Issued',title:'Prime DD-254 (Issued)'}),
-                OVQ('T7','N00178-25-D-2204','0009'),OVQ('PF','N00178-25-D-2204','',{status:'Issued',stage:'final'}),OVQ('PS','N00178-25-D-2204','',{status:'Issued',stage:'sol'})],
-      [ORD('W91CRB-26-C-0042','0007','prime'),ORD('N00178-25-D-2204','0009','prime')]);
-    const r=await OVER(['T6','T7']);
-    return (r.length===1&&r[0].flagged==='T6'&&r[0].issued==='PI')?true:JSON.stringify(r);
-  });
-  await ta('cancelled requests and different primes are never flagged', async()=>{
-    await reset();
-    await seed([OVQ('C1','W91CRB-26-C-0042'),OVQ('C2','W91CRB-26-C-0042','0007',{status:'Cancelled'}),OVQ('D1','N00178-25-D-2204')]);
-    const r=await OVER(['C1','C2','D1']);
+    await seed([REF('B1','SC-100','','0007'),REF('B2','SC-200','','0007'),REF('B3','SC-100','','0008')]);
+    const r=await OVER(['B1','B2','B3']);
     return r.length===0?true:JSON.stringify(r);
   });
-  await ta('batching opens the check: the prime is kept, the order is ticked, and only the ticked one is cancelled with its reason', async()=>{
+  await ta('the same solicitation and task order are flagged; a different solicitation is not', async()=>{
     await reset();
-    await seed([OVQ('P1','W91CRB-26-C-0042',''),OVQ('T1','W91CRB-26-C-0042','0007')],[ORD('W91CRB-26-C-0042','0007','prime')]);
-    const seen=await BATCH(['P1','T1'],ov=>ov.querySelector('#ovOk').click());
-    const p=await GET('P1'), t=await GET('T1');
-    const aud=E("audAll()").filter(x=>x.id==='T1'||x.draftId==='T1'||/Request T1/.test(JSON.stringify(x))).map(x=>x.action);
-    return (seen&&/Prime contract W91CRB-26-C-0042/.test(seen.text)&&seen.keep.join()==='Keep Request P1*,Keep Request T1'
-         &&p.status==='Draft'&&t.status==='Cancelled'&&/covered by “Request P1”, the DD-254 for prime contract W91CRB-26-C-0042 \(task order 0007 runs under it\)/.test((t.cancel||{}).reason)
-         &&t.cancel.from==='Draft'&&aud.indexOf('cancelled')>=0&&/1 request cancelled/.test(String(E("window.__A"))))
-      ?true:JSON.stringify({seen,p:p.status,t:t.status,c:t.cancel,aud,a:E("window.__A")});
+    await seed([REF('S1','','RFP-1','0007',{stage:'sol'}),REF('S2','','rfp-1','0007',{stage:'sol'}),REF('S3','','RFP-2','0007',{stage:'sol'})]);
+    const r=await OVER(['S1','S2','S3']);
+    return (r.length===1&&r[0].flagged==='S1,S2')?true:JSON.stringify(r);
   });
-  await ta('keeping a different request moves the tick: the kept one is never cancelled', async()=>{
+  await ta('the same numbers under a different prime contract are not flagged', async()=>{
     await reset();
-    await seed([OVQ('P1','W91CRB-26-C-0042',''),OVQ('T1','W91CRB-26-C-0042','0007')],[ORD('W91CRB-26-C-0042','0007','prime')]);
-    await BATCH(['P1','T1'],ov=>{
-      const k=ov.querySelector('input[aria-label="Keep Request T1"]'); k.checked=true; k.dispatchEvent(new w.Event('change',{bubbles:true}));
+    const o=REF('D2','SC-100','','0007'); o.meta.contract=o.meta.identity.prime=o.workspace.texts.i2a='N00178-25-D-2204';
+    await seed([REF('D1','SC-100','','0007'),o]);
+    const r=await OVER(['D1','D2']);
+    return r.length===0?true:JSON.stringify(r);
+  });
+  await ta('N/A on both is the same answer; N/A against a number, or a blank on both, is not a match', async()=>{
+    await reset();
+    await seed([REF('N1','N/A','','0007'),REF('N2','n/a','','0007'),REF('N3','SC-100','','0007'),REF('N4','','','0009'),REF('N5','','','0009')]);
+    const r=await OVER(['N1','N2','N3','N4','N5']);
+    return (r.length===1&&r[0].flagged==='N1,N2')?true:JSON.stringify(r);
+  });
+  await ta('a prime-level request is not flagged with an order under it, whatever the coverage recorded, nor are two requests with no task order', async()=>{
+    await reset();
+    await seed([REF('P1','SC-100','',''),REF('P2','SC-100','',''),REF('T1','SC-100','','0007'),REF('T2','SC-100','','0008')],
+      [ORD(PR,'0007','prime'),ORD(PR,'0008','order')]);
+    const r=await OVER(['P1','P2','T1','T2']);
+    return r.length===0?true:JSON.stringify(r);
+  });
+  await ta('two copies of an order with its own DD-254 are still one too many', async()=>{
+    await reset();
+    await seed([REF('O1','SC-100','','0008'),REF('O2','SC-100','','0008')],[ORD(PR,'0008','order')]);
+    const r=await OVER(['O1','O2']);
+    return (r.length===1&&r[0].flagged==='O1,O2')?true:JSON.stringify(r);
+  });
+  await ta('an Issued DD-254 outside the batch counts only when all three match; a Final or solicitation does not count', async()=>{
+    await reset();
+    await seed([REF('T6','SC-100','','0007'),REF('T7','SC-200','','0007'),REF('T8','SC-400','','0007'),
+                REF('TI','SC-100','','0007',{status:'Issued'}),REF('PI','SC-200','','',{status:'Issued'}),
+                REF('TF','SC-400','','0007',{status:'Issued',stage:'final'}),REF('TS','SC-400','','0007',{status:'Issued',stage:'sol'})],
+      [ORD(PR,'0007','prime')]);
+    const r=await OVER(['T6','T7','T8']);
+    return (r.length===1&&r[0].flagged==='T6'&&r[0].issued==='TI')?true:JSON.stringify(r);
+  });
+  await ta('cancelled requests are never flagged', async()=>{
+    await reset();
+    await seed([REF('C1','SC-100','','0007'),REF('C2','SC-100','','0007',{status:'Cancelled'})]);
+    const r=await OVER(['C1','C2']);
+    return r.length===0?true:JSON.stringify(r);
+  });
+  await ta('batching opens the check: one is kept, the other ticked, and only the ticked one is cancelled with its reason', async()=>{
+    await reset();
+    await seed([REF('T1','SC-100','','0007'),REF('T2','SC-100','','0007'),REF('P1','SC-100','','')],[ORD(PR,'0007','prime')]);
+    const seen=await BATCH(['T1','T2','P1'],ov=>ov.querySelector('#ovOk').click());
+    const kept=((seen&&seen.keep.filter(x=>/\*$/.test(x))[0])||'').replace('Keep Request ','').replace('*',''), gone=kept==='T1'?'T2':'T1';
+    const k=await GET(kept||'T1'), g=await GET(gone), p=await GET('P1');
+    const aud=E("audAll()").filter(x=>JSON.stringify(x).indexOf('Request '+gone)>=0).map(x=>x.action);
+    return (seen&&/Prime contract W91CRB-26-C-0042/.test(seen.text)&&/subcontract SC-100 · task order 0007 · Draft/.test(seen.text)
+         &&seen.keep.length===2&&seen.cancel.length===2&&/no task order · Draftneeds its own/.test(seen.text)
+         &&k.status==='Draft'&&p.status==='Draft'&&g.status==='Cancelled'
+         &&g.cancel.reason==='Not needed: covered by “Request '+kept+'” (prime contract W91CRB-26-C-0042, same subcontract SC-100, same task order 0007). Found by the batch check.'
+         &&g.cancel.from==='Draft'&&aud.indexOf('cancelled')>=0&&/1 request cancelled/.test(String(E("window.__A"))))
+      ?true:JSON.stringify({seen,k:k.status,g:g.status,p:p.status,c:g.cancel,aud,a:E("window.__A")});
+  });
+  await ta('keeping a different request swaps the tick, and the kept one is never cancelled', async()=>{
+    await reset();
+    await seed([REF('A1','SC-100','','0007'),REF('A2','SC-100','','0007')]);
+    const seen=await BATCH(['A1','A2'],ov=>{
+      const k=ov.querySelector('input[type=radio]:not(:checked)'); k.checked=true; k.dispatchEvent(new w.Event('change',{bubbles:true}));
       ov.querySelector('#ovOk').click(); });
-    const p=await GET('P1'), t=await GET('T1');
-    return (p.status==='Cancelled'&&t.status==='Draft'&&/covered by “Request T1”/.test((p.cancel||{}).reason))?true:JSON.stringify({p:p.status,t:t.status,c:p.cancel});
+    const kept=seen.keep.filter(x=>!/\*$/.test(x))[0].replace('Keep Request ',''), gone=kept==='A1'?'A2':'A1';
+    const k=await GET(kept), g=await GET(gone);
+    return (seen.keep.length===2&&k.status==='Draft'&&g.status==='Cancelled'&&/same task order 0007/.test((g.cancel||{}).reason))?true:JSON.stringify({seen,k:k.status,g:g.status,c:g.cancel});
+  });
+  await ta('a request that matches another in the set, but not the one kept, is never cancelled', async()=>{
+    await reset();
+    /* M1 and M2 share a subcontract, M2 and M3 a solicitation; M1 and M3 neither. */
+    await seed([REF('M1','SC-100','RFP-1','0007'),REF('M2','SC-100','RFP-2','0007'),REF('M3','SC-200','RFP-2','0007')]);
+    await BATCH(['M1','M2','M3'],ov=>{
+      const k=ov.querySelector('input[aria-label="Keep Request M1"]'); k.checked=true; k.dispatchEvent(new w.Event('change',{bubbles:true}));
+      ov.querySelector('#ovOk').click(); });
+    const st=[]; for(const i of ['M1','M2','M3']) st.push((await GET(i)).status);
+    return st.join()==='Draft,Cancelled,Draft'?true:JSON.stringify(st);
   });
   await ta('Leave them changes nothing, and the batch header keeps the warning, which opens the check again', async()=>{
     await reset();
-    await seed([OVQ('P1','W91CRB-26-C-0042',''),OVQ('T1','W91CRB-26-C-0042','0007')],[ORD('W91CRB-26-C-0042','0007','prime')]);
-    await BATCH(['P1','T1'],ov=>ov.querySelector('#ovLeave').click());
-    const p=await GET('P1'), t=await GET('T1');
+    await seed([REF('A1','SC-100','','0007'),REF('A2','SC-100','','0007')]);
+    await BATCH(['A1','A2'],ov=>ov.querySelector('#ovLeave').click());
+    const p=await GET('A1'), t=await GET('A2');
     await E("dashRenderCards()");
     const badge=w.document.querySelector('.dash-batch .dash-ov-badge');
     const txt=badge&&badge.textContent;
     if(badge) badge.click();
     const again=await waitFor(()=>w.document.getElementById('dashOverlapDlg'),'the check from the header');
     again.querySelector('#ovLeave').click();
-    return (p.status==='Draft'&&t.status==='Draft'&&!!p.batch&&/1 prime contract may need only one DD-254/.test(txt||''))?true:JSON.stringify({p:p.status,t:t.status,txt});
+    return (p.status==='Draft'&&t.status==='Draft'&&!!p.batch&&/1 set of requests may need only one DD-254/.test(txt||''))?true:JSON.stringify({p:p.status,t:t.status,txt});
   });
-  await ta('with the prime already Issued outside the batch, every flagged request is offered and nothing is kept from the batch', async()=>{
+  await ta('already Issued outside the batch: the request is offered, and nothing is kept from the batch', async()=>{
     await reset();
-    await seed([OVQ('T6','W91CRB-26-C-0042','0007'),OVQ('PI','W91CRB-26-C-0042','',{status:'Issued',title:'Prime DD-254 (Issued)',requestedBy:'other@example.test'})],
-      [ORD('W91CRB-26-C-0042','0007','prime')]);
+    await seed([REF('T6','SC-100','','0007'),REF('TI','SC-100','','0007',{status:'Issued',title:'Order DD-254 (Issued)',requestedBy:'other@example.test'})]);
     const seen=await BATCH(['T6'],ov=>ov.querySelector('#ovOk').click());
     const t=await GET('T6');
-    return (seen&&seen.keep.length===0&&/Already covered by the Issued DD-254 Prime DD-254 \(Issued\)/.test(seen.text)&&t.status==='Cancelled'
-         &&/covered by “Prime DD-254 \(Issued\)”/.test((t.cancel||{}).reason))?true:JSON.stringify({seen,t:t.status,c:t.cancel});
+    return (seen&&seen.keep.length===0&&/Already covered by the Issued DD-254 Order DD-254 \(Issued\)/.test(seen.text)&&t.status==='Cancelled'
+         &&/covered by “Order DD-254 \(Issued\)”/.test((t.cancel||{}).reason))?true:JSON.stringify({seen,t:t.status,c:t.cancel});
   });
-  await ta('an Issued request in the batch is shown but never offered for cancelling', async()=>{
+  await ta('an Issued request in the batch is kept by default and never offered for cancelling', async()=>{
     await reset();
-    await seed([OVQ('PI2','W91CRB-26-C-0042','',{status:'Issued'}),OVQ('T8','W91CRB-26-C-0042','0007')],[ORD('W91CRB-26-C-0042','0007','prime')]);
-    const seen=await BATCH(['PI2','T8'],ov=>ov.querySelector('#ovLeave').click());
-    return (seen&&seen.cancel.length===1&&/_1_c\*$/.test(seen.cancel[0])&&seen.keep[0]==='Keep Request PI2*')?true:JSON.stringify(seen);
+    await seed([REF('A1','SC-100','','0007'),REF('AI','SC-100','','0007',{status:'Issued'})]);
+    const seen=await BATCH(['A1','AI'],ov=>ov.querySelector('#ovLeave').click());
+    return (seen&&seen.cancel.length===1&&/\*$/.test(seen.cancel[0])&&seen.keep.join()==='Keep Request AI*')?true:JSON.stringify(seen);
   });
   await ta('a batch with nothing to share raises no dialog and no badge', async()=>{
     await reset();
-    await seed([OVQ('A1','W91CRB-26-C-0042'),OVQ('A2','N00178-25-D-2204')]);
-    const seen=await BATCH(['A1','A2']);
+    await seed([REF('B1','SC-100','','0007'),REF('B2','SC-200','','0007')]);
+    const seen=await BATCH(['B1','B2']);
     await E("dashRenderCards()");
     return (!seen&&!w.document.querySelector('.dash-ov-badge')&&String(E("window.__A"))==='')?true:JSON.stringify({seen,a:E("window.__A")});
   });
@@ -11610,7 +11793,7 @@ await ta('issuing a SAP subcontract with the signature owed shows the warning, t
   const keepAlert=w.uiAlert, keepConfirm=w.uiConfirm;
   w.uiAlert=REAL_UI_ALERT;
   /* Recipients are another test's subject: this one is about the SAP warning. */
-  E("window.__realDD=dashDistDialog; dashDistDialog=function(){return Promise.resolve([]);}; window.__realDR=dashDistRequired; dashDistRequired=function(){return {rows:[],applies:[],missing:[]};}; window.uiConfirm=async function(){return true;};");
+  E("window.__realDD=dashDistDialog; dashDistDialog=function(){return Promise.resolve([]);}; window.__realDR=dashDistRequired; dashDistRequired=function(){return {rows:[],applies:[],missing:[],noted:[]};}; window.uiConfirm=async function(){return true;};");
   await E("draftPut({id:'SAPI1',title:'SAP sub issue',status:'Ready to sign',stage:'orig',todos:[],holds:[],dist:[],meta:{},niss:{on:true,date:'2026-12-01',by:'T'},workspace:{texts:{i7a:'Beta Corp'},checks:{sapFlag:true},radios:{},selects:{},perf:[]}})");
   let threw='';
   const pr=E("dashSetStatus('SAPI1','Issued')").catch(e=>{threw=String(e&&e.message||e);});

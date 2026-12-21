@@ -1,4 +1,4 @@
-BUILD_SHA256 c3e483a47757591245db63a2217571170bd18f0ac3e9c6e3232900dae134cfc0
+BUILD_SHA256 52c0389f10b779df5003f4393e5a80e0e05648cac89ff38927418e148083b86a
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1813,6 +1813,20 @@ BUILD_SHA256 c3e483a47757591245db63a2217571170bd18f0ac3e9c6e3232900dae134cfc0
   PASS  lowering a template’s Item 1a drops a 1b it can no longer carry, and recolours the row
   PASS  the spreadsheets carry Items 1a and 1b, and keep variants of one name apart
 
+### 188. Owner, 21 December 2026: the office chooses which contacts must be recorded before issuing
+  PASS  THE REPORT: bulk issue goes through with no address for an Item 8 FSO, and says so without stopping
+  PASS  issuing one at a time follows the same rule
+  PASS  backing out at the distribution window records no issue without a contact
+  PASS  ticked in Settings, the Item 8 FSO stops both, by name, and each message says where to change it
+  PASS  a bulk stop for some other reason does not point at the contacts setting
+  PASS  untouched, everything but the Item 8 FSO is required, as before
+  PASS  each contact can be required or not on its own
+  PASS  requiring nobody is kept as a choice, not read back as the defaults; an unknown key is dropped
+  PASS  a recorded address still goes on To when its contact is not required
+  PASS  with the Item 7 FSO not required, the form recommends the address instead of holding the DD-254
+  PASS  Settings shows one box per contact, a click changes and logs it, and the keyboard stays on it
+  PASS  the choice travels with the settings in a backup, and an older backup leaves it alone
+
 ### 187. Owner, 18 December 2026: a DD-254 cannot go out with an earlier day as its action date
   PASS  THE REPORT: an Original dated 22 days ago (26 September, on 18 October) is stopped, its date marked; today, and no date, are not
   PASS  a Revision is checked on its revision date, never on the Original’s 3a; a Final on its final date
@@ -1825,15 +1839,21 @@ BUILD_SHA256 c3e483a47757591245db63a2217571170bd18f0ac3e9c6e3232900dae134cfc0
   PASS  opening the stored draft shows the finding in Checks, and saving counts it
 
 ### 186. Owner, 18 December 2026: a batch is checked for requests one DD-254 could cover
-  PASS  the prime and an order that runs under its DD-254 are flagged; an order with its own DD-254 is not
-  PASS  two orders whose coverage was never recorded are flagged; one order on its own with its own DD-254 is not
-  PASS  an order is flagged when its prime already has an Issued DD-254 outside the batch; a Final or a solicitation does not count
-  PASS  cancelled requests and different primes are never flagged
-  PASS  batching opens the check: the prime is kept, the order is ticked, and only the ticked one is cancelled with its reason
-  PASS  keeping a different request moves the tick: the kept one is never cancelled
+  PASS  same prime, same subcontract and same task order: flagged, whatever the case and outer spaces
+  PASS  a different subcontract, or a different task order, is not flagged
+  PASS  the same solicitation and task order are flagged; a different solicitation is not
+  PASS  the same numbers under a different prime contract are not flagged
+  PASS  N/A on both is the same answer; N/A against a number, or a blank on both, is not a match
+  PASS  a prime-level request is not flagged with an order under it, whatever the coverage recorded, nor are two requests with no task order
+  PASS  two copies of an order with its own DD-254 are still one too many
+  PASS  an Issued DD-254 outside the batch counts only when all three match; a Final or solicitation does not count
+  PASS  cancelled requests are never flagged
+  PASS  batching opens the check: one is kept, the other ticked, and only the ticked one is cancelled with its reason
+  PASS  keeping a different request swaps the tick, and the kept one is never cancelled
+  PASS  a request that matches another in the set, but not the one kept, is never cancelled
   PASS  Leave them changes nothing, and the batch header keeps the warning, which opens the check again
-  PASS  with the prime already Issued outside the batch, every flagged request is offered and nothing is kept from the batch
-  PASS  an Issued request in the batch is shown but never offered for cancelling
+  PASS  already Issued outside the batch: the request is offered, and nothing is kept from the batch
+  PASS  an Issued request in the batch is kept by default and never offered for cancelling
   PASS  a batch with nothing to share raises no dialog and no badge
 
 ### 185. Owner, 17 December 2026: the tool’s own type-ahead on every type-to-pick field, and a No 18f box on templates
@@ -2264,5 +2284,5 @@ BUILD_SHA256 c3e483a47757591245db63a2217571170bd18f0ac3e9c6e3232900dae134cfc0
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1873   FAIL 0
+  PASS 1891   FAIL 0
 ================================
