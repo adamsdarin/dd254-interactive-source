@@ -11122,7 +11122,10 @@ H('186. Owner, 18 December 2026: a batch is checked for requests one DD-254 coul
 
   /* Owner, 21 December 2026: "they should have the same task order number and
      the same subcontractor solicitation number, while also the task order should
-     flow up to the same prime contract." All three, and nothing else. */
+     flow up to the same prime contract." Then, the same day, two solicitations
+     for different task orders drew no warning: "these 2 task orders flow up the
+     same 254." Chosen: the subcontract or solicitation number must be the same;
+     the task orders may differ when both run under the prime's DD-254. */
   const PR='W91CRB-26-C-0042';
   const REF=(id,sub,sol,order,extra)=>{ const r=OVQ(id,PR,order,extra); r.meta.identity.sub=sub; r.meta.identity.solicitation=sol||''; return r; };
 
@@ -11132,11 +11135,39 @@ H('186. Owner, 18 December 2026: a batch is checked for requests one DD-254 coul
     const r=await OVER(['A1','A2']);
     return (r.length===1&&r[0].flagged==='A1,A2')?true:JSON.stringify(r);
   });
-  await ta('a different subcontract, or a different task order, is not flagged', async()=>{
+  await ta('two task orders under the prime\u2019s DD-254 on one subcontract are flagged; a different subcontract is not', async()=>{
     await reset();
-    await seed([REF('B1','SC-100','','0007'),REF('B2','SC-200','','0007'),REF('B3','SC-100','','0008')]);
+    await seed([REF('B1','SC-100','','0007'),REF('B2','SC-200','','0007'),REF('B3','SC-100','','0008')],[ORD(PR,'0007','prime'),ORD(PR,'0008','prime')]);
     const r=await OVER(['B1','B2','B3']);
+    return (r.length===1&&r[0].flagged==='B1,B3')?true:JSON.stringify(r);
+  });
+  await ta('an order with its own DD-254, by its coverage or by the box on the form, is not matched with a different order', async()=>{
+    await reset();
+    const box=REF('W3','SC-200','','0010'); box.workspace.checks.iStandalone=true;
+    await seed([REF('W1','SC-100','','0007'),REF('W2','SC-100','','0008'),box,REF('W4','SC-200','','0011')],[ORD(PR,'0007','prime'),ORD(PR,'0008','order')]);
+    const r=await OVER(['W1','W2','W3','W4']);
     return r.length===0?true:JSON.stringify(r);
+  });
+  await ta('N/A is not a number two different task orders can share, and a Final is neither kept nor cancelled', async()=>{
+    await reset();
+    await seed([REF('X1','N/A','','0007'),REF('X2','N/A','','0008'),REF('X3','SC-100','','0007'),REF('X4','SC-100','','0008',{stage:'final'})]);
+    const r=await OVER(['X1','X2','X3','X4']);
+    return r.length===0?true:JSON.stringify(r);
+  });
+  for(const st of ['sol','orig']) await ta('four '+(st==='sol'?'Solicitations':'Originals')+' made in the tool, two of them task orders under one prime\u2019s DD-254: batching all four warns about those two', async()=>{
+    await reset();
+    await E("tplSave(TPL_ORDERS,"+JSON.stringify([ORD(PR,'0007','prime'),ORD(PR,'0008','prime')])+")");
+    for(const [prime,order,n] of [[PR,'0007','1'],[PR,'0008','1'],['N00178-25-D-2204','','2'],['N00178-25-D-2205','','3']]){
+      const pr=E("dashNewDraft('"+st+"')");
+      await fillParty({person:'Rae Quinn',email:'rae.quinn@example.test',prime,order,sub:'SC-'+n,solicitation:'RFP-'+n,title:'Made '+prime+' '+order});
+      await pr; await E("dashSaveNow()"); E("DASH.current=null;showDashView();");
+    }
+    const ids=(await E("draftAll()")).map(x=>x.id);
+    const seen=await BATCH(ids,ov=>ov.querySelector('#ovLeave').click());
+    const all=await E("draftAll()");
+    return (ids.length===4&&all.every(x=>x.batch&&x.stage===st&&x.status!=='Cancelled')&&seen&&seen.keep.length===2&&seen.cancel.length===2
+      &&seen.keep.every(k=>k.indexOf(PR)>=0)&&/task order 0007, under the prime.s DD-254/.test(seen.text)&&/task order 0008, under the prime.s DD-254/.test(seen.text)
+      &&seen.text.indexOf('N00178')<0)?true:JSON.stringify({n:ids.length,seen,st:all.map(x=>[x.stage,x.status,!!x.batch])});
   });
   await ta('the same solicitation and task order are flagged; a different solicitation is not', async()=>{
     await reset();
@@ -11157,12 +11188,12 @@ H('186. Owner, 18 December 2026: a batch is checked for requests one DD-254 coul
     const r=await OVER(['N1','N2','N3','N4','N5']);
     return (r.length===1&&r[0].flagged==='N1,N2')?true:JSON.stringify(r);
   });
-  await ta('a prime-level request is not flagged with an order under it, whatever the coverage recorded, nor are two requests with no task order', async()=>{
+  await ta('a request for the prime itself is flagged with the orders under it on the same subcontract, but not with one that has its own DD-254', async()=>{
     await reset();
     await seed([REF('P1','SC-100','',''),REF('P2','SC-100','',''),REF('T1','SC-100','','0007'),REF('T2','SC-100','','0008')],
       [ORD(PR,'0007','prime'),ORD(PR,'0008','order')]);
     const r=await OVER(['P1','P2','T1','T2']);
-    return r.length===0?true:JSON.stringify(r);
+    return (r.length===1&&r[0].flagged==='P1,P2,T1')?true:JSON.stringify(r);
   });
   await ta('two copies of an order with its own DD-254 are still one too many', async()=>{
     await reset();
@@ -11170,14 +11201,14 @@ H('186. Owner, 18 December 2026: a batch is checked for requests one DD-254 coul
     const r=await OVER(['O1','O2']);
     return (r.length===1&&r[0].flagged==='O1,O2')?true:JSON.stringify(r);
   });
-  await ta('an Issued DD-254 outside the batch counts only when all three match; a Final or solicitation does not count', async()=>{
+  await ta('an Issued DD-254 outside the batch counts, for the same order or for the prime itself; a Final or solicitation does not count', async()=>{
     await reset();
     await seed([REF('T6','SC-100','','0007'),REF('T7','SC-200','','0007'),REF('T8','SC-400','','0007'),
                 REF('TI','SC-100','','0007',{status:'Issued'}),REF('PI','SC-200','','',{status:'Issued'}),
                 REF('TF','SC-400','','0007',{status:'Issued',stage:'final'}),REF('TS','SC-400','','0007',{status:'Issued',stage:'sol'})],
       [ORD(PR,'0007','prime')]);
     const r=await OVER(['T6','T7','T8']);
-    return (r.length===1&&r[0].flagged==='T6'&&r[0].issued==='TI')?true:JSON.stringify(r);
+    return (r.length===2&&r[0].flagged==='T6'&&r[0].issued==='TI'&&r[1].flagged==='T7'&&r[1].issued==='PI')?true:JSON.stringify(r);
   });
   await ta('cancelled requests are never flagged', async()=>{
     await reset();
@@ -11187,17 +11218,26 @@ H('186. Owner, 18 December 2026: a batch is checked for requests one DD-254 coul
   });
   await ta('batching opens the check: one is kept, the other ticked, and only the ticked one is cancelled with its reason', async()=>{
     await reset();
-    await seed([REF('T1','SC-100','','0007'),REF('T2','SC-100','','0007'),REF('P1','SC-100','','')],[ORD(PR,'0007','prime')]);
+    await seed([REF('T1','SC-100','','0007'),REF('T2','SC-100','','0007'),REF('P1','SC-300','','')],[ORD(PR,'0007','prime')]);
     const seen=await BATCH(['T1','T2','P1'],ov=>ov.querySelector('#ovOk').click());
     const kept=((seen&&seen.keep.filter(x=>/\*$/.test(x))[0])||'').replace('Keep Request ','').replace('*',''), gone=kept==='T1'?'T2':'T1';
     const k=await GET(kept||'T1'), g=await GET(gone), p=await GET('P1');
     const aud=E("audAll()").filter(x=>JSON.stringify(x).indexOf('Request '+gone)>=0).map(x=>x.action);
-    return (seen&&/Prime contract W91CRB-26-C-0042/.test(seen.text)&&/subcontract SC-100 · task order 0007 · Draft/.test(seen.text)
-         &&seen.keep.length===2&&seen.cancel.length===2&&/no task order · Draftneeds its own/.test(seen.text)
+    return (seen&&/Prime contract W91CRB-26-C-0042/.test(seen.text)&&/subcontract SC-100 · task order 0007, under the prime.s DD-254 · Draft/.test(seen.text)
+         &&seen.keep.length===2&&seen.cancel.length===2&&/the prime contract itself · Draftneeds its own/.test(seen.text)
          &&k.status==='Draft'&&p.status==='Draft'&&g.status==='Cancelled'
          &&g.cancel.reason==='Not needed: covered by “Request '+kept+'” (prime contract W91CRB-26-C-0042, same subcontract SC-100, same task order 0007). Found by the batch check.'
          &&g.cancel.from==='Draft'&&aud.indexOf('cancelled')>=0&&/1 request cancelled/.test(String(E("window.__A"))))
       ?true:JSON.stringify({seen,k:k.status,g:g.status,p:p.status,c:g.cancel,aud,a:E("window.__A")});
+  });
+  await ta('the request for the prime itself is kept by default, and the order cancelled says it runs under the prime\u2019s DD-254', async()=>{
+    await reset();
+    await seed([REF('T1','','RFP-1','0007',{stage:'sol'}),REF('T2','','RFP-1','0008',{stage:'sol'}),REF('P1','','RFP-1','',{stage:'sol'})]);
+    const seen=await BATCH(['T1','T2','P1'],ov=>ov.querySelector('#ovOk').click());
+    const a=await GET('T1'), b=await GET('T2'), p=await GET('P1');
+    return (seen&&seen.keep.indexOf('Keep Request P1*')>=0&&p.status==='Draft'&&a.status==='Cancelled'&&b.status==='Cancelled'
+      &&b.cancel.reason==='Not needed: covered by “Request P1” (prime contract '+PR+', same solicitation RFP-1, task order 0008 runs under the prime’s DD-254). Found by the batch check.')
+      ?true:JSON.stringify({seen,a:a.cancel,b:b.cancel,p:p.status});
   });
   await ta('keeping a different request swaps the tick, and the kept one is never cancelled', async()=>{
     await reset();

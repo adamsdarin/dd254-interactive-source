@@ -1,3 +1,25 @@
+## v3.5.2 — 22 December 2026
+
+Tool version 2.194. The batch check finds task orders that run under the same
+prime contract's DD-254.
+
+- **Fixed: two task orders under one prime's DD-254 were not flagged.** v3.5.1
+  matched requests only when their task order numbers were the same, so a
+  batch of solicitations for orders 0007 and 0008 under one prime contract,
+  on one solicitation number, drew no warning. The type of DD-254 was never
+  the cause. Requests are now flagged when they share the prime contract
+  (Item 2a) and the subcontract (2b) or solicitation (2c) number, and are
+  either for the same task order or both run under the prime's DD-254.
+- Different subcontract or solicitation numbers are still not flagged. A task
+  order with its own DD-254, by its coverage on the template screen or by the
+  box beside Item 2 on the form, is matched only with the same order. N/A in
+  2b is not a shared number, so it still needs the same task order. A request
+  for the prime contract itself now counts as the prime's DD-254, and is kept
+  by default. A Final is left out of the check. The cancel reason says when
+  an order runs under the prime's DD-254.
+
+1896 assertions pass; both builds pass the native-browser smoke test.
+
 ## v3.5.1 — 21 December 2026
 
 Tool version 2.193. The office chooses which contacts must be recorded before

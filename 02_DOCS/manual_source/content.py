@@ -1,10 +1,13 @@
 # -*- coding: utf-8 -*-
 TITLE="DD-254 Interactive — User Manual"
 SUB="Preparing, validating, issuing and tracking DD Form 254"
-VER="DD254 Interactive v3.5.1 (tool version 2.193)"
+VER="DD254 Interactive v3.5.2 (tool version 2.194)"
 
 DOC = [
-("h1","DD254 Interactive v3.5.1 changes"),
+("h1","DD254 Interactive v3.5.2 changes"),
+("b","<b>Fixed: the batch check finds task orders under the same prime\u2019s DD-254.</b> Two requests are flagged when they have the same prime contract (Item 2a) and the same subcontract number (Item 2b) or solicitation number (Item 2c), and they are either for the same task order or both run under the prime contract\u2019s DD-254. In v3.5.1 the task order numbers had to be the same, so two different orders under one prime were missed. This applies to Solicitations and Originals alike."),
+("n","Requests with different subcontract or solicitation numbers are still not flagged. A task order with its own DD-254 \u2014 set on the template screen, or by the box beside Item 2 \u2014 is matched only with the same order. N/A in Item 2b is not a shared number. A request for the prime contract itself counts as the prime\u2019s DD-254 and is the one kept by default. A Final is left out."),
+("h2","DD254 Interactive v3.5.1 changes"),
 ("b","<b>New: you choose which contacts must be recorded before issuing.</b> <b>Settings</b> has a <b>Contacts required before issuing</b> card with five tick boxes: the requestor, the Item 7 FSO, the Item 8 FSO of each performance location, the cognizant security office, and Block 18f. A missing address stops an issue, alone or in bulk, only for a contact that is ticked. <b>The Item 8 FSO starts unticked</b>, because the DD Form 254 does not ask for one; the other four start ticked, as before."),
 ("n","A contact you do not require is still mentioned: the issuance window names it under <b>No address recorded</b>, and the audit log records that the DD-254 was issued without it. Every address that is recorded still goes on the e-mail\u2019s <b>To</b> line. See 2.5 and 3.13."),
 ("b","<b>Changed: the batch check matches all three numbers.</b> Requests in a batch are flagged only when they have the same prime contract (Item 2a), the same task order number, and the same subcontract number (Item 2b) or solicitation number (Item 2c). Before, sharing a prime contract could be enough. A request for the prime contract itself is no longer flagged with a task order under it, and the order coverage set on the template screen no longer matters."),
