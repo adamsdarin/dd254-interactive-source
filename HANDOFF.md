@@ -1,8 +1,33 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-12-21 by Claude
+Last updated: 2026-12-22 by Claude
 
-**Latest published release: v3.5.1 (Tool 2.193): contacts required before
+**Latest published release: v3.5.2 (Tool 2.194): the batch check finds
+task orders under the same prime's DD-254**, build 205f0d90 (demo bdcfcc5b),
+published 2026-12-22 by Claude. Release commit 5add860 (branch
+`release/v3.5.2`, `verify` run 51067566762 passed); main fast-forwarded;
+SSH-signed tag v3.5.2 (GitHub: verified); `verify` on main 51071289750 and
+on the tag 51071300656 passed; release workflow run 51071300643 passed. From a
+fresh download: 12/12 checksums; both HTML files and the manual
+byte-identical; attestation (refs/tags/v3.5.2) verifies for both; no
+`__pycache__` in the kit. Live demo dd254-interactive 6b644e5, served by
+Pages (sha256 bdcfcc5b...). Owner, 21 December 2026, after v3.5.1: four
+solicitations, two of them task orders under one prime's DD-254, drew no
+warning ("Did the batching logic regarding cross-checking only get applied to
+one type of 254?"). It was not the type: v3.5.1 required the same task order
+number. Chosen: the subcontract or solicitation number must still match; the
+task orders may differ when both run under the prime's DD-254. An order with
+its own DD-254 (coverage on the template screen, or `iStandalone` on the
+record) matches only the same order; N/A in 2b still needs the same order; a
+request for the prime itself counts as the prime's DD-254 and is kept by
+default; a Final is left out. `dashOverlapWhy`, `dashOverlapOwnOrders`, `own`
+in `dashOverlapNums`. Section 186 now 21 tests (7 fail on v3.5.1), including
+four Solicitations and four Originals made through the create window. Full
+suite **1896/0** on the stamped build. axe-core 4.10.3: 0 WCAG violations in
+64 states. Generate the SBOM after the rebuild kit manifest: it reads its
+hashes from there.
+
+**Previous release: v3.5.1 (Tool 2.193): contacts required before
 issuing are a setting, and the batch check matches all three numbers**, build
 52c0389f (demo 1d93e8d2), published 2026-12-21 by Claude. Release commit
 d167c0f (branch `release/v3.5.1`, `verify` run 50842179690 passed); main
@@ -26,7 +51,7 @@ fail on v3.5.0) and 186 (rewritten, 16). Full suite **1891/0** on the stamped
 build. axe-core 4.10.3: 0 WCAG violations in 64 states. The ISSM brief's
 stated size is now 2.0 MB (the documentation gate checks it).
 
-**Previous release: v3.5.0 (Tool 2.192): the batch check, one
+**Earlier release: v3.5.0 (Tool 2.192): the batch check, one
 DD-254 per prime contract, and a stop on an old action date**, build
 c3e483a4 (demo 90d48cd7), published 2026-12-18 by Claude. Release commit
 e182adb (branch `release/v3.5.0`, `verify` run 50326893774 passed); main
