@@ -198,6 +198,15 @@ What v3.2.3 changes (detail in the CHANGELOG,
     location, back to the dashboard, Facility opened: the location is still
     in the library, and still there after a page reload.
 
+**UI/UX review only (2026-12-12, Codex):** the owner asked for an assessment,
+not implementation. It covered v3.2.2 (source, earlier UX evidence and isolated
+DOM checks); nothing in the application or build changed. The review and a
+follow-up prompt are kept outside this repository. Its priorities: Checks drawer
+focus and jumps, Settings focus and radio groups, field-error associations, a real
+Review & Export surface, hidden selection scope, and accurate lifecycle and
+progress wording. Not yet compared with v3.2.3 or later. The UX-6, UX-10 and UX-11
+decisions remain deferred.
+
 **Previous release: v3.2.2 (Tool 2.187): "Reference Item 11(m):"
 headings count, {contract-order} and an AND/comma setting, Item 13 rules by
 Item 1a level, 18f from a template on a copy**, build ef0f9ca4 (demo
