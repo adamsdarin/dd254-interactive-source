@@ -1,6 +1,11 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-12-22 by Claude
+Last updated: 2026-12-29 by Maintainer
+
+**Unreleased, branch `docs/manual-walkthrough-and-repositories`:** manual only.
+New 2.6 to 2.8 (repositories, what each feeds, set-up order, the process) and
+3.19 (batches); library count and section references corrected. The published
+v3.5.2 manual is unchanged; these go out with the next release.
 
 **Latest published release: v3.5.2 (Tool 2.194): the batch check finds
 task orders under the same prime's DD-254**, build 205f0d90 (demo bdcfcc5b),
