@@ -1,14 +1,14 @@
 # Build facts — generated, do not hand-edit
 
-Produced by `01_TOOL/make_build_facts.py` on 2026-12-22.
+Produced by `01_TOOL/make_build_facts.py` on 2026-12-29.
 The documents stream reads this instead of asking for numbers.
 
 | | |
 |---|---|
-| **File** | `DD254_Interactive_v3.5.2.HTM` |
-| **Tool version** | `2.194` |
+| **File** | `DD254_Interactive_v3.5.3.HTM` |
+| **Tool version** | `2.195` |
 | **Size** | 2,048,580 bytes |
-| **SHA-256** | `205f0d90cd09b810987a3793ec45aad18b3b60d0287366c9f00e5bcc6069a6e0` |
+| **SHA-256** | `3693631ec49435ab63783084b1d5dc7289094f048adc327508aa121f28e2be21` |
 | **Regression assertions** | 1896 |
 
 ## Component split

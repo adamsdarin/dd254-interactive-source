@@ -1,3 +1,45 @@
+## v3.5.3 — 29 December 2026
+
+Tool version 2.195. The User Manual explains the whole process, what each
+repository is for and what it feeds, and how to work with batches. It has a new
+design, and a review against the tool and the DD Form 254 Instructions
+corrected it. The tool itself is unchanged except for its version number.
+
+- **New in the manual: the repositories (2.6 and 2.7).** What each of the ten
+  is for, what it feeds on the form and in the other repositories, and the
+  order to set them up.
+- **New in the manual: the process, start to finish (2.8).** Eleven steps from
+  the request to issuing and backing up, then what to do when a solicitation
+  is awarded, the requirements change, the contract ends or the request is
+  withdrawn.
+- **New in the manual: working with batches (3.19).** Making, holding,
+  releasing, issuing and breaking up a batch, and how the batch check decides
+  that one DD-254 may cover several requests.
+- **Changed: the manual's design.** Linked contents, an index of the dashboard
+  and form sections, a map of the repositories and a numbered path through the
+  process. Earlier release notes are at the back. Lists number from 1 in each
+  section.
+- **Corrected: who receives the issuance e-mail (3.13, 3.18, 4.13).** The
+  requestor, the cognizant security office and a ticked Block 18f are on To. A
+  manager supplied by a template is always on CC.
+- **Corrected: batches.** A batch hold does not reach a Revision or Final, and
+  **Select** adds to what is already ticked.
+- **Corrected: the form.** When Item 2a may say Multiple Contracts; that Item
+  12 routing is required; when Item 15 applies to SAP work; that signing 17h
+  fills in the date in 17i; and that the GCA must also approve before 10e(1) or
+  10f is subcontracted.
+- **Corrected: templates.** What **Insert all of this template** overwrites, when
+  a saved location is updated from a form, when Standard Language can return,
+  and that a shared template file can hold contract details and contacts.
+- **Corrected: Settings (2.5).** All 19 settings are listed, by the names the
+  tool uses. Eight were missing.
+- **Corrected: libraries.** The manual counted nine repositories and left out
+  Requesters; there are ten. Requesters has no spreadsheet export and is not
+  in a shared template file. Four section references pointed to the wrong
+  place.
+
+1896 assertions pass; both builds pass the native-browser smoke test.
+
 ## v3.5.2 — 22 December 2026
 
 Tool version 2.194. The batch check finds task orders that run under the same

@@ -2,10 +2,10 @@
 
 Last updated: 2026-12-29 by Maintainer
 
-**Unreleased, branch `docs/manual-walkthrough-and-repositories`:** manual only.
-New 2.6 to 2.8 (repositories, what each feeds, set-up order, the process) and
-3.19 (batches); library count and section references corrected. The published
-v3.5.2 manual is unchanged; these go out with the next release.
+**Prepared: v3.5.3 (Tool 2.195), branch `release/v3.5.3`.** Manual only: the
+repositories, the process, batches, a new design and corrections from a review
+against the build. Tool defects the review found are under Limits in
+`02_DOCS/RELEASE_ASSESSMENT_v3.5.3.md`; none is fixed yet.
 
 **Latest published release: v3.5.2 (Tool 2.194): the batch check finds
 task orders under the same prime's DD-254**, build 205f0d90 (demo bdcfcc5b),

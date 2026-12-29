@@ -12,6 +12,9 @@ The manual is generated, not hand-edited. To change it:
        pip install reportlab
        python3 build.py
 
+   Build on Windows: the layout uses Bahnschrift, which ships with it. Anywhere
+   else, or with `--fallback`, the standard PDF fonts are used. `--verbose`
+   prints how full each page is.
    It writes `DD254_User_Manual.pdf` beside the scripts. Copy that file unchanged to
    `../DD254_Interactive_User_Manual.pdf`, then run
    `python .github/scripts/check_documentation.py` from the repository root.
@@ -26,9 +29,14 @@ The manual is generated, not hand-edited. To change it:
   `→` renders as a black box. Write "Templates, then Full Backup" instead.
   After building, check: any character above U+2122 in the extracted text is
   a problem.
-- Numbered lists restart at each `h1`.
-- Sections flow continuously; a thin rule separates them. Headings carry
-  `keepWithNext` so they cannot strand at the foot of a page.
+- A numbered list ends at any heading, paragraph, bullet or table, and runs on
+  through a callout. A list of one prints as a bullet.
+- The current release's notes share page 2 with the contents. Keep them to
+  about four short bullets; the build stops if they do not fit.
+- The map in 2.6 is drawn from rows in `links()` in `build.py`. Change it with
+  the tables beneath it. The process table in 2.8 breaks after step 6.
+- Sections flow continuously, except 2.8, which starts a page. A heading always
+  stays with the text that follows it.
 
 ## Verify before shipping
 
