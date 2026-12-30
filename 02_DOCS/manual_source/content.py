@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 TITLE="DD-254 Interactive — User Manual"
 SUB="Preparing, validating, issuing and tracking DD Form 254"
-VER="DD254 Interactive v3.6.1 (tool version 2.197)"
+VER="DD254 Interactive v3.6.2 (tool version 2.198)"
 
 DOC = [
-("h1","DD254 Interactive v3.6.1 changes"),
+("h1","DD254 Interactive v3.6.2 changes"),
 ("b","<b>Corrected: Item 15 on SAP work.</b> With 10f ticked and Item 15 No, the tool now warns instead of reporting an error. Item 15 is Yes for a carve-out. If DCSA keeps cognizance of the SAP, say so in Item 13 (4.10)."),
-("b","<b>Corrected: three SAP rules.</b> The collateral rule is for an acknowledged SAP. Whether a SAP addendum must be classified is shown as a conflict: DoDM 5205.07 10.1.c says a classified addendum may supplement the form, and DoDI 5205.11 5.5.b says a standardized classified addendum will detail all SAP protocols. Ask the PSM or PSO. The hold on SAP access until a subcontractor signs cites its own paragraph, and no longer covers all classified access."),
-("b","<b>What to check.</b> The built-in 10f wording for Item 13 changed to match. Wording already in a DD-254, and a 10f entry you edited yourself, keep the old text."),
+("b","<b>Corrected: three SAP rules.</b> The collateral rule is for an acknowledged SAP. Whether a SAP addendum must be classified is shown as a conflict: DoDM 5205.07 10.1.c says a classified addendum may supplement the form; DoDI 5205.11 5.5.b says one will detail all SAP protocols. Ask the PSM or PSO. The hold until a subcontractor signs now covers SAP access, not all classified access."),
+("b","<b>What to check.</b> The built-in 10f wording for Item 13 changed to match. Wording already in a DD-254, or that you edited, keeps the old text."),
+("b","<b>Fixed: dark theme.</b> The classification banner on a new DD-254 can now be read."),
 ("h2","DD254 Interactive v3.6.0 changes"),
 ("b","<b>New: several task orders on one DD-254.</b> Press <b>+ Add another task order</b> when you create it, with the pencil, or on the form. Item 13 names every order. See 4.5."),
 ("b","<b>New: one DD-254, not two.</b> The create dialog offers to add an order to a DD-254 you already have. The batch check is the second check. See 3.18 and 3.19."),

@@ -1,6 +1,6 @@
 # DD254 Interactive — brief for the ISSM
 
-DD254 Interactive v3.6.1 / Tool v2.197. Two pages, for the officer deciding
+DD254 Interactive v3.6.2 / Tool v2.198. Two pages, for the officer deciding
 whether this file may be opened on a managed workstation.
 
 The longer [security fact sheet](DD254_Tool_Security_Fact_Sheet.md) is written
@@ -100,12 +100,12 @@ the Government form.
   themes and twenty dialogs, with no violations left, and checked keyboard
   operation by hand. For v3.6.0 the rules were run again over the screens that
   changed. They found nothing in the new controls, and one fault that v3.5.3
-  also has: in the dark theme the classification banner on the form has too
-  little contrast. v3.6.1 changes only wording and one validation rule, not
-  the interface, so those checks were not repeated. Automated rules cover only part of WCAG, and no
-  screen-reader test was made, so this is a developer's statement about the
-  code, not a conformance report. The PDF reports are untagged; each has an
-  HTML edition for assistive technology.
+  also had: in the dark theme the classification banner on a new DD-254 had
+  too little contrast. v3.6.2 corrects it, and the rules were run again on
+  that screen in both themes with no violations left. Automated rules cover
+  only part of WCAG, and no screen-reader test was made, so this is a
+  developer's statement about the code, not a conformance report. The PDF
+  reports are untagged; each has an HTML edition for assistive technology.
 - **Classified handling.** The tool supports UNCLASSIFIED and CUI entries only.
   A classified DD Form 254 must be prepared on an approved system. The tool says
   so on the form itself and cannot enforce it.

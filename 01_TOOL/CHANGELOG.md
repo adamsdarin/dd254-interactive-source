@@ -1,3 +1,14 @@
+## v3.6.2 — 30 December 2026
+
+Tool version 2.198. One fix to the dark theme. v3.6.1 was not published on its
+own, so this release also brings the SAP corrections listed under it below.
+
+- **Fixed: the classification banner on a new DD-254 in the dark theme.** The
+  word UNCLASSIFIED, at the top and bottom of the form, was white on light
+  green, too faint to read easily, until the marking was changed or a saved
+  DD-254 was opened. It is now white on dark green from the start, as
+  everywhere else. Only the color was wrong. The light theme is unchanged.
+
 ## v3.6.1 — 30 December 2026
 
 Tool version 2.197. Four SAP rules said more than the authority they cite. Each

@@ -11658,6 +11658,23 @@ H('190. A batch hold reaches Revisions, Select starts clean, and a distribution 
   E("DASH.selected.clear();"); await wipe(); await E("dashRenderCards()");
 }
 
+H('192. The classification banner is readable before anything is marked, in both themes');
+/* A new DD-254 has nothing saved in it, so updateBanner has not run when it
+   first opens and the stylesheet's own color shows. That color followed the
+   theme: in dark it was a light green under white text, 1.82 to 1. */
+{
+  const css=fs.readFileSync('dd254.htm','utf8');
+  const rule=(css.match(/\.cls-banner\{[^}]*\}/)||[''])[0];
+  const bg=(rule.match(/background:(#[0-9a-f]{6})\b/i)||[])[1]||'', fg=(rule.match(/[;{]color:(#[0-9a-f]{3,6})\b/i)||[])[1]||'';
+  const lum=h=>{ h=h.slice(1); if(h.length===3) h=h.replace(/./g,'$&$&');
+    const v=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).map(x=>x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4));
+    return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2]; };
+  const ratio=(a,b)=>{ const x=lum(a), y=lum(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); };
+  t('the banner starts in a fixed color, not one the theme can lighten, and white text on it reads at 4.5 to 1 or better', ()=>
+    !bg||!fg ? 'the banner has no fixed color of its own: '+rule.slice(0,90) : ratio(bg,fg)>=4.5 ? true : ratio(bg,fg).toFixed(2)+' to 1');
+  t('it is the color the banner takes once a DD-254 is marked UNCLASSIFIED, so it does not change on opening', ()=>
+    String(w.updateBanner||E('updateBanner')).indexOf("b.textContent='UNCLASSIFIED';b.style.background='"+bg+"'")>0 ? true : 'updateBanner paints another color than '+(bg||'(none)'));
+}
 H('185. Owner, 17 December 2026: the tool’s own type-ahead on every type-to-pick field, and a No 18f box on templates');
 /* "if I typed in A, it would bring up everyone that had A in their email
    address, and I could just select that. The same thing with the drop-down

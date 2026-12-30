@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-30 by Maintainer
 
+**Being released: v3.6.2 (Tool 2.198), branch `fix/banner-dark-theme`.** On top
+of v3.6.1 (02e938d, four SAP rules), which was not published on its own.
+`.cls-banner` has a fixed color: a new DD-254 shows it before `updateBanner` runs.
+
 **Latest published release: v3.6.0 (Tool 2.196): several task orders on one
 DD-254, and three fixes**, build fdcc313d (demo 889440f3), published
 2026-12-30. Release commit 0c29b28 (branch `feature/several-task-orders`,
@@ -58,10 +62,8 @@ a stopped agent hangs on a hidden passphrase prompt. Never type a passphrase.
 
 ## Next
 
-0. Dark theme: the form's classification banner is white on light green (1.82
-   to 1); also in v3.5.3. And four tool defects found while reviewing the manual, listed under Limits in
-   `02_DOCS/RELEASE_ASSESSMENT_v3.6.0.md`. The owner has not yet said which to
-   take. The manual describes today's behavior, so change it too.
+0. Open tool defects: the Limits in `02_DOCS/RELEASE_ASSESSMENT_v3.6.2.md`. The
+   manual describes today's behavior, so change it too.
 1. Validate the received-DD 254 import against a sanitized, Acrobat-saved DD
    Form 254 from the owner when one is available.
 2. v1.16 closed as planned (owner, 2026-09-15): 3.1 shipped in v1.16.0; 3.3

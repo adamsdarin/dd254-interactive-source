@@ -1,4 +1,4 @@
-BUILD_SHA256 5701f646197a7ff125ba5a2712eb417b13e9810fd3bbfb14903b2d0e730f6de6
+BUILD_SHA256 845f4d959f02ae132a59224ed33c6a57e4cc34da8bf87b3e90f2db65c3a3685e
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1905,6 +1905,10 @@ BUILD_SHA256 5701f646197a7ff125ba5a2712eb417b13e9810fd3bbfb14903b2d0e730f6de6
   PASS  unticking the blank row records the others, and Skip still works with a blank row
   PASS  the bulk window does the same: one blank row holds the whole group until it is dealt with
 
+### 192. The classification banner is readable before anything is marked, in both themes
+  PASS  the banner starts in a fixed color, not one the theme can lighten, and white text on it reads at 4.5 to 1 or better
+  PASS  it is the color the banner takes once a DD-254 is marked UNCLASSIFIED, so it does not change on opening
+
 ### 185. Owner, 17 December 2026: the tool’s own type-ahead on every type-to-pick field, and a No 18f box on templates
   PASS  the CAGE search opens on a click with every facility, and narrows to CAGEs containing what is typed
   PASS  picking a CAGE with the keyboard fills Items 6a and 6b, as a native pick did
@@ -2333,5 +2337,5 @@ BUILD_SHA256 5701f646197a7ff125ba5a2712eb417b13e9810fd3bbfb14903b2d0e730f6de6
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1934   FAIL 0
+  PASS 1936   FAIL 0
 ================================
