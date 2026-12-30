@@ -2,35 +2,27 @@
 
 Last updated: 2026-12-30 by Maintainer
 
-**Being released: v3.6.2 (Tool 2.198), branch `fix/banner-dark-theme`.** On top
-of v3.6.1 (02e938d, four SAP rules), which was not published on its own.
-`.cls-banner` has a fixed color: a new DD-254 shows it before `updateBanner` runs.
-
-**Latest published release: v3.6.0 (Tool 2.196): several task orders on one
-DD-254, and three fixes**, build fdcc313d (demo 889440f3), published
-2026-12-30. Release commit 0c29b28 (branch `feature/several-task-orders`,
-`verify` run 52758487104 passed); main fast-forwarded; SSH-signed tag v3.6.0
-(GitHub: verified); `verify` on main 52760600979 and on the tag 52760690763
-passed; release workflow run 52760690620 passed. From a fresh download: 12/12
-checksums; both HTML files and the manual byte-identical; attestation
-(refs/tags/v3.6.0) verifies for both; no `__pycache__` in the kit. Live demo
-dd254-interactive 6d362ba, served by Pages (sha256 889440f3...). Owner, 29
-December 2026: "I don't want the copy to spawn, I want the text up here in Block
-13", so an Issued DD-254 is added to in place, never revised for this. Further
-orders are in the new field `iEffortMore`; everything reads them through
-`ordList`. The batch check is the second check. Owner, 30 December 2026: "make
-the three fixes, then merge and cut the release": a batch hold reaches open
-Revisions and Finals (`dashBatchHeldIn`), Select clears earlier ticks, and a
-ticked distribution row must say who (`dashDistBlank`). Full suite **1927/0**,
-sections 189 and 190 new. Tests must wait for a dialog, not for a fixed time.
-`browser_smoke.js` has no overall time limit: beside other heavy jobs it once
-hung; run it alone and it takes 9 seconds.
+**Latest published release: v3.6.2 (Tool 2.198): a readable dark-theme banner,
+and four SAP rules corrected**, build 845f4d95 (demo 4cfe634e), published
+2026-12-30. Release commit d82ea66 (branch `fix/banner-dark-theme`, `verify` run
+52781113092 passed); main fast-forwarded; SSH-signed tag v3.6.2 (GitHub:
+verified); `verify` on main 52786513193 and on the tag 52786597247 passed;
+release workflow run 52786597428 passed. From a fresh download: 12/12 checksums;
+both HTML files and the manual byte-identical; attestation (refs/tags/v3.6.2)
+verifies for both; no `__pycache__` in the kit. Live demo dd254-interactive
+db01cbd, served by Pages (sha256 4cfe634e...). Owner, 30 December 2026: "put it
+on v3.6.1 and release". v3.6.1 (02e938d, the SAP rules) and v3.5.4 (the same
+rules on v3.5.3, local branch `fix/sap-rule-citations`) were never published on
+their own. `.cls-banner` has a fixed color, because a new DD-254 shows it before
+`updateBanner` runs. 10f with Item 15 at No is now a warning, not an error. Full
+suite **1936/0**; section 191 is the SAP rules, 192 the banner.
+`browser_smoke.js` has no overall time limit: run it with nothing heavy beside it.
 
 The manual builds on Windows, for its font; see
 `02_DOCS/manual_source/README.md`. Its wording on what binds contractors (3.14)
 is pinned by a test: change both or neither.
 
-Release notes for v3.5.3 and earlier: HANDOFF-archive.md.
+Release notes for v3.6.0 and earlier: HANDOFF-archive.md.
 Owner's-call items they record are also listed under Limits in each release assessment in `02_DOCS/`.
 
 ## Current State
@@ -66,6 +58,8 @@ a stopped agent hangs on a hidden passphrase prompt. Never type a passphrase.
    manual describes today's behavior, so change it too.
 1. Validate the received-DD 254 import against a sanitized, Acrobat-saved DD
    Form 254 from the owner when one is available.
+   Two possible faults, read in the source, not confirmed: Items 1a and 1b may
+   be stored as codes (2, not SECRET), and "</xfa:datasets" may close on a new line.
 2. v1.16 closed as planned (owner, 2026-09-15): 3.1 shipped in v1.16.0; 3.3
    (signer readiness, non-XFA investigation) dropped; 3.4 (NCCS view) out of scope;
    3.5 (generated rule catalog, authority baseline date) skipped. Do not build them

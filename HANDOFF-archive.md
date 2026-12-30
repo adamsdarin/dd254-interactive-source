@@ -4,6 +4,30 @@ Moved verbatim from HANDOFF.md on 2026-09-19 (size cap). Newest first.
 
 # Moved 2026-12-30 (size cap)
 
+Moved word for word from HANDOFF.md when v3.6.2 was published.
+
+**Latest published release: v3.6.0 (Tool 2.196): several task orders on one
+DD-254, and three fixes**, build fdcc313d (demo 889440f3), published
+2026-12-30. Release commit 0c29b28 (branch `feature/several-task-orders`,
+`verify` run 52758487104 passed); main fast-forwarded; SSH-signed tag v3.6.0
+(GitHub: verified); `verify` on main 52760600979 and on the tag 52760690763
+passed; release workflow run 52760690620 passed. From a fresh download: 12/12
+checksums; both HTML files and the manual byte-identical; attestation
+(refs/tags/v3.6.0) verifies for both; no `__pycache__` in the kit. Live demo
+dd254-interactive 6d362ba, served by Pages (sha256 889440f3...). Owner, 29
+December 2026: "I don't want the copy to spawn, I want the text up here in Block
+13", so an Issued DD-254 is added to in place, never revised for this. Further
+orders are in the new field `iEffortMore`; everything reads them through
+`ordList`. The batch check is the second check. Owner, 30 December 2026: "make
+the three fixes, then merge and cut the release": a batch hold reaches open
+Revisions and Finals (`dashBatchHeldIn`), Select clears earlier ticks, and a
+ticked distribution row must say who (`dashDistBlank`). Full suite **1927/0**,
+sections 189 and 190 new. Tests must wait for a dialog, not for a fixed time.
+`browser_smoke.js` has no overall time limit: beside other heavy jobs it once
+hung; run it alone and it takes 9 seconds.
+
+# Moved 2026-12-30 (size cap, v3.6.0)
+
 Moved word for word from HANDOFF.md when v3.6.0 was published.
 
 **Latest published release: v3.5.3 (Tool 2.195): the manual explains the
