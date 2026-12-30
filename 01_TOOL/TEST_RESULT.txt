@@ -1,4 +1,4 @@
-BUILD_SHA256 fdcc313d6affb06fbdd09a7c42db92b336d847f2b0a2049cd223aeced6747b50
+BUILD_SHA256 5701f646197a7ff125ba5a2712eb417b13e9810fd3bbfb14903b2d0e730f6de6
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -313,7 +313,7 @@ BUILD_SHA256 fdcc313d6affb06fbdd09a7c42db92b336d847f2b0a2049cd223aeced6747b50
 ### 24. Item 10 — access requirements
   PASS  CNWDI requires Restricted Data
   PASS  clicking the real 10c tile auto-checks 10b, not just the validation rule that assumes it
-  PASS  SAP forces Item 14 YES and Item 15
+  PASS  SAP forces Item 14 YES, and asks who inspects when Item 15 is No
   PASS  SCI requires the Senior Intelligence Officer in Item 15
   PASS  10k Other requires the specify field
   PASS  11h COMSEC account requires 10a
@@ -1813,6 +1813,15 @@ BUILD_SHA256 fdcc313d6affb06fbdd09a7c42db92b336d847f2b0a2049cd223aeced6747b50
   PASS  lowering a template’s Item 1a drops a 1b it can no longer carry, and recolours the row
   PASS  the spreadsheets carry Items 1a and 1b, and keep variants of one name apart
 
+### 191. Owner, 29 December 2026: four SAP rules say what their authority says
+  PASS  a SAP DD-254 where DCSA keeps cognizance is not blocked on Item 15
+  PASS  a carve-out marked Yes raises nothing about who inspects
+  PASS  SCI still requires Item 15, with or without SAP
+  PASS  the worksheet limits the collateral rule to an acknowledged SAP
+  PASS  the addendum is required, and whether it is classified is shown as a conflict
+  PASS  the signature is cited to 10.1.d and SAP access to 13.2.a.(4)
+  PASS  nothing says 10.1.d withholds classified access until the subcontractor signs
+
 ### 188. Owner, 21 December 2026: the office chooses which contacts must be recorded before issuing
   PASS  THE REPORT: bulk issue goes through with no address for an Item 8 FSO, and says so without stopping
   PASS  issuing one at a time follows the same rule
@@ -2324,5 +2333,5 @@ BUILD_SHA256 fdcc313d6affb06fbdd09a7c42db92b336d847f2b0a2049cd223aeced6747b50
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1927   FAIL 0
+  PASS 1934   FAIL 0
 ================================

@@ -1,3 +1,37 @@
+## v3.6.1 — 30 December 2026
+
+Tool version 2.197. Four SAP rules said more than the authority they cite. Each
+was read against the DD Form 254 Instructions (updated 11 July 2025) and DoDM
+5205.07 (17 January 2025), and the addendum also against DoDI 5205.11
+(12 September 2024). Each now says what the text says.
+
+- **Corrected: Item 15 with 10f (SAP).** Item 15 at No was always an error. The
+  instructions want Item 15 at Yes for a carve-out, and a note in Item 13 if
+  DCSA keeps cognizance of the SAP (Item 10f(4) and (5)). It is now a warning
+  that names both cases. SCI (10e(1)) still requires Item 15.
+- **Corrected: collateral information in a SAP contract.** The rule to list it
+  on the form or get PSM or PSO approval is for an acknowledged SAP (paragraph
+  4.4.d). The box and the worksheet applied it to every SAP.
+- **Corrected: the subcontractor's signature.** Paragraph 10.1.d says the
+  subcontractor must sign. It does not say before any classified access. The
+  advice to hold SAP access until you have the signature stays, now cited to
+  paragraph 13.2.a.(4): a contractor nominee needs a valid and current DD Form
+  254.
+- **Corrected: the SAP addendum.** It is required (DoDM 5205.07 10.1.a.(1)) and
+  lists the PIDs and the period of performance (10.1.c.(1)). Whether it must be
+  classified is now shown as a conflict between two issuances: DoDM 5205.07
+  10.1.c says a classified addendum *may* supplement an unclassified or CUI
+  form, and DoDI 5205.11 5.5.b says a standardized classified addendum *will*
+  detail all SAP protocols for each contract. The 10f box, the worksheet and
+  the contracting officer's package say so and send the question to the PSM or
+  PSO. The note that split acknowledged from unacknowledged SAPs is gone.
+- **Changed: the built-in 10f wording for Item 13** follows the same two
+  corrections. Wording already in a DD-254, or edited by the user, is not changed.
+- **Rule catalog: the authority baseline is filled in.** Each of the six
+  authorities now shows its current edition and where it was checked.
+
+1934 assertions pass; both builds pass the native-browser smoke test.
+
 ## v3.6.0 — 30 December 2026
 
 Tool version 2.196. One DD-254 can be for several task orders, and Item 13

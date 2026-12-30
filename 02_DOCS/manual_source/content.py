@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
 TITLE="DD-254 Interactive — User Manual"
 SUB="Preparing, validating, issuing and tracking DD Form 254"
-VER="DD254 Interactive v3.6.0 (tool version 2.196)"
+VER="DD254 Interactive v3.6.1 (tool version 2.197)"
 
 DOC = [
-("h1","DD254 Interactive v3.6.0 changes"),
+("h1","DD254 Interactive v3.6.1 changes"),
+("b","<b>Corrected: Item 15 on SAP work.</b> With 10f ticked and Item 15 No, the tool now warns instead of reporting an error. Item 15 is Yes for a carve-out. If DCSA keeps cognizance of the SAP, say so in Item 13 (4.10)."),
+("b","<b>Corrected: three SAP rules.</b> The collateral rule is for an acknowledged SAP. Whether a SAP addendum must be classified is shown as a conflict: DoDM 5205.07 10.1.c says a classified addendum may supplement the form, and DoDI 5205.11 5.5.b says a standardized classified addendum will detail all SAP protocols. Ask the PSM or PSO. The hold on SAP access until a subcontractor signs cites its own paragraph, and no longer covers all classified access."),
+("b","<b>What to check.</b> The built-in 10f wording for Item 13 changed to match. Wording already in a DD-254, and a 10f entry you edited yourself, keep the old text."),
+("h2","DD254 Interactive v3.6.0 changes"),
 ("b","<b>New: several task orders on one DD-254.</b> Press <b>+ Add another task order</b> when you create it, with the pencil, or on the form. Item 13 names every order. See 4.5."),
 ("b","<b>New: one DD-254, not two.</b> The create dialog offers to add an order to a DD-254 you already have. The batch check is the second check. See 3.18 and 3.19."),
 ("b","<b>Fixed: batches.</b> <b>Hold batch</b> now reaches open Revisions and Finals. <b>Select</b> ticks one batch and nothing else. See 3.19."),
@@ -675,7 +679,7 @@ DOC = [
 ("h2","4.8 Step 4 — Item 10, access requirements"),
 ("p","Twelve boxes: 10a COMSEC, 10b Restricted Data, 10c CNWDI, 10d FRD, 10e(1) SCI, 10e(2) non-SCI intelligence, 10f SAP, 10g NATO, 10h FGI, 10i ACCM, 10j CUI, 10k Other. The interactions the tool enforces:"),
 ("b","10c CNWDI requires 10b Restricted Data."),
-("b","10f SAP requires Item 14 to be YES. The tool also reports an error while Item 15 is No; see 4.10 if DCSA still inspects the SAP work."),
+("b","10f SAP requires Item 14 to be YES. The tool also warns while Item 15 is No, because a carve-out needs it; see 4.10."),
 ("b","10e(1) SCI requires Item 15 to name the Senior Intelligence Officer."),
 ("b","10k Other requires the specify field."),
 ("b","10a COMSEC with accountable material stored at the contractor also needs 11h. Accessed only at a government facility, it does not."),
@@ -703,7 +707,7 @@ DOC = [
 ("p","Write in plain language, be specific, and name the item you are expanding on. Every document cited here must reach the contractor. Do not copy NISPOM text in verbatim, and avoid citing internal GCA directives — extract the relevant portions as attachments."),
 ("p","The tool scans Block 13 for references and compares them against your selections. A reference to a box you have not checked is a blocking error, wherever it appears in the text — <b>10a</b>, <b>10A:</b>, <b>Ref 10a</b>, <b>Reference 10A</b> and <b>Reference Item 10(a):</b> all register. Genuine cross-references stay inert: <b>See Item 10a for guidance</b> and <b>Ref. 10a: N/A</b> raise nothing."),
 ("h3","Items 14 and 15"),
-("p","Item 14 covers requirements over and above NISPOM — YES is required for 10f, 11i and 11j, and may be required for 11f. Item 15 covers inspections by anyone other than the DCSA CSO. It is required for SCI, naming the Senior Intelligence Officer, and for SAP work where DCSA has been relieved of security cognizance. If DCSA keeps cognizance of the SAP, say so in Item 13. The tool still reports Item 15 as an error in that case; set the finding aside with that reason (4.17)."),
+("p","Item 14 covers requirements over and above NISPOM — YES is required for 10f, 11i and 11j, and may be required for 11f. Item 15 covers inspections by anyone other than the DCSA CSO. It is required for SCI, naming the Senior Intelligence Officer, and for SAP work where DCSA has been relieved of security cognizance. If DCSA keeps cognizance of the SAP, say so in Item 13. The tool warns whenever 10f is ticked and Item 15 is No, because it cannot tell which case applies; if DCSA keeps cognizance, set the warning aside with that reason (4.17)."),
 ("h2","4.11 Steps 7 and 8 — Items 16, 17 and 18"),
 ("p","Item 16 is the GCA block, 16a to 16f. The browser captures Items 17a, 17b, 17c, 17e, 17f and 17g from Certifier templates; 17d AAC is not held in a template. 17e is for subcontracts only, so clear it on a prime DD-254 if a template filled it. Sign 17h in the generated dynamic PDF; the digital signature fills in the date in 17i."),
 ("n","Neither block is enforced by the cross-checks — see 4.4. The tool lets you issue a form with both left empty, but a DD-254 is not certified until they are complete and 17h is signed."),

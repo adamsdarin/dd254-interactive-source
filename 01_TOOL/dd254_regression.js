@@ -1440,8 +1440,8 @@ t('clicking the real 10c tile auto-checks 10b, not just the validation rule that
   const ok10b=E("document.getElementById('c10b').checked")===true && E("S.c['10b']")===true;
   w.document.getElementById('cb10c').click(); // leave the form as F() found it
   return (ok10c && ok10b) ? true : {ok10c,ok10b}; });
-t('SAP forces Item 14 YES and Item 15', ()=>{ F(); C('c10f'); RUN();
-  return hasE(/Item 14: Must be YES because 10f \(SAP\)/) && hasE(/Item 15: Must be completed because 10f/); });
+t('SAP forces Item 14 YES, and asks who inspects when Item 15 is No', ()=>{ F(); C('c10f'); RUN();
+  return hasE(/Item 14: Must be YES because 10f \(SAP\)/) && !hasE(/Item 15/) && hasW(/Item 15: 10f \(SAP\) is checked and Item 15 is No/); });
 t('SCI requires the Senior Intelligence Officer in Item 15', ()=>{ F(); C('c10e1'); RUN();
   return hasE(/Item 15: Must identify Senior Intelligence Officer/); });
 t('10k Other requires the specify field', ()=>{ F(); C('c10k'); RUN();
@@ -10847,6 +10847,66 @@ H('183. Owner, 12 December 2026: Item 1a / 1b template variants, colour-coded, p
     return (r.a&&r.b&&r.plain==='L:cpff'&&r.ss==='L:cpff|S/S')?true:r;
   });
   E(home); await wipe(); await E("tplSave(TPL_CT,[])"); await E("tplSave(TPL_B13,[])");
+}
+
+H('191. Owner, 29 December 2026: four SAP rules say what their authority says');
+/* Each rule was read against the DD Form 254 Instructions (updated 11 July
+   2025) and DoDM 5205.07 (17 January 2025). Four said more than the text does. */
+{
+  const prep=()=>{ grabWindow(); E("exportPrep254();"); return String(grabbed); };
+  const co=()=>{ grabWindow(); E("exportCOPrep('prime')"); return String(grabbed); };
+  const build=fs.readFileSync('dd254.htm','utf8');
+  const shown=(id)=>w.document.getElementById(id).className.includes('show');
+
+  t('a SAP DD-254 where DCSA keeps cognizance is not blocked on Item 15', ()=>{
+    /* Instructions, Item 10f(4): Item 15 is Yes for a carve-out. 10f(5): if
+       DCSA retains cognizance, Item 13 says so. */
+    F(); C('c10f'); R('i14','yes'); V('i14text','See the SAP addendum.'); V('item13','DCSA maintains cognizance over the SAP.'); RUN();
+    const why=(w.DD254_WARNS||[]).filter(x=>/^Item 15/.test(x)).join(' ');
+    return !hasE(/Item 15/) && /carve-out/.test(why) && /Item 13/.test(why) && !shown('a15Req');
+  });
+  t('a carve-out marked Yes raises nothing about who inspects', ()=>{
+    F(); C('c10f'); R('i14','yes'); V('i14text','See the SAP addendum.'); R('i15','yes'); V('i15text','The CSO for the SAP inspects.'); RUN();
+    return !hasE(/Item 15/) && !hasW(/^Item 15/) && !/Confirm who inspects the SAP work/.test(prep());
+  });
+  t('SCI still requires Item 15, with or without SAP', ()=>{
+    F(); C('c10e1'); RUN(); const alone=hasE(/Item 15: Must identify Senior Intelligence Officer/)&&shown('a15Req');
+    C('c10f'); RUN(); const both=hasE(/Item 15: Must identify Senior Intelligence Officer/)&&shown('a15Req');
+    return (alone&&both)?true:{alone,both};
+  });
+  t('the worksheet limits the collateral rule to an acknowledged SAP', ()=>{
+    F(); C('c10f'); RUN();
+    const hit=(prep().match(/COLLATERAL INFO:[^<]*/)||[''])[0];
+    return (/If this is an acknowledged SAP/.test(hit)&&/§4\.4\.d/.test(hit))?true:hit;
+  });
+  t('the addendum is required, and whether it is classified is shown as a conflict', ()=>{
+    /* DoDM 5205.07 10.1.c: a classified addendum MAY supplement the form.
+       DoDI 5205.11 5.5.b: a standardized classified addendum WILL detail all
+       SAP protocols. Owner, 29 December 2026: identify it as a conflict. */
+    F(); C('c10f'); RUN();
+    const hit=(prep().match(/SAP ADDENDUM:[^<]*/)||[''])[0], pkg=(co().match(/SAP: Ensure a[^<]*/)||[''])[0];
+    const note=(build.match(/<span class="rn">CONFLICT: DoDM 5205\.07[^<]*/)||[''])[0];
+    const both=x=>/DoDM 5205\.07 §10\.1\.c/.test(x)&&/DoDI 5205\.11 §5\.5\.b/.test(x);
+    return (/listing the specific PIDs/.test(hit)&&/§10\.1\.a\.\(1\)/.test(hit)&&/CONFLICT/.test(hit)&&both(hit)
+      &&/in conflict/.test(pkg)&&both(pkg)&&/If it is classified, route it separately/.test(pkg)
+      &&both(note)&&/Ask the PSM or PSO/.test(note)
+      &&!/may be a separate, classified supplement/.test(build)&&!/unacknowledged/i.test(build)&&!/A classified SAP addendum/.test(build))?true:{hit,pkg,note};
+  });
+  t('the signature is cited to 10.1.d and SAP access to 13.2.a.(4)', ()=>{
+    F(); C('c10f'); C('sapFlag'); V('i7a','Beta Corp'); RUN();
+    const sheet=(prep().match(/SAP SUBCONTRACT:[^<]*/)||[''])[0], pkg=co();
+    const warn=(w.DD254_WARNS||[]).filter(x=>/^SAP subcontract/.test(x)).join(' ');
+    const lang=E("TPL_DEFAULTS['10f'].text");
+    const ok=x=>/§10\.1\.d/.test(x)&&/§13\.2\.a\.\(4\)/.test(x);
+    return (ok(sheet)&&ok(warn)&&ok(pkg)&&ok(lang))?true:{sheet,warn,lang:ok(lang),pkg:ok(pkg)};
+  });
+  t('nothing says 10.1.d withholds classified access until the subcontractor signs', ()=>{
+    const old=[/before any classified access/,/signed by the subcontractor before access/,/must sign before access is granted/,
+      /signature required before access/,/access to SAP or classified information/,/not effective until signed/];
+    const left=old.filter(re=>re.test(build)).map(String);
+    return left.length?left:true;
+  });
+  E("resetFormFields();showDashView();");
 }
 
 H('188. Owner, 21 December 2026: the office chooses which contacts must be recorded before issuing');

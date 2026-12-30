@@ -1,6 +1,6 @@
 # DD254 Interactive - rule catalog
 
-DD254 Interactive v3.6.0 / Tool v2.196. Generated from the shipped build by `02_DOCS/make_rule_catalog.py`; do not edit by hand.
+DD254 Interactive v3.6.1 / Tool v2.197. Generated from the shipped build by `02_DOCS/make_rule_catalog.py`; do not edit by hand.
 
 This lists every claim the tool states about the DD Form 254 and enforces. It exists to be read against the form and its authorities by an FSO. The residual risk in this product is not a missing rule but an enforced rule that is wrong, and only that reading finds one.
 
@@ -8,22 +8,24 @@ This lists every claim the tool states about the DD Form 254 and enforces. It ex
 
 The rules were written against the authorities below. When one is reissued, the claims citing it need re-reading; this section is how that drift becomes visible.
 
-| Authority | Baseline confirmed |
-| --- | --- |
-| 32 CFR Part 117 (NISPOM Rule) | not yet confirmed against a library release |
-| DD Form 254 Instructions (APR 2018 form) | not yet confirmed against a library release |
-| DoDM 5220.32 Volume 1 | not yet confirmed against a library release |
-| DoDM 5205.07 (SAP) | not yet confirmed against a library release |
-| DoDI 5200.48 (CUI) | not yet confirmed against a library release |
-| DoDM 5105.21 Volume 3 (SCI) | not yet confirmed against a library release |
+| Authority | Current edition | Checked against |
+| --- | --- | --- |
+| 32 CFR Part 117 (NISPOM Rule) | last amended 19 August 2021 (86 FR 46598) | eCFR |
+| DD Form 254 Instructions | April 2018 form; instructions updated 11 July 2025 | WHS forms page |
+| DoDM 5220.32 Volume 1 | 1 August 2018, Change 2, 10 December 2021 | WHS issuances page |
+| DoDM 5205.07 (SAP) | 17 January 2025 | WHS issuances page |
+| DoDI 5200.48 (CUI) | 6 March 2020 | WHS issuances page |
+| DoDM 5105.21 Volume 3 (SCI) | 19 October 2012, Change 2, 14 September 2020 | WHS issuances page |
 
-"Not yet confirmed" is the honest state: the tool cites these authorities, but no edition or revision date has been checked against an approved library release. Confirming them is a Guidance Watch task, not an engineering one, and this table is where the answer belongs.
+Checked 29 December 2026 against the official source named and an approved library release. This confirms that each edition is the current one. It does not confirm each claim: only the SAP claims changed in v3.6.1 were read against their source at the same time.
+
+DTM 24-004, Change 2 (16 December 2026) supersedes paragraphs 4.3.a and 4.8.c.(6) of DoDM 5220.32 Volume 1, on joint venture facility clearances.
 
 ## Summary
 
 - 28 access and performance boxes
-- 97 stated claims (69 requirements, 28 notes)
-- 30 blocking messages, 15 advisory messages
+- 96 stated claims (68 requirements, 28 notes)
+- 30 blocking messages, 16 advisory messages
 - 16 further messages are assembled from values at run time and are not reproduced here
 
 ## Claims stated on each box
@@ -97,20 +99,20 @@ No claims stated.
 *SAP access required — triggers Item 14 YES and Item 15*
 
 - **REQUIREMENT** - Item 14 MUST be YES
-- **REQUIREMENT** - Item 15 MUST be completed — identify the inspecting CSO for the SAP
 - **NOTE** - GCA approval required before subcontracting
 - **REQUIREMENT** - GCA SAP office provides additional security requirements (reference in Item 14)
-- **REQUIREMENT** - If DCSA retains SAP cognizance → note in Item 13. If carve-out → Item 15 identifies SAP CSO
+- **REQUIREMENT** - If DCSA has been relieved of security cognizance (a carve-out), mark Item 15 YES and identify the CSO for the SAP. If DCSA keeps cognizance, note that in Item 13. (DD Form 254 Instructions, Item 10f(4)–(5))  
+  Cited: DD Form 254 Instructions
 - **REQUIREMENT** - Coordinate applicable SAP contractual requirements with the PSM/PSO. DFARS 252.204-7005 is reserved and is not a SAP clause.  
   Cited: DFARS 252.204-7005
-- **REQUIREMENT** - SAP addendum required — must list all PIDs and period of performance. Addendum is classified and transmitted separately from this DD Form 254 via PSM/PSO-approved channels. (DoDM 5205.07 §10.1.c)  
+- **REQUIREMENT** - SAP addendum required — must list the specific PIDs and the period of performance. (DoDM 5205.07 §10.1.a.(1), §10.1.c.(1)) A classified addendum is a separate supplement: do not send it with an unclassified or CUI form.  
   Cited: DoDM 5205.07
 - **REQUIREMENT** - Coordinate routing with your PSM or PSO prior to release. (DoDM 5205.07 §10.1)  
   Cited: DoDM 5205.07
-- **REQUIREMENT** - Collateral classified information incorporated into this SAP contract must be listed on this form or approved by PSM/PSO before entry. (DoDM 5205.07 §4.4.d)  
+- **REQUIREMENT** - Acknowledged SAP: collateral contract information incorporated into it, including accountable non-SAP information, must be listed on this form or approved by the PSM or PSO before entry. (DoDM 5205.07 §4.4.d)  
   Cited: DoDM 5205.07
-- **NOTE** - If this SAP is acknowledged: the DD Form 254 may be unclassified or CUI. If unacknowledged: the form itself may be CUI and the addendum will be classified — consult your PSO on handling. (DoDM 5205.07 §10.1.c)  
-  Cited: DoDM 5205.07
+- **NOTE** - CONFLICT: DoDM 5205.07 §10.1.c says a classified SAP addendum may supplement an unclassified or CUI form. DoDI 5205.11 §5.5.b says a standardized classified addendum will detail all SAP protocols for each contract. Ask the PSM or PSO which applies to this contract.  
+  Cited: DoDI 5205.11, DoDM 5205.07
 - **NOTE** - HVSACO: If any non-SAP contract information carries the HVSACO marking, it must be stored in an accredited SAPF or SCIF and handled via SAP-approved channels only. HVSACO is a control marking, not a classification level. Include HVSACO training in contractor indoctrination. (DoDM 5205.07 §4.1)  
   Cited: DoDM 5205.07
 - **REQUIREMENT** - At SAP closeout, coordinate disposition and the termination plan. A final DD Form 254 addresses continued SAP security requirements. Contractor shall not retain SAP information without specific written GCA authorization. (DoDM 5205.07 §10.5)  
@@ -283,13 +285,13 @@ No claims stated.
 
 A draft cannot reach Issued while any of these is outstanding.
 
-- COLLATERAL INFO: List any non-SAP classified material incorporated into this SAP contract on this DD Form 254 or obtain PSM/PSO approval before entry. (DoDM 5205.07 §4.4.d)
+- COLLATERAL INFO: If this is an acknowledged SAP, list any collateral contract information incorporated into it, including accountable non-SAP information, on this DD Form 254 or obtain PSM/PSO approval before entry. (DoDM 5205.07 §4.4.d)
 - IR&D + SAP: Establishing document (IR&D authority letter or bailment agreement) must be in place before this DD Form 254 applies. Provide it, this form, and all SCG guidance to the contractor.
 - IR&D + SAP: GCA and GAM written permission required before SAP information is used in this IR&D effort. (DoDM 5205.07 §10.4.a)
 - IR&D + SAP: Item 14 must reference the GCA/GAM written permission and describe the IR&D authority scope.
 - Item 14: Government Approval set YES — explanatory text required.
 - Item 14: MUST be YES when 10f (SAP) is checked.
-- Item 15: MUST be completed when 10f (SAP) is checked — identify the inspecting CSO/SAP CSO.
+- Item 15: Confirm who inspects the SAP work. If DCSA has been relieved of security cognizance (a carve-out), mark Item 15 YES and identify the CSO for the SAP. If DCSA keeps cognizance, note that in Item 13. (DD Form 254 Instructions, Item 10f(4)–(5))
 - Item 15: Supplemental information set YES — explanatory text required.
 - Item 16: GCA name required.
 - Item 17a: Certifying Official name required.
@@ -311,8 +313,8 @@ A draft cannot reach Issued while any of these is outstanding.
 - Item 8: 11a checked — location where contractor has access must be identified.
 - Item 9: Description of classified work/reason for access required.
 - SAP + OVERSEAS: All SAP transmission outside the SAPF must use PSM/PSO-approved SAP channels. Document approved methods in Item 13. (DoDM 5205.07 §4.5)
-- SAP ADDENDUM: Prepare a classified SAP addendum identifying all PIDs and the period of performance. Route through PSM/PSO. (DoDM 5205.07 §10.1.c)
-- SAP SUBCONTRACT: Subcontractor authorized representative must sign this DD Form 254 before any classified access is granted. No signature block is provided on the form — record how the signature was obtained. (DoDM 5205.07 §10.1.d)
+- SAP ADDENDUM: Prepare a SAP addendum listing the specific PIDs and the period of performance (DoDM 5205.07 §10.1.a.(1), §10.1.c.(1)). CONFLICT on whether it is classified: DoDM 5205.07 §10.1.c says a classified addendum may supplement the form; DoDI 5205.11 §5.5.b says a standardized classified addendum will detail all SAP protocols. Ask the PSM or PSO which applies, and route through them.
+- SAP SUBCONTRACT: Subcontractor authorized representative must sign this DD Form 254. No signature block is provided on the form — record how the signature was obtained. (DoDM 5205.07 §10.1.d) Hold SAP access until you have the signature: a contractor nominee needs a valid and current DD Form 254 (DoDM 5205.07 §13.2.a.(4)).
 
 ## Advisory messages
 
@@ -326,11 +328,12 @@ Reported, never blocking.
 - Item 11a: Ensure Item 8a identifies where contractor will access classified info
 - Item 11f: Ensure Item 13 identifies U.S. activity, city, and country of overseas performance
 - Item 11l: Should only be checked when Item 10j is also checked
+- Item 15: 10f (SAP) is checked and Item 15 is No. If DCSA has been relieved of security cognizance (a carve-out), mark Item 15 Yes and identify the CSO for the SAP. If DCSA keeps cognizance, note that in Item 13.
 - Item 18d: Should be checked for overseas access (11f)
 - Item 3b Revised: Confirm reason is a valid one — classification guidance change, security requirement change, or contractor location change (not option year exercise or POC-only update)
 - Item 3b Revised: Must be incorporated into the contract by modification
 - Item 7: no Subcontractor FSO e-mail is recorded. Your settings don’t require it, but the issuance e-mail won’t reach them.
 - Item 9: Unclassified description is required
-- SAP subcontract: this DD Form 254 is not complete until the subcontractor’s authorized representative signs it. DoDM 5205.07 §10.1.d does not name a block, and the form provides no subcontractor signature field — capture the signature by the method your programme accepts (a signed copy, an addendum, or a separate written acknowledgement) and record which. Do not grant access to SAP or classified information until you hold it.
+- SAP subcontract: this DD Form 254 is not complete until the subcontractor’s authorized representative signs it. DoDM 5205.07 §10.1.d does not name a block, and the form provides no subcontractor signature field — capture the signature by the method your programme accepts (a signed copy, an addendum, or a separate written acknowledgement) and record which. Hold SAP access until you have the signature: a contractor nominee needs a valid and current DD Form 254 (DoDM 5205.07 §13.2.a.(4)).
 - This contract involves CUI (Item 10j/11l, a CUI designation, a distribution statement or an LDC). Item 13 must carry the GCA’s CUI protection guidance. The form marking stays UNCLASSIFIED unless the content of this form is itself CUI — naming CUI categories does not make the form CUI.
 

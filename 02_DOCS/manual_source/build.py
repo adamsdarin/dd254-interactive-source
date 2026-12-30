@@ -95,7 +95,7 @@ def crosslinks(t):
         key=DESTINATIONS.get(m.group(1))
         if not key:return m.group(0)
         return '<link href="#%s" color="#174C79"><u>%s</u></link>'%(key,m.group(0))
-    t=re.sub(r'\b(\d+\.\d+)\b',sub,t)
+    t=re.sub(r'\b(\d+\.\d+)\b(?!\.[\da-z])',sub,t)
     return re.sub(r'\bchapter (\d+)\b',sub,t,flags=re.I)
 
 def para(t,w,z=10.9,ld=14.35,face=None,ink=INK):

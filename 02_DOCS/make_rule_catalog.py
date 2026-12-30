@@ -30,14 +30,22 @@ split = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(split)
 
 # Authorities the catalog reports a baseline for. The tool cites many more in
-# passing; these are the ones its rules are built on.
+# passing; these are the ones its rules are built on. Each edition was read off
+# the official source on BASELINE_CHECKED and matches the edition held in an
+# approved library release. When one is reissued, re-read the claims that cite
+# it, then change its row and the date together.
+BASELINE_CHECKED = '29 December 2026'
 BASELINE_AUTHORITIES = [
-    '32 CFR Part 117 (NISPOM Rule)',
-    'DD Form 254 Instructions (APR 2018 form)',
-    'DoDM 5220.32 Volume 1',
-    'DoDM 5205.07 (SAP)',
-    'DoDI 5200.48 (CUI)',
-    'DoDM 5105.21 Volume 3 (SCI)',
+    ('32 CFR Part 117 (NISPOM Rule)',
+     'last amended 19 August 2021 (86 FR 46598)', 'eCFR'),
+    ('DD Form 254 Instructions',
+     'April 2018 form; instructions updated 11 July 2025', 'WHS forms page'),
+    ('DoDM 5220.32 Volume 1',
+     '1 August 2018, Change 2, 10 December 2021', 'WHS issuances page'),
+    ('DoDM 5205.07 (SAP)', '17 January 2025', 'WHS issuances page'),
+    ('DoDI 5200.48 (CUI)', '6 March 2020', 'WHS issuances page'),
+    ('DoDM 5105.21 Volume 3 (SCI)',
+     '19 October 2012, Change 2, 14 September 2020', 'WHS issuances page'),
 ]
 
 AUTHORITY_RE = re.compile(
@@ -142,15 +150,18 @@ def build_doc():
       'reissued, the claims citing it need re-reading; this section is how that '
       'drift becomes visible.')
     A('')
-    A('| Authority | Baseline confirmed |')
-    A('| --- | --- |')
-    for a in BASELINE_AUTHORITIES:
-        A('| {0} | not yet confirmed against a library release |'.format(a))
+    A('| Authority | Current edition | Checked against |')
+    A('| --- | --- | --- |')
+    for name, edition, source in BASELINE_AUTHORITIES:
+        A('| {0} | {1} | {2} |'.format(name, edition, source))
     A('')
-    A('"Not yet confirmed" is the honest state: the tool cites these authorities, '
-      'but no edition or revision date has been checked against an approved '
-      'library release. Confirming them is a Guidance Watch task, not an '
-      'engineering one, and this table is where the answer belongs.')
+    A('Checked {0} against the official source named and an approved library '
+      'release. This confirms that each edition is the current one. It does not '
+      'confirm each claim: only the SAP claims changed in v3.6.1 were read '
+      'against their source at the same time.'.format(BASELINE_CHECKED))
+    A('')
+    A('DTM 24-004, Change 2 (16 December 2026) supersedes paragraphs 4.3.a and '
+      '4.8.c.(6) of DoDM 5220.32 Volume 1, on joint venture facility clearances.')
     A('')
     A('## Summary')
     A('')

@@ -5,11 +5,11 @@ The documents stream reads this instead of asking for numbers.
 
 | | |
 |---|---|
-| **File** | `DD254_Interactive_v3.6.0.HTM` |
-| **Tool version** | `2.196` |
-| **Size** | 2,072,189 bytes |
-| **SHA-256** | `fdcc313d6affb06fbdd09a7c42db92b336d847f2b0a2049cd223aeced6747b50` |
-| **Regression assertions** | 1927 |
+| **File** | `DD254_Interactive_v3.6.1.HTM` |
+| **Tool version** | `2.197` |
+| **Size** | 2,073,811 bytes |
+| **SHA-256** | `5701f646197a7ff125ba5a2712eb417b13e9810fd3bbfb14903b2d0e730f6de6` |
+| **Regression assertions** | 1934 |
 
 ## Component split
 
@@ -19,11 +19,11 @@ would download; both figures are given so neither is misleading.
 
 | Component | In the file | Decoded | Share of file |
 |---|---|---|---|
-| pdf-lib (MIT) | 525,667 UTF-8 bytes | — | 25.4% |
+| pdf-lib (MIT) | 525,667 UTF-8 bytes | — | 25.3% |
 | DD Form 254, flat | 0 chars | 0 bytes | 0.0% |
 | DD Form 254, dynamic XFA | 76,004 chars | 57,002 bytes | 3.7% |
-| **Application code** | **1,231,195 UTF-8 bytes** | — | **59.4%** |
-| Markup and CSS | 239,323 UTF-8 bytes | — | 11.5% |
+| **Application code** | **1,232,599 UTF-8 bytes** | — | **59.4%** |
+| Markup and CSS | 239,541 UTF-8 bytes | — | 11.6% |
 
 Not the author's code: **29.0%** of the file.
 
