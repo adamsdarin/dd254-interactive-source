@@ -1,4 +1,4 @@
-BUILD_SHA256 f5d9287c7f4a5515d3456b8920554ad5344d92daa25ca9281753dda4c079ecf8
+BUILD_SHA256 fdcc313d6affb06fbdd09a7c42db92b336d847f2b0a2049cd223aeced6747b50
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1884,6 +1884,18 @@ BUILD_SHA256 f5d9287c7f4a5515d3456b8920554ad5344d92daa25ca9281753dda4c079ecf8
   PASS  the issuance e-mail gives every order, each beside its contract
   PASS  a closed contract is caught through any of the orders
 
+### 190. A batch hold reaches Revisions, Select starts clean, and a distribution row says who
+  PASS  Hold batch reaches an open Revision and Final behind an Issued Original, and nothing already issued
+  PASS  Release batch clears it on the Revision and Final too
+  PASS  a batch whose only open work is a Revision can be held
+  PASS  a Revision with a hold of its own stays Blocked after Release, and is named
+  PASS  unbatching keeps the hold on the Revision as its own, and says so first
+  PASS  a held request moved into another batch does not make that batch look held
+  PASS  Select ticks this batch and unticks everything else
+  PASS  a ticked distribution row with nobody in it stops the record: nothing is issued until it is filled or unticked
+  PASS  unticking the blank row records the others, and Skip still works with a blank row
+  PASS  the bulk window does the same: one blank row holds the whole group until it is dealt with
+
 ### 185. Owner, 17 December 2026: the tool’s own type-ahead on every type-to-pick field, and a No 18f box on templates
   PASS  the CAGE search opens on a click with every facility, and narrows to CAGEs containing what is typed
   PASS  picking a CAGE with the keyboard fills Items 6a and 6b, as a native pick did
@@ -2312,5 +2324,5 @@ BUILD_SHA256 f5d9287c7f4a5515d3456b8920554ad5344d92daa25ca9281753dda4c079ecf8
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1917   FAIL 0
+  PASS 1927   FAIL 0
 ================================

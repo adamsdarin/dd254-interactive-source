@@ -1,4 +1,4 @@
-## v3.6.0 — 29 December 2026
+## v3.6.0 — 30 December 2026
 
 Tool version 2.196. One DD-254 can be for several task orders, and Item 13
 names them all. The batch check becomes the second check.
@@ -25,6 +25,16 @@ names them all. The batch check becomes the second check.
   name, search, the issuance e-mail fields {order} and {contract-order}, the
   export file name, the revision summary and the closed-contract check. A copy
   still starts with no order. A template does not replace a list of orders.
+- **Fixed: Hold batch reaches Revisions and Finals.** It held only the request
+  itself, so an open Revision after an Issued Original was missed, and a batch
+  whose only open work was a Revision could not be held. Release and Unbatch
+  follow it. A held request moved into another batch no longer makes that batch
+  look held with a Release button that did nothing.
+- **Fixed: Select ticks one batch and nothing else.** It added to whatever was
+  ticked before, which could then be issued, moved or exported with the batch.
+- **Fixed: a distribution row must say who.** A ticked row with no name or
+  address was recorded as a distribution to nobody. Both issuance windows now
+  stop, mark the row and issue nothing until it is filled in or unticked.
 - **Fixed: the pencil updates Item 13.** Changing the task order with the
   pencil now rewrites the Item 13 line at once, not when the DD-254 is next
   opened.

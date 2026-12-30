@@ -13,7 +13,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f5d9287c7f4a5515d3456b8920554ad5344d92daa25ca9281753dda4c079ecf8"
+          "content": "fdcc313d6affb06fbdd09a7c42db92b336d847f2b0a2049cd223aeced6747b50"
         }
       ],
       "externalReferences": [
@@ -113,7 +113,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "56ec2aafbeefe66b9ab0c45883523e0a9476e92872c220a1040bdf427d4bbdbf"
+          "content": "9361057ada8fa17fd25374c7e0140f8f6a2da13ab26dd0839d27dd84c7be77d5"
         }
       ]
     }

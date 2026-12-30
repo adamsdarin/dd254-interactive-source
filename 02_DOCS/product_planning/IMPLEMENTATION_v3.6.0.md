@@ -14,10 +14,13 @@ accounts.
 | `dashPartyPrompt` | The offer to add to a DD-254 already there, using `dashOverlapCovers`. |
 | `dashOverlapWhy`, `dashOverlapMissing`, `dashOverlapDialog` | Coverage compares lists of orders; the dialog adds the cancelled ones to the DD-254 kept. |
 | `dashNameCompose`, `mailFieldValues`, `rsumText`, `ctClosedForAny`, file name | Use every order. |
+| `dashBatchHeldIn`, `dashBatchHold`, `dashBatchRelease`, `dashBatchTakeOut` | A batch hold covers every open DD-254 in each request's chain, and only the batch's own mark counts as its hold. |
+| `dashBatchSelect` | Clears the selection first. |
+| `dashDistBlank`, `dashDistBlankWatch` | The check both issuance windows make before recording: no ticked row without a name or address. |
 
 One new stored field on a DD-254. No new stored settings.
 
-Tests: 1917 assertions; section 189 is new.
+Tests: 1927 assertions; sections 189 and 190 are new.
 
 Unchanged: the DD-254 form's fields, every PDF and XFA export.
 

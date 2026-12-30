@@ -11488,6 +11488,116 @@ H('186. Owner, 18 December 2026: a batch is checked for requests one DD-254 coul
   await reset();
 }
 
+H('190. A batch hold reaches Revisions, Select starts clean, and a distribution row says who');
+{
+  const B1={id:'bF1',n:1,name:'',at:'2026-12-02'}, B2={id:'bF2',n:2,name:'',at:'2026-12-03'};
+  const R=(id,extra)=>Object.assign({id:id,title:'Fix '+id,status:'Draft',stage:'orig',createdAt:'2026-12-02T10:00:00.000Z',updatedAt:'2026-12-02T10:00:00.000Z',
+    requestedBy:'rae.quinn@example.test',requestedByName:'Rae Quinn',meta:{},todos:[],dist:[],holds:[],notes:'',niss:{on:true,date:'2026-01-01',by:'DA'},
+    workspace:{texts:{},checks:{},radios:{},selects:{},perf:[]}},extra||{});
+  const get=async id=>await E("draftGet('"+id+"')");
+  const wait=ms=>new Promise(r=>setTimeout(r,ms||120));
+  /* The window itself, however long a busy machine takes to open it. */
+  const shown=async id=>{ for(let i=0;i<200;i++){ const d=w.document.getElementById(id); if(d) return d; await wait(25); } return null; };
+  const old=E("({a:window.uiAlert,c:window.uiConfirm,h:window.dashHoldPrompt})");
+  const seed=async(rows)=>{
+    E("clearTimeout(DASH.timer);DASH.current=null;DASH.selected.clear();DASH.batchClosed=new Set();DASH.filterPerson='';DASH.statusFilter='';DASH.search='';showDashView();resetFormFields();");
+    await wipe();
+    for(const r of rows) await E("draftPut("+JSON.stringify(r)+")");
+    E("AUD_CACHE=[];window.__A='';window.uiAlert=async function(m){window.__A=m;};window.uiConfirm=async function(){return true;};window.dashHoldPrompt=async function(){ return 'Waiting on the SCG'; };");
+    await E("dashRenderCards()");
+  };
+  const open=r=>(r.holds||[]).filter(h=>!h.done);
+  const head=id=>(w.document.querySelector('.dash-batch[data-batch="'+id+'"] .dash-batch-head')||{}).textContent||'';
+  /* FA is Issued with an open Revision and, behind that, an open Final; FB is an
+     open request; FC is Issued with nothing after it. */
+  const SET=()=>[R('FA',{status:'Issued',batch:B1}),R('FAR',{parentId:'FA',rootId:'FA',stage:'rev',createdAt:'2026-12-04T10:00:00.000Z'}),
+    R('FAF',{parentId:'FAR',rootId:'FA',stage:'final',createdAt:'2026-12-05T10:00:00.000Z'}),
+    R('FB',{batch:B1}),R('FC',{status:'Issued',batch:B1}),R('FX')];
+  await ta('Hold batch reaches an open Revision and Final behind an Issued Original, and nothing already issued', async()=>{
+    await seed(SET()); await E("dashBatchHold('bF1')");
+    const [a,r,f,b,c,x]=[await get('FA'),await get('FAR'),await get('FAF'),await get('FB'),await get('FC'),await get('FX')];
+    const held=E("audAll()").filter(e=>e.action==='batch-held').map(e=>e.detail);
+    return ([r,f,b].every(d=>d.status==='Blocked'&&open(d).length===1&&open(d)[0].batch==='bF1')&&a.status==='Issued'&&c.status==='Issued'
+      &&[a,c,x].every(d=>!open(d).length)&&x.status==='Draft'&&/: 2 requests/.test(held[0]||'')&&/batch on hold/.test(head('bF1')))
+      ? true : JSON.stringify({s:[a,r,f,b,c,x].map(d=>d.status),held,head:head('bF1')});
+  });
+  await ta('Release batch clears it on the Revision and Final too', async()=>{
+    await E("dashBatchRelease('bF1')");
+    const ds=[await get('FAR'),await get('FAF'),await get('FB')], a=await get('FA');
+    const log=E("audAll()").filter(e=>e.action==='batch-released').map(e=>e.detail);
+    return (ds.every(d=>d.status==='Draft'&&!open(d).length&&d.holds[0].how==='batch released')&&a.status==='Issued'
+      &&/: 2 requests$/.test(log[0]||'')&&!/batch on hold/.test(head('bF1'))) ? true : JSON.stringify({s:ds.map(d=>d.status),log,head:head('bF1')});
+  });
+  await ta('a batch whose only open work is a Revision can be held', async()=>{
+    await seed([R('FA',{status:'Issued',batch:B1}),R('FAR',{parentId:'FA',rootId:'FA',stage:'rev',createdAt:'2026-12-04T10:00:00.000Z'})]);
+    await E("dashBatchHold('bF1')"); const r=await get('FAR');
+    const on=head('bF1'); await E("dashBatchRelease('bF1')"); const r2=await get('FAR');
+    return (r.status==='Blocked'&&/Release batch/.test(on)&&String(E("window.__A"))===''&&r2.status==='Draft') ? true : JSON.stringify({r:r.status,on,a:E("window.__A"),r2:r2.status});
+  });
+  await ta('a Revision with a hold of its own stays Blocked after Release, and is named', async()=>{
+    await seed(SET()); await E("dashBatchHold('bF1')");
+    await E("draftPatch('FAR',function(x){ x.holds.push({t:'Own question',s:'Blocked',d:'2026-12-05',ts:'x',done:false}); })");
+    await E("dashBatchRelease('bF1')"); const r=await get('FAR'), f=await get('FAF');
+    return (r.status==='Blocked'&&open(r).length===1&&f.status==='Draft'&&/Fix FAR/.test(String(E("window.__A")))) ? true : JSON.stringify({r:r.status,f:f.status,a:E("window.__A")});
+  });
+  await ta('unbatching keeps the hold on the Revision as its own, and says so first', async()=>{
+    await seed(SET()); await E("dashBatchHold('bF1')"); await E("draftPatch('FB',function(x){ x.holds[0].done=true; x.status='Draft'; })");
+    E("window.__C='';window.uiConfirm=async function(m){window.__C=m;return true;};");
+    await E("dashBatchUnbatch('bF1')"); const a=await get('FA'), r=await get('FAR');
+    const log=E("audAll()").filter(e=>e.id==='FAR'&&e.action==='batch').map(e=>e.detail);
+    return (/The batch is on hold/.test(String(E("window.__C")))&&!a.batch&&r.status==='Blocked'&&open(r).length===1&&!('batch' in open(r)[0])
+      &&/the batch hold stays on it$/.test(log[0]||'')) ? true : JSON.stringify({c:E("window.__C"),r:r.status,h:open(r),log});
+  });
+  await ta('a held request moved into another batch does not make that batch look held', async()=>{
+    await seed([R('FB',{batch:B1}),R('FD',{batch:B2})]); await E("dashBatchHold('bF1')");
+    await E("draftPatch('FB',function(x){ x.batch="+JSON.stringify(B2)+"; })"); await E("dashRenderCards()");
+    const before=head('bF2'); await E("dashBatchHold('bF2')"); const on=head('bF2'); await E("dashBatchRelease('bF2')");
+    const b=await get('FB'), d=await get('FD');
+    return (!/batch on hold/.test(before)&&/Hold batch/.test(before)&&/batch on hold/.test(on)&&!/batch on hold/.test(head('bF2'))
+      &&d.status==='Draft'&&b.status==='Blocked'&&open(b).length===1) ? true : JSON.stringify({before,on,after:head('bF2'),b:b.status,d:d.status});
+  });
+  await ta('Select ticks this batch and unticks everything else', async()=>{
+    await seed(SET().concat([R('FD',{batch:B2})]));
+    E("DASH.selected.add('FX');DASH.selected.add('FD');"); await E("dashBatchSelect('bF1')");
+    const sel=E("Array.from(DASH.selected).sort()"), ticks=Array.from(w.document.querySelectorAll('#dashCards .dash-card')).filter(c=>c.querySelector('.dash-card-sel').checked).map(c=>c.getAttribute('data-id')).sort();
+    const bar=w.document.getElementById('dashSelCount').textContent; E("dashSelClear()");
+    return (JSON.stringify(sel)==='["FA","FB","FC"]'&&JSON.stringify(ticks)==='["FA","FB","FC"]'&&bar==='3 selected') ? true : JSON.stringify({sel,ticks,bar});
+  });
+  const FORM=(id,extra)=>R(id,Object.assign({workspace:{selects:{},checks:{dist18a:true,dist18c:true},texts:{i6fsoEmail:'',i6c:'cso@example.test'},radios:{},perf:[]}},extra||{}));
+  await ta('a ticked distribution row with nobody in it stops the record: nothing is issued until it is filled or unticked', async()=>{
+    await seed([FORM('FE')]); const pr=E("dashSetStatus('FE','Issued')"); const d=await shown('dashDistDlg'); if(!d) return 'no dialog';
+    const to=d.querySelector('#ddTo_0'); to.value='   '; d.querySelector('#ddSave').click(); await wait(40);
+    const mid=await get('FE'), still=!!w.document.getElementById('dashDistDlg'), sum=(d.querySelector('#ddBlank')||{}).textContent||'';
+    const mark=to.getAttribute('aria-invalid'), foc=w.document.activeElement===to, err=(d.querySelector('#ddErr_0')||{style:{}}).style.display, ok1=(d.querySelector('#ddErr_1')||{style:{}}).style.display;
+    if(!still) { await pr; const r=await get('FE'); return JSON.stringify({recorded:r.dist}); }
+    to.value='fso@example.test'; to.dispatchEvent(new w.Event('input',{bubbles:true}));
+    const cleared=!to.hasAttribute('aria-invalid')&&d.querySelector('#ddBlank').style.display==='none';
+    d.querySelector('#ddSave').click(); await pr; const r=await get('FE');
+    return (mid.status==='Draft'&&!mid.dist.length&&/1 ticked row does not say who/.test(sum)&&mark==='true'&&foc&&err==='block'&&ok1==='none'&&cleared
+      &&r.status==='Issued'&&r.dist.every(x=>x.to.trim())&&r.dist[0].to==='fso@example.test') ? true : JSON.stringify({mid:mid.status,sum,mark,foc,err,ok1,cleared,r:r.status,dist:r.dist});
+  });
+  await ta('unticking the blank row records the others, and Skip still works with a blank row', async()=>{
+    await seed([FORM('FE'),FORM('FG')]); let pr=E("dashSetStatus('FE','Issued')"); let d=await shown('dashDistDlg'); d.querySelector('#ddSent_0').checked=false; d.querySelector('#ddSave').click(); await pr;
+    pr=E("dashSetStatus('FG','Issued')"); d=await shown('dashDistDlg'); d.querySelector('#ddSkip').click(); await pr;
+    const e=await get('FE'), g=await get('FG');
+    return (e.status==='Issued'&&e.dist.length===2&&e.dist.every(x=>x.to)&&g.status==='Issued'&&!g.dist.length) ? true : JSON.stringify({e:e.dist,g:[g.status,g.dist]});
+  });
+  await ta('the bulk window does the same: one blank row holds the whole group until it is dealt with', async()=>{
+    await seed([FORM('FE'),FORM('FG',{workspace:{selects:{},checks:{dist18a:true},texts:{i6fsoEmail:'a@example.test',i6c:'cso@example.test'},radios:{},perf:[]}})]);
+    const pr=E("dashBulkIssue(['FG','FE'])"); const d=await shown('dashBulkDistDlg'); if(!d) return 'no dialog';
+    d.querySelector('#bddSave').click(); await wait(40);
+    const still=!!w.document.getElementById('dashBulkDistDlg'); if(!still){ await pr; return JSON.stringify({recorded:(await get('FE')).dist}); }
+    const mid=[(await get('FE')).status,(await get('FG')).status], sum=d.querySelector('#bddBlank').textContent, on=Array.from(d.querySelectorAll('[aria-invalid="true"]')).map(x=>x.id);
+    const s=d.querySelector('#bddSent_1_0'); s.checked=false; s.dispatchEvent(new w.Event('change',{bubbles:true}));
+    const cleared=d.querySelector('#bddBlank').style.display==='none'; d.querySelector('#bddSave').click(); await pr;
+    const e=await get('FE'), g=await get('FG');
+    return (JSON.stringify(mid)==='["Draft","Draft"]'&&/1 ticked row does not say who/.test(sum)&&JSON.stringify(on)==='["bddTo_1_0"]'&&cleared
+      &&e.status==='Issued'&&g.status==='Issued'&&e.dist.concat(g.dist).every(x=>x.to.trim())&&e.dist.length===2) ? true : JSON.stringify({mid,sum,on,cleared,e:e.dist,g:g.dist});
+  });
+  w.uiAlert=old.a; w.uiConfirm=old.c; w.dashHoldPrompt=old.h;
+  E("DASH.selected.clear();"); await wipe(); await E("dashRenderCards()");
+}
+
 H('185. Owner, 17 December 2026: the tool’s own type-ahead on every type-to-pick field, and a No 18f box on templates');
 /* "if I typed in A, it would bring up everyone that had A in their email
    address, and I could just select that. The same thing with the drop-down

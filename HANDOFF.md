@@ -1,14 +1,16 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-12-29 by Maintainer
+Last updated: 2026-12-30 by Maintainer
 
-**Ready for the owner to try, not merged or released: v3.6.0 (Tool 2.196),
-branch `feature/several-task-orders`.** One DD-254 for several task orders,
-named in Item 13; the batch check is the second check. Owner, 29 December 2026:
-"I don't want the copy to spawn, I want the text up here in Block 13", so an
-Issued DD-254 is added to in place, never revised for this. Further orders are
-in the new field `iEffortMore`; everything reads them through `ordList`. Suite
-1917/0, section 189 is new. Merge, tag and demo wait for the owner's word.
+**Being released: v3.6.0 (Tool 2.196), branch `feature/several-task-orders`.**
+One DD-254 for several task orders, named in Item 13; the batch check is the
+second check. Owner, 29 December 2026: "I don't want the copy to spawn, I want
+the text up here in Block 13", so an Issued DD-254 is added to in place, never
+revised for this. Further orders are in the new field `iEffortMore`; everything
+reads them through `ordList`. Owner, 30 December 2026: "make the three fixes,
+then merge and cut the release": a batch hold reaches open Revisions and Finals
+(`dashBatchHeldIn`), Select clears earlier ticks, and a ticked distribution row
+must say who (`dashDistBlank`). Suite 1927/0, sections 189 and 190 are new.
 
 **Latest published release: v3.5.3 (Tool 2.195): the manual explains the
 process and the repositories**, build 3693631e (demo 81c96c9f), published
@@ -59,9 +61,9 @@ a stopped agent hangs on a hidden passphrase prompt. Never type a passphrase.
 ## Next
 
 0. Dark theme: the form's classification banner is white on light green (1.82
-   to 1); also in v3.5.3. And tool defects found while reviewing the manual, listed under Limits in
-   `02_DOCS/RELEASE_ASSESSMENT_v3.5.3.md`. None is fixed; the owner has not yet
-   said which to take. The manual describes today's behavior, so change it too.
+   to 1); also in v3.5.3. And four tool defects found while reviewing the manual, listed under Limits in
+   `02_DOCS/RELEASE_ASSESSMENT_v3.6.0.md`. The owner has not yet said which to
+   take. The manual describes today's behavior, so change it too.
 1. Validate the received-DD 254 import against a sanitized, Acrobat-saved DD
    Form 254 from the owner when one is available.
 2. v1.16 closed as planned (owner, 2026-09-15): 3.1 shipped in v1.16.0; 3.3

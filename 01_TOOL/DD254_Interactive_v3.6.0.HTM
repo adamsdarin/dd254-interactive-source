@@ -963,6 +963,7 @@ table.sum td:first-child{width:30%;color:var(--muted)}
 .u-fill-warn.u-fill-warn{background:var(--warn);color:var(--card)}
 .u-cui.u-cui{color:var(--mark-cui)}
 .u-err.u-err{color:var(--err)}
+.dlg-box input[aria-invalid="true"]{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
 .u-info.u-info{color:var(--info)}
 .u-ink.u-ink{color:var(--ink)}
 .u-muted.u-muted{color:var(--muted)}
@@ -7766,6 +7767,31 @@ async function dashDistOpen(id,isOpen){
   const el=document.getElementById('distLog_'+id);
   if(el&&typeof el.scrollIntoView==='function') el.scrollIntoView({behavior:'smooth',block:'center'});
 }
+/* A distribution row records who was sent the DD-254, so a ticked row with
+   nobody in it is not recorded. rows: {sent, to, err}, one per party. Marks each
+   one that is blank, says how many, goes to the first, and returns true when
+   there is any. Both issuance windows ask this before they record. */
+function dashDistBlank(rows,sum,move){
+  const bad=rows.filter(function(r){ return r.sent&&r.sent.checked&&r.to&&!String(r.to.value||'').trim(); });
+  rows.forEach(function(r){
+    const on=bad.indexOf(r)>=0;
+    if(r.to){ if(on) r.to.setAttribute('aria-invalid','true'); else r.to.removeAttribute('aria-invalid'); }
+    if(r.err) r.err.style.display=on?'block':'none';
+  });
+  if(sum){
+    sum.textContent=bad.length?('Nothing has been issued or recorded yet. '+bad.length+' ticked row'+(bad.length===1?' does':'s do')
+      +' not say who was sent the DD-254. Enter a name or address, or untick '+(bad.length===1?'it':'them')+'.'):'';
+    sum.style.display=bad.length?'block':'none';
+  }
+  if(bad.length&&move&&bad[0].to.focus) bad[0].to.focus();
+  return bad.length>0;
+}
+/* Once a window has shown the message, it follows what is typed or unticked. */
+function dashDistBlankWatch(ov,rowsOf,sum){
+  const again=function(){ if(sum.style.display!=='none') dashDistBlank(rowsOf(),sum,false); };
+  ov.addEventListener('input',again); ov.addEventListener('change',again);
+}
+const DASH_DIST_BLANK='Enter who was sent it, or untick this row.';
 /* Distribution capture shown when a DD-254 is flagged Issued. Skipping is
    allowed and logged, mirroring the existing issue-without-NISS path. */
 function dashDistDialog(rec){
@@ -7789,9 +7815,9 @@ function dashDistDialog(rec){
       return '<div class="u-flex u-g6 u-ac u-py6 u-px0 u-bb-dash">'
         +'<input type="checkbox" id="ddSent_'+i+'" checked style="width:14px;height:14px;">'
         +'<label for="ddSent_'+i+'" class="u-f1 u-fs12 u-ink u-m0">'+dashEsc(p.label)+'</label>'
-        +'<input type="text" id="ddTo_'+i+'" list="ddOpts" value="'+dashEsc(p.to||'')+'" placeholder="name / e-mail" aria-label="Sent to, '+dashEsc(p.label)+'" class="u-fs12 u-py4 u-px6" style="width:230px;">'
+        +'<input type="text" id="ddTo_'+i+'" list="ddOpts" value="'+dashEsc(p.to||'')+'" placeholder="name / e-mail" aria-label="Sent to, '+dashEsc(p.label)+'" aria-describedby="ddErr_'+i+'" class="u-fs12 u-py4 u-px6" style="width:230px;">'
         +'<select id="ddM_'+i+'" aria-label="How sent, '+dashEsc(p.label)+'" class="u-fs12 u-py4 u-px6 u-wauto"><option>e-mail</option><option>portal</option><option>mail</option><option>hand</option></select>'
-        +'</div>';
+        +'</div><div id="ddErr_'+i+'" class="u-fs115 u-err u-py2" style="display:none;">'+DASH_DIST_BLANK+'</div>';
     }).join('') : '<div class="u-fs12 u-warn u-bg-warn u-py8 u-px10 u-r">No Item 18 boxes are checked on this DD-254, so there is no distribution list to record. Check the required recipients in Item 18 first.</div>';
     ov.innerHTML='<div class="dlg-box u-ovauto" style="max-width:660px;width:94%;max-height:82vh;">'+smWarn
       +'<div class="u-fs14 u-b u-ink u-mb4">Record distribution</div>'
@@ -7835,6 +7861,7 @@ function dashDistDialog(rec){
           +'Use <b>Copy Attachments</b> and paste it into the message.</div>'
         :'')
       +(dashMailHrefTooLong(issueMail)?'<div class="u-fs115 u-err u-bg-err u-py6 u-px8 u-r u-mt8"><b>E-mail link is too long for a reliable handoff.</b> Use Copy To and Copy CC, then compose the message in your mail application.</div>':'')
+      +'<div id="ddBlank" role="alert" class="u-fs12 u-err u-bg-err u-r u-py6 u-px8 u-mt10" style="display:none;"></div>'
       +'<div class="u-flex u-g8 u-mt16 u-wrap">'
       +'<a id="ddEmail" title="Open a prepared message in Outlook or the computer’s default e-mail application" class="btn primary u-nodeco u-iflex u-ac">✉ Open e-mail</a>'
       +'<button type="button" onclick="dashCopyIssueRecipients(\'to\')" class="btn small">Copy To</button>'
@@ -7875,7 +7902,10 @@ function dashDistDialog(rec){
        distribution later, this backs the whole transition out. A sentinel
        object rather than null so dashSetStatus can tell the two apart. */
     ov.querySelector('#ddCancel').onclick=function(){ done({abort:true}); };
+    const ddRows=function(){ return parties.map(function(p,i){ return {sent:ov.querySelector('#ddSent_'+i),to:ov.querySelector('#ddTo_'+i),err:ov.querySelector('#ddErr_'+i)}; }); };
+    const ddSum=ov.querySelector('#ddBlank'); dashDistBlankWatch(ov,ddRows,ddSum);
     ov.querySelector('#ddSave').onclick=function(){
+      if(dashDistBlank(ddRows(),ddSum,true)) return;
       const out=[];
       parties.forEach(function(p,i){
         const c=document.getElementById('ddSent_'+i); if(!c||!c.checked) return;
@@ -7913,9 +7943,9 @@ function dashBulkDistDialog(records){
         return '<div class="u-flex u-g6 u-ac u-py6 u-px0 u-bb-dash">'
           +'<input type="checkbox" id="bddSent_'+ri+'_'+pi+'" checked style="width:14px;height:14px;">'
           +'<label for="bddSent_'+ri+'_'+pi+'" class="u-f1 u-fs12 u-ink u-m0">'+dashEsc(p.label)+'</label>'
-          +'<input type="text" id="bddTo_'+ri+'_'+pi+'" list="bddOpts" value="'+dashEsc(p.to||'')+'" placeholder="name / e-mail" aria-label="Sent to, '+dashEsc(p.label)+'" class="u-fs12 u-py4 u-px6" style="width:230px;">'
+          +'<input type="text" id="bddTo_'+ri+'_'+pi+'" list="bddOpts" value="'+dashEsc(p.to||'')+'" placeholder="name / e-mail" aria-label="Sent to, '+dashEsc(p.label)+'" aria-describedby="bddErr_'+ri+'_'+pi+'" class="u-fs12 u-py4 u-px6" style="width:230px;">'
           +'<select id="bddM_'+ri+'_'+pi+'" aria-label="How sent, '+dashEsc(p.label)+'" class="u-fs12 u-py4 u-px6 u-wauto"><option>e-mail</option><option>portal</option><option>mail</option><option>hand</option></select>'
-          +'</div>';
+          +'</div><div id="bddErr_'+ri+'_'+pi+'" class="u-fs115 u-err u-py2" style="display:none;">'+DASH_DIST_BLANK+'</div>';
       }).join(''):'<div class="u-fs12 u-warn u-bg-warn u-py8 u-px10 u-r">No Item 18 party or requestor is available to record for this DD-254.</div>';
       const attachments=at.all.length
         ? '<div class="u-fs115 u-ink u-mt8"><b>📎 Attach before sending ('+at.all.length+')</b>'
@@ -7964,6 +7994,7 @@ function dashBulkDistDialog(records){
       +sections
       +'<datalist id="bddOpts">'+known.map(function(e){return '<option value="'+dashEsc(e)+'">';}).join('')+'</datalist>'
       +'<div class="u-fs115 u-info u-bg-info u-bd u-r u-py8 u-px10 u-mt10 u-lh">Within each e-mail, everyone that DD-254 has to reach is on <b>To</b>: the requestor, the Item 7 FSO of the receiving facility, every Item 8 performance-location FSO, the cognizant security office, and any Block 18f address, wherever one is recorded. <b>CC</b> carries whoever your office has chosen to copy \u2014 '+(distCcNames()||'nobody yet, which you can change under Manage \u2192 Settings')+'. Duplicate addresses are removed across both lines. Each address is separated by a semicolon and space.</div>'
+      +'<div id="bddBlank" role="alert" class="u-fs12 u-err u-bg-err u-r u-py6 u-px8 u-mt10" style="display:none;"></div>'
       +'<div class="u-flex u-g8 u-mt16 u-wrap">'
       +'<button id="bddSave" class="btn primary">Issue all and record distribution</button>'
       +'<button id="bddSkip" class="btn">Issue all · log later</button>'
@@ -7988,7 +8019,11 @@ function dashBulkDistDialog(records){
     });
     ov.querySelector('#bddCancel').onclick=function(){ done({abort:true}); };
     ov.querySelector('#bddSkip').onclick=function(){ done(null); };
+    const bddRows=function(){ const all=[]; records.forEach(function(rec,ri){ (partiesById[rec.id]||[]).forEach(function(p,pi){ const k=ri+'_'+pi;
+      all.push({sent:ov.querySelector('#bddSent_'+k),to:ov.querySelector('#bddTo_'+k),err:ov.querySelector('#bddErr_'+k)}); }); }); return all; };
+    const bddSum=ov.querySelector('#bddBlank'); dashDistBlankWatch(ov,bddRows,bddSum);
     ov.querySelector('#bddSave').onclick=function(){
+      if(dashDistBlank(bddRows(),bddSum,true)) return;
       const byId={};
       records.forEach(function(rec,ri){
         const out=[];
@@ -10662,8 +10697,17 @@ function dashBatchCounts(members,kids){
   const order=['Blocked','Draft','Ready to sign','Issued','Skipped','Cancelled'];
   return order.filter(function(k){ return c[k]; }).map(function(k){ return c[k]+' '+k; }).join(' · ');
 }
-function dashBatchHasHold(members){
-  return members.some(function(r){ return (r.holds||[]).some(function(h){ return !h.done&&h.batch; }); });
+/* The DD-254s of one request (its Original and every Revision or Final after
+   it) that carry this batch's open hold. */
+function dashBatchHeldIn(root,kids){
+  const bid=dashBatchId(root&&root.batch), out=[];
+  if(bid) dashBatchChain(root,kids,function(x){ if((x.holds||[]).some(function(h){ return h&&!h.done&&h.batch===bid; })) out.push(x); });
+  return out;
+}
+/* Only this batch's own hold counts: a request moved here from a batch on hold
+   keeps that hold as its own, and Release here could not clear it. */
+function dashBatchHasHold(members,kids){
+  return members.some(function(r){ return dashBatchHeldIn(r,kids).length>0; });
 }
 async function dashBatchAll(id){
   const drafts=await draftAll();
@@ -11066,13 +11110,19 @@ async function dashBatchRename(id){
   await dashRenderCards();
 }
 /* The holding pattern. One reason, written as an ordinary hold on every
-   request in the batch that can still change, and marked with the batch so
+   DD-254 in the batch that can still change, an open Revision or Final behind
+   an Issued Original included, and marked with the batch so
    Release finds exactly those holds and no others. An approval hold or a hold
    added by hand is left alone by Release, and keeps its request Blocked. */
 async function dashBatchHold(id){
   const got=await dashBatchAll(id); if(!got) return;
   const b=got.batch, label=dashBatchLabel(b,b.lead);
-  const live=b.members.filter(function(r){ return !DASH_LOCKED[r.status||'Draft']; });
+  const kids=dashKidsOf(got.drafts), live=[]; let reqs=0;
+  b.members.forEach(function(root){
+    const was=live.length;
+    dashBatchChain(root,kids,function(x){ if(!DASH_LOCKED[x.status||'Draft']) live.push(x); });
+    if(live.length>was) reqs++;
+  });
   const say=(typeof uiAlert==='function')?uiAlert:function(m){ alert(m); return Promise.resolve(); };
   if(!live.length){ await say('Every request in '+label+' is already Issued, Skipped or Cancelled. There is nothing to hold.'); return; }
   const reason=await dashHoldPrompt('Blocked');
@@ -11089,16 +11139,16 @@ async function dashBatchHold(id){
     audLog(r.id,r.title||'','hold-added','Blocked: '+reasonAudit(reason)+' (batch hold, '+label+')');
     if(prev&&prev!=='Blocked') audLog(r.id,r.title||'','status',prev+' → Blocked (batch hold)');
   }
-  audLog('','','batch-held',label+': '+live.length+' request'+(live.length===1?'':'s')+' — '+reasonAudit(reason));
+  audLog('','','batch-held',label+': '+reqs+' request'+(reqs===1?'':'s')+' — '+reasonAudit(reason));
   await dashRenderCards();
 }
 async function dashBatchRelease(id){
   const got=await dashBatchAll(id); if(!got) return;
   const b=got.batch, label=dashBatchLabel(b,b.lead);
   const now=new Date().toISOString();
-  const still=[];
-  let n=0;
-  for(const r of b.members){
+  const still=[], kids=dashKidsOf(got.drafts), held=[];
+  const n=b.members.filter(function(root){ const x=dashBatchHeldIn(root,kids); x.forEach(function(r){ held.push(r); }); return x.length>0; }).length;
+  for(const r of held){
     let cleared=0, back=false, open=0;
     await draftPatch(r.id,function(x){
       (x.holds||[]).forEach(function(h){
@@ -11109,7 +11159,6 @@ async function dashBatchRelease(id){
       if(x.status==='Blocked'&&!open){ x.status='Draft'; back=true; }
     });
     if(!cleared) continue;
-    n++;
     audLog(r.id,r.title||'','hold-resolved','batch released ('+label+')');
     if(back) audLog(r.id,r.title||'','status','Blocked → Draft (batch released)');
     else if(open) still.push((r.title||'Untitled draft')+' — '+open+' other hold'+(open===1?'':'s')+' open');
@@ -11129,8 +11178,10 @@ async function dashBatchRelease(id){
    a batch never releases anything by accident. Returns how many came out. */
 async function dashBatchTakeOut(ids,why){
   let n=0;
+  const drafts=await draftAll(), kids=dashKidsOf(drafts), byId={}; drafts.forEach(function(r){ byId[r.id]=r; });
   for(const id of ids){
     let was='', title='', kept=0;
+    const later=byId[id]?dashBatchHeldIn(byId[id],kids).filter(function(x){ return x.id!==id; }):[], from=dashBatchId((byId[id]||{}).batch);
     await draftPatch(id,function(x){
       if(!x.batch) return false;
       const bid=dashBatchId(x.batch);
@@ -11141,6 +11192,11 @@ async function dashBatchTakeOut(ids,why){
     if(!was) continue;
     n++;
     audLog(id,title,'batch','taken out of '+was+(why?' ('+why+')':'')+(kept?'; its batch hold stays on it':''));
+    /* The same for a Revision or Final of this request that the hold reached. */
+    for(const x of later){
+      await draftPatch(x.id,function(y){ (y.holds||[]).forEach(function(h){ if(h&&!h.done&&h.batch===from) delete h.batch; }); });
+      audLog(x.id,x.title||'','batch','its request was taken out of '+was+'; the batch hold stays on it');
+    }
   }
   return n;
 }
@@ -11156,7 +11212,7 @@ async function dashBatchUnbatch(id){
   const ask=(typeof uiConfirm==='function')?uiConfirm:function(m){ return Promise.resolve(confirm(m)); };
   const ok=await ask('Unbatch '+label+'?\n\n'+(n===1?'Its request goes':'Its '+n+' requests go')
     +' back to the dashboard on '+(n===1?'its':'their')+' own. Nothing else about '+(n===1?'it':'them')+' changes.'
-    +(dashBatchHasHold(b.members)?dashBatchHeldNote(n):''));
+    +(dashBatchHasHold(b.members,dashKidsOf(got.drafts))?dashBatchHeldNote(n):''));
   if(!ok) return;
   const out=await dashBatchTakeOut(b.members.map(function(r){ return r.id; }),'batch unbatched');
   if(out) audLog('','','batch-unbatched',label+': '+out+' request'+(out===1?'':'s'));
@@ -11181,7 +11237,7 @@ async function dashBatchUnbatchSelected(){
   if(!roots.length){ await say('None of the selected requests is in a batch.'); return; }
   const labels={}; roots.forEach(function(r){ labels[dashBatchId(r.batch)]=dashBatchLabel(r.batch,r); });
   const names=Object.keys(labels).map(function(k){ return labels[k]; });
-  const held=roots.filter(function(r){ const bid=dashBatchId(r.batch); return (r.holds||[]).some(function(h){ return h&&!h.done&&h.batch===bid; }); }).length;
+  const kids=dashKidsOf(drafts), held=roots.filter(function(r){ return dashBatchHeldIn(r,kids).length>0; }).length;
   const n=roots.length;
   const ask=(typeof uiConfirm==='function')?uiConfirm:function(m){ return Promise.resolve(confirm(m)); };
   const ok=await ask('Take '+(n===1?'this request':'these '+n+' requests')+' out of '
@@ -11198,8 +11254,11 @@ function dashBatchToggle(id){
   if(DASH.batchClosed.has(id)) DASH.batchClosed.delete(id); else DASH.batchClosed.add(id);
   dashRenderCards();
 }
+/* This batch and nothing else: a card left ticked from before would be issued,
+   moved or exported with it. */
 async function dashBatchSelect(id){
   const got=await dashBatchAll(id); if(!got) return;
+  DASH.selected.clear();
   got.batch.members.forEach(function(r){ DASH.selected.add(r.id); });
   if(DASH.batchClosed) DASH.batchClosed.delete(got.batch.id);
   await dashRenderCards();
@@ -11209,7 +11268,7 @@ async function dashBatchSelect(id){
 function dashBatchHtml(b,members,all,kids,walkHtml,drafts){
   const id=b.id, closed=!!(DASH.batchClosed&&DASH.batchClosed.has(id));
   const label=dashBatchLabel(b,all[0]||b.lead);
-  const held=dashBatchHasHold(all);
+  const held=dashBatchHasHold(all,kids);
   const shown=(members.length<all.length)?' · '+members.length+' shown':'';
   let h='<div class="dash-batch'+(held?' held':'')+'" data-batch="'+id+'">'
     +'<div class="dash-batch-head">'
@@ -11221,11 +11280,11 @@ function dashBatchHtml(b,members,all,kids,walkHtml,drafts){
         return '<button type="button" class="dash-badge warn dash-ov-badge" onclick="dashBatchOverlapCheck(\''+id+'\')" title="Some requests in this batch have the same prime contract and the same subcontract or solicitation number, and one DD-254 may cover them. Review them">⚠ '
           +ov.length+' set'+(ov.length===1?'':'s')+' of requests may need only one DD-254</button>'; })()
     +'<span class="sp"></span>'
-    +'<button class="dash-btn" onclick="dashBatchSelect(\''+id+'\')" title="Select every request in this batch, to move, issue or export them">Select</button>'
+    +'<button class="dash-btn" onclick="dashBatchSelect(\''+id+'\')" title="Select every request in this batch and nothing else, to move, issue or export them">Select</button>'
     +'<button class="dash-btn" onclick="dashBatchRename(\''+id+'\')">Rename</button>'
     +'<button class="dash-btn" onclick="dashBatchUnbatch(\''+id+'\')" title="Break up this batch. Its requests go back to the dashboard on their own; nothing else about them changes">Unbatch</button>'
     +(held?'<button class="dash-btn dash-btn-primary" onclick="dashBatchRelease(\''+id+'\')" title="Clear the batch hold on every request and return each one with no other hold to Draft">Release batch</button>'
-          :'<button class="dash-btn dash-btn-danger" onclick="dashBatchHold(\''+id+'\')" title="Mark every request in this batch Blocked, with one reason">✋ Hold batch</button>')
+          :'<button class="dash-btn dash-btn-danger" onclick="dashBatchHold(\''+id+'\')" title="Mark every open DD-254 in this batch Blocked, with one reason, open Revisions and Finals included">✋ Hold batch</button>')
     +'</div>';
   if(!closed){
     h+='<div class="dash-batch-cards">';
