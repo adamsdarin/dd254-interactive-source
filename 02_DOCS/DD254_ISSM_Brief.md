@@ -1,6 +1,6 @@
 # DD254 Interactive — brief for the ISSM
 
-DD254 Interactive v3.5.3 / Tool v2.195. Two pages, for the officer deciding
+DD254 Interactive v3.6.0 / Tool v2.196. Two pages, for the officer deciding
 whether this file may be opened on a managed workstation.
 
 The longer [security fact sheet](DD254_Tool_Security_Fact_Sheet.md) is written
@@ -98,8 +98,10 @@ the Government form.
   v3.5.2 the developer ran the axe-core automated rules for WCAG 2.0 and 2.1
   A and AA in Chrome over the dashboard, Settings, every form step in both
   themes and twenty dialogs, with no violations left, and checked keyboard
-  operation by hand. v3.5.3 changes only the tool's version number, so those
-  checks were not repeated. Automated rules cover only part of WCAG, and no
+  operation by hand. For v3.6.0 the rules were run again over the screens that
+  changed. They found nothing in the new controls, and one fault that v3.5.3
+  also has: in the dark theme the classification banner on the form has too
+  little contrast. Automated rules cover only part of WCAG, and no
   screen-reader test was made, so this is a developer's statement about the
   code, not a conformance report. The PDF reports are untagged; each has an
   HTML edition for assistive technology.

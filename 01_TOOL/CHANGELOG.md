@@ -1,3 +1,36 @@
+## v3.6.0 — 29 December 2026
+
+Tool version 2.196. One DD-254 can be for several task orders, and Item 13
+names them all. The batch check becomes the second check.
+
+- **New: several task orders on one DD-254.** **+ Add another task order**, in
+  the create dialog, in the pencil and under Item 2 on the form, takes the type
+  and number of each further order. The line at the top of Item 13 then reads
+  "This is in support of the following efforts: Task Order 0007, Task Order
+  0008 and BPA 0009." With one order it reads as it always has. Nothing is
+  copied and no Revision is made.
+- **New: the create dialog looks first.** When a DD-254 on the dashboard has the
+  same prime contract and the same subcontract or solicitation number, the
+  dialog offers to add the order to it, by the batch check's own rule. If that
+  DD-254 is already Issued, the dialog says that adding changes the record of
+  what was sent. If somebody else requested it, the dialog says who.
+- **Changed: the batch check adds the orders it combines.** Cancelling a
+  request used to leave its task order named nowhere on the DD-254 that was
+  kept. The order now goes in Block 13 of that DD-254, unless you untick the
+  box. For an Issued DD-254 the box starts unticked. A DD-254 that names
+  several orders covers a request for any of them.
+- **Changed: Item 2a with several orders.** It gives the contract number alone.
+  The box that adds the order to Item 2a works with one order only.
+- **Changed: everything that shows the order shows all of them:** the card, the
+  name, search, the issuance e-mail fields {order} and {contract-order}, the
+  export file name, the revision summary and the closed-contract check. A copy
+  still starts with no order. A template does not replace a list of orders.
+- **Fixed: the pencil updates Item 13.** Changing the task order with the
+  pencil now rewrites the Item 13 line at once, not when the DD-254 is next
+  opened.
+- **Fixed: the hint beside Item 2.** It said the Item 13 line stays when the
+  order goes in Item 2a. The line is left out.
+
 ## v3.5.3 — 29 December 2026
 
 Tool version 2.195. The User Manual explains the whole process, what each

@@ -11293,6 +11293,198 @@ H('186. Owner, 18 December 2026: a batch is checked for requests one DD-254 coul
     await E("dashRenderCards()");
     return (!seen&&!w.document.querySelector('.dash-ov-badge')&&String(E("window.__A"))==='')?true:JSON.stringify({seen,a:E("window.__A")});
   });
+
+  H('189. Owner, 29 December 2026: several task orders on one DD-254, named in Block 13; the batch check is the second check');
+  /* "how about in the workflow we allow someone to add multiple task orders to
+     a dd-254 and the batch check is a secondary check", then "I don't want the
+     copy to spawn, I want the text up here in Block 13". */
+  const LINE1=x=>'This is in support of effort '+x+'.';
+  const LINES=x=>'This is in support of the following efforts: '+x+'.';
+  const head=v=>String(v||'').split('\n')[0];
+  const fld=id=>w.document.getElementById(id);
+  const type=(el,v)=>{ el.value=v; el.oninput(); };
+  /* Add an order on the form or in a dialog the way a preparer does. */
+  const addRow=(add,host,num,kind)=>{ add.click(); const r=host.lastElementChild; if(kind){ const s=r.querySelector('select'); s.value=kind; s.onchange(); } type(r.querySelector('input'),num); return r; };
+  const npAdd=(d,num,kind)=>addRow(d.querySelector('#np_more_add'),d.querySelector('#np_more'),num,kind);
+  const MANY=(id,sub,orders,extra)=>{ const r=REF(id,sub,'',orders[0],extra); r.workspace.texts.iEffortMore=orders.slice(1).map(x=>'Task Order '+x).join('\n'); r.workspace.texts.item13=(orders.length>1?LINES(orders.slice(0,-1).map(x=>'Task Order '+x).join(', ')+' and Task Order '+orders[orders.length-1]):LINE1(orders[0]))+'\n\nBody.'; return r; };
+  const people={person:'Rae Quinn',email:'rae.quinn@example.test',prime:PR};
+
+  await ta('one order reads exactly as before; adding two on the form names all three in Block 13, with what each one is', async()=>{
+    await reset();
+    fld('i2a').value=PR; fld('item13').value='Body.';
+    const e=fld('iEffort'); e.value='0007'; e.dispatchEvent(new w.Event('input',{bubbles:true}));
+    const one=fld('item13').value;
+    addRow(fld('iEffortAdd'),fld('iEffortRows'),'0008'); addRow(fld('iEffortAdd'),fld('iEffortRows'),'0009','BPA');
+    const three=fld('item13').value;
+    return (one===LINE1('0007')+'\n\nBody.'&&three===LINES('Task Order 0007, Task Order 0008 and BPA 0009')+'\n\nBody.')?true:JSON.stringify({one,three});
+  });
+  t('removing the extra orders brings the one-order sentence back, and clearing the last removes the line', ()=>{
+    Array.from(fld('iEffortRows').querySelectorAll('button')).forEach(b=>b.click());
+    const one=fld('item13').value, more=fld('iEffortMore').value;
+    const e=fld('iEffort'); e.value=''; e.dispatchEvent(new w.Event('input',{bubbles:true}));
+    return (one===LINE1('0007')+'\n\nBody.'&&more===''&&fld('item13').value==='Body.')?true:JSON.stringify({one,more,end:fld('item13').value});
+  });
+  t('the line is replaced where the preparer moved it, not written a second time', ()=>{
+    const e=fld('iEffort'); e.value='0007'; e.dispatchEvent(new w.Event('input',{bubbles:true}));
+    fld('item13').value='First.\n\n'+LINE1('0007')+'\n\nLast.';
+    addRow(fld('iEffortAdd'),fld('iEffortRows'),'0008');
+    return fld('item13').value==='First.\n\n'+LINES('Task Order 0007 and Task Order 0008')+'\n\nLast.'?true:fld('item13').value;
+  });
+  await ta('Item 2a: the order goes there only when it is the one order, by its own coverage', async()=>{
+    await reset();
+    await E("tplSave(TPL_ORDERS,"+JSON.stringify([ORD(PR,'0007','order')])+")");
+    fld('i2a').value=PR; const e=fld('iEffort'); e.value='0007'; e.dispatchEvent(new w.Event('input',{bubbles:true}));
+    fld('iStandalone').checked=true; E("supSync()");
+    const a=E("collect254Data(false).v.i2a");
+    addRow(fld('iEffortAdd'),fld('iEffortRows'),'0008');
+    const b=E("collect254Data(false).v.i2a"), off=fld('iStandalone').disabled&&!fld('iStandalone').checked, line=head(fld('item13').value);
+    fld('iEffortRows').querySelector('button').click();
+    const c=E("collect254Data(false).v.i2a"), on=!fld('iStandalone').disabled&&fld('iStandalone').checked;
+    return (a===PR+' | Task Order 0007'&&b===PR&&off&&line===LINES('Task Order 0007 and Task Order 0008')&&c===a&&on)?true:JSON.stringify({a,b,c,off,on,line});
+  });
+  t('a number entered twice is named once and said so; an order with its own DD-254 is pointed out', ()=>{
+    addRow(fld('iEffortAdd'),fld('iEffortRows'),'0008'); addRow(fld('iEffortAdd'),fld('iEffortRows'),' 0008 ');
+    const n=fld('iEffortNote').textContent, l=head(fld('item13').value);
+    return (/0008 is listed twice/.test(n)&&/Task Order 0007 is set to have its own DD-254/.test(n)&&l===LINES('Task Order 0007 and Task Order 0008'))?true:JSON.stringify({n,l});
+  });
+  await ta('created with three orders: saved, listed on the card, found by any of them, and back after reopening', async()=>{
+    await reset();
+    const pr=E("dashNewDraft('orig')");
+    await fillParty(Object.assign({},people,{order:'0007',sub:'SC-1',before:async d=>{ npAdd(d,'0008'); npAdd(d,'0009','Delivery Order'); }}));
+    const rec=await pr; await E("dashSaveNow()"); E("DASH.current=null;showDashView();resetFormFields();"); await E("dashRenderCards()");
+    const cleared=fld('iEffortRows').children.length;
+    const card=w.document.getElementById('dashCards').textContent;
+    E("DASH.search='0009'"); await E("dashRenderCards()"); const found=/Orders: 0007, 0008, 0009/.test(w.document.getElementById('dashCards').textContent); E("DASH.search=''");
+    await E("dashOpen('"+rec.id+"')");
+    const rows=Array.from(fld('iEffortRows').querySelectorAll('.ord-row')).map(r=>r.querySelector('select').value+' '+r.querySelector('input').value).join();
+    const want=LINES('Task Order 0007, Task Order 0008 and Delivery Order 0009');
+    return (cleared===0&&/Orders: 0007, 0008, 0009/.test(card)&&found&&rows==='Task Order 0008,Delivery Order 0009'&&head(fld('item13').value)===want
+      &&/0007 and 2 more/.test(rec.title))?true:JSON.stringify({cleared,card:card.slice(0,200),found,rows,h:head(fld('item13').value),t:rec.title});
+  });
+  await ta('the pencil adds and removes orders on a DD-254 that is not open, and its Block 13 follows', async()=>{
+    await reset(); await seed([MANY('E1','SC-1',['0007','0008'])]);
+    let pr=E("dashRename('E1')"); let d=await waitFor(()=>fld('dashPartyDlg'),'the pencil');
+    const shown=d.querySelectorAll('#np_more .ord-row').length; npAdd(d,'0009','BPA'); d.querySelector('#np_ok').click(); await pr;
+    const a=await GET('E1');
+    pr=E("dashRename('E1')"); d=await waitFor(()=>fld('dashPartyDlg'),'the pencil again');
+    type(d.querySelector('#np_order'),''); d.querySelector('#np_more .ord-row button').click(); d.querySelector('#np_ok').click(); await pr;
+    const b=await GET('E1');
+    return (shown===1&&a.workspace.texts.item13===LINES('Task Order 0007, Task Order 0008 and BPA 0009')+'\n\nBody.'
+      &&b.workspace.texts.item13===LINE1('0009')+'\n\nBody.'&&b.workspace.texts.iEffort==='0009'&&b.workspace.selects.iOrderType==='BPA'&&b.workspace.texts.iEffortMore==='')
+      ?true:JSON.stringify({shown,a:a.workspace.texts,b:b.workspace.texts,s:b.workspace.selects});
+  });
+  /* Open the create dialog on these numbers and report what it offers. */
+  const OFFER=async(order,sub,act)=>{
+    const pr=E("dashNewDraft('orig')"); const d=await waitFor(()=>fld('dashPartyDlg'),'the create dialog');
+    [['np_first','Rae'],['np_last','Quinn'],['np_email','rae.quinn@example.test'],['np_prime',PR],['np_order',order],['np_sub',sub]].forEach(x=>type(d.querySelector('#'+x[0]),x[1]));
+    for(let i=0;i<20&&!d.querySelector('#np_same_ok');i++) await new Promise(r=>setTimeout(r,20));
+    const b=d.querySelector('#np_same_ok'), got=b?{text:d.querySelector('#np_same').textContent,button:b.textContent}:null;
+    if(act&&b) b.click(); else d.querySelector('#np_ok').click();
+    const rec=await pr; await E("dashSaveNow()");
+    return {got,id:rec&&rec.id};
+  };
+  await ta('creating another for the same contract and subcontract offers the DD-254 already there: the order goes in its Block 13 and nothing is made', async()=>{
+    await reset(); await seed([MANY('F1','SC-1',['0007'])]);
+    const r=await OFFER('0008','SC-1',true), all=await E("draftAll()"), a=await GET('F1');
+    const aud=E("audAll()").filter(x=>x.action==='task-orders-added').length;
+    return (r.got&&r.got.button==='Add Task Order 0008 to it instead'&&r.id==='F1'&&all.length===1&&aud===1
+      &&a.workspace.texts.item13.indexOf(LINES('Task Order 0007 and Task Order 0008')+'\n\nBody.')===0)?true:JSON.stringify({r,n:all.length,aud,t:a.workspace.texts});
+  });
+  await ta('no offer for another subcontract, or for an order with its own DD-254; an order already named is offered as opening it', async()=>{
+    await reset(); await seed([MANY('F1','SC-1',['0007','0008'])],[ORD(PR,'0010','order')]);
+    const same=await OFFER('0008','SC-1',true); E("DASH.current=null;showDashView();resetFormFields();");
+    const other=await OFFER('0009','SC-2'); E("DASH.current=null;showDashView();resetFormFields();");
+    const own=await OFFER('0010','SC-1');
+    return (same.got&&/already names Task Order 0008/.test(same.got.text)&&same.got.button==='Open it instead'&&same.id==='F1'&&!other.got&&!own.got)?true:JSON.stringify({same,other,own});
+  });
+  await ta('a solicitation is not offered to an Original, and another requester\u2019s DD-254 says whose it is', async()=>{
+    await reset(); await seed([MANY('G1','SC-1',['0007'],{stage:'sol'})]);
+    const sol=await OFFER('0008','SC-1'); E("DASH.current=null;showDashView();resetFormFields();");
+    await reset(); await seed([MANY('G2','SC-1',['0007'],{requestedBy:'other@example.test'})]);
+    const who=await OFFER('0008','SC-1'); E("DASH.current=null;showDashView();resetFormFields();");
+    await reset(); await seed([MANY('G3','SC-1',['0007'])]);
+    const mine=await OFFER('0008','SC-1');
+    return (!sol.got&&who.got&&/requested by other@example\.test; the requester above is not added/.test(who.got.text)&&mine.got&&mine.got.text.indexOf('requested by')<0)?true:JSON.stringify({sol,who,mine});
+  });
+  await ta('an Issued DD-254 is offered with a warning, is not changed unless chosen, and no Revision or copy is made', async()=>{
+    await reset(); await seed([MANY('I1','SC-1',['0007'],{status:'Issued'})]);
+    const no=await OFFER('0008','SC-1'); E("DASH.current=null;showDashView();resetFormFields();");
+    const before=(await GET('I1')).workspace.texts.item13; await E("draftDel('"+no.id+"')");
+    const yes=await OFFER('0008','SC-1',true), all=await E("draftAll()"), a=await GET('I1');
+    return (/already Issued: adding to it changes the record of what was sent/.test((no.got||{}).text)&&before===LINE1('0007')+'\n\nBody.'
+      &&yes.id==='I1'&&all.length===1&&a.status==='Issued'&&head(a.workspace.texts.item13)===LINES('Task Order 0007 and Task Order 0008'))?true:JSON.stringify({no,before,yes,n:all.length,a:a.workspace.texts,s:a.status});
+  });
+  await ta('the batch check adds the cancelled request\u2019s order to Block 13 of the one kept', async()=>{
+    await reset(); await seed([MANY('K1','SC-1',['0007']),MANY('K2','SC-1',['0008'])]);
+    let ticked=null, words='';
+    const seen=await BATCH(['K1','K2'],ov=>{ ticked=ov.querySelector('#ovAdd_0').checked; words=ov.querySelector('#ovAddRow_0').textContent; ov.querySelector('#ovOk').click(); });
+    const k=(await E("draftAll()")).filter(x=>x.status==='Draft');
+    const l=k.length===1?head(k[0].workspace.texts.item13):'';
+    return (seen&&ticked&&/Block 13 of the one you keep/.test(words)&&(l===LINES('Task Order 0007 and Task Order 0008')||l===LINES('Task Order 0008 and Task Order 0007')))?true:JSON.stringify({seen,ticked,words,l,n:k.length});
+  });
+  await ta('unticked, the kept DD-254 is left as it was; with nothing to add, the box is not shown', async()=>{
+    await reset(); await seed([MANY('K1','SC-1',['0007']),MANY('K2','SC-1',['0008'])]);
+    await BATCH(['K1','K2'],ov=>{ ov.querySelector('#ovAdd_0').checked=false; ov.querySelector('#ovOk').click(); });
+    const k=(await E("draftAll()")).filter(x=>x.status==='Draft')[0], left=[LINE1('0007'),LINE1('0008')].indexOf(head(k.workspace.texts.item13))>=0;
+    await reset(); await seed([MANY('L1','SC-1',['0007']),MANY('L2','SC-1',['0007'])]);
+    let shown='';
+    await BATCH(['L1','L2'],ov=>{ shown=ov.querySelector('#ovAddRow_0').style.display; ov.querySelector('#ovLeave').click(); });
+    return (left&&shown==='none')?true:JSON.stringify({left,shown,t:k.workspace.texts});
+  });
+  await ta('covered by an Issued DD-254: its record is not added to unless the box is ticked', async()=>{
+    await reset(); await seed([MANY('T6','SC-1',['0008']),MANY('TI','SC-1',['0007'],{status:'Issued'})]);
+    let ticked=null, words='';
+    await BATCH(['T6'],ov=>{ ticked=ov.querySelector('#ovAdd_0').checked; words=ov.querySelector('#ovAddRow_0').textContent; ov.querySelector('#ovOk').click(); });
+    const a=await GET('TI'), c=await GET('T6');
+    return (ticked===false&&/changes the record of what was sent/.test(words)&&head(a.workspace.texts.item13)===LINE1('0007')&&c.status==='Cancelled')?true:JSON.stringify({ticked,words,a:a.workspace.texts,c:c.status});
+  });
+  await ta('a DD-254 for several orders covers a request for one of them, even an order with its own DD-254, but not the other way round', async()=>{
+    await reset(); await seed([MANY('M1','SC-1',['0007','0008']),MANY('M2','SC-1',['0008'])],[ORD(PR,'0007','order'),ORD(PR,'0008','order')]);
+    const r=await E("draftAll().then(function(d){var o=dashOverlapOwnOrders(),n=function(i){return dashOverlapNums(d.filter(function(x){return x.id===i;})[0],o);};return [dashOverlapCovers(n('M1'),n('M2')),dashOverlapCovers(n('M2'),n('M1'))];})");
+    const seen=await BATCH(['M1','M2'],ov=>ov.querySelector('#ovLeave').click());
+    return (r[0]&&!r[1]&&seen&&seen.keep.indexOf('Keep Request M1*')>=0)?true:JSON.stringify({r,seen});
+  });
+  await ta('a copy starts with none of the original\u2019s orders, and none in its Block 13', async()=>{
+    await reset(); await seed([MANY('C1','SC-1',['0007','0008'])]);
+    const pr=E("dashDuplicate('C1')"); const d=await waitFor(()=>fld('dashCopyDlg'),'the copy dialog');
+    d.querySelector('#cpKeep').click(); await pr; await new Promise(r=>setTimeout(r,60));
+    const c=(await E("draftAll()")).filter(x=>x.id!=='C1')[0], x=c&&c.workspace.texts;
+    return (x&&!x.iEffort&&!x.iEffortMore&&String(x.item13).indexOf('in support of')<0)?true:JSON.stringify(x);
+  });
+  await ta('an Original spawned from a solicitation for several orders keeps them, says so, and names them in Block 13', async()=>{
+    await reset();
+    const s=MANY('S1','',['0007','0008'],{stage:'sol',title:'Rae Quinn \u2014 '+PR+' \u00b7 0007 and 1 more \u00b7 RFP-1 \u2014 Solicitation'}); s.meta.identity.solicitation='RFP-1'; s.workspace.texts.i2c='RFP-1';
+    await seed([s]);
+    const pr=E("dashSpawn('S1','orig')"); const d=await waitFor(()=>fld('dashSpawnDlg'),'the spawn dialog');
+    const hint=d.textContent; type(d.querySelector('#sp_prime'),PR); type(d.querySelector('#sp_sub'),'SC-9');
+    const name=d.querySelector('#sp_title').value; d.querySelector('#spOk').click(); await pr;
+    const c=(await E("draftAll()")).filter(x=>x.id!=='S1')[0];
+    await E("dashOpen('"+c.id+"')");
+    return (/Also for Task Order 0008/.test(hint)&&/0007 and 1 more/.test(name)&&head(fld('item13').value)===LINES('Task Order 0007 and Task Order 0008'))?true:JSON.stringify({name,h:head(fld('item13').value),c:c&&c.workspace.texts});
+  });
+  await ta('a template supplies wording, not orders, once a DD-254 has several; one captured from it is filed under the prime', async()=>{
+    await reset();
+    const ws=E("ctApplyDataToWorkspace({primeContract:'"+PR+"',taskOrder:'0050',i13:'Body.'},{texts:{i2a:'"+PR+"',iEffort:'0007',iEffortMore:'Task Order 0008'},checks:{},radios:{},selects:{},perf:[]})");
+    fld('i2a').value=PR; const e=fld('iEffort'); e.value='0007'; e.dispatchEvent(new w.Event('input',{bubbles:true})); addRow(fld('iEffortAdd'),fld('iEffortRows'),'0008');
+    const cap=E("ctCaptureData()");
+    return (ws.texts.iEffort==='0007'&&ws.texts.iEffortMore==='Task Order 0008'&&head(ws.texts.item13)===LINES('Task Order 0007 and Task Order 0008')&&cap.taskOrder===''&&cap.primeContract===PR)
+      ?true:JSON.stringify({t:ws.texts,o:cap.taskOrder});
+  });
+  t('the revision summary reports orders added as one change, not as a change to Item 13', ()=>{
+    const W=(more,l)=>({texts:{i2a:PR,iEffort:'0007',iEffortMore:more,item13:l+'\n\nBody.'},checks:{},radios:{},selects:{},perf:[]});
+    const r=E("rsumText({title:'P',workspace:"+JSON.stringify(W('',LINE1('0007')))+"},"+JSON.stringify(W('Task Order 0008',LINES('Task Order 0007 and Task Order 0008')))+")");
+    return (r.changes.join()==='iEffort'&&/0007, 0008/.test(r.text))?true:JSON.stringify(r);
+  });
+  t('the issuance e-mail gives every order, each beside its contract', ()=>{
+    const r=E("mailFieldValues("+JSON.stringify([MANY('Z1','SC-1',['0007','0008'])])+")");
+    return (String(r.order).indexOf('0007')>=0&&String(r.order).indexOf('0008')>=0&&String(r['contract-order']).indexOf(PR+' - 0007')>=0&&String(r['contract-order']).indexOf(PR+' - 0008')>=0)?true:JSON.stringify({o:r.order,c:r['contract-order']});
+  });
+  await ta('a closed contract is caught through any of the orders', async()=>{
+    await reset(); await E("tplSave(TPL_CT,[{label:'Closed one',closed:true,closedOn:'2026-12-01',data:{primeContract:'"+PR+"',taskOrder:'0008'}}])");
+    const a=E("ctClosedForAny('"+PR+"',['0007'])"), b=E("ctClosedForAny('"+PR+"',['0007','0008'])");
+    await E("tplSave(TPL_CT,[])");
+    return (!a&&b&&b.label==='Closed one')?true:JSON.stringify({a,b});
+  });
   await reset();
 }
 

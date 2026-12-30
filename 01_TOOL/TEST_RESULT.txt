@@ -1,4 +1,4 @@
-BUILD_SHA256 3693631ec49435ab63783084b1d5dc7289094f048adc327508aa121f28e2be21
+BUILD_SHA256 f5d9287c7f4a5515d3456b8920554ad5344d92daa25ca9281753dda4c079ecf8
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1861,6 +1861,29 @@ BUILD_SHA256 3693631ec49435ab63783084b1d5dc7289094f048adc327508aa121f28e2be21
   PASS  an Issued request in the batch is kept by default and never offered for cancelling
   PASS  a batch with nothing to share raises no dialog and no badge
 
+### 189. Owner, 29 December 2026: several task orders on one DD-254, named in Block 13; the batch check is the second check
+  PASS  one order reads exactly as before; adding two on the form names all three in Block 13, with what each one is
+  PASS  removing the extra orders brings the one-order sentence back, and clearing the last removes the line
+  PASS  the line is replaced where the preparer moved it, not written a second time
+  PASS  Item 2a: the order goes there only when it is the one order, by its own coverage
+  PASS  a number entered twice is named once and said so; an order with its own DD-254 is pointed out
+  PASS  created with three orders: saved, listed on the card, found by any of them, and back after reopening
+  PASS  the pencil adds and removes orders on a DD-254 that is not open, and its Block 13 follows
+  PASS  creating another for the same contract and subcontract offers the DD-254 already there: the order goes in its Block 13 and nothing is made
+  PASS  no offer for another subcontract, or for an order with its own DD-254; an order already named is offered as opening it
+  PASS  a solicitation is not offered to an Original, and another requester’s DD-254 says whose it is
+  PASS  an Issued DD-254 is offered with a warning, is not changed unless chosen, and no Revision or copy is made
+  PASS  the batch check adds the cancelled request’s order to Block 13 of the one kept
+  PASS  unticked, the kept DD-254 is left as it was; with nothing to add, the box is not shown
+  PASS  covered by an Issued DD-254: its record is not added to unless the box is ticked
+  PASS  a DD-254 for several orders covers a request for one of them, even an order with its own DD-254, but not the other way round
+  PASS  a copy starts with none of the original’s orders, and none in its Block 13
+  PASS  an Original spawned from a solicitation for several orders keeps them, says so, and names them in Block 13
+  PASS  a template supplies wording, not orders, once a DD-254 has several; one captured from it is filed under the prime
+  PASS  the revision summary reports orders added as one change, not as a change to Item 13
+  PASS  the issuance e-mail gives every order, each beside its contract
+  PASS  a closed contract is caught through any of the orders
+
 ### 185. Owner, 17 December 2026: the tool’s own type-ahead on every type-to-pick field, and a No 18f box on templates
   PASS  the CAGE search opens on a click with every facility, and narrows to CAGEs containing what is typed
   PASS  picking a CAGE with the keyboard fills Items 6a and 6b, as a native pick did
@@ -2289,5 +2312,5 @@ BUILD_SHA256 3693631ec49435ab63783084b1d5dc7289094f048adc327508aa121f28e2be21
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1896   FAIL 0
+  PASS 1917   FAIL 0
 ================================
