@@ -2,6 +2,26 @@
 
 Moved verbatim from HANDOFF.md on 2026-09-19 (size cap). Newest first.
 
+# Moved 2026-12-30 (size cap)
+
+Moved word for word from HANDOFF.md when v3.6.0 was published.
+
+**Latest published release: v3.5.3 (Tool 2.195): the manual explains the
+process and the repositories**, build 3693631e (demo 81c96c9f), published
+2026-12-29. Release commit 9c71091 (branch `release/v3.5.3`, `verify` run
+52596420592 passed); main fast-forwarded; SSH-signed tag v3.5.3 (GitHub:
+verified); `verify` on main 52598247550 and on the tag 52598262023 passed;
+release workflow run 52598262042 passed. From a fresh download: 12/12
+checksums; both HTML files and the manual byte-identical; attestation
+(refs/tags/v3.5.3) verifies for both; no `__pycache__` in the kit. Live demo
+dd254-interactive 9456a0d, served by Pages (sha256 81c96c9f...). Owner, 29
+December 2026: the manual must walk through the process and say what each
+repository is for and feeds; then a critical review and a design to match their
+DD-254 presentation. The tool changed only in its version number (3 bytes per
+build). Full suite **1896/0**. The manual now builds on Windows, for its font;
+see `02_DOCS/manual_source/README.md`. Its wording on what binds contractors
+(3.14) is pinned by a test: change both or neither.
+
 # Moved 2026-12-29 (size cap)
 
 Moved word for word from HANDOFF.md when v3.5.3 was published.

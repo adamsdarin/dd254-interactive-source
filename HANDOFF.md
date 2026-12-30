@@ -2,33 +2,31 @@
 
 Last updated: 2026-12-30 by Maintainer
 
-**Being released: v3.6.0 (Tool 2.196), branch `feature/several-task-orders`.**
-One DD-254 for several task orders, named in Item 13; the batch check is the
-second check. Owner, 29 December 2026: "I don't want the copy to spawn, I want
-the text up here in Block 13", so an Issued DD-254 is added to in place, never
-revised for this. Further orders are in the new field `iEffortMore`; everything
-reads them through `ordList`. Owner, 30 December 2026: "make the three fixes,
-then merge and cut the release": a batch hold reaches open Revisions and Finals
-(`dashBatchHeldIn`), Select clears earlier ticks, and a ticked distribution row
-must say who (`dashDistBlank`). Suite 1927/0, sections 189 and 190 are new.
-
-**Latest published release: v3.5.3 (Tool 2.195): the manual explains the
-process and the repositories**, build 3693631e (demo 81c96c9f), published
-2026-12-29. Release commit 9c71091 (branch `release/v3.5.3`, `verify` run
-52596420592 passed); main fast-forwarded; SSH-signed tag v3.5.3 (GitHub:
-verified); `verify` on main 52598247550 and on the tag 52598262023 passed;
-release workflow run 52598262042 passed. From a fresh download: 12/12
+**Latest published release: v3.6.0 (Tool 2.196): several task orders on one
+DD-254, and three fixes**, build fdcc313d (demo 889440f3), published
+2026-12-30. Release commit 0c29b28 (branch `feature/several-task-orders`,
+`verify` run 52758487104 passed); main fast-forwarded; SSH-signed tag v3.6.0
+(GitHub: verified); `verify` on main 52760600979 and on the tag 52760690763
+passed; release workflow run 52760690620 passed. From a fresh download: 12/12
 checksums; both HTML files and the manual byte-identical; attestation
-(refs/tags/v3.5.3) verifies for both; no `__pycache__` in the kit. Live demo
-dd254-interactive 9456a0d, served by Pages (sha256 81c96c9f...). Owner, 29
-December 2026: the manual must walk through the process and say what each
-repository is for and feeds; then a critical review and a design to match their
-DD-254 presentation. The tool changed only in its version number (3 bytes per
-build). Full suite **1896/0**. The manual now builds on Windows, for its font;
-see `02_DOCS/manual_source/README.md`. Its wording on what binds contractors
-(3.14) is pinned by a test: change both or neither.
+(refs/tags/v3.6.0) verifies for both; no `__pycache__` in the kit. Live demo
+dd254-interactive 6d362ba, served by Pages (sha256 889440f3...). Owner, 29
+December 2026: "I don't want the copy to spawn, I want the text up here in Block
+13", so an Issued DD-254 is added to in place, never revised for this. Further
+orders are in the new field `iEffortMore`; everything reads them through
+`ordList`. The batch check is the second check. Owner, 30 December 2026: "make
+the three fixes, then merge and cut the release": a batch hold reaches open
+Revisions and Finals (`dashBatchHeldIn`), Select clears earlier ticks, and a
+ticked distribution row must say who (`dashDistBlank`). Full suite **1927/0**,
+sections 189 and 190 new. Tests must wait for a dialog, not for a fixed time.
+`browser_smoke.js` has no overall time limit: beside other heavy jobs it once
+hung; run it alone and it takes 9 seconds.
 
-Release notes for v3.5.2 and earlier: HANDOFF-archive.md.
+The manual builds on Windows, for its font; see
+`02_DOCS/manual_source/README.md`. Its wording on what binds contractors (3.14)
+is pinned by a test: change both or neither.
+
+Release notes for v3.5.3 and earlier: HANDOFF-archive.md.
 Owner's-call items they record are also listed under Limits in each release assessment in `02_DOCS/`.
 
 ## Current State
