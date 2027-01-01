@@ -2,7 +2,7 @@
 
 Last updated: 2027-01-01 by Maintainer
 
-**Ready for the owner's review, not released: v3.7.0 (Tool 2.201), branch
+**Being released, 1 January 2027: v3.7.0 (Tool 2.201), branch
 `feature/printed-block13`.** Block 13 from a printed DD-254; line breaks on import.
 
 **Latest published release: v3.6.4 (Tool 2.200): importing a DD-254 filled in on
