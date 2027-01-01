@@ -1,10 +1,13 @@
 # -*- coding: utf-8 -*-
 TITLE="DD-254 Interactive — User Manual"
 SUB="Preparing, validating, issuing and tracking DD Form 254"
-VER="DD254 Interactive v3.6.4 (tool version 2.200)"
+VER="DD254 Interactive v3.7.0 (tool version 2.201)"
 
 DOC = [
-("h1","DD254 Interactive v3.6.4 changes"),
+("h1","DD254 Interactive v3.7.0 changes"),
+("b","<b>New: Block 13 from a printed DD-254.</b> <i>Import received DD 254 (PDF)</i> now reads the Block 13 text of a copy that was printed to PDF, signed or not. Nothing else is read from a printed copy. Compare the text with the PDF before you use it (5.4)."),
+("b","<b>Fixed: line breaks in an imported Block 13.</b> Breaks stored as carriage returns now show as line breaks (5.4)."),
+("h2","DD254 Interactive v3.6.4 changes"),
 ("b","<b>Fixed: Items 1a and 1b of a received DD-254.</b> On a form filled in on the official PDF, the import showed a number, such as 2 / 4, where it now shows Secret / None. Templates you imported earlier show the levels too (5.4)."),
 ("b","<b>Fixed: some fillable DD-254s were refused</b> as having no form data, because the PDF kept the data in one block. They now import (5.4)."),
 ("h2","DD254 Interactive v3.6.3 changes"),
@@ -838,7 +841,10 @@ DOC = [
 ("n","A preview lists what will be imported and names the template after the received form's contract number and source. Nothing is saved until you confirm."),
 ("n","The import creates one DD-254 Template Language entry and nothing else. It does not create a draft or a dashboard card, does not link to any DD-254, and does not keep the PDF. The audit log records the file name and its SHA-256 fingerprint."),
 ("warn","Items 1 to 9 and 17, reviewers, signatures and file attachments are not imported. The template holds the received form's own wording: review it before applying it to a subcontract, and remember that a prime may not impose some requirements on a subcontractor without GCA approval."),
-("p","Some files cannot be imported, and the tool says why: a flattened, printed or scanned PDF, or one produced by another system, carries no form data; an encrypted PDF cannot be read; and a form marked above CUI is refused, because this tool handles UNCLASSIFIED and CUI entries only."),
+("n","A digital signature does not stop the import: a signed form still carries its form data. Printing does. A copy printed to PDF, before or after signing, keeps only what is on the page."),
+("n","From a printed copy the tool reads the text of Block 13 and nothing else. The preview shows how it begins and ends. Compare the whole text with the PDF: paragraph breaks are worked out from the page and can be wrong."),
+("warn","A template made from a printed copy has no contract number and no boxes ticked. Enter them from the PDF before you apply it: applying a template with empty boxes clears those boxes on the form."),
+("p","Some files cannot be imported, and the tool says why: a scan is a picture with no text in it; a printed copy whose Block 13 cannot be found cannot be read; an encrypted PDF cannot be read; and a form marked above CUI is refused, because this tool handles UNCLASSIFIED and CUI entries only."),
 ("h2","5.5 Contract Type templates"),
 ("p","A Contract Type template holds exactly the same content as a DD-254 Template Language entry, and is built in the same editor. The two differ only in <i>when</i> they are used: a Contract Type is offered as a whole when you create a draft, and can be applied later from the Contract type dropdown on the card; a Template Language entry is inserted piece by piece from the form\u2019s Language tab."),
 ("n","Dashboard, then Templates, then Contract Type, then <b>Add</b> \u2014 or <b>Capture from form</b> to snapshot a form you have already built."),

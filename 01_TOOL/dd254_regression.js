@@ -11793,6 +11793,79 @@ H('194. A received DD-254 filled in on the official form: its clearance numbers,
   t('a template imported earlier with the numbers now shows the levels', ()=>
     E("tplSrcLevels({srcFcl:'2',srcSfg:'4'})")===P+'Secret / None' && E("tplSrcLevels({srcFcl:'0',srcSfg:'0'})")==='' && E("tplSrcLevels({srcFcl:'TS',srcSfg:'NA'})")===P+'Top Secret / N/A');
 }
+H('195. A received DD-254 that was printed to PDF: Block 13 is read from the page, and nothing else is');
+{
+  /* A printed form, drawn here in two ways. 'simple': one-byte Times, as many
+     PDF writers make it. 'cid': two-byte codes that mean nothing without the
+     ToUnicode table and with widths in /W, as Windows' PDF printer makes it.
+     Every value is invented. */
+  const BODY='FICTIONAL TEST LANGUAGE\n\nReference 10a: COMSEC material is provided by the customer\u2019s account. Access requires a final clearance & a briefing (see \u201cneed to know\u201d), and every item is returned at completion of this fictional effort.\n\t(1) Store when < 8 hours unattended\u2014never in a vehicle.\n\t(2) Destroy with an approved shredder under 32 CFR \u00a7 2002.\n\n'
+    +Array.from({length:30},(_,i)=>'Paragraph '+(i+1)+'. The contractor shall follow the Example Program guide, revision '+(i+1)+', for this fictional effort and shall return all of the material that it was given at completion.').join('\n\n')+'\n\nEND OF TEST LANGUAGE';
+  w.__mkPrinted=E(`(async function(o){
+    const L=PDFLib, N=L.PDFName.of, doc=await L.PDFDocument.create(), times=await doc.embedFont(L.StandardFonts.TimesRoman);
+    const codes={}, chars=[]; const code=ch=>{ if(!(ch in codes)){ chars.push(ch); codes[ch]=chars.length+2; } return codes[ch]; };
+    const hex=(n,k)=>n.toString(16).padStart(k,'0'), cid=o.mode==='cid';
+    const wid=(t,z)=>cid?t.length*z*0.45:times.widthOfTextAtSize(t,z);
+    const pages=[]; let P;
+    const put=(x,y,z,t)=>P.push([x,y,z,t]);
+    const open=()=>{ P=[]; pages.push(P); put(21,770,8,'(Updated 20250815)'); put(119,772,8,'CLASSIFICATION (When filled in):'); if(o.marking) put(250,772,8,o.marking);
+      put(22,26,10,'DD FORM 254, APR 2018'); put(239,26,8,'PREVIOUS EDITION IS OBSOLETE.'); put(536,26,8,'Page # of ##'); put(119,13,8,'CLASSIFICATION (When filled in):'); if(o.marking) put(250,13,8,o.marking); };
+    open(); put(27,700,8,'1. CLEARANCE AND SAFEGUARDING'); put(24,680,10,'Secret'); open();
+    if(!o.noHeading) put(27,284,8,'13. SECURITY GUIDANCE');
+    put(37,270,8,'The security classification guidance for classified information needed for this effort is identified below.');
+    put(37,260,8,'(Fill in as appropriate for the classified effort. Attach any documents/guides/extracts referenced herein. See'); put(37,250,8,'instructions for additional guidance or use of the fillable PDF.)');
+    let y=238; const Z=10, R=585;
+    o.body.split('\\n').forEach(par=>{
+      let x=32; if(par[0]==='\\t'){ x=55; par=par.slice(1); }
+      const flush=t=>{ if(y<48){ open(); y=758; } if(t) put(x,y,Z,t); y-=12; };
+      let cur=''; par.split(' ').forEach(wd=>{ const t=cur?cur+' '+wd:wd; if(cur&&x+wid(t,Z)>R){ flush(cur); cur=wd; } else cur=t; }); flush(cur);
+    });
+    put(27,y-4,8,'    List of Attachments (All Files Must be attached Prior to Signing, i.e., for any digital signature on the form)');
+    open(); put(282,758,8,'NAME & TITLE OF REVIEWING OFFICIAL'); put(27,710,8,'14. ADDITIONAL SECURITY REQUIREMENTS'); put(37,690,8,'This is Item 14 and must not be read.');
+    const streams=pages.map(p=>p.map(r=>{ const s=cid?Array.from(r[3]).map(c=>hex(code(c),4)).join(''):Array.from(times.encodeText(r[3]).asBytes()).map(c=>hex(c,2)).join('');
+      return cid?'q 0.1 0 0 0.1 0 0 cm BT /F1 '+r[2]*10+' Tf 1 0 0 1 '+r[0]*10+' '+r[1]*10+' Tm [<'+s.slice(0,8)+'>3<'+s.slice(8)+'>] TJ ET Q':'BT /F1 '+r[2]+' Tf 1 0 0 1 '+r[0]+' '+r[1]+' Tm <'+s+'> Tj ET'; }).join('\\n'));
+    let font=times.ref;
+    if(cid){
+      const cm='1 begincodespacerange <0000> <ffff> endcodespacerange\\n'+(o.noMap?'':chars.length+' beginbfchar\\n'+chars.map(c=>'<'+hex(codes[c],4)+'> <'+hex(c.charCodeAt(0),4)+'>').join('\\n')+'\\nendbfchar');
+      const tu=doc.context.register(doc.context.flateStream(cm));
+      const df=doc.context.register(doc.context.obj({Type:'Font',Subtype:'CIDFontType2',BaseFont:'CIDFont+F1',DW:1000,W:[3,chars.map(()=>450)]}));
+      font=doc.context.register(doc.context.obj({Type:'Font',Subtype:'Type0',BaseFont:'CIDFont+F1',Encoding:'Identity-H',DescendantFonts:[df],ToUnicode:tu}));
+    }
+    if(o.hide) streams[1]+='\\nBT 3 Tr /F1 10 Tf 1 0 0 1 32 226 Tm <'+hex(72,2)+hex(73,2)+'> Tj ET';
+    if(o.ocr) streams.forEach((s,i)=>{ streams[i]='3 Tr '+s; });
+    streams.forEach(s=>{ const pg=doc.addPage([612,792]); pg.node.set(N('Contents'),doc.context.register(doc.context.flateStream(s))); pg.node.set(N('Resources'),doc.context.obj({Font:{F1:font}})); });
+    return await doc.save();
+  })`);
+  const mk=async o=>await w.__mkPrinted(Object.assign({body:BODY},o));
+  const rd=async o=>{ w.__PB=await mk(o); try{ return await E("prn254Read(window.__PB)"); }catch(e){ return {err:String(e&&e.message||e)}; } };
+  const same=(r)=>{ if(r.err) return r.err; const g=r.data.i13; if(g===BODY) return true; let i=0; while(g[i]===BODY[i]) i++; return 'differs at '+i+': '+JSON.stringify(g.slice(Math.max(0,i-40),i+50))+' | '+JSON.stringify(BODY.slice(Math.max(0,i-40),i+50)); };
+  await ta('Block 13 of a printed copy is read whole, across pages, with its paragraphs', async()=>same(await rd({mode:'simple'})));
+  await ta('the same from two-byte fonts, as the Windows PDF printer writes them', async()=>same(await rd({mode:'cid'})));
+  await ta('a printed copy marked CUI is imported as CUI, and one marked SECRET is refused', async()=>{
+    const a=await rd({mode:'cid',marking:'CUI'}), b=await rd({mode:'cid',marking:'SECRET'}), c=await rd({mode:'simple',marking:'Unclassified'}), d=await rd({mode:'simple'});
+    return a.data&&a.data.cls==='CUI'&&/marked "SECRET"/.test(b.err||'')&&c.data&&c.data.cls===''&&c.marked===true&&d.marked===false ? true : JSON.stringify([a.err,b.err,c.err,d.marked]); });
+  await ta('Item 1a saying Secret is not taken for the form\u2019s marking', async()=>{ const r=await rd({mode:'simple',marking:'Unclassified'}); return !r.err&&r.data.cls==='' ? true : String(r.err); });
+  await ta('a copy whose letters, heading or language are missing is refused with the reason', async()=>{
+    const a=await rd({mode:'cid',noMap:true}), b=await rd({mode:'simple',noHeading:true}), c=await rd({mode:'simple',body:''});
+    return /could not be found|cannot be read/.test(a.err||'')&&/could not be found/.test(b.err||'')&&/is empty/.test(c.err||'') ? true : JSON.stringify([a.err,b.err,c.err]); });
+  await ta('text that is in the file but not visible on the page is not read', async()=>{
+    const a=same(await rd({mode:'simple',hide:true})), b=await rd({mode:'simple',ocr:true}); return a!==true?a:(/looks like a scan/.test(b.err||'')?true:JSON.stringify(b).slice(0,200)); });
+  const keep={c:w.uiConfirm,a:w.alert}; let msg='';
+  w.uiConfirm=async m=>{ msg=m; return true; }; w.alert=m=>{ msg+=' ALERT '+m; };
+  await ta('importing one makes a template with Block 13 only, and the preview says what was not read', async()=>{
+    E("clearTimeout(DASH.timer);DASH.current=null;window.TPL_EDIT=null;window.TPL_EDIT_KIND='';"); await E("tplSave(TPL_CT,[])"); msg='';
+    w.__PF=new w.File([await mk({mode:'cid'})],'fake customer.pdf',{type:'application/pdf'}); await E("rcv254Import(window.__PF)");
+    const t=E("tplLoad(TPL_CT)[0]"); if(!t) return msg.slice(0,400);
+    const ticks=Object.values(t.data.c10).concat(Object.values(t.data.c11),Object.values(t.data.c18)).some(Boolean);
+    return t.data.i13===BODY&&!ticks&&!t.data.primeContract&&t.label==='Received DD 254 (printed, Block 13 only) \u2014 fake customer'&&!t.srcFcl
+      &&/printed copy/.test(msg)&&/Compare the whole text with the PDF/.test(msg)&&/Not read: every other item/.test(msg)&&/clears the boxes there/.test(msg)&&/no marking found/.test(msg) ? true : JSON.stringify(t).slice(0,300)+msg.slice(0,300); });
+  await ta('declining the preview creates nothing', async()=>{
+    await E("tplSave(TPL_CT,[])"); w.uiConfirm=async()=>false; const r=await E("rcv254Import(window.__PF)"); return r===false&&E("tplLoad(TPL_CT).length")===0; });
+  await ta('a fillable form is still read from its data, not from its page', async()=>{
+    const x='<xfa:datasets xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0/"><thirteen_text>One&#xD;&#xD;Two&#xD;\nThree</thirteen_text></xfa:datasets>'; w.__PX=x;
+    const r=E("rcv254Parse(window.__PX)"); return !r.printed&&r.data.i13==='One\n\nTwo\nThree' ? true : JSON.stringify(r.data.i13); });
+  w.uiConfirm=keep.c; w.alert=keep.a; await E("tplSave(TPL_CT,[])");
+}
 H('185. Owner, 17 December 2026: the tool’s own type-ahead on every type-to-pick field, and a No 18f box on templates');
 /* "if I typed in A, it would bring up everyone that had A in their email
    address, and I could just select that. The same thing with the drop-down

@@ -1,3 +1,20 @@
+## v3.7.0 — 1 January 2027
+
+Tool version 2.201. Import received DD 254 (PDF) and printed copies.
+
+- **Added: Block 13 from a printed copy.** A DD-254 printed to PDF has lost its
+  form data, and was refused. The tool now reads the text of its Block 13 and
+  makes a template from that alone. The preview shows how the text begins and
+  ends and says what was not read. Checkboxes and every other item are left for
+  the preparer.
+- A scan is still refused, and so is a printed copy marked above CUI, one whose
+  Block 13 cannot be found, and one that does not say what its letters are. Text
+  that is in the file but invisible on the page is not read.
+- **Fixed: line breaks in an imported Block 13.** Breaks stored as carriage
+  returns were kept as such, and paragraphs could run together on screen.
+
+A digitally signed form keeps its form data and was already imported in full.
+
 ## v3.6.4 — 1 January 2027
 
 Tool version 2.200. Two faults in Import received DD 254 (PDF).

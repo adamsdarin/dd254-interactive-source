@@ -1,4 +1,4 @@
-BUILD_SHA256 d078da4f9d82379f42f0f428fdaa89022dbe3de7da688c5852d6861576e6e900
+BUILD_SHA256 0e79e155196ff6f30a4f85d64f1bedb66db4608c73dbfebe168ff8837555a9c3
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1927,6 +1927,17 @@ BUILD_SHA256 d078da4f9d82379f42f0f428fdaa89022dbe3de7da688c5852d6861576e6e900
   PASS  a file from the official form imports into a template with its levels
   PASS  a template imported earlier with the numbers now shows the levels
 
+### 195. A received DD-254 that was printed to PDF: Block 13 is read from the page, and nothing else is
+  PASS  Block 13 of a printed copy is read whole, across pages, with its paragraphs
+  PASS  the same from two-byte fonts, as the Windows PDF printer writes them
+  PASS  a printed copy marked CUI is imported as CUI, and one marked SECRET is refused
+  PASS  Item 1a saying Secret is not taken for the form’s marking
+  PASS  a copy whose letters, heading or language are missing is refused with the reason
+  PASS  text that is in the file but not visible on the page is not read
+  PASS  importing one makes a template with Block 13 only, and the preview says what was not read
+  PASS  declining the preview creates nothing
+  PASS  a fillable form is still read from its data, not from its page
+
 ### 185. Owner, 17 December 2026: the tool’s own type-ahead on every type-to-pick field, and a No 18f box on templates
   PASS  the CAGE search opens on a click with every facility, and narrows to CAGEs containing what is typed
   PASS  picking a CAGE with the keyboard fills Items 6a and 6b, as a native pick did
@@ -2355,5 +2366,5 @@ BUILD_SHA256 d078da4f9d82379f42f0f428fdaa89022dbe3de7da688c5852d6861576e6e900
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1950   FAIL 0
+  PASS 1959   FAIL 0
 ================================

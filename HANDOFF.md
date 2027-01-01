@@ -2,6 +2,9 @@
 
 Last updated: 2027-01-01 by Maintainer
 
+**Ready for the owner's review, not released: v3.7.0 (Tool 2.201), branch
+`feature/printed-block13`.** Block 13 from a printed DD-254; line breaks on import.
+
 **Latest published release: v3.6.4 (Tool 2.200): importing a DD-254 filled in on
 the official form**, build d078da4f (demo 41745d8a), published 2027-01-01. Release
 commit 1a07fa6 (branch `fix/import-levels-one-block`, `verify` run 53200163441
@@ -51,7 +54,7 @@ a stopped agent hangs on a hidden passphrase prompt. Never type a passphrase.
 
 ## Next
 
-0. Open tool defects: the Limits in `02_DOCS/RELEASE_ASSESSMENT_v3.6.4.md`. The
+0. Open tool defects: the Limits in `02_DOCS/RELEASE_ASSESSMENT_v3.7.0.md`. The
    manual describes today's behavior, so change it too.
 1. Validate the received-DD 254 import against a sanitized, Acrobat-saved DD
    Form 254 from the owner when one is available.
