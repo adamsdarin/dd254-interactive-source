@@ -2,6 +2,24 @@
 
 Moved verbatim from HANDOFF.md on 2026-09-19 (size cap). Newest first.
 
+# Moved 2027-01-01 (size cap, second)
+
+Moved word for word from HANDOFF.md when v3.6.4 was published.
+
+**Latest published release: v3.6.3 (Tool 2.199): revision numbers, the requester
+count, and To and CC wording**, build 364b036e (demo 303884ca), published
+2027-01-01. Release commit d09ebe5 (branch `fix/counts-revisions-labels`,
+`verify` run 53170507713 passed); main fast-forwarded; SSH-signed tag v3.6.3
+(GitHub: verified); `verify` on main 53172575141 and on the tag 53172590853
+passed; release workflow run 53172590826 passed. From a fresh download: 12/12
+checksums; both HTML files and the manual byte-identical; attestation
+(refs/tags/v3.6.3) verifies for both; no `__pycache__` in the kit. Live demo
+dd254-interactive 964ee35, served by Pages (sha256 303884ca...). Owner, 1 January
+2027: "fix them", then "Yes" to merging, publishing and updating the demo. A
+cancelled Revision holds its number only if it was sent (`dashWasSent`). Full
+suite **1944/0**; section 193 is new. `browser_smoke.js` has no overall time
+limit: run it with nothing heavy beside it.
+
 # Moved 2027-01-01 (size cap)
 
 Moved word for word from HANDOFF.md when v3.6.3 was published.

@@ -1,29 +1,25 @@
 # HANDOFF — dd254-interactive-source
 
-Last updated: 2026-12-30 by Maintainer
+Last updated: 2027-01-01 by Maintainer
 
-**Being released, 1 January 2027: v3.6.4 (Tool 2.200), branch
-`fix/import-levels-one-block`.** Importing a DD-254 filled in on the official form.
-
-**Latest published release: v3.6.3 (Tool 2.199): revision numbers, the requester
-count, and To and CC wording**, build 364b036e (demo 303884ca), published
-2027-01-01. Release commit d09ebe5 (branch `fix/counts-revisions-labels`,
-`verify` run 53170507713 passed); main fast-forwarded; SSH-signed tag v3.6.3
-(GitHub: verified); `verify` on main 53172575141 and on the tag 53172590853
-passed; release workflow run 53172590826 passed. From a fresh download: 12/12
-checksums; both HTML files and the manual byte-identical; attestation
-(refs/tags/v3.6.3) verifies for both; no `__pycache__` in the kit. Live demo
-dd254-interactive 964ee35, served by Pages (sha256 303884ca...). Owner, 1 January
-2027: "fix them", then "Yes" to merging, publishing and updating the demo. A
-cancelled Revision holds its number only if it was sent (`dashWasSent`). Full
-suite **1944/0**; section 193 is new. `browser_smoke.js` has no overall time
-limit: run it with nothing heavy beside it.
+**Latest published release: v3.6.4 (Tool 2.200): importing a DD-254 filled in on
+the official form**, build d078da4f (demo 41745d8a), published 2027-01-01. Release
+commit 1a07fa6 (branch `fix/import-levels-one-block`, `verify` run 53200163441
+passed); main fast-forwarded; SSH-signed tag v3.6.4 (GitHub: verified); `verify` on
+main 53201894984 and on the tag 53201901942 passed; release workflow run
+53201901926 passed. From a fresh download: 12/12 checksums; both HTML files and the
+manual byte-identical; attestation (refs/tags/v3.6.4) verifies for both; no
+`__pycache__` in the kit. Live demo dd254-interactive 5422f82, served by Pages (sha256
+41745d8a...). Owner, 1 January 2027: "Go ahead" to merging, publishing and updating
+the demo. The official form saves Items 1a and 1b as list numbers. Full suite
+**1950/0**; section 194 is new. `browser_smoke.js` has no overall time limit: run
+it with nothing heavy beside it.
 
 The manual builds on Windows, for its font; see
 `02_DOCS/manual_source/README.md`. Its wording on what binds contractors (3.14)
 is pinned by a test: change both or neither.
 
-Release notes for v3.6.2 and earlier: HANDOFF-archive.md.
+Release notes for v3.6.3 and earlier: HANDOFF-archive.md.
 Owner's-call items they record are also listed under Limits in each release assessment in `02_DOCS/`.
 
 ## Current State
