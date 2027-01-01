@@ -2,6 +2,23 @@
 
 Moved verbatim from HANDOFF.md on 2026-09-19 (size cap). Newest first.
 
+# Moved 2027-01-01 (size cap, third)
+
+Moved word for word from HANDOFF.md when v3.7.0 was published.
+
+**Latest published release: v3.6.4 (Tool 2.200): importing a DD-254 filled in on
+the official form**, build d078da4f (demo 41745d8a), published 2027-01-01. Release
+commit 1a07fa6 (branch `fix/import-levels-one-block`, `verify` run 53200163441
+passed); main fast-forwarded; SSH-signed tag v3.6.4 (GitHub: verified); `verify` on
+main 53201894984 and on the tag 53201901942 passed; release workflow run
+53201901926 passed. From a fresh download: 12/12 checksums; both HTML files and the
+manual byte-identical; attestation (refs/tags/v3.6.4) verifies for both; no
+`__pycache__` in the kit. Live demo dd254-interactive 5422f82, served by Pages (sha256
+41745d8a...). Owner, 1 January 2027: "Go ahead" to merging, publishing and updating
+the demo. The official form saves Items 1a and 1b as list numbers. Full suite
+**1950/0**; section 194 is new. `browser_smoke.js` has no overall time limit: run
+it with nothing heavy beside it.
+
 # Moved 2027-01-01 (size cap, second)
 
 Moved word for word from HANDOFF.md when v3.6.4 was published.

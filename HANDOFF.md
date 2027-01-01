@@ -2,27 +2,23 @@
 
 Last updated: 2027-01-01 by Maintainer
 
-**Being released, 1 January 2027: v3.7.0 (Tool 2.201), branch
-`feature/printed-block13`.** Block 13 from a printed DD-254; line breaks on import.
-
-**Latest published release: v3.6.4 (Tool 2.200): importing a DD-254 filled in on
-the official form**, build d078da4f (demo 41745d8a), published 2027-01-01. Release
-commit 1a07fa6 (branch `fix/import-levels-one-block`, `verify` run 53200163441
-passed); main fast-forwarded; SSH-signed tag v3.6.4 (GitHub: verified); `verify` on
-main 53201894984 and on the tag 53201901942 passed; release workflow run
-53201901926 passed. From a fresh download: 12/12 checksums; both HTML files and the
-manual byte-identical; attestation (refs/tags/v3.6.4) verifies for both; no
-`__pycache__` in the kit. Live demo dd254-interactive 5422f82, served by Pages (sha256
-41745d8a...). Owner, 1 January 2027: "Go ahead" to merging, publishing and updating
-the demo. The official form saves Items 1a and 1b as list numbers. Full suite
-**1950/0**; section 194 is new. `browser_smoke.js` has no overall time limit: run
-it with nothing heavy beside it.
+**Latest published release: v3.7.0 (Tool 2.201): Block 13 from a printed DD-254,
+and line breaks on import**, build 0e79e155 (demo 998499fe), published 2027-01-01.
+Release commit 3212e0b (branch `feature/printed-block13`, `verify` run 53208101760
+passed); main fast-forwarded; SSH-signed tag v3.7.0 (GitHub: verified); `verify` on
+main 53210133219 and on the tag 53210143637 passed; release workflow run
+53210143608 passed. From a fresh download: 12/12 checksums; both HTML files and the
+manual byte-identical; attestation (refs/tags/v3.7.0) verifies for both; no
+`__pycache__` in the kit. Live demo dd254-interactive 4ad7633, served by Pages (sha256
+998499fe...). Owner, 1 January 2027: "Yes, publish". A printed copy gives Block 13
+only; the other items are not guessed at. Full suite **1959/0**; section 195 is new.
+`browser_smoke.js` has no overall time limit: run it with nothing heavy beside it.
 
 The manual builds on Windows, for its font; see
 `02_DOCS/manual_source/README.md`. Its wording on what binds contractors (3.14)
 is pinned by a test: change both or neither.
 
-Release notes for v3.6.3 and earlier: HANDOFF-archive.md.
+Release notes for v3.6.4 and earlier: HANDOFF-archive.md.
 Owner's-call items they record are also listed under Limits in each release assessment in `02_DOCS/`.
 
 ## Current State
