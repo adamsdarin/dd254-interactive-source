@@ -1,4 +1,4 @@
-BUILD_SHA256 364b036ee887aa2b4e8c5722268cf8e20c6ce2ebb43e41770d46d7150ed94655
+BUILD_SHA256 d078da4f9d82379f42f0f428fdaa89022dbe3de7da688c5852d6861576e6e900
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1919,6 +1919,14 @@ BUILD_SHA256 364b036ee887aa2b4e8c5722268cf8e20c6ce2ebb43e41770d46d7150ed94655
   PASS  the form’s two headings name who is really on each line
   PASS  the issuance window says people set on the DD-254 are copied even when the office copies nobody
 
+### 194. A received DD-254 filled in on the official form: its clearance numbers, and form data kept as one block
+  PASS  the numbers the official form saves are read as levels
+  PASS  levels left blank on the official form are not marked, not 0
+  PASS  form data kept as one block reads the same as in parts
+  PASS  one block with no form data in it is still refused
+  PASS  a file from the official form imports into a template with its levels
+  PASS  a template imported earlier with the numbers now shows the levels
+
 ### 185. Owner, 17 December 2026: the tool’s own type-ahead on every type-to-pick field, and a No 18f box on templates
   PASS  the CAGE search opens on a click with every facility, and narrows to CAGEs containing what is typed
   PASS  picking a CAGE with the keyboard fills Items 6a and 6b, as a native pick did
@@ -2347,5 +2355,5 @@ BUILD_SHA256 364b036ee887aa2b4e8c5722268cf8e20c6ce2ebb43e41770d46d7150ed94655
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1944   FAIL 0
+  PASS 1950   FAIL 0
 ================================

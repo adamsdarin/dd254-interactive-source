@@ -1,3 +1,18 @@
+## v3.6.4 — 1 January 2027
+
+Tool version 2.200. Two faults in Import received DD 254 (PDF).
+
+- **Fixed: Items 1a and 1b came in as numbers.** The official form saves each
+  level as its place in the drop-down list, so Secret / None was shown as
+  2 / 4, and a blank pair as 0 / 0. They now read as levels, or as not marked.
+  Templates imported earlier show the levels too.
+- **Fixed: a fillable form was refused when its data was one block.** A PDF can
+  hold its form data in parts or in one piece. The official form breaks the line
+  inside its closing tag, which the one-piece reader did not expect.
+
+The exported PDF has not changed. It writes the level as a word, and Acrobat
+shows it.
+
 ## v3.6.3 — 1 January 2027
 
 Tool version 2.199. Three faults listed as open in v3.6.2.

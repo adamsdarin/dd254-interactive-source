@@ -8,12 +8,12 @@
       "type": "application",
       "bom-ref": "dd254-interactive",
       "name": "DD254 Interactive",
-      "version": "3.6.3",
+      "version": "3.6.4",
       "description": "Single-file offline DD Form 254 preparation tool. No installer, no network access at run time, no server component; data stays in the browser profile that opened the file.",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "364b036ee887aa2b4e8c5722268cf8e20c6ce2ebb43e41770d46d7150ed94655"
+          "content": "d078da4f9d82379f42f0f428fdaa89022dbe3de7da688c5852d6861576e6e900"
         }
       ],
       "externalReferences": [
@@ -26,11 +26,11 @@
     "properties": [
       {
         "name": "dd254:toolVersion",
-        "value": "2.199"
+        "value": "2.200"
       },
       {
         "name": "dd254:buildFile",
-        "value": "DD254_Interactive_v3.6.3.HTM"
+        "value": "DD254_Interactive_v3.6.4.HTM"
       },
       {
         "name": "dd254:runtimeNetworkAccess",
@@ -108,12 +108,12 @@
       "type": "application",
       "bom-ref": "dd254-application",
       "name": "DD254 Interactive application code",
-      "version": "2.199",
+      "version": "2.200",
       "description": "Application code, markup and CSS. THIS is the part to review.",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1c70979e3fd75f52c5235f3dcb0521ce6bec453185d7173c5db2f6f4edcbaf97"
+          "content": "56251332e326d03c72d0f2356d0a118ae238304a63d21796edc4087b7b797cf4"
         }
       ]
     }

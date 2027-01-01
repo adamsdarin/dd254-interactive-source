@@ -1,10 +1,13 @@
 # -*- coding: utf-8 -*-
 TITLE="DD-254 Interactive — User Manual"
 SUB="Preparing, validating, issuing and tracking DD Form 254"
-VER="DD254 Interactive v3.6.3 (tool version 2.199)"
+VER="DD254 Interactive v3.6.4 (tool version 2.200)"
 
 DOC = [
-("h1","DD254 Interactive v3.6.3 changes"),
+("h1","DD254 Interactive v3.6.4 changes"),
+("b","<b>Fixed: Items 1a and 1b of a received DD-254.</b> On a form filled in on the official PDF, the import showed a number, such as 2 / 4, where it now shows Secret / None. Templates you imported earlier show the levels too (5.4)."),
+("b","<b>Fixed: some fillable DD-254s were refused</b> as having no form data, because the PDF kept the data in one block. They now import (5.4)."),
+("h2","DD254 Interactive v3.6.3 changes"),
 ("b","<b>Fixed: revision numbers.</b> A Revision that was issued and then cancelled keeps its number. One cancelled before it went out still gives its number back (3.4)."),
 ("b","<b>Fixed: the requester count.</b> It now rises when you issue one DD-254, not only in bulk. Earlier single issues are not added."),
 ("b","<b>Corrected: the To and CC labels</b> on the form, in the issuance windows and in Settings now match the e-mail (3.13)."),
@@ -831,6 +834,7 @@ DOC = [
 ("p","When a customer or higher-tier contractor sends you a DD Form 254, its wording is usually the starting point for the subcontract DD-254 you issue. Instead of retyping it, open <b>Templates</b>, then <b>DD-254 Template Language</b>, and choose <b>Import received DD 254 (PDF)</b>."),
 ("n","The tool reads the form data inside a fillable (dynamic) DD Form 254: Item 10 and 11 boxes and their Other text, Item 12 routing and release authority, Item 13, Items 14 and 15, the Item 16 GCA details, Item 18 boxes and 18f addresses, and the form's UNCLASSIFIED or CUI marking."),
 ("n","Item 3 sets the template's source: Original, the numbered Revision, or Final, with its date. A Final starts the retention clock described above, exactly as if you had set it by hand."),
+("n","The preview and the template\u2019s row also show the form\u2019s Items 1a and 1b, or <i>not marked</i> for one left blank. They are a record of what you received and are never written to a form."),
 ("n","A preview lists what will be imported and names the template after the received form's contract number and source. Nothing is saved until you confirm."),
 ("n","The import creates one DD-254 Template Language entry and nothing else. It does not create a draft or a dashboard card, does not link to any DD-254, and does not keep the PDF. The audit log records the file name and its SHA-256 fingerprint."),
 ("warn","Items 1 to 9 and 17, reviewers, signatures and file attachments are not imported. The template holds the received form's own wording: review it before applying it to a subcontract, and remember that a prime may not impose some requirements on a subcontractor without GCA approval."),

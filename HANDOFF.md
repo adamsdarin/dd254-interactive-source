@@ -2,6 +2,9 @@
 
 Last updated: 2026-12-30 by Maintainer
 
+**Ready for the owner's review, not released: v3.6.4 (Tool 2.200), local branch
+`fix/import-levels-one-block`.** Importing a DD-254 filled in on the official form.
+
 **Latest published release: v3.6.3 (Tool 2.199): revision numbers, the requester
 count, and To and CC wording**, build 364b036e (demo 303884ca), published
 2027-01-01. Release commit d09ebe5 (branch `fix/counts-revisions-labels`,
@@ -52,12 +55,12 @@ a stopped agent hangs on a hidden passphrase prompt. Never type a passphrase.
 
 ## Next
 
-0. Open tool defects: the Limits in `02_DOCS/RELEASE_ASSESSMENT_v3.6.3.md`. The
+0. Open tool defects: the Limits in `02_DOCS/RELEASE_ASSESSMENT_v3.6.4.md`. The
    manual describes today's behavior, so change it too.
 1. Validate the received-DD 254 import against a sanitized, Acrobat-saved DD
    Form 254 from the owner when one is available.
-   Two possible faults, read in the source, not confirmed: Items 1a and 1b may
-   be stored as codes (2, not SECRET), and "</xfa:datasets" may close on a new line.
+   The two faults suspected here were confirmed with a made-up form and fixed in
+   v3.6.4 (section 194); a person's own Acrobat save is still untried.
 2. v1.16 closed as planned (owner, 2026-09-15): 3.1 shipped in v1.16.0; 3.3
    (signer readiness, non-XFA investigation) dropped; 3.4 (NCCS view) out of scope;
    3.5 (generated rule catalog, authority baseline date) skipped. Do not build them

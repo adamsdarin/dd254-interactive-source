@@ -11740,6 +11740,59 @@ H('193. Revision numbers that were sent, the requester count, and what To and CC
     return /FSOs typed in by hand, the manager its template supplied, and managers added with Add to CC/.test(x) && /ticked Block 18f/.test(x) && /CC: 1/.test(x) ? true : x.slice(-900); });
   w.uiAlert=keep.a; w.uiConfirm=keep.c; await wipe(); await E("tplSave(TPL_REQ,[])");
 }
+H('194. A received DD-254 filled in on the official form: its clearance numbers, and form data kept as one block');
+{
+  /* Filled from the blank official form's own data, not from this tool's export:
+     the export writes levels as words, which is how both faults went unseen.
+     Every value is invented. mode: parts, one, or one-root (the xfa prefix is
+     declared on the element around the data). */
+  w.__mkOfficial=E(`(async function(fcl,sfg,mode){
+    const L=PDFLib, N=L.PDFName.of, dec=new TextDecoder('utf-8'), enc=new TextEncoder();
+    const doc=await L.PDFDocument.load(Uint8Array.from(atob(DD254_XFA_B64),c=>c.charCodeAt(0)),{updateMetadata:false});
+    const acro=doc.catalog.lookup(N('AcroForm'),L.PDFDict), xfa=acro.lookup(N('XFA'),L.PDFArray);
+    const put=(u8)=>doc.context.register(L.PDFRawStream.of(doc.context.obj({Length:u8.length}),u8));
+    let whole='';
+    for(let i=0;i+1<xfa.size();i+=2){
+      let x=dec.decode(L.decodePDFRawStream(xfa.lookup(i+1)).decode());
+      if(rcv254Name(xfa.get(i))==='datasets'){
+        const set=(n,v)=>{ const r=new RegExp('<'+n+'\\\\s*(?:/>|>[^<]*</'+n+'\\\\s*>)'); if(!r.test(x)) throw new Error('no '+n); x=x.replace(r,'<'+n+'\\n>'+v+'</'+n+'\\n>'); };
+        set('FacilityLevel',fcl); set('SafeguardLevel',sfg); set('two_A','1'); set('two_Prime','FAKE-24-C-0001');
+        set('three_A','1'); set('three_dateA','2026-03-15'); set('ten_a','1'); set('eleven_c','1'); set('thirteen_text','Fictional test guidance.');
+        if(!/<\\/xfa:datasets\\n>/.test(x)) throw new Error('the blank form no longer breaks the line in its closing tag');
+        if(mode==='one-root') x=x.replace(/\\sxmlns:xfa="[^"]*"/,'');
+        if(mode==='parts') xfa.set(i+1,put(enc.encode(x)));
+      }
+      whole+=x;
+    }
+    if(mode==='one-root') whole=whole.replace('<xdp:xdp','<xdp:xdp xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0/"');
+    if(mode==='none') whole=whole.replace(/<xfa:datasets[\\s\\S]*?<\\/xfa:datasets\\s*>/,'');
+    if(mode!=='parts') acro.set(N('XFA'),put(enc.encode(whole)));
+    return await doc.save({useObjectStreams:false});
+  })`);
+  const read=async(f,s,m)=>{ w.__OB=await w.__mkOfficial(f,s,m); try{ w.__OX=await E("rcv254ExtractDatasets(window.__OB)"); return E("rcv254Parse(window.__OX)"); }catch(e){ return {err:String(e&&e.message||e)}; } };
+  const shown=r=>{ w.__OR=r; return r.err||E("tplSrcLevels(window.__OR)"); };
+  const P='Items 1a/1b as received: ';
+  await ta('the numbers the official form saves are read as levels', async()=>{
+    const got=[]; for(const p of [['1','2'],['2','4'],['3','3']]) got.push(shown(await read(p[0],p[1],'parts')));
+    return got.join('|')===[P+'Top Secret / Secret',P+'Secret / None',P+'Confidential / Confidential'].join('|') ? true : got.join('|'); });
+  await ta('levels left blank on the official form are not marked, not 0', async()=>{
+    const a=await read('0','0','parts'), b=await read('2','0','parts');
+    return a.srcFcl===''&&a.srcSfg===''&&shown(a)===''&&shown(b)===P+'Secret / not marked' ? true : JSON.stringify([a.err,shown(a),shown(b)]); });
+  await ta('form data kept as one block reads the same as in parts', async()=>{
+    const a=await read('2','4','parts'), b=await read('2','4','one'), c=await read('2','4','one-root'), j=JSON.stringify;
+    return !a.err&&a.data.i13==='Fictional test guidance.'&&a.data.c10['10a']&&a.data.c11['11c']&&a.data.primeContract==='FAKE-24-C-0001'&&a.srcDate==='2026-03-15'&&j(a)===j(b)&&j(a)===j(c) ? true : j([a,b,c]).slice(0,900); });
+  await ta('one block with no form data in it is still refused', async()=>{
+    const r=await read('2','4','none'); return /carries no DD Form 254 form data/.test(r.err||'') ? true : JSON.stringify(r).slice(0,300); });
+  await ta('a file from the official form imports into a template with its levels', async()=>{
+    E("clearTimeout(DASH.timer);DASH.current=null;window.TPL_EDIT=null;window.TPL_EDIT_KIND='';"); await E("tplSave(TPL_CT,[])");
+    const keep={c:w.uiConfirm,a:w.alert}; let msg=''; w.uiConfirm=async m=>{ msg=m; return true; }; w.alert=m=>{ msg+=' ALERT '+m; };
+    w.__OF=new w.File([await w.__mkOfficial('2','4','one')],'official.pdf',{type:'application/pdf'});
+    await E("rcv254Import(window.__OF)"); w.uiConfirm=keep.c; w.alert=keep.a;
+    const t=E("tplLoad(TPL_CT)[0]"); await E("tplSave(TPL_CT,[])");
+    return t&&t.srcFcl==='S'&&t.srcSfg==='NONE'&&msg.indexOf(P+'Secret / None')>=0 ? true : JSON.stringify(t||null).slice(0,300)+msg.slice(0,300); });
+  t('a template imported earlier with the numbers now shows the levels', ()=>
+    E("tplSrcLevels({srcFcl:'2',srcSfg:'4'})")===P+'Secret / None' && E("tplSrcLevels({srcFcl:'0',srcSfg:'0'})")==='' && E("tplSrcLevels({srcFcl:'TS',srcSfg:'NA'})")===P+'Top Secret / N/A');
+}
 H('185. Owner, 17 December 2026: the tool’s own type-ahead on every type-to-pick field, and a No 18f box on templates');
 /* "if I typed in A, it would bring up everyone that had A in their email
    address, and I could just select that. The same thing with the drop-down
