@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-30 by Maintainer
 
-**Ready for the owner's review, not released: v3.6.4 (Tool 2.200), local branch
+**Being released, 1 January 2027: v3.6.4 (Tool 2.200), branch
 `fix/import-levels-one-block`.** Importing a DD-254 filled in on the official form.
 
 **Latest published release: v3.6.3 (Tool 2.199): revision numbers, the requester
