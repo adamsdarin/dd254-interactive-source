@@ -1,15 +1,15 @@
 # Build facts — generated, do not hand-edit
 
-Produced by `01_TOOL/make_build_facts.py` on 2026-12-30.
+Produced by `01_TOOL/make_build_facts.py` on 2027-01-01.
 The documents stream reads this instead of asking for numbers.
 
 | | |
 |---|---|
-| **File** | `DD254_Interactive_v3.6.2.HTM` |
-| **Tool version** | `2.198` |
-| **Size** | 2,073,805 bytes |
-| **SHA-256** | `845f4d959f02ae132a59224ed33c6a57e4cc34da8bf87b3e90f2db65c3a3685e` |
-| **Regression assertions** | 1936 |
+| **File** | `DD254_Interactive_v3.6.3.HTM` |
+| **Tool version** | `2.199` |
+| **Size** | 2,076,324 bytes |
+| **SHA-256** | `364b036ee887aa2b4e8c5722268cf8e20c6ce2ebb43e41770d46d7150ed94655` |
+| **Regression assertions** | 1944 |
 
 ## Component split
 
@@ -22,8 +22,8 @@ would download; both figures are given so neither is misleading.
 | pdf-lib (MIT) | 525,667 UTF-8 bytes | — | 25.3% |
 | DD Form 254, flat | 0 chars | 0 bytes | 0.0% |
 | DD Form 254, dynamic XFA | 76,004 chars | 57,002 bytes | 3.7% |
-| **Application code** | **1,232,599 UTF-8 bytes** | — | **59.4%** |
-| Markup and CSS | 239,535 UTF-8 bytes | — | 11.6% |
+| **Application code** | **1,235,080 UTF-8 bytes** | — | **59.5%** |
+| Markup and CSS | 239,573 UTF-8 bytes | — | 11.5% |
 
 Not the author's code: **29.0%** of the file.
 

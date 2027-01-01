@@ -1,4 +1,4 @@
-BUILD_SHA256 845f4d959f02ae132a59224ed33c6a57e4cc34da8bf87b3e90f2db65c3a3685e
+BUILD_SHA256 364b036ee887aa2b4e8c5722268cf8e20c6ce2ebb43e41770d46d7150ed94655
 
 ### 1. Block 18 in the language template
   PASS  CT_18 constant and labels
@@ -1909,6 +1909,16 @@ BUILD_SHA256 845f4d959f02ae132a59224ed33c6a57e4cc34da8bf87b3e90f2db65c3a3685e
   PASS  the banner starts in a fixed color, not one the theme can lighten, and white text on it reads at 4.5 to 1 or better
   PASS  it is the color the banner takes once a DD-254 is marked UNCLASSIFIED, so it does not change on opening
 
+### 193. Revision numbers that were sent, the requester count, and what To and CC say
+  PASS  a Revision that was sent and then cancelled keeps its number; one never sent gives it back
+  PASS  bringing back a cancelled Revision whose number was given to another says so, and it cannot go straight to Issued
+  PASS  bringing back a cancelled Revision whose number is still its own says nothing
+  PASS  issuing one DD-254 raises the requester count by one, and issuing it again does not
+  PASS  backing out of the issuance does not count
+  PASS  bulk issuance counts each DD-254 once, only when the issue is saved, and not one issued before
+  PASS  the form’s two headings name who is really on each line
+  PASS  the issuance window says people set on the DD-254 are copied even when the office copies nobody
+
 ### 185. Owner, 17 December 2026: the tool’s own type-ahead on every type-to-pick field, and a No 18f box on templates
   PASS  the CAGE search opens on a click with every facility, and narrows to CAGEs containing what is typed
   PASS  picking a CAGE with the keyboard fills Items 6a and 6b, as a native pick did
@@ -2337,5 +2347,5 @@ BUILD_SHA256 845f4d959f02ae132a59224ed33c6a57e4cc34da8bf87b3e90f2db65c3a3685e
   PASS  nothing else gates the language any more
 
 ================================
-  PASS 1936   FAIL 0
+  PASS 1944   FAIL 0
 ================================

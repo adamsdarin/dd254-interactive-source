@@ -2,6 +2,9 @@
 
 Last updated: 2026-12-30 by Maintainer
 
+**Ready for the owner's review, not released: v3.6.3 (Tool 2.199), local branch
+`fix/counts-revisions-labels`.** Revision numbers, requester count, To/CC wording.
+
 **Latest published release: v3.6.2 (Tool 2.198): a readable dark-theme banner,
 and four SAP rules corrected**, build 845f4d95 (demo 4cfe634e), published
 2026-12-30. Release commit d82ea66 (branch `fix/banner-dark-theme`, `verify` run
@@ -54,7 +57,7 @@ a stopped agent hangs on a hidden passphrase prompt. Never type a passphrase.
 
 ## Next
 
-0. Open tool defects: the Limits in `02_DOCS/RELEASE_ASSESSMENT_v3.6.2.md`. The
+0. Open tool defects: the Limits in `02_DOCS/RELEASE_ASSESSMENT_v3.6.3.md`. The
    manual describes today's behavior, so change it too.
 1. Validate the received-DD 254 import against a sanitized, Acrobat-saved DD
    Form 254 from the owner when one is available.

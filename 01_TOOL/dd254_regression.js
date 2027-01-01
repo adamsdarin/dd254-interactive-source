@@ -499,8 +499,8 @@ await ta('issue dialog uses the actual clicked anchor for the default-mail hando
       && !/cc=/.test(href)
       && b.getAttribute('target')===null && E("typeof dashOpenIssueMail")==='undefined'
       && /Open e-mail/.test(b.textContent)
-      && /the requestor, the Item 7 FSO of the receiving facility, every Item 8 performance-location FSO, the cognizant security office, and any Block 18f address/.test(txt)
-      && /CC carries whoever your office has chosen to copy/.test(txt) && /nobody yet/.test(txt)
+      && /the requestor, the Item 7 FSO of the receiving facility, every Item 8 performance-location FSO, the cognizant security office, and anyone in a ticked Block 18f, wherever an address is recorded/.test(txt)
+      && /CC carries the people set on this DD-254/.test(txt) && /your office has chosen to copy under Manage \u2192 Settings \(nobody yet\)/.test(txt)
       && /Duplicate addresses are removed/.test(txt)
       && /semicolon and space/.test(txt)
       && /does not open a web window/.test(txt) && /To: 3 · CC: 0/.test(txt);
@@ -859,7 +859,8 @@ await ta('to-do invite uses the note date, not the review clock', async()=>{
   await E("draftPut({id:'I1',title:'India',status:'Draft',stage:'orig',meta:{},reviewDate:'2028-12-31',holds:[],dist:[],\
     todos:[{text:'Chase the SCG',due:'2026-08-05',ts:'2026-07-30T10:00:00Z',done:false}],workspace:{}})");
   await E("dashTodoIcs('I1',0)"); w.Blob=OB;
-  return /DTSTART:20260805T090000/.test(cap) && !/2028/.test(cap);});
+  /* The dates only: the UID holds Date.now(), whose digits can spell any year. */
+  return /DTSTART:20260805T090000/.test(cap) && !/DT(START|END):2028/.test(cap);});
 await ta('a legacy note falls back to its creation stamp', async()=>{
   let cap=''; const OB=w.Blob; w.Blob=function(p){cap=String(p[0]||'');return new OB(p,{type:'text/calendar'});};
   await E("(async function(){var r=await draftGet('I1');r.todos=[{text:'Old',ts:'2026-06-01T09:00:00Z',done:false}];await draftPut(r);})()");
@@ -5640,7 +5641,7 @@ await ta('changing one selected status to Issued opens one bulk window and issue
   const links=Array.from(d.querySelectorAll('[id^="bddEmail_"]')).map(function(a){return decodeURIComponent(a.getAttribute('href')||'');});
   const screenOk=/Bulk issuance — 2 DD-254s/.test(d.textContent) && /CUI — SEND ENCRYPTED/.test(d.textContent)
     && /Prepared e-mails — 2 audience groups/.test(d.textContent) && /Never attach a record to a different audience group/.test(d.textContent)
-    && /Bulk Issue One/.test(d.textContent) && /Bulk Issue Two/.test(d.textContent) && /any Block 18f address/.test(d.textContent)
+    && /Bulk Issue One/.test(d.textContent) && /Bulk Issue Two/.test(d.textContent) && /anyone in a ticked Block 18f/.test(d.textContent)
     && links.length===2
     /* One's Item 6 FSO is not copied and drops out; the other's Item 7 FSO is
        required and stays. The audiences remain distinct, which is what keeps
@@ -11674,6 +11675,70 @@ H('192. The classification banner is readable before anything is marked, in both
     !bg||!fg ? 'the banner has no fixed color of its own: '+rule.slice(0,90) : ratio(bg,fg)>=4.5 ? true : ratio(bg,fg).toFixed(2)+' to 1');
   t('it is the color the banner takes once a DD-254 is marked UNCLASSIFIED, so it does not change on opening', ()=>
     String(w.updateBanner||E('updateBanner')).indexOf("b.textContent='UNCLASSIFIED';b.style.background='"+bg+"'")>0 ? true : 'updateBanner paints another color than '+(bg||'(none)'));
+}
+H('193. Revision numbers that were sent, the requester count, and what To and CC say');
+{
+  const NOW=new Date(), DAY=String(NOW.getFullYear())+String(NOW.getMonth()+1).padStart(2,'0')+String(NOW.getDate()).padStart(2,'0');   /* an older action date cannot be issued */
+  const WHO={firstName:'Kit',lastName:'Marlowe',email:'kit@example.com'};
+  const R3=(id,stage,parent,texts,extra)=>Object.assign({id,title:id,stage,parentId:parent,rootId:'Q0',status:'Draft',requestedBy:WHO.email,requester:WHO,
+    createdAt:'2026-01-05T00:00:00Z',updatedAt:'2026-01-05T00:00:00Z',todos:[],holds:[],notes:'',meta:{},niss:{on:true},
+    workspace:{texts:Object.assign({i2a:'W91-Q',i6a:'Quill Corp',i6c:'cso@example.com',i3a_date:DAY},texts),selects:{},radios:{spec:stage==='rev'?'3b':'3a',fo:'no',fin:'no'},checks:{},perf:[]}},extra||{});
+  const put=r=>E("draftPut("+JSON.stringify(r)+")"), get=id=>E("draftGet('"+id+"')");
+  const keep={a:w.uiAlert,c:w.uiConfirm}; let said=[];
+  w.uiAlert=async m=>{ said.push(String(m)); }; w.uiConfirm=async()=>true;
+  const nextRev=async()=>{ const had=new Set((await E("draftAll()")).map(x=>x.id)); await E("dashSpawn('Q0','rev')");
+    return (await E("draftAll()")).filter(x=>!had.has(x.id))[0]; };
+  const chain=async extra=>{ await wipe(); await put(R3('Q0','orig','',{})); await put(R3('Q1','rev','Q0',{i3b_rev:'1'},extra)); };
+  const num=async extra=>{ await chain(extra); const k=await nextRev(); return k&&k.workspace.texts.i3b_rev; };
+  await ta('a Revision that was sent and then cancelled keeps its number; one never sent gives it back', async()=>{
+    const out={issued:await num({status:'Cancelled',issuedAt:'2026-02-01T00:00:00Z'}),
+      logged:await num({status:'Cancelled',dist:[{party:'18b',to:'x@example.com'}]}),
+      from:await num({status:'Cancelled',cancel:{from:'Issued',reason:'x'}}),
+      never:await num({status:'Cancelled',cancel:{from:'Draft',reason:'x'}})};
+    return out.issued==='2'&&out.logged==='2'&&out.from==='2'&&out.never==='1' ? true : out; });
+  await ta('bringing back a cancelled Revision whose number was given to another says so, and it cannot go straight to Issued', async()=>{
+    await chain({status:'Cancelled',cancel:{from:'Draft',reason:'x'}}); const k=await nextRev(); said=[];
+    await E("dashSetStatus('Q1','Issued')"); const stopped=(await get('Q1')).status, s1=said.join('|'); said=[];
+    await E("dashSetStatus('Q1','Draft')"); const back=(await get('Q1')).status, s2=said.join('|');
+    return k.workspace.texts.i3b_rev==='1' && stopped==='Cancelled' && /Revision number 1 is already used/.test(s1) && /stays Cancelled/.test(s1)
+      && back==='Draft' && /Revision number 1 is already used/.test(s2) ? true : {stopped,back,s1,s2}; },9000);
+  await ta('bringing back a cancelled Revision whose number is still its own says nothing', async()=>{
+    await chain({status:'Cancelled',cancel:{from:'Draft',reason:'x'}}); said=[];
+    await E("dashSetStatus('Q1','Draft')"); return (await get('Q1')).status==='Draft' && !said.length ? true : said; });
+  const seedReq=()=>E("tplSave(TPL_REQ,[{id:'r1',firstName:'Kit',lastName:'Marlowe',email:'kit@example.com',completedCount:0}])");
+  const count=()=>+((E("reqAll()").filter(x=>x.lastName==='Marlowe')[0]||{}).completedCount||0);
+  const one=async btn=>{ const pr=E("dashSetStatus('Q0','Issued')"); const d=await waitFor(()=>w.document.getElementById('dashDistDlg'),'distribution dialog');
+    d.querySelector(btn).click(); await pr; };
+  const cancelBtn=()=>{ const d=w.document.getElementById('dashDistDlg'); return Array.from(d.querySelectorAll('button')).filter(x=>/Cancel the issuance/.test(x.textContent))[0]; };
+  await ta('issuing one DD-254 raises the requester count by one, and issuing it again does not', async()=>{
+    await wipe(); await seedReq(); await put(R3('Q0','orig','',{})); await one('#ddSkip'); const first=count();
+    await E("dashSetStatus('Q0','Draft')"); await one('#ddSkip'); const again=count(); const st=(await get('Q0')).status;
+    return first===1 && again===1 && st==='Issued' ? true : {first,again,st}; });
+  await ta('backing out of the issuance does not count', async()=>{
+    await wipe(); await seedReq(); await put(R3('Q0','orig','',{}));
+    const pr=E("dashSetStatus('Q0','Issued')"); await waitFor(()=>w.document.getElementById('dashDistDlg'),'distribution dialog');
+    const c=cancelBtn(); if(!c) return 'no cancel button'; c.click(); await pr;
+    return count()===0 && (await get('Q0')).status==='Draft' ? true : count(); });
+  const bulk=async()=>{ const pr=E("dashBulkIssue(['Q0','QB'])"); const d=await waitFor(()=>w.document.getElementById('dashBulkDistDlg'),'bulk dialog');
+    d.querySelector('#bddSkip').click(); return pr; };
+  await ta('bulk issuance counts each DD-254 once, only when the issue is saved, and not one issued before', async()=>{
+    await wipe(); await seedReq(); await put(R3('Q0','orig','',{})); await put(R3('QB','orig','',{},{rootId:'QB'}));
+    E("window.__pm=draftPutMany;draftPutMany=async function(){throw new Error('full');};"); let failed,ok;
+    try{ failed=await bulk(); } finally { E("draftPutMany=window.__pm;"); } const none=count();
+    ok=await bulk(); const two=count();
+    for(const id of ['Q0','QB']) await E("dashSetStatus('"+id+"','Draft')");
+    await bulk(); const still=count();
+    return failed===false && none===0 && ok===true && two===2 && still===2 ? true : {failed,none,ok,two,still}; });
+  await ta('the form’s two headings name who is really on each line', async()=>{
+    const h=Array.from(w.document.querySelectorAll('#emailDistSection .dist-h strong')).map(x=>x.textContent);
+    const m=E("dashIssueMail("+JSON.stringify(R3('Q0','orig','',{fsoEmails:'hand@example.com'}))+")");
+    return !/CSO/.test(h[0]) && /security office/.test(h[1]) && /18f/.test(h[1]) && m.to.indexOf('cso@example.com')>=0 && m.cc.join()==='hand@example.com' ? true : {h,to:m.to,cc:m.cc}; });
+  await ta('the issuance window says people set on the DD-254 are copied even when the office copies nobody', async()=>{
+    await wipe(); await put(R3('Q0','orig','',{fsoEmails:'hand@example.com'}));
+    const pr=E("dashSetStatus('Q0','Issued')"); const d=await waitFor(()=>w.document.getElementById('dashDistDlg'),'distribution dialog');
+    const x=d.textContent; cancelBtn().click(); await pr;
+    return /FSOs typed in by hand, the manager its template supplied, and managers added with Add to CC/.test(x) && /ticked Block 18f/.test(x) && /CC: 1/.test(x) ? true : x.slice(-900); });
+  w.uiAlert=keep.a; w.uiConfirm=keep.c; await wipe(); await E("tplSave(TPL_REQ,[])");
 }
 H('185. Owner, 17 December 2026: the tool’s own type-ahead on every type-to-pick field, and a No 18f box on templates');
 /* "if I typed in A, it would bring up everyone that had A in their email

@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
 TITLE="DD-254 Interactive — User Manual"
 SUB="Preparing, validating, issuing and tracking DD Form 254"
-VER="DD254 Interactive v3.6.2 (tool version 2.198)"
+VER="DD254 Interactive v3.6.3 (tool version 2.199)"
 
 DOC = [
-("h1","DD254 Interactive v3.6.2 changes"),
+("h1","DD254 Interactive v3.6.3 changes"),
+("b","<b>Fixed: revision numbers.</b> A Revision that was issued and then cancelled keeps its number. One cancelled before it went out still gives its number back (3.4)."),
+("b","<b>Fixed: the requester count.</b> It now rises when you issue one DD-254, not only in bulk. Earlier single issues are not added."),
+("b","<b>Corrected: the To and CC labels</b> on the form, in the issuance windows and in Settings now match the e-mail (3.13)."),
+("h2","DD254 Interactive v3.6.2 changes"),
 ("b","<b>Corrected: Item 15 on SAP work.</b> With 10f ticked and Item 15 No, the tool now warns instead of reporting an error. Item 15 is Yes for a carve-out. If DCSA keeps cognizance of the SAP, say so in Item 13 (4.10)."),
 ("b","<b>Corrected: three SAP rules.</b> The collateral rule is for an acknowledged SAP. Whether a SAP addendum must be classified is shown as a conflict: DoDM 5205.07 10.1.c says a classified addendum may supplement the form; DoDI 5205.11 5.5.b says one will detail all SAP protocols. Ask the PSM or PSO. The hold until a subcontractor signs now covers SAP access, not all classified access."),
 ("b","<b>What to check.</b> The built-in 10f wording for Item 13 changed to match. Wording already in a DD-254, or that you edited, keeps the old text."),
@@ -376,7 +380,7 @@ DOC = [
         ["Facility","Your own sites: address, CAGE and FSO e-mail, with a linked security office and certifying official.","Items 6a, 6b and 6c, the Item 6 FSO e-mail, and Item 17 through the linked official. The Item 7 and Item 8 search also looks here when the CAGE is not in Performance/Sub."],
         ["Performance/Sub","Subcontractors and places of performance: location, CAGE, security office, FSO e-mail and classified mailing address.","Items 7 and 8. It also fills itself: going back to the dashboard adds the locations you typed, or updates the entry with the same name and CAGE (5.2)."],
         ["Security Managers","Each security or program manager, with an e-mail address and the programs they run.","The program choices in <b>Contract Type</b>, <b>DD-254 Template Language</b> and <b>Standard Language</b>, the manager named on a template, the Security Manager kept on each DD-254, and the <b>Add to CC</b> list at Item 18."],
-        ["Requesters","The people who ask you for DD-254s, with a count of their DD-254s issued in bulk.","The requester name and e-mail when you create a DD-254. It fills itself: a new requester is added when the DD-254 is created."]]),
+        ["Requesters","The people who ask you for DD-254s, with a count of how many of their DD-254s have been issued. Each is counted once, the first time it is issued, alone or in bulk. DD-254s issued one at a time before v3.6.3 were not counted.","The requester name and e-mail when you create a DD-254. It fills itself: a new requester is added when the DD-254 is created."]]),
 ("p","<b>Repositories that hold wording and requirements</b>"),
 ("tbl",[["Repository","What it is for","What it feeds"],
         ["DD-254 Template Language","The security requirements of one contract, filed by prime contract number, with its task orders beneath it.","Items 10 to 16 and 18 and the classification marking, all at once or a piece at a time. Items 1a and 1b, and the prime contract number in Item 2a, only where they are empty. Its program helps choose the <b>Standard Language</b>, and <b>Security Classification Guides</b> link to its entries."],
@@ -437,7 +441,7 @@ DOC = [
 ("p","Item 3 follows the DD Form 254 Instructions when you spawn:"),
 ("tbl",[["Spawned","Item 3"],
         ["Original, from a Solicitation","3a is marked and its date is empty. Enter the award\u2019s release or signature date; it may differ from the solicitation\u2019s."],
-        ["Revision, from an Original or a Revision","3b is marked. 3a keeps the Original\u2019s date. The revision number is the next one for that Original: one more than the highest held by any of its Revisions that is not cancelled. A cancelled Revision\u2019s number can come up again, so check it against what you have sent. Enter the revision date."],
+        ["Revision, from an Original or a Revision","3b is marked. 3a keeps the Original\u2019s date. The revision number is the next one for that Original: one more than the highest held by any of its Revisions. A Revision that was issued, or has a distribution recorded, keeps its number even if it is cancelled. One cancelled before it was sent gives its number back. If you bring that one back after its number was used, the tool tells you to give it another. Enter the revision date."],
         ["Final, from an Original or a Revision","3c is marked. 3a keeps the Original\u2019s date. Enter the final date and complete Item 5."]]),
 ("p","On a Revision or Final, Item 3a is required and must match the Original\u2019s date; a different date is a blocking error, because the original date does not change. The revision number is required and must be a whole number (1, 2, 3). Both the official PDF and the flattened PDF print the original date in 3a alongside the revision or final date, with only one box marked. Revision numbers restart at 1 for an award, whose Original has its own date."),
 ("p","A spawned child inherits the form content and the ongoing work — to-dos and notes. It does not inherit anything that happened to the parent: holds, distribution records, countersignature, issue date, review date, permission to bypass validation, or NISS verification."),
@@ -720,7 +724,7 @@ DOC = [
 ("p","Each entry is labelled with whose it is. Edit an address and the block rewrites in place; clear one and only that entry goes; clear them all and the block disappears. Text you have written above it is never touched."),
 ("h2","4.13 The e-mail distribution panel"),
 ("p","Three groups. <b>1 · CC</b> and <b>2 · To</b> show the two lines of the issuance e-mail, built by the rules in 3.13. The box beneath takes extra FSO addresses, which go on CC. <b>3 · Additional contacts in the DD-254</b> lists addresses found in Item 13 and in a ticked Block 18f."),
-("p","The group 1 heading mentions CSOs, but their addresses are on To. A ticked Block 18f address is on To and can appear in group 3 as well. An address found only in Item 13 is listed for you and is not added to the e-mail."),
+("p","A ticked Block 18f address is on To and can appear in group 3 as well. An address found only in Item 13 is listed for you and is not added to the e-mail."),
 ("h2","4.14 Item 13 has three managed regions"),
 ("p","Item 13 is still one block of text you can type into freely, but three regions of it are written and rewritten by the tool. They keep the order below, and each is rewritten in place rather than appended, so editing a value never stacks a second copy."),
 ("tbl",[["Region","Where it comes from","Where it sits"],
@@ -774,7 +778,7 @@ DOC = [
         ["Contract Type","A whole set of security requirements, offered when a draft is created","10 to 16, 18 and the marking; 1a, 1b and 2a if empty"],
         ["DD-254 Template Language","The same, insertable piece by piece from the form","10 to 16, 18 and the marking; 1a, 1b and 2a if empty"],
         ["Security Managers","Name, e-mail, programs","Program choices, the manager on a template and on each DD-254, and the Add to CC list"],
-        ["Requesters","Name, e-mail and a count of their DD-254s issued in bulk","The requester name and e-mail when a DD-254 is created"],
+        ["Requesters","Name, e-mail and a count of their DD-254s issued","The requester name and e-mail when a DD-254 is created"],
         ["Standard Language","Recurring text your organisation puts on its own DD-254s","13"],
         ["Security Classification Guides","Unclassified title, identifier, date, issuing office, distribution statement and delivery of each guide","13 (a citation line) and the attachment list"]]),
 ("h2","5.1 Working the template tables"),

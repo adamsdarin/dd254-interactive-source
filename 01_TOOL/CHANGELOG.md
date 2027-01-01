@@ -1,3 +1,26 @@
+## v3.6.3 — 1 January 2027
+
+Tool version 2.199. Three faults listed as open in v3.6.2.
+
+- **Fixed: a number that was sent is not used again.** A Revision that was
+  issued and then cancelled gave its number to the next Revision, so two
+  DD-254s could go out with the same number. It now keeps the number. A
+  Revision counts as sent if it was ever issued or has a distribution recorded.
+  One cancelled before it was sent still gives its number back.
+- **Added: a warning when a cancelled Revision comes back.** If its number was
+  given to another Revision in the meantime, the tool says so, and it cannot go
+  straight from Cancelled to Issued.
+- **Fixed: the requester count.** It rose only on bulk issuance. It now rises
+  when a DD-254 is issued alone too, once for each DD-254, and only after the
+  issue is saved. Bulk issuance had also counted one that failed to save, and
+  one set back and issued again. DD-254s issued alone before this version are
+  not added.
+- **Corrected: what the tool says about To and CC.** The form's CC heading named
+  CSOs, who are on To. The issuance windows said nobody was copied when people
+  set on the DD-254 were. Settings left out the manager a template supplies, and
+  said Block 18f without saying it must be ticked. Who gets the e-mail has not
+  changed.
+
 ## v3.6.2 — 30 December 2026
 
 Tool version 2.198. One fix to the dark theme. v3.6.1 was not published on its
