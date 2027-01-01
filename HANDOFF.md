@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-30 by Maintainer
 
-**Ready for the owner's review, not released: v3.6.3 (Tool 2.199), local branch
+**Being released: v3.6.3 (Tool 2.199), branch
 `fix/counts-revisions-labels`.** Revision numbers, requester count, To/CC wording.
 
 **Latest published release: v3.6.2 (Tool 2.198): a readable dark-theme banner,
