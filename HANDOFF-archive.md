@@ -2,6 +2,26 @@
 
 Moved verbatim from HANDOFF.md on 2026-09-19 (size cap). Newest first.
 
+# Moved 2027-01-01 (size cap)
+
+Moved word for word from HANDOFF.md when v3.6.3 was published.
+
+**Latest published release: v3.6.2 (Tool 2.198): a readable dark-theme banner,
+and four SAP rules corrected**, build 845f4d95 (demo 4cfe634e), published
+2026-12-30. Release commit d82ea66 (branch `fix/banner-dark-theme`, `verify` run
+52781113092 passed); main fast-forwarded; SSH-signed tag v3.6.2 (GitHub:
+verified); `verify` on main 52786513193 and on the tag 52786597247 passed;
+release workflow run 52786597428 passed. From a fresh download: 12/12 checksums;
+both HTML files and the manual byte-identical; attestation (refs/tags/v3.6.2)
+verifies for both; no `__pycache__` in the kit. Live demo dd254-interactive
+db01cbd, served by Pages (sha256 4cfe634e...). Owner, 30 December 2026: "put it
+on v3.6.1 and release". v3.6.1 (02e938d, the SAP rules) and v3.5.4 (the same
+rules on v3.5.3, local branch `fix/sap-rule-citations`) were never published on
+their own. `.cls-banner` has a fixed color, because a new DD-254 shows it before
+`updateBanner` runs. 10f with Item 15 at No is now a warning, not an error. Full
+suite **1936/0**; section 191 is the SAP rules, 192 the banner.
+`browser_smoke.js` has no overall time limit: run it with nothing heavy beside it.
+
 # Moved 2026-12-30 (size cap)
 
 Moved word for word from HANDOFF.md when v3.6.2 was published.

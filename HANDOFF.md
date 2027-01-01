@@ -2,30 +2,25 @@
 
 Last updated: 2026-12-30 by Maintainer
 
-**Being released: v3.6.3 (Tool 2.199), branch
-`fix/counts-revisions-labels`.** Revision numbers, requester count, To/CC wording.
-
-**Latest published release: v3.6.2 (Tool 2.198): a readable dark-theme banner,
-and four SAP rules corrected**, build 845f4d95 (demo 4cfe634e), published
-2026-12-30. Release commit d82ea66 (branch `fix/banner-dark-theme`, `verify` run
-52781113092 passed); main fast-forwarded; SSH-signed tag v3.6.2 (GitHub:
-verified); `verify` on main 52786513193 and on the tag 52786597247 passed;
-release workflow run 52786597428 passed. From a fresh download: 12/12 checksums;
-both HTML files and the manual byte-identical; attestation (refs/tags/v3.6.2)
-verifies for both; no `__pycache__` in the kit. Live demo dd254-interactive
-db01cbd, served by Pages (sha256 4cfe634e...). Owner, 30 December 2026: "put it
-on v3.6.1 and release". v3.6.1 (02e938d, the SAP rules) and v3.5.4 (the same
-rules on v3.5.3, local branch `fix/sap-rule-citations`) were never published on
-their own. `.cls-banner` has a fixed color, because a new DD-254 shows it before
-`updateBanner` runs. 10f with Item 15 at No is now a warning, not an error. Full
-suite **1936/0**; section 191 is the SAP rules, 192 the banner.
-`browser_smoke.js` has no overall time limit: run it with nothing heavy beside it.
+**Latest published release: v3.6.3 (Tool 2.199): revision numbers, the requester
+count, and To and CC wording**, build 364b036e (demo 303884ca), published
+2027-01-01. Release commit d09ebe5 (branch `fix/counts-revisions-labels`,
+`verify` run 53170507713 passed); main fast-forwarded; SSH-signed tag v3.6.3
+(GitHub: verified); `verify` on main 53172575141 and on the tag 53172590853
+passed; release workflow run 53172590826 passed. From a fresh download: 12/12
+checksums; both HTML files and the manual byte-identical; attestation
+(refs/tags/v3.6.3) verifies for both; no `__pycache__` in the kit. Live demo
+dd254-interactive 964ee35, served by Pages (sha256 303884ca...). Owner, 1 January
+2027: "fix them", then "Yes" to merging, publishing and updating the demo. A
+cancelled Revision holds its number only if it was sent (`dashWasSent`). Full
+suite **1944/0**; section 193 is new. `browser_smoke.js` has no overall time
+limit: run it with nothing heavy beside it.
 
 The manual builds on Windows, for its font; see
 `02_DOCS/manual_source/README.md`. Its wording on what binds contractors (3.14)
 is pinned by a test: change both or neither.
 
-Release notes for v3.6.0 and earlier: HANDOFF-archive.md.
+Release notes for v3.6.2 and earlier: HANDOFF-archive.md.
 Owner's-call items they record are also listed under Limits in each release assessment in `02_DOCS/`.
 
 ## Current State
